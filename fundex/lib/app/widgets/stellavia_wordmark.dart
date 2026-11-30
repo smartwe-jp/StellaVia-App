@@ -11,8 +11,8 @@ class StellaviaWordmark extends StatelessWidget {
     style: Theme.of(context).textTheme.titleLarge?.copyWith(
       fontFamily: 'Jost',
       color: color,
-      fontSize: 21,
-      fontWeight: FontWeight.w500,
+      fontSize: 20,
+      fontWeight: FontWeight.w700,
       letterSpacing: 2.8,
     ),
   );

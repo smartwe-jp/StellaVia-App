@@ -43,18 +43,7 @@ class HomeRedesignHeader extends StatelessWidget {
                   child: FittedBox(
                     alignment: AlignmentDirectional.centerStart,
                     fit: BoxFit.scaleDown,
-                    child: isAuthenticated
-                        ? Text(
-                            context.l10n.splashBrandName.toUpperCase(),
-                            style: context.appTextTheme.pageTitle.copyWith(
-                              fontFamily: 'Jost',
-                              fontSize: 15,
-                              letterSpacing: 2.4,
-                              color: colors.brandPrimary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          )
-                        : StellaviaWordmark(color: colors.primary),
+                    child: StellaviaWordmark(color: colors.primary),
                   ),
                 ),
                 const SizedBox(width: 12),
