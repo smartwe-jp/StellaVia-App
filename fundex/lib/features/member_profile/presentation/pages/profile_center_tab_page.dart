@@ -2,16 +2,16 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import '../../../home/presentation/widgets/home_verification_reminder.dart';
 import '../../../../app/navigation/app_root_tab_refresh.dart';
 import '../../../../app/network/app_network_connectivity_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/member_profile_providers.dart';
+import '../providers/verification_entry_provider.dart';
 import '../support/member_profile_entry_navigation.dart';
 import '../widgets/my_page_identity_header.dart';
-import '../widgets/my_page_asset_summary.dart';
 import '../widgets/my_page_shortcuts.dart';
 import '../widgets/my_page_chart_refresh_scope.dart';
 import '../widgets/my_page_membership_section.dart';
@@ -35,6 +35,7 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
     _openingMemberProfile = true;
     try {
       await openMemberProfileEntry(context, ref);
+      if (mounted) ref.invalidate(homeVerificationReminderProvider);
     } finally {
       _openingMemberProfile = false;
     }
@@ -48,6 +49,7 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
 
   @override
   Widget build(BuildContext context) {
+    void openSettings() => context.push('/profile/settings');
     final ref = this.ref;
     final theme = Theme.of(context);
     final colors = theme.appColors;
@@ -71,17 +73,9 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
               padding: const EdgeInsets.only(bottom: 16),
               children: <Widget>[
                 MyPageIdentityHeader(
-                  actions: [
-                    MyPageHeaderAction(
-                      icon: Symbols.notifications,
-                      unreadCount: unreadNotificationCount,
-                      onTap: () => context.push('/profile/notifications'),
-                    ),
-                    MyPageHeaderAction(
-                      icon: Symbols.settings,
-                      onTap: () => context.push('/profile/settings'),
-                    ),
-                  ],
+                  unread: unreadNotificationCount,
+                  onSettings: openSettings,
+                  onNotifications: () => context.push('/profile/notifications'),
                 ),
                 const MyPageChartRefreshScope(child: MyPageMembershipSection()),
                 MyPageShortcuts(
@@ -89,6 +83,8 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
                   onFunds: () => context.push('/profile/host-funds'),
                   onTrades: () => context.push('/profile/my/secondary-market'),
                   onMiles: () => context.push('/profile/miles'),
+                  onSettings: openSettings,
+                  onFaq: () => context.push('/profile/settings/faq'),
                   onMember: _openMemberProfile,
                   onDocuments: () =>
                       context.push('/profile/settings/contracts'),
@@ -105,6 +101,8 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
     if (shouldSkipAppNetworkRefresh(ref)) {
       return;
     }
+    ref.invalidate(homeVerificationReminderProvider);
+    ref.invalidate(verificationEntryProvider);
     await Future.wait<void>([
       refreshMemberProfileVerificationState(ref, isMounted: () => mounted),
       refreshRootTabSharedData(ref),

@@ -121,6 +121,8 @@ void main() {
                 onSummary: () {},
                 onFunds: () {},
                 onTrades: () {},
+                onSettings: () {},
+                onFaq: () {},
                 onMiles: () => context.push('/profile/miles'),
                 onMember: () {},
                 onDocuments: () {},

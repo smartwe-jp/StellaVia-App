@@ -20,14 +20,11 @@ import '../../../member_profile/presentation/providers/member_profile_providers.
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 
 import '../widgets/home_redesign_header.dart';
-import '../widgets/home_unverified_member.dart';
-import '../support/home_member_profile_reminder_support.dart';
+import '../widgets/home_member_shortcuts.dart';
 import '../widgets/home_service_banners.dart';
-import '../widgets/home_quick_actions.dart';
 import '../widgets/home_verification_reminder.dart';
 import '../widgets/home_contact_verification_reminders.dart';
 import '../../../settings/presentation/providers/settings_two_factor_providers.dart';
-import '../widgets/home_miles_data_sections.dart';
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
 import '../widgets/home_miles_refresh_scope.dart';
 import '../providers/home_miles_providers.dart';
@@ -64,11 +61,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
         AppNetworkAvailability.online;
     final networkAccessState = ref.watch(appNetworkAccessStateProvider);
     final isAuthenticated = authState.asData?.value ?? false;
-    final entry = isAuthenticated
-        ? ref.watch(homeVerificationReminderProvider).valueOrNull
-        : null;
-    final beforeVerification =
-        entry != null && !hasCompletedHomeIdentityVerification(entry);
     final unreadNotificationCount = isAuthenticated
         ? ref.watch(
             notificationsControllerProvider.select(
@@ -109,10 +101,9 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                   ? context.appColors.surface
                   : HomeDesignTheme.background(context),
               navigationBar: PreferredSize(
-                preferredSize: Size.fromHeight(beforeVerification ? 52 : 56),
+                preferredSize: Size.fromHeight(isAuthenticated ? 52 : 56),
                 child: HomeRedesignHeader(
                   isAuthenticated: isAuthenticated,
-                  beforeVerification: beforeVerification,
                   unreadCount: unreadNotificationCount,
                   onLogin: () => context.push('/login'),
                   onSettings: () => context.push('/profile/settings'),
@@ -144,14 +135,11 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(bottom: 24),
                     children: [
-                      HomeServiceBanners(
-                        key: ValueKey(beforeVerification),
-                        beforeVerification: beforeVerification,
-                      ),
-                      if (beforeVerification)
+                      HomeServiceBanners(memberLayout: isAuthenticated),
+                      if (isAuthenticated)
                         const Padding(
                           padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
-                          child: HomeUnverifiedMember(),
+                          child: HomeMemberShortcuts(),
                         ),
 
                       Padding(
@@ -162,23 +150,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             const SizedBox(height: 12),
-                            if (isAuthenticated && !beforeVerification) ...[
-                              HomeMilesAccountSection(
-                                onTap: () =>
-                                    context.push('/hotel-booking/host-miles'),
-                              ),
-                              const SizedBox(height: 12),
-                              HomeQuickActions(
-                                onFunds: () => context.go('/funds'),
-                                onHotels: () => context.go('/hotel-booking'),
-                                onReservations: () =>
-                                    context.push('/bookings/history'),
-                                onHeldFunds: () => context.push(
-                                  '/profile/my/section-list?type=active',
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                            ],
                             HomeSimulationCard(
                               onTap: () => context.push(
                                 widget._guestGuide
@@ -187,11 +158,8 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                               ),
                             ),
                             const SizedBox(height: 20),
-                            if (isAuthenticated) ...[
-                              if (!beforeVerification)
-                                const HomeVerificationReminder(),
+                            if (isAuthenticated)
                               const HomeContactVerificationReminders(),
-                            ],
                             if (asyncProjects.isLoading && projects.isEmpty)
                               const Padding(
                                 padding: EdgeInsets.all(16),
@@ -310,8 +278,6 @@ Future<void> _refreshHomeMiles(WidgetRef ref) async {
   if (shouldSkipAppNetworkRefresh(ref)) return;
   await Future.wait<void>([
     ref.read(homeMilesRulesProvider.notifier).refresh(),
-    if (ref.read(isAuthenticatedProvider).asData?.value == true)
-      ref.read(homeMilesAccountProvider.notifier).refresh(),
     if (ref.read(myPageMembershipIdentityProvider) != null)
       ref.read(myPageTierProvider.notifier).refresh(),
   ]);

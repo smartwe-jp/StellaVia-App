@@ -327,6 +327,8 @@ void main() {
                 onSummary: () {},
                 onFunds: () => context.push('/profile/host-funds'),
                 onTrades: () {},
+                onSettings: () {},
+                onFaq: () {},
                 onMiles: () {},
                 onMember: () {},
                 onDocuments: () {},

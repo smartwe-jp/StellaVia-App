@@ -1,7 +1,6 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../../../../app/localization/app_localizations_ext.dart';
 
 class MyPageShortcuts extends StatelessWidget {
@@ -10,104 +9,138 @@ class MyPageShortcuts extends StatelessWidget {
     required this.onSummary,
     required this.onFunds,
     required this.onTrades,
-    required this.onMiles,
     required this.onMember,
     required this.onDocuments,
+    required this.onMiles,
+    required this.onSettings,
+    required this.onFaq,
   });
-
   final VoidCallback onSummary,
       onFunds,
       onTrades,
-      onMiles,
       onMember,
-      onDocuments;
+      onDocuments,
+      onMiles,
+      onSettings,
+      onFaq;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 24,
         children: [
-          _row([
-            _Shortcut('summary', l.myPageShortcutSummary, onSummary),
-            _Shortcut('funds', l.myPageShortcutFunds, onFunds),
-            _Shortcut('trades', l.secondaryMarketManage, onTrades),
+          _Group(l.myPageAssetMenu, [
+            ('summary', l.myPageShortcutSummary, onSummary),
+            ('funds', l.myPageShortcutFunds, onFunds),
+            ('trades', l.secondaryMarketManage, onTrades),
+            ('documents', l.myPageShortcutDocuments, onDocuments),
+            ('miles', l.myPageShortcutMiles, onMiles),
           ]),
-          _row([
-            _Shortcut('miles', l.myPageShortcutMiles, onMiles),
-            _Shortcut('member', l.menuItemEditProfile, onMember),
-            _Shortcut('documents', l.myPageShortcutDocuments, onDocuments),
+          _Group(l.myPageSupportMenu, [
+            ('member', l.menuItemEditProfile, onMember),
+            ('security', l.myPageAccountSettings, onSettings),
+            ('faq', l.myPageFaqContact, onFaq),
           ]),
         ],
       ),
     );
   }
-
-  Widget _row(List<_Shortcut> items) => IntrinsicHeight(
-    child: Row(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [for (final item in items) Expanded(child: item)],
-    ),
-  );
 }
 
-class _Shortcut extends StatelessWidget {
-  const _Shortcut(this.asset, this.label, this.onTap);
-  final String asset, label;
-  final VoidCallback? onTap;
+class _Group extends StatelessWidget {
+  const _Group(this.title, this.rows);
+  final String title;
+  final List<(String, String, VoidCallback)> rows;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
-    final foreground = onTap == null ? colors.textTertiary : colors.textPrimary;
-    final radius = BorderRadius.circular(16);
-    return Semantics(
-      button: true,
-      enabled: onTap != null,
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(color: colors.borderSoft),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 108),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 10),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(
-                    'assets/images/mypage-shortcut-$asset.svg',
-                    width: 32,
-                    height: 32,
-                    excludeFromSemantics: true,
-                    colorFilter: ColorFilter.mode(foreground, BlendMode.srcIn),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: context.appTextTheme.caption.copyWith(
-                      color: foreground,
-                      fontSize: 13,
-                      letterSpacing: 0,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
+      children: [
+        Text(
+          title,
+          style: context.appTextTheme.caption.copyWith(
+            color: colors.textSecondary,
+            fontWeight: FontWeight.bold,
           ),
         ),
-      ),
+        Material(
+          color: Theme.of(context).brightness == Brightness.dark
+              ? colors.surfaceAlt
+              : AppColorTokens.travelBorderSoft,
+          borderRadius: BorderRadius.circular(16),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              for (final row in rows) ...[
+                if (row != rows.first)
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    indent: 16,
+                    endIndent: 16,
+                    color: colors.borderSoft,
+                  ),
+                InkWell(
+                  onTap: row.$3,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        spacing: 12,
+                        children: [
+                          SizedBox.square(
+                            dimension: 22,
+                            child: Center(
+                              child: SvgPicture.asset(
+                                row.$1 == 'miles'
+                                    ? 'assets/images/mypage-shortcut-miles.svg'
+                                    : 'assets/images/mypage-menu-${row.$1}.svg',
+                                width: row.$1 == 'miles' ? 22 : null,
+                                colorFilter: ColorFilter.mode(
+                                  colors.textPrimary,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              row.$2,
+                              style: context.appTextTheme.bodyStrong.copyWith(
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            'assets/images/mypage-menu-chevron.svg',
+                            width: 16,
+                            height: 16,
+                            colorFilter: ColorFilter.mode(
+                              colors.textSecondary,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

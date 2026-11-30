@@ -7229,6 +7229,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPageNextRankBalance => '还需投资余额';
 
   @override
+  String get myPageAssetMenu => '资产与投资管理';
+
+  @override
+  String get myPageSupportMenu => '会员信息与支持';
+
+  @override
+  String get myPageAccountSettings => '账户、银行卡与安全设置';
+
+  @override
+  String get myPageFaqContact => '常见问题与咨询';
+
+  @override
+  String get myPageIdentityDone => '身份已验证';
+
+  @override
+  String get myPageIdentityIncomplete => '身份验证未完成';
+
+  @override
   String get myPageRankGap => '距离下一等级还需运用余额';
 
   @override
@@ -15642,6 +15660,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myPageNextRankBalance => '尚需投資餘額';
+
+  @override
+  String get myPageAssetMenu => '資產與投資管理';
+
+  @override
+  String get myPageSupportMenu => '會員資訊與支援';
+
+  @override
+  String get myPageAccountSettings => '帳戶、銀行卡與安全設定';
+
+  @override
+  String get myPageFaqContact => '常見問題與聯絡我們';
+
+  @override
+  String get myPageIdentityDone => '身分已驗證';
+
+  @override
+  String get myPageIdentityIncomplete => '身分驗證未完成';
 
   @override
   String get myPageRankGap => '距離下一等級還需運用餘額';

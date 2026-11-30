@@ -10,8 +10,8 @@ import '../providers/home_banners_provider.dart';
 import 'home_fund_campaign_banner.dart';
 
 class HomeServiceBanners extends ConsumerStatefulWidget {
-  const HomeServiceBanners({super.key, this.beforeVerification = false});
-  final bool beforeVerification;
+  const HomeServiceBanners({super.key, this.memberLayout = false});
+  final bool memberLayout;
 
   @override
   ConsumerState<HomeServiceBanners> createState() => _HomeServiceBannersState();
@@ -118,7 +118,7 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
     return Column(
       children: [
         AspectRatio(
-          aspectRatio: widget.beforeVerification ? 390 / 184 : 1074 / 610,
+          aspectRatio: widget.memberLayout ? 390 / 184 : 1074 / 610,
           child: Listener(
             onPointerDown: (_) {
               _touching = true;
@@ -148,17 +148,17 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
                   ),
           ),
         ),
-        SizedBox(height: widget.beforeVerification ? 10 : 8),
+        SizedBox(height: widget.memberLayout ? 10 : 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: widget.beforeVerification ? 4 : 6,
+          spacing: widget.memberLayout ? 4 : 6,
           children: [
             for (var i = 0; i < banners.length; i++)
               Container(
-                width: widget.beforeVerification
+                width: widget.memberLayout
                     ? (i == _selected ? 16 : 4)
                     : (i == _selected ? 18 : 6),
-                height: widget.beforeVerification ? 4 : 6,
+                height: widget.memberLayout ? 4 : 6,
                 decoration: BoxDecoration(
                   color: i == _selected
                       ? colors.primary
@@ -168,7 +168,7 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
               ),
           ],
         ),
-        if (widget.beforeVerification) const SizedBox(height: 4),
+        if (widget.memberLayout) const SizedBox(height: 4),
       ],
     );
   }

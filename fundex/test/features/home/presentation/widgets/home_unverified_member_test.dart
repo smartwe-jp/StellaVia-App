@@ -11,7 +11,7 @@ import 'package:fundex/features/home/presentation/controllers/home_resource_cont
 import 'package:fundex/features/home/presentation/providers/home_miles_providers.dart';
 import 'package:fundex/features/home/presentation/widgets/home_redesign_header.dart';
 import 'package:fundex/features/home/presentation/widgets/home_service_banners.dart';
-import 'package:fundex/features/home/presentation/widgets/home_unverified_member.dart';
+import 'package:fundex/features/home/presentation/widgets/home_member_shortcuts.dart';
 import 'package:fundex/features/home/presentation/widgets/home_verification_reminder.dart';
 import 'package:fundex/features/host_miles/domain/entities/host_miles_models.dart';
 import 'package:fundex/features/member_profile/domain/repositories/verification_entry_repository.dart';
@@ -82,17 +82,16 @@ void main() {
                   child: ListView(
                     children: [
                       HomeRedesignHeader(
-                        beforeVerification: true,
                         isAuthenticated: true,
                         unreadCount: 2,
                         onLogin: () {},
                         onSettings: () {},
                         onNotifications: () {},
                       ),
-                      const HomeServiceBanners(beforeVerification: true),
+                      const HomeServiceBanners(memberLayout: true),
                       const Padding(
                         padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
-                        child: HomeUnverifiedMember(),
+                        child: HomeMemberShortcuts(),
                       ),
                     ],
                   ),
@@ -105,7 +104,7 @@ void main() {
       await t.runAsync(
         () => precacheImage(
           const AssetImage('assets/images/home-unverified-campaign.jpg'),
-          t.element(find.byType(HomeUnverifiedMember)),
+          t.element(find.byType(HomeMemberShortcuts)),
         ),
       );
       await t.pumpAndSettle();

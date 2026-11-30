@@ -89,7 +89,9 @@ class _Item extends StatelessWidget {
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => Material(
-    color: accent ? context.appColors.primarySubtle : context.appColors.surface,
+    color: accent
+        ? MyPageRankTheme.expiryBackground(context)
+        : context.appColors.surface,
     child: InkWell(
       onTap: onTap,
       child: Padding(
@@ -101,7 +103,7 @@ class _Item extends StatelessWidget {
               label,
               style: MyPageRankTheme.small(context).copyWith(
                 color: accent
-                    ? context.appColors.primary
+                    ? MyPageRankTheme.expiryForeground(context)
                     : context.appColors.textSecondary,
               ),
             ),
@@ -117,7 +119,7 @@ class _Item extends StatelessWidget {
                         value,
                         style: MyPageRankTheme.room(context).copyWith(
                           color: accent
-                              ? context.appColors.primary
+                              ? MyPageRankTheme.expiryForeground(context)
                               : context.appColors.textPrimary,
                         ),
                       ),
@@ -125,7 +127,7 @@ class _Item extends StatelessWidget {
                         unit,
                         style: MyPageRankTheme.small(context).copyWith(
                           color: accent
-                              ? context.appColors.primary
+                              ? MyPageRankTheme.expiryForeground(context)
                               : context.appColors.textPrimary,
                         ),
                       ),
@@ -139,7 +141,7 @@ class _Item extends StatelessWidget {
                     width: 8,
                     height: 14,
                     colorFilter: ColorFilter.mode(
-                      context.appColors.primary,
+                      MyPageRankTheme.expiryForeground(context),
                       BlendMode.srcIn,
                     ),
                   ),

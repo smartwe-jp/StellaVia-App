@@ -102,6 +102,8 @@ void main() {
                 onSummary: () {},
                 onFunds: () {},
                 onTrades: () => context.push('/profile/my/secondary-market'),
+                onSettings: () {},
+                onFaq: () {},
                 onMiles: () {},
                 onMember: () {},
                 onDocuments: () {},

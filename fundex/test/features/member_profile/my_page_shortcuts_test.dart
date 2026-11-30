@@ -22,81 +22,78 @@ void main() {
       await loader.load();
     }
   });
-  testWidgets(
-    'six shortcuts keep two rows and only existing destinations are actionable',
-    (tester) async {
-      final key = GlobalKey();
-      final taps = <int>[];
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      for (final locale in AppLocalizations.supportedLocales) {
-        final japanese = locale.languageCode == 'ja';
-        tester.view.physicalSize = Size(japanese ? 390 : 320, 650);
-        await tester.pumpWidget(
-          MaterialApp(
-            locale: locale,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            theme: AppThemeFactory.light(locale: locale),
-            home: Scaffold(
-              body: Align(
-                alignment: Alignment.topCenter,
-                child: MediaQuery(
-                  data: MediaQueryData(
-                    textScaler: TextScaler.linear(japanese ? 1 : 1.3),
-                  ),
-                  child: RepaintBoundary(
-                    key: key,
-                    child: MyPageShortcuts(
-                      onSummary: () => taps.add(0),
-                      onFunds: () => taps.add(1),
-                      onTrades: () => taps.add(2),
-                      onMiles: () => taps.add(3),
-                      onMember: () => taps.add(4),
-                      onDocuments: () => taps.add(5),
-                    ),
+  testWidgets('grouped menu rows open their individual destinations', (
+    tester,
+  ) async {
+    final key = GlobalKey();
+    final taps = <int>[];
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final locale in AppLocalizations.supportedLocales) {
+      final japanese = locale.languageCode == 'ja';
+      tester.view.physicalSize = Size(japanese ? 390 : 320, 1200);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: AppThemeFactory.light(locale: locale),
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.topCenter,
+              child: MediaQuery(
+                data: MediaQueryData(
+                  textScaler: TextScaler.linear(japanese ? 1 : 1.3),
+                ),
+                child: RepaintBoundary(
+                  key: key,
+                  child: MyPageShortcuts(
+                    onSummary: () => taps.add(0),
+                    onFunds: () => taps.add(1),
+                    onTrades: () => taps.add(2),
+                    onMiles: () => taps.add(4),
+                    onSettings: () => taps.add(6),
+                    onFaq: () => taps.add(7),
+                    onMember: () => taps.add(5),
+                    onDocuments: () => taps.add(3),
                   ),
                 ),
               ),
             ),
           ),
-        );
-        await tester.pumpAndSettle();
-        final buttons = find.descendant(
-          of: find.byType(MyPageShortcuts),
-          matching: find.byType(InkWell),
-        );
-        expect(buttons, findsNWidgets(6));
-        final first = tester.getRect(buttons.at(0));
-        final second = tester.getRect(buttons.at(3));
-        for (var i = 0; i < 6; i++) {
+        ),
+      );
+      await tester.pumpAndSettle();
+      final buttons = find.descendant(
+        of: find.byType(MyPageShortcuts),
+        matching: find.byType(InkWell),
+      );
+      expect(buttons, findsNWidgets(8));
+      for (var i = 0; i < 8; i++) {
+        if (i > 0) {
           expect(
-            tester.getRect(buttons.at(i)).top,
-            i < 3 ? first.top : second.top,
+            tester.getTopLeft(buttons.at(i)).dy,
+            greaterThanOrEqualTo(tester.getBottomLeft(buttons.at(i - 1)).dy),
           );
-          await tester.tap(buttons.at(i));
         }
-        expect(second.top, greaterThan(first.bottom));
-        expect(taps, [0, 1, 2, 3, 4, 5]);
-        expect(tester.takeException(), isNull);
-        taps.clear();
-        final preview = Platform.environment['MYPAGE_SHORTCUT_PREVIEW'];
-        if (japanese && preview != null) {
-          await tester.pumpAndSettle();
-          await tester.runAsync(() async {
-            final boundary =
-                key.currentContext!.findRenderObject()!
-                    as RenderRepaintBoundary;
-            final image = await boundary.toImage();
-            final bytes = await image.toByteData(
-              format: ui.ImageByteFormat.png,
-            );
-            await File(preview).writeAsBytes(bytes!.buffer.asUint8List());
-            image.dispose();
-          });
-        }
+        await tester.tap(buttons.at(i));
       }
-    },
-  );
+      expect(taps, List.generate(8, (i) => i));
+      expect(tester.takeException(), isNull);
+      taps.clear();
+      final preview = Platform.environment['MYPAGE_SHORTCUT_PREVIEW'];
+      if (japanese && preview != null) {
+        await tester.pumpAndSettle();
+        await tester.runAsync(() async {
+          final boundary =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final image = await boundary.toImage();
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          await File(preview).writeAsBytes(bytes!.buffer.asUint8List());
+          image.dispose();
+        });
+      }
+    }
+  });
 }

@@ -7299,6 +7299,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myPageNextRankBalance => '運用残高あと';
 
   @override
+  String get myPageAssetMenu => '資産・投資の管理';
+
+  @override
+  String get myPageSupportMenu => '会員情報・サポート';
+
+  @override
+  String get myPageAccountSettings => '口座・カード・セキュリティ設定';
+
+  @override
+  String get myPageFaqContact => 'よくあるご質問・お問い合わせ';
+
+  @override
+  String get myPageIdentityDone => '本人確認済み';
+
+  @override
+  String get myPageIdentityIncomplete => '本人確認 未完了';
+
+  @override
   String get myPageRankGap => '次のランクアップまで 運用残高あと';
 
   @override

@@ -11,14 +11,12 @@ class HomeRedesignHeader extends StatelessWidget {
   const HomeRedesignHeader({
     super.key,
     required this.isAuthenticated,
-    this.beforeVerification = false,
     required this.unreadCount,
     required this.onLogin,
     required this.onSettings,
     required this.onNotifications,
   });
   final bool isAuthenticated;
-  final bool beforeVerification;
   final int unreadCount;
   final VoidCallback onLogin;
   final VoidCallback onSettings;
@@ -34,10 +32,10 @@ class HomeRedesignHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: SizedBox(
-          height: beforeVerification ? 52 : 56,
+          height: isAuthenticated ? 52 : 56,
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: beforeVerification ? 20 : 16,
+              horizontal: isAuthenticated ? 20 : 16,
             ),
             child: Row(
               children: [
@@ -45,7 +43,7 @@ class HomeRedesignHeader extends StatelessWidget {
                   child: FittedBox(
                     alignment: AlignmentDirectional.centerStart,
                     fit: BoxFit.scaleDown,
-                    child: beforeVerification
+                    child: isAuthenticated
                         ? Text(
                             context.l10n.splashBrandName.toUpperCase(),
                             style: context.appTextTheme.pageTitle.copyWith(
@@ -60,7 +58,7 @@ class HomeRedesignHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                if (beforeVerification)
+                if (isAuthenticated)
                   IconButton(
                     tooltip: context.l10n.notificationsTitle,
                     onPressed: onNotifications,
@@ -74,19 +72,6 @@ class HomeRedesignHeader extends StatelessWidget {
                         'assets/images/home-unverified-bell.svg',
                         width: 20,
                         height: 26,
-                      ),
-                    ),
-                  )
-                else if (isAuthenticated)
-                  Badge(
-                    isLabelVisible: unreadCount > 0,
-                    label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
-                    child: IconButton(
-                      tooltip: context.l10n.notificationsTitle,
-                      onPressed: onNotifications,
-                      icon: Icon(
-                        Icons.notifications_none_rounded,
-                        color: colors.primary,
                       ),
                     ),
                   )

@@ -7689,6 +7689,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myPageNextRankBalance => 'Additional invested balance';
 
   @override
+  String get myPageAssetMenu => 'Assets and investments';
+
+  @override
+  String get myPageSupportMenu => 'Member information and support';
+
+  @override
+  String get myPageAccountSettings => 'Account, card and security settings';
+
+  @override
+  String get myPageFaqContact => 'FAQ and contact';
+
+  @override
+  String get myPageIdentityDone => 'Identity verified';
+
+  @override
+  String get myPageIdentityIncomplete => 'Verification incomplete';
+
+  @override
   String get myPageRankGap => 'Operating balance needed for next rank';
 
   @override

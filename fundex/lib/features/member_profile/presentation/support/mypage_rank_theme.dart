@@ -4,6 +4,16 @@ import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
 
 /// Figma membership palette. Colors communicate rank, never derive eligibility.
 class MyPageRankTheme {
+  static Color expiryBackground(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? context.appColors.warningSubtle
+      : const Color(0xFFFDF1DC);
+
+  static Color expiryForeground(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? context.appColors.warningForeground
+      : const Color(0xFF894B01);
+
   static Color inkOn(Color background) {
     final luminance = background.computeLuminance();
     final navyContrast =

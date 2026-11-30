@@ -13827,6 +13827,42 @@ abstract class AppLocalizations {
   /// **'Additional invested balance'**
   String get myPageNextRankBalance;
 
+  /// No description provided for @myPageAssetMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Assets and investments'**
+  String get myPageAssetMenu;
+
+  /// No description provided for @myPageSupportMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Member information and support'**
+  String get myPageSupportMenu;
+
+  /// No description provided for @myPageAccountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account, card and security settings'**
+  String get myPageAccountSettings;
+
+  /// No description provided for @myPageFaqContact.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ and contact'**
+  String get myPageFaqContact;
+
+  /// No description provided for @myPageIdentityDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified'**
+  String get myPageIdentityDone;
+
+  /// No description provided for @myPageIdentityIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification incomplete'**
+  String get myPageIdentityIncomplete;
+
   /// No description provided for @myPageRankGap.
   ///
   /// In en, this message translates to:

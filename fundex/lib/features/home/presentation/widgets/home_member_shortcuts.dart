@@ -11,8 +11,8 @@ import '../../../member_profile/presentation/support/my_page_identity_display.da
 import '../support/home_member_profile_reminder_support.dart';
 import 'home_verification_reminder.dart';
 
-class HomeUnverifiedMember extends ConsumerWidget {
-  const HomeUnverifiedMember({super.key});
+class HomeMemberShortcuts extends ConsumerWidget {
+  const HomeMemberShortcuts({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -25,6 +25,7 @@ class HomeUnverifiedMember extends ConsumerWidget {
         .where((s) => s.isNotEmpty)
         .join(' ');
     final rank = ref.watch(myPageTierProvider).valueOrNull?.currentTier?.trim();
+    final rankTheme = HostMilesRankTheme.of(rank ?? '');
     final entry = ref.watch(homeVerificationReminderProvider).valueOrNull;
     final colors = context.appColors;
     final actions = [
@@ -78,11 +79,9 @@ class HomeUnverifiedMember extends ConsumerWidget {
                           ),
                           decoration: ShapeDecoration(
                             shape: const StadiumBorder(),
-                            color:
-                                HostMilesRankTheme.of(rank) ==
-                                    HostMilesRankTheme.regular
+                            color: rankTheme == HostMilesRankTheme.regular
                                 ? colors.surfaceAlt
-                                : HostMilesRankTheme.of(rank).surface,
+                                : rankTheme.header,
                           ),
                           child: Text(
                             rank,
@@ -92,7 +91,7 @@ class HomeUnverifiedMember extends ConsumerWidget {
                               height: 16 / 12,
                               fontWeight: FontWeight.w500,
                               letterSpacing: .72,
-                              color: HostMilesRankTheme.ink,
+                              color: rankTheme.headerInk,
                             ),
                           ),
                         ),

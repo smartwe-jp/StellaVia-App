@@ -1,6 +1,7 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import '../support/member_profile_countries.dart';
+import '../support/my_page_identity_display.dart';
 import '../support/member_industry_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -831,11 +832,12 @@ _MemberProfileOverviewPresentation _resolveMemberProfileOverviewPresentation(
   required String email,
 }) {
   final hasEmail = email.trim().isNotEmpty;
+  final label = myPageVerificationBadge(l10n, status, email)?.$1 ?? '';
   switch (status) {
     case 2:
     case 5:
       return _MemberProfileOverviewPresentation(
-        statusLabel: l10n.memberProfileOverviewStatusPending,
+        statusLabel: label,
         tone: _MemberProfileOverviewStatusTone.warning,
         showProfileContent: true,
         allowsEditing: false,
@@ -843,7 +845,7 @@ _MemberProfileOverviewPresentation _resolveMemberProfileOverviewPresentation(
       );
     case 3:
       return _MemberProfileOverviewPresentation(
-        statusLabel: l10n.memberProfileOverviewStatusFailed,
+        statusLabel: label,
         tone: _MemberProfileOverviewStatusTone.danger,
         showProfileContent: false,
         allowsEditing: false,
@@ -854,7 +856,7 @@ _MemberProfileOverviewPresentation _resolveMemberProfileOverviewPresentation(
       );
     case 4:
       return _MemberProfileOverviewPresentation(
-        statusLabel: l10n.memberProfileOverviewStatusVerified,
+        statusLabel: label,
         tone: _MemberProfileOverviewStatusTone.success,
         showProfileContent: true,
         allowsEditing: true,
@@ -862,7 +864,7 @@ _MemberProfileOverviewPresentation _resolveMemberProfileOverviewPresentation(
       );
     case 1:
       return _MemberProfileOverviewPresentation(
-        statusLabel: l10n.memberProfileOverviewStatusUnverified,
+        statusLabel: label,
         tone: _MemberProfileOverviewStatusTone.warning,
         showProfileContent: false,
         allowsEditing: false,
@@ -873,9 +875,7 @@ _MemberProfileOverviewPresentation _resolveMemberProfileOverviewPresentation(
       );
     case 0:
       return _MemberProfileOverviewPresentation(
-        statusLabel: hasEmail
-            ? l10n.memberProfileOverviewStatusIncomplete
-            : l10n.memberProfileOverviewStatusEmailUnbound,
+        statusLabel: label,
         tone: _MemberProfileOverviewStatusTone.warning,
         showProfileContent: true,
         allowsEditing: true,
