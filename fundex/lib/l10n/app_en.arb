@@ -764,6 +764,7 @@
   },
   "hotelDetailBookNow": "Book now",
   "hotelDetailUseStayBenefitBookNow": "Book with stay benefit",
+  "hotelMilesTabLabel": "Book with miles",
   "hotelDetailOrdinaryBookNow": "Regular booking",
   "hotelStayBenefitStatusAvailable": "Stay benefit ticket available · Up to ¥{amount}",
   "@hotelStayBenefitStatusAvailable": {

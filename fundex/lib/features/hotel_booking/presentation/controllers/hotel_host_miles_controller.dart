@@ -120,7 +120,10 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
         criteria: bounded.copyWith(
           occupancy: criteria.occupancy.clamp(1, 20),
           kids: criteria.kids.clamp(0, 20),
-          roomCount: criteria.roomCount.clamp(1, 10),
+          roomCount: criteria.roomCount.clamp(
+            1,
+            (state.tier.valueOrNull?.remainingBookingRooms ?? 10).clamp(1, 10),
+          ),
           stayBenefit: true,
         ),
       ),

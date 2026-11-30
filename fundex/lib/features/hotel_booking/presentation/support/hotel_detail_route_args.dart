@@ -1,5 +1,7 @@
 import '../../domain/entities/hotel_models.dart';
 
+const hotelMilesTabLocation = '/hotel-booking?mode=miles';
+
 enum HotelBookingMode { regular, hostMiles }
 
 class HotelDetailRouteArgs {

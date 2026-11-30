@@ -37,7 +37,7 @@ String? bannerHotelRoute(Uri uri) {
   final match = RegExp(r'^/hotels(?:/([0-9]+))?/?$').firstMatch(uri.path);
   if (match == null) return null;
   final id = match.group(1);
-  return id == null ? '/hotel-booking/host-miles' : '/hotel-booking/$id';
+  return id == null ? hotelMilesTabLocation : '/hotel-booking/$id?mode=miles';
 }
 
 class HomeBannerPage extends ConsumerWidget {
@@ -109,7 +109,7 @@ class HomeBannerPage extends ConsumerWidget {
         if (route == null) return false;
         context.go(
           route,
-          extra: route == '/hotel-booking/host-miles'
+          extra: route == hotelMilesTabLocation
               ? null
               : HotelDetailRouteArgs(
                   criteria: HotelSearchCriteria.initial(

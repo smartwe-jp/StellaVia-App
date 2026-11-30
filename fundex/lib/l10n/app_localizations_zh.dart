@@ -1656,6 +1656,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hotelDetailUseStayBenefitBookNow => '使用宿泊特典预订';
 
   @override
+  String get hotelMilesTabLabel => '里程预约';
+
+  @override
   String get hotelDetailOrdinaryBookNow => '普通预订';
 
   @override
@@ -10084,6 +10087,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hotelDetailUseStayBenefitBookNow => '使用宿泊特典預訂';
+
+  @override
+  String get hotelMilesTabLabel => '里程預約';
 
   @override
   String get hotelDetailOrdinaryBookNow => '普通預訂';

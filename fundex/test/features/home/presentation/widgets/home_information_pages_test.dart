@@ -156,12 +156,12 @@ void main() {
         bannerHotelRoute(
           Uri.parse('https://staging.stellavia.co.jp/hotels/$id'),
         ),
-        '/hotel-booking/$id',
+        '/hotel-booking/$id?mode=miles',
       );
     }
     expect(
       bannerHotelRoute(Uri.parse('https://stellavia.co.jp/hotels/')),
-      '/hotel-booking/host-miles',
+      '/hotel-booking?mode=miles',
     );
     expect(bannerHotelRoute(Uri.parse('https://stellavia.co.jp/faq')), isNull);
     expect(

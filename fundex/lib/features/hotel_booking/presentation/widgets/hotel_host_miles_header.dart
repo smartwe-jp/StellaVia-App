@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../controllers/hotel_host_miles_controller.dart';
 import '../../domain/entities/hotel_models.dart';
-import '../support/hotel_home_text_styles.dart';
 import '../support/hotel_miles_display.dart';
 import 'hotel_miles_summary.dart';
 import 'hotel_home_search.dart';
@@ -34,10 +33,6 @@ class HotelHostMilesHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.hotelMilesTitle, style: HotelHomeTextStyles.pageTitle(context)),
-        const SizedBox(height: 4),
-        Text(l.hotelMilesDescription, style: context.appTextTheme.caption),
-        const SizedBox(height: 16),
         HotelMilesSummary(
           rank: display.rank,
           balance: display.balance,
@@ -71,11 +66,12 @@ class HotelHostMilesHeader extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         HotelHomeFilters(criteria: state.hotels.criteria, onApply: onApply),
-        const SizedBox(height: 24),
-        Text(
-          l.hotelMilesEligibleHotels,
-          style: HotelHomeTextStyles.sectionTitle(context),
-        ),
+        const SizedBox(height: 8),
+        if (!state.hotels.isLoading && state.hotels.error == null)
+          Text(
+            l.hotelHomeResults(state.hotels.totalCount),
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
         const SizedBox(height: 10),
       ],
     );

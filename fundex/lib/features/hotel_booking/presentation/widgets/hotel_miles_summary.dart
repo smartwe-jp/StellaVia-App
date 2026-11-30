@@ -21,12 +21,12 @@ class HotelMilesSummary extends StatelessWidget {
       variant: AppCardVariant.outlined,
       borderColor: context.appColors.borderSoft,
       backgroundColor: palette.surface,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
             child: Row(
               children: [
                 Expanded(
@@ -57,7 +57,7 @@ class HotelMilesSummary extends StatelessWidget {
             color: palette.marker.withValues(alpha: .2),
           ),
           Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -97,7 +97,7 @@ class _Metric extends StatelessWidget {
           context,
         ).textTheme.bodySmall?.copyWith(color: HostMilesRankTheme.muted),
       ),
-      const SizedBox(height: 8),
+      const SizedBox(height: 2),
       FittedBox(
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,

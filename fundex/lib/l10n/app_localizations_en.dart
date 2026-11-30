@@ -1772,6 +1772,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hotelDetailUseStayBenefitBookNow => 'Book with stay benefit';
 
   @override
+  String get hotelMilesTabLabel => 'Book with miles';
+
+  @override
   String get hotelDetailOrdinaryBookNow => 'Regular booking';
 
   @override

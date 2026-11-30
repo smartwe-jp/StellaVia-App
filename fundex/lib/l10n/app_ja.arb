@@ -739,6 +739,7 @@
   },
   "hotelDetailBookNow": "今すぐ予約",
   "hotelDetailUseStayBenefitBookNow": "宿泊特典で予約",
+  "hotelMilesTabLabel": "マイルで予約",
   "hotelDetailOrdinaryBookNow": "通常予約",
   "hotelStayBenefitStatusAvailable": "宿泊特典券を利用できます · 最高 ¥{amount}",
   "@hotelStayBenefitStatusAvailable": {

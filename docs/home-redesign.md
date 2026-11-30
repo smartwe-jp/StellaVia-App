@@ -146,4 +146,4 @@ The first home carousel entry is the fund campaign from Figma 02-1. Its detail b
 
 Figma 02-2 and 02-3 share the signed-in home header, banner proportions, member name, live rank badge, My Page link and four quick actions. The verification reminder appears above the name when action is required. Neither frame uses the large rank and miles balance card.
 
-Hotel links in the banner H5 pages navigate directly to native host-mile booking. The hotel list opens /hotel-booking/host-miles and individual hotels open their native detail in hostMiles mode. Both replace the H5 navigation stack.
+Hotel links in the banner H5 pages navigate directly to native host-mile booking. The hotel list opens the miles segment at `/hotel-booking?mode=miles`. Individual hotels open their native detail in hostMiles mode with the same segment underneath. Both replace the H5 navigation stack. The home hotel shortcut selects regular booking, while the featured hotel list action selects miles booking.

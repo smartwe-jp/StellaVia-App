@@ -3219,6 +3219,12 @@ abstract class AppLocalizations {
   /// **'Book with stay benefit'**
   String get hotelDetailUseStayBenefitBookNow;
 
+  /// No description provided for @hotelMilesTabLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Book with miles'**
+  String get hotelMilesTabLabel;
+
   /// No description provided for @hotelDetailOrdinaryBookNow.
   ///
   /// In en, this message translates to:

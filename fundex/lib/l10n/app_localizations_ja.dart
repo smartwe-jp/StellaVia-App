@@ -1669,6 +1669,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hotelDetailUseStayBenefitBookNow => '宿泊特典で予約';
 
   @override
+  String get hotelMilesTabLabel => 'マイルで予約';
+
+  @override
   String get hotelDetailOrdinaryBookNow => '通常予約';
 
   @override

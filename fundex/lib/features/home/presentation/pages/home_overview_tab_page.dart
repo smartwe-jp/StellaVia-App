@@ -1,3 +1,4 @@
+import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -203,11 +204,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                       ],
                       HomeMilesHotelsSection(
                         state: featuredHotels,
-                        onViewAll: () => context.push(
-                          isAuthenticated
-                              ? '/hotel-booking/host-miles'
-                              : '/guest-guide/hotels',
-                        ),
+                        onViewAll: () => context.go(hotelMilesTabLocation),
                       ),
                       const SizedBox(height: 20),
                     ],

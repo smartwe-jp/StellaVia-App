@@ -13,7 +13,14 @@ import '../widgets/hotel_host_miles_header.dart';
 import '../widgets/hotel_state_views.dart';
 
 class HotelHostMilesPage extends ConsumerStatefulWidget {
-  const HotelHostMilesPage({super.key, this.initialCriteria});
+  const HotelHostMilesPage({
+    super.key,
+    this.initialCriteria,
+    this.scrollController,
+    this.active = true,
+  });
+  final ScrollController? scrollController;
+  final bool active;
   final HotelSearchCriteria? initialCriteria;
   @override
   ConsumerState<HotelHostMilesPage> createState() => _HotelHostMilesPageState();
@@ -36,7 +43,8 @@ class _HotelHostMilesPageState extends ConsumerState<HotelHostMilesPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed &&
+    if (widget.active &&
+        state == AppLifecycleState.resumed &&
         (ModalRoute.of(context)?.isCurrent ?? false)) {
       ref
           .read(hotelHostMilesProvider(widget.initialCriteria).notifier)
@@ -54,6 +62,97 @@ class _HotelHostMilesPageState extends ConsumerState<HotelHostMilesPage>
     final presenter = HotelBookingPresenter(
       Localizations.localeOf(context).toLanguageTag(),
     );
+    final list = RefreshIndicator(
+      onRefresh: controller.refresh,
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (notice) {
+          if (widget.active &&
+              notice.depth == 0 &&
+              notice.metrics.extentAfter < 400 &&
+              hotels.loadMoreError == null &&
+              !_loadMoreScheduled) {
+            // Layout-induced scroll notifications must not synchronously
+            // mutate Riverpod while the widget tree is building.
+            _loadMoreScheduled = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              _loadMoreScheduled = false;
+              if (mounted &&
+                  widget.active &&
+                  (ModalRoute.of(context)?.isCurrent ?? false)) {
+                ref
+                    .read(
+                      hotelHostMilesProvider(widget.initialCriteria).notifier,
+                    )
+                    .loadMore();
+              }
+            });
+          }
+          return false;
+        },
+        child: ListView(
+          controller: widget.scrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(18),
+          children: [
+            HotelHostMilesHeader(
+              state: state,
+              authenticated:
+                  ref.watch(isAuthenticatedProvider).asData?.value == true,
+              onLogin: () async {
+                await context.push('/login');
+                if (mounted) {
+                  ref
+                      .read(
+                        hotelHostMilesProvider(widget.initialCriteria).notifier,
+                      )
+                      .refresh();
+                }
+              },
+              onRetry: controller.refreshMembership,
+              onApply: controller.applyCriteria,
+            ),
+            if (hotels.error != null)
+              HotelInlineErrorNotice(onRetry: controller.refreshHotels),
+            if (hotels.isLoading)
+              const Center(child: CircularProgressIndicator())
+            else if (hotels.hotels.isEmpty && hotels.error == null)
+              const HotelEmptyList(),
+            for (final hotel in hotels.hotels)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: HotelHomeCard(
+                  hotel: hotel,
+                  presenter: presenter,
+                  hostMilesMode: true,
+                  memberRoomLimit:
+                      state.tier.valueOrNull?.remainingBookingRooms,
+                  onTap: () => context.push(
+                    '/hotel-booking/${Uri.encodeComponent(hotel.id)}',
+                    extra: HotelDetailRouteArgs(
+                      criteria: hotels.criteria,
+                      buildingCode: hotel.buildingCode,
+                      mode: HotelBookingMode.hostMiles,
+                    ),
+                  ),
+                ),
+              ),
+            if (hotels.isLoadingMore)
+              const Center(child: CircularProgressIndicator())
+            else if (hotels.hasMore)
+              AppButton(
+                label: hotels.loadMoreError == null
+                    ? context.l10n.hotelMilesLoadMore
+                    : context.l10n.commonRetry,
+                onPressed: controller.loadMore,
+                variant: AppButtonVariant.text,
+              ),
+            const SizedBox(height: 16),
+            const SizedBox(height: 24),
+          ],
+        ),
+      ),
+    );
+    if (widget.scrollController != null) return list;
     return Scaffold(
       appBar: AppNavigationBar(
         title: context.l10n.homeBookWithMiles,
@@ -72,94 +171,7 @@ class _HotelHostMilesPageState extends ConsumerState<HotelHostMilesPage>
           },
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: controller.refresh,
-        child: NotificationListener<ScrollNotification>(
-          onNotification: (notice) {
-            if (notice.depth == 0 &&
-                notice.metrics.extentAfter < 400 &&
-                hotels.loadMoreError == null &&
-                !_loadMoreScheduled) {
-              // Layout-induced scroll notifications must not synchronously
-              // mutate Riverpod while the widget tree is building.
-              _loadMoreScheduled = true;
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                _loadMoreScheduled = false;
-                if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
-                  ref
-                      .read(
-                        hotelHostMilesProvider(widget.initialCriteria).notifier,
-                      )
-                      .loadMore();
-                }
-              });
-            }
-            return false;
-          },
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(18),
-            children: [
-              HotelHostMilesHeader(
-                state: state,
-                authenticated:
-                    ref.watch(isAuthenticatedProvider).asData?.value == true,
-                onLogin: () async {
-                  await context.push('/login');
-                  if (mounted) {
-                    ref
-                        .read(
-                          hotelHostMilesProvider(
-                            widget.initialCriteria,
-                          ).notifier,
-                        )
-                        .refresh();
-                  }
-                },
-                onRetry: controller.refreshMembership,
-                onApply: controller.applyCriteria,
-              ),
-              if (hotels.error != null)
-                HotelInlineErrorNotice(onRetry: controller.refreshHotels),
-              if (hotels.isLoading)
-                const Center(child: CircularProgressIndicator())
-              else if (hotels.hotels.isEmpty && hotels.error == null)
-                const HotelEmptyList(),
-              for (final hotel in hotels.hotels)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: HotelHomeCard(
-                    hotel: hotel,
-                    presenter: presenter,
-                    hostMilesMode: true,
-                    memberRoomLimit:
-                        state.tier.valueOrNull?.remainingBookingRooms,
-                    onTap: () => context.push(
-                      '/hotel-booking/${Uri.encodeComponent(hotel.id)}',
-                      extra: HotelDetailRouteArgs(
-                        criteria: hotels.criteria,
-                        buildingCode: hotel.buildingCode,
-                        mode: HotelBookingMode.hostMiles,
-                      ),
-                    ),
-                  ),
-                ),
-              if (hotels.isLoadingMore)
-                const Center(child: CircularProgressIndicator())
-              else if (hotels.hasMore)
-                AppButton(
-                  label: hotels.loadMoreError == null
-                      ? context.l10n.hotelMilesLoadMore
-                      : context.l10n.commonRetry,
-                  onPressed: controller.loadMore,
-                  variant: AppButtonVariant.text,
-                ),
-              const SizedBox(height: 16),
-              const SizedBox(height: 24),
-            ],
-          ),
-        ),
-      ),
+      body: list,
     );
   }
 }

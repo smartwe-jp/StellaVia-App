@@ -13,7 +13,6 @@ import '../../features/investment/presentation/pages/secondary_market_activity_p
 import '../../features/investment/presentation/pages/secondary_market_activity_detail_page.dart';
 import '../../features/hotel_booking/presentation/pages/hotel_management_page.dart';
 import '../../features/home/presentation/pages/home_simulation_page.dart';
-import '../../features/hotel_booking/presentation/pages/hotel_host_miles_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -283,7 +282,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'hotels',
-            builder: (_, _) => const HotelHostMilesPage(),
+            redirect: (_, _) => hotelMilesTabLocation,
           ),
           GoRoute(
             path: 'discover',
@@ -524,7 +523,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/hotel-booking',
                 builder: (BuildContext context, GoRouterState state) {
-                  return const HotelBookingTabPage();
+                  return HotelBookingTabPage(
+                    miles: state.uri.queryParameters['mode'] == 'miles',
+                  );
                 },
                 routes: <RouteBase>[
                   GoRoute(
@@ -562,10 +563,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'host-miles',
-                    parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => HotelHostMilesPage(
-                      initialCriteria: state.extra is HotelSearchCriteria ? state.extra as HotelSearchCriteria : null,
-                    ),
+                    redirect: (_, _) => hotelMilesTabLocation,
                   ),
                   GoRoute(
                     path: 'stay-benefits',
@@ -639,17 +637,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         return const _HotelBookingConfirmMissingSeedRedirect();
                       }
                       final extra = state.extra;
+                      final mode = extra is HotelDetailRouteArgs
+                          ? extra.mode
+                          : state.uri.queryParameters['mode'] == 'miles'
+                          ? HotelBookingMode.hostMiles
+                          : HotelBookingMode.regular;
                       final criteria = extra is HotelDetailRouteArgs
                           ? extra.criteria
                           : extra is HotelSearchCriteria
                           ? extra
-                          : HotelSearchCriteria.initial(DateTime.now());
+                          : HotelSearchCriteria.initial(DateTime.now()).copyWith(
+                              stayBenefit: mode == HotelBookingMode.hostMiles,
+                            );
                       return HotelDetailPage(
                         hotelId: id,
                         initialCriteria: criteria,
-                        mode: extra is HotelDetailRouteArgs
-                            ? extra.mode
-                            : HotelBookingMode.regular,
+                        mode: mode,
                         buildingCode: extra is HotelDetailRouteArgs
                             ? extra.buildingCode
                             : null,

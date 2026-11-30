@@ -162,7 +162,7 @@ void main() {
         '/hotel-booking/check-in',
         '/hotel-booking/coupons',
         '/hotel-booking/contacts',
-        '/hotel-booking/host-miles',
+        '/hotel-booking',
       ];
       final router = GoRouter(
         initialLocation: '/bookings',
@@ -230,6 +230,13 @@ void main() {
         await tester.tap(find.text(labels[i]));
         await tester.pumpAndSettle();
         expect(router.routerDelegate.state.uri.path, destinations[i]);
+        if (i == labels.length - 1) {
+          expect(
+            router.routerDelegate.state.uri.queryParameters['mode'],
+            'miles',
+          );
+          break;
+        }
         router.pop();
         await tester.pumpAndSettle();
       }

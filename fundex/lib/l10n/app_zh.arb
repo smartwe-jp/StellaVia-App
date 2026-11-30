@@ -739,6 +739,7 @@
   },
   "hotelDetailBookNow": "立即预订",
   "hotelDetailUseStayBenefitBookNow": "使用宿泊特典预订",
+  "hotelMilesTabLabel": "里程预约",
   "hotelDetailOrdinaryBookNow": "普通预订",
   "hotelStayBenefitStatusAvailable": "宿泊特典券可用 · 最高 ¥{amount}",
   "@hotelStayBenefitStatusAvailable": {

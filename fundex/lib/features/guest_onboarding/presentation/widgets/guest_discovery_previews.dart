@@ -47,7 +47,7 @@ class GuestDiscoveryPreviews extends ConsumerWidget {
         HomeFeaturedSectionHeader(
           title: l.homeFeaturedHotelsTitle,
           actionLabel: l.homeViewAllAction,
-          onActionTap: () => context.push('/hotel-booking/host-miles'),
+          onActionTap: () => context.go(hotelMilesTabLocation),
         ),
         hotels.when(
           data: (result) {

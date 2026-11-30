@@ -4,60 +4,65 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
+import '../../domain/entities/hotel_models.dart';
 import '../providers/hotel_booking_providers.dart';
-import '../support/hotel_booking_presenter.dart';
+import '../providers/hotel_host_miles_provider.dart';
 import '../support/hotel_detail_route_args.dart';
-import '../support/hotel_map_route_args.dart';
-import '../widgets/hotel_booking_service_footer.dart';
 import '../widgets/hotel_home_header.dart';
-import '../widgets/hotel_price_discount_dialog.dart';
-import '../widgets/hotel_state_views.dart';
-import '../widgets/hotel_home_card.dart';
+import '../widgets/hotel_regular_list.dart';
+import 'hotel_host_miles_page.dart';
 
-class HotelBookingTabPage extends ConsumerWidget {
-  const HotelBookingTabPage({super.key});
-
+class HotelBookingTabPage extends ConsumerStatefulWidget {
+  const HotelBookingTabPage({super.key, this.miles = false});
+  final bool miles;
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return const _HotelBookingTabContent();
+  ConsumerState<HotelBookingTabPage> createState() =>
+      _HotelBookingTabPageState();
+}
+
+class _HotelBookingTabPageState extends ConsumerState<HotelBookingTabPage> {
+  final _regularScroll = ScrollController();
+  final _milesScroll = ScrollController();
+  HotelSearchCriteria? _milesSeed;
+  late bool _visitedRegular;
+  late bool _visitedMiles;
+  @override
+  void initState() {
+    super.initState();
+    _visitedRegular = !widget.miles;
+    _visitedMiles = widget.miles;
   }
-}
-
-class _HotelBookingTabContent extends ConsumerStatefulWidget {
-  const _HotelBookingTabContent();
 
   @override
-  ConsumerState<_HotelBookingTabContent> createState() =>
-      _HotelBookingTabContentState();
-}
-
-class _HotelBookingTabContentState
-    extends ConsumerState<_HotelBookingTabContent> {
-  final ScrollController _scrollController = ScrollController();
-
-  static const double _loadMoreTriggerExtent = 480;
+  void didUpdateWidget(HotelBookingTabPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.miles && !_visitedMiles) {
+      _milesSeed = ref.read(hotelBookingControllerProvider).criteria;
+      _visitedMiles = true;
+    }
+    if (!widget.miles) _visitedRegular = true;
+  }
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    _regularScroll.dispose();
+    _milesScroll.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(hotelBookingControllerProvider);
-    final controller = ref.read(hotelBookingControllerProvider.notifier);
-    final colors = Theme.of(context).appColors;
-    final presenter = HotelBookingPresenter(
-      Localizations.localeOf(context).toLanguageTag(),
-    );
-
+    final colors = context.appColors;
+    final label = Theme.of(context).textTheme.labelLarge;
     return MainShellTabRefreshScope(
       tabIndex: MainShellTab.hotel.index,
-      onRefresh: (_) => controller.refresh(),
-      scrollController: _scrollController,
+      scrollController: widget.miles ? _milesScroll : _regularScroll,
+      onRefresh: (_) => widget.miles
+          ? ref.read(hotelHostMilesProvider(_milesSeed).notifier).refresh()
+          : ref.read(hotelBookingControllerProvider.notifier).refresh(),
       child: ColoredBox(
         color: colors.background,
         child: Column(
@@ -65,168 +70,74 @@ class _HotelBookingTabContentState
             AppScrollNavigationBar(
               reveal: ref.watch(mainShellChromeRevealProvider),
               backgroundColor: colors.surface,
-              navigationBar: const HotelHomeNavigationBar(),
+              navigationBar: HotelHomeNavigationBar(
+                onBack:
+                    ref.watch(isAuthenticatedProvider).asData?.value == false
+                    ? () => context.go('/guest-guide/discover')
+                    : null,
+              ),
             ),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: controller.refresh,
-                child: NotificationListener<ScrollNotification>(
-                  onNotification: (notification) {
-                    if (notification.depth != 0) {
-                      return false;
-                    }
-                    if (notification.metrics.extentAfter <
-                            _loadMoreTriggerExtent &&
-                        state.hasMore &&
-                        state.loadMoreError == null) {
-                      controller.loadMore();
-                    }
-                    return false;
-                  },
-                  child: CustomScrollView(
-                    key: const Key('hotel_tab_content'),
-                    controller: _scrollController,
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    slivers: <Widget>[
-                      SliverToBoxAdapter(
-                        child: HotelHomeHeader(
-                          state: state,
-                          onApply: controller.applyCriteria,
-                        ),
-                      ),
-                      if (state.error != null && state.hasContent)
-                        SliverToBoxAdapter(
-                          child: HotelInlineErrorNotice(
-                            onRetry: controller.refresh,
-                          ),
-                        ),
-                      if (state.isLoading)
-                        const SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: Center(child: CircularProgressIndicator()),
-                        )
-                      else if (state.error != null && !state.hasContent)
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: HotelFullPageError(
-                            onRetry: controller.refresh,
-                          ),
-                        )
-                      else if (state.hotels.isEmpty)
-                        const SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: HotelEmptyList(),
-                        )
-                      else ...<Widget>[
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                          sliver: SliverList.separated(
-                            itemCount: state.hotels.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(height: 12),
-                            itemBuilder: (context, index) {
-                              final hotel = state.hotels[index];
-                              final mapArgs = HotelMapRouteArgs.fromHotel(
-                                criteria: state.criteria,
-                                hotel: hotel,
-                              );
-                              return HotelHomeCard(
-                                hotel: hotel,
-                                presenter: presenter,
-                                onDiscountTap: hotel.id.trim().isEmpty
-                                    ? null
-                                    : () => showHotelPriceDiscountDialog(
-                                        context: context,
-                                        hotelId: hotel.id,
-                                        criteria: state.criteria,
-                                        presenter: presenter,
-                                        showBookingAction: true,
-                                        onBookingTap: () => context.push(
-                                          '/hotel-booking/${Uri.encodeComponent(hotel.id)}',
-                                          extra: HotelDetailRouteArgs(
-                                            criteria: state.criteria,
-                                            buildingCode: hotel.buildingCode,
-                                          ),
-                                        ),
-                                      ),
-                                onTap: hotel.id.trim().isEmpty
-                                    ? null
-                                    : () => context.push(
-                                        '/hotel-booking/${Uri.encodeComponent(hotel.id)}',
-                                        extra: HotelDetailRouteArgs(
-                                          criteria: state.criteria,
-                                          buildingCode: hotel.buildingCode,
-                                        ),
-                                      ),
-                                onMapTap: mapArgs.hasValidTarget
-                                    ? () => context.push(
-                                        '/hotel-booking/map',
-                                        extra: mapArgs,
-                                      )
-                                    : null,
-                              );
-                            },
-                          ),
-                        ),
-                        if (state.hasMore || state.isLoadingMore)
-                          SliverToBoxAdapter(
-                            child: _HotelListLoadMoreFooter(
-                              isLoading: state.isLoadingMore,
-                              error: state.loadMoreError,
-                              onRetry: controller.loadMore,
-                            ),
-                          )
-                        else
-                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                        const SliverToBoxAdapter(
-                          child: HotelBookingServiceFooter(),
-                        ),
-                      ],
-                    ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              child: AppDualSegmentedControl<bool>(
+                value: widget.miles,
+                height: 36,
+                radius: 24,
+                style: AppSegmentedControlStyle(
+                  padding: const EdgeInsets.all(3),
+                  itemPadding: EdgeInsets.zero,
+                  selectedBackgroundColor: colors.surface,
+                  border: const Border(),
+                  shadows: const [],
+                  selectedTextStyle: label?.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  unselectedTextStyle: label?.copyWith(
+                    color: colors.textSecondary,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
+                first: AppDualSegmentItem(
+                  value: false,
+                  label: context.l10n.hotelDetailOrdinaryBookNow,
+                ),
+                second: AppDualSegmentItem(
+                  value: true,
+                  label: context.l10n.hotelMilesTabLabel,
+                ),
+                onChanged: (miles) {
+                  if (miles != widget.miles) {
+                    context.go(
+                      miles ? hotelMilesTabLocation : '/hotel-booking',
+                    );
+                  }
+                },
+              ),
+            ),
+            Expanded(
+              child: IndexedStack(
+                index: widget.miles ? 1 : 0,
+                children: [
+                  if (_visitedRegular)
+                    HotelRegularList(
+                      scrollController: _regularScroll,
+                      active: !widget.miles,
+                    )
+                  else
+                    const SizedBox.shrink(),
+                  if (_visitedMiles)
+                    HotelHostMilesPage(
+                      initialCriteria: _milesSeed,
+                      scrollController: _milesScroll,
+                      active: widget.miles,
+                    )
+                  else
+                    const SizedBox.shrink(),
+                ],
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HotelListLoadMoreFooter extends StatelessWidget {
-  const _HotelListLoadMoreFooter({
-    required this.isLoading,
-    required this.error,
-    required this.onRetry,
-  });
-
-  final bool isLoading;
-  final Object? error;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).appColors;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-      child: SizedBox(
-        height: 48,
-        child: Center(
-          child: error == null
-              ? SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.2,
-                    color: colors.brandPrimary,
-                  ),
-                )
-              : TextButton.icon(
-                  onPressed: isLoading ? null : onRetry,
-                  icon: Icon(Icons.refresh_rounded, color: colors.brandPrimary),
-                  label: Text(context.l10n.commonRetry),
-                ),
         ),
       ),
     );
