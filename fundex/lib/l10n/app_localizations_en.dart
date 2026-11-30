@@ -7749,7 +7749,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hotelManagementNoStays => 'You have no upcoming stays.';
 
   @override
-  String get hotelManagementConcurrent => 'Concurrent bookings';
+  String get hotelManagementConcurrent => 'Concurrent miles bookings';
 
   @override
   String hotelManagementRoomQuota(String used, String max) {

@@ -1,3 +1,4 @@
+import 'package:fundex/features/hotel_booking/presentation/support/hotel_detail_route_args.dart';
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,7 +85,17 @@ void main() {
           routes: [
             GoRoute(
               path: ':id',
-              builder: (_, state) => Scaffold(body: Text(state.uri.path)),
+              builder: (_, state) {
+                final args = state.extra;
+                final miles =
+                    args is HotelDetailRouteArgs &&
+                    args.mode == HotelBookingMode.hostMiles;
+                return Scaffold(
+                  body: Text(
+                    miles ? '${state.uri.path} (miles)' : state.uri.path,
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -107,11 +118,17 @@ void main() {
       tester.element(find.byType(HomeServiceBanners)),
     );
     Future<void> openBanner() async {
-      if (find.bySemanticsLabel(l.featuresDetailTitle).hitTestable().evaluate().isEmpty) {
+      if (find
+          .bySemanticsLabel(l.featuresDetailTitle)
+          .hitTestable()
+          .evaluate()
+          .isEmpty) {
         await tester.drag(find.byType(PageView), const Offset(-360, 0));
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.bySemanticsLabel(l.featuresDetailTitle).hitTestable());
+      await tester.tap(
+        find.bySemanticsLabel(l.featuresDetailTitle).hitTestable(),
+      );
       await tester.pumpAndSettle();
     }
 
@@ -134,7 +151,7 @@ void main() {
     await openBanner();
     await click(r'a[href$="/hotels/39"]');
     await tester.pumpAndSettle();
-    expect(find.text('/hotel-booking/39'), findsOneWidget);
+    expect(find.text('/hotel-booking/39 (miles)'), findsOneWidget);
     router.pop();
     await tester.pumpAndSettle();
     expect(find.text('/hotel-booking'), findsOneWidget);
@@ -145,7 +162,7 @@ void main() {
     await openBanner();
     await click(r'a[href$="/hotels"]');
     await tester.pumpAndSettle();
-    expect(find.text('/hotel-booking'), findsOneWidget);
-    expect(router.canPop(), isFalse);
+    expect(find.text('/hotel-booking/host-miles'), findsOneWidget);
+    expect(find.byType(WebViewWidget, skipOffstage: false), findsNothing);
   });
 }

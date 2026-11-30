@@ -7288,7 +7288,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hotelManagementNoStays => '暂无已预约的住宿';
 
   @override
-  String get hotelManagementConcurrent => '同时预约';
+  String get hotelManagementConcurrent => '里程同时预约';
 
   @override
   String hotelManagementRoomQuota(String used, String max) {
@@ -15721,7 +15721,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hotelManagementNoStays => '暫無已預約的住宿';
 
   @override
-  String get hotelManagementConcurrent => '同時預約';
+  String get hotelManagementConcurrent => '里程同時預約';
 
   @override
   String hotelManagementRoomQuota(String used, String max) {

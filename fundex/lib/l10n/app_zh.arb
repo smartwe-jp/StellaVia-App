@@ -3088,7 +3088,7 @@
   },
   "hotelManagementNextStay": "下一次住宿",
   "hotelManagementNoStays": "暂无已预约的住宿",
-  "hotelManagementConcurrent": "同时预约",
+  "hotelManagementConcurrent": "里程同时预约",
   "hotelManagementRoomQuota": "{used} / {max} 间",
   "@hotelManagementRoomQuota": {
     "placeholders": {

@@ -1,14 +1,17 @@
-import 'package:core_ui_kit/core_ui_kit.dart';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
-import '../../../investment/presentation/support/fund_project_detail_view_data.dart';
 import '../../../investment/presentation/support/investment_verification_guard.dart';
+import '../../../member_profile/domain/repositories/verification_entry_repository.dart';
+import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
+import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 
 Future<void> configureFundCampaign(
   WebViewController controller,
@@ -16,49 +19,102 @@ Future<void> configureFundCampaign(
   WidgetRef ref,
   String projectId,
 ) {
-  var applying = false;
-  bool currentRoute() => ModalRoute.of(context)?.isCurrent == true;
+  bool canOpenApplication = false;
+  bool navigating = false;
+  int latestCheck = 0;
+  Future<bool> isCampaignDocument() async {
+    final url = Uri.tryParse(await controller.currentUrl() ?? '');
+    return url != null &&
+        (url.toString() == 'about:blank' ||
+            (url.isScheme('file') &&
+                url.path.endsWith('/assets/banner-h5/fund-$projectId.html')) ||
+            (url.isScheme('https') &&
+                url.host == 'staging.stellavia.co.jp' &&
+                url.path == '/fund/$projectId'));
+  }
+
   return controller.addJavaScriptChannel(
     'StellaFundCampaign',
     onMessageReceived: (message) async {
-      if (!context.mounted || !currentRoute() || applying) return;
-      if (message.message == 'simulate') {
-        await context.push('/home/simulation');
+      if (!context.mounted ||
+          ModalRoute.of(context)?.isCurrent != true ||
+          navigating) {
         return;
       }
-      final apply = message.message == 'apply';
-      if (!apply && message.message != 'status') return;
-      if (apply) applying = true;
-      try {
-        final project = await ref.read(fetchFundProjectDetailUseCaseProvider)(
-          id: projectId,
-        );
-        if (!context.mounted || !currentRoute()) return;
-        final enabled = isFundDetailActionEnabled(project);
-        await controller.runJavaScript(
-          'window.updateFundCampaign?.({enabled: $enabled})',
-        );
-        if (!context.mounted || !apply || !currentRoute()) return;
-        if (!enabled) {
-          AppNotice.show(
-            context,
-            message: resolveFundDetailActionLabel(context, project),
-          );
-          return;
+      if (!await isCampaignDocument() ||
+          !context.mounted ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
+      final request = RegExp(
+        r'^applicationContext/(\d+)$',
+      ).firstMatch(message.message);
+      if (request != null) {
+        final requestId = int.tryParse(request.group(1)!);
+        if (requestId == null) return;
+        final check = ++latestCheck;
+        canOpenApplication = false;
+        final data = <String, Object?>{};
+        try {
+          final signedIn = ref.read(isAuthenticatedProvider).requireValue;
+          data['signedIn'] = signedIn;
+          if (signedIn) {
+            final (entry, detail) = await (
+              ref.read(verificationEntryRepositoryProvider).load(),
+              ref.read(fetchFundProjectApplyDetailUseCaseProvider)(
+                projectId: projectId,
+              ),
+            ).wait;
+            if (check != latestCheck) return;
+            data['corporate'] = entry.kind == VerificationEntryKind.corporate;
+            data['memberStatus'] = entry.personalStatus;
+            data['corporateStatus'] = entry.status;
+            data['available'] = detail.availableApplyTotal;
+            canOpenApplication =
+                canProceedWithInvestment(
+                  entry,
+                  InvestmentAction.fundApplication,
+                ) &&
+                (detail.availableApplyTotal ?? 0) > 0;
+          }
+        } catch (_) {
+          data['failed'] = true;
         }
-        await openFundApplication(
-          context,
-          ref,
-          projectId,
-          isAuthenticated:
-              ref.read(isAuthenticatedProvider).asData?.value ?? false,
-        );
-      } catch (_) {
-        if (context.mounted && apply && currentRoute()) {
-          AppNotice.show(context, message: context.l10n.uiErrorRequestFailed);
+        if (context.mounted &&
+            check == latestCheck &&
+            await isCampaignDocument()) {
+          try {
+            await controller.runJavaScript(
+              'window.receiveApplicationContext?.($requestId, ${jsonEncode(data)})',
+            );
+          } on PlatformException {
+            // The user may have dismissed the WebView while the request completed.
+          }
+        }
+        return;
+      }
+      navigating = true;
+      try {
+        switch (message.message) {
+          case 'simulate':
+            await context.push('/home/simulation');
+          case 'login':
+            await context.push('/login');
+          case 'verify':
+            await openMemberProfileEntry(context, ref);
+          case 'applicationReady':
+            if (!canOpenApplication) return;
+            canOpenApplication = false;
+            await openFundApplication(
+              context,
+              ref,
+              projectId,
+              isAuthenticated:
+                  ref.read(isAuthenticatedProvider).valueOrNull == true,
+            );
         }
       } finally {
-        if (apply) applying = false;
+        navigating = false;
       }
     },
   );

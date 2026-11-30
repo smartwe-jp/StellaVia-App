@@ -13944,7 +13944,7 @@ abstract class AppLocalizations {
   /// No description provided for @hotelManagementConcurrent.
   ///
   /// In en, this message translates to:
-  /// **'Concurrent bookings'**
+  /// **'Concurrent miles bookings'**
   String get hotelManagementConcurrent;
 
   /// No description provided for @hotelManagementRoomQuota.

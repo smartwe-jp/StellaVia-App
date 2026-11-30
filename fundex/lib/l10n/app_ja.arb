@@ -3088,7 +3088,7 @@
   },
   "hotelManagementNextStay": "次の宿泊",
   "hotelManagementNoStays": "予約中の宿泊はありません",
-  "hotelManagementConcurrent": "同時予約",
+  "hotelManagementConcurrent": "マイルで同時予約",
   "hotelManagementRoomQuota": "{used} / {max} 室",
   "@hotelManagementRoomQuota": {
     "placeholders": {

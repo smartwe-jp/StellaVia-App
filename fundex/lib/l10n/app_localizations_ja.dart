@@ -7358,7 +7358,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hotelManagementNoStays => '予約中の宿泊はありません';
 
   @override
-  String get hotelManagementConcurrent => '同時予約';
+  String get hotelManagementConcurrent => 'マイルで同時予約';
 
   @override
   String hotelManagementRoomQuota(String used, String max) {

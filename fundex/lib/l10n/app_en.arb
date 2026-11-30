@@ -3118,7 +3118,7 @@
   },
   "hotelManagementNextStay": "Next stay",
   "hotelManagementNoStays": "You have no upcoming stays.",
-  "hotelManagementConcurrent": "Concurrent bookings",
+  "hotelManagementConcurrent": "Concurrent miles bookings",
   "hotelManagementRoomQuota": "{used} / {max} rooms",
   "@hotelManagementRoomQuota": {
     "placeholders": {

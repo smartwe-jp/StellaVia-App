@@ -7,7 +7,9 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/home_banners_provider.dart';
 import '../support/miles_web_hotel_search.dart';
 import '../support/fund_campaign_web_actions.dart';
+import '../../../hotel_booking/domain/entities/hotel_models.dart';
 import '../../../hotel_booking/presentation/providers/hotel_booking_providers.dart';
+import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 
 bool _isStellaviaLink(Uri uri) =>
     uri.scheme == 'https' &&
@@ -35,7 +37,7 @@ String? bannerHotelRoute(Uri uri) {
   final match = RegExp(r'^/hotels(?:/([0-9]+))?/?$').firstMatch(uri.path);
   if (match == null) return null;
   final id = match.group(1);
-  return id == null ? '/hotel-booking' : '/hotel-booking/$id';
+  return id == null ? '/hotel-booking/host-miles' : '/hotel-booking/$id';
 }
 
 class HomeBannerPage extends ConsumerWidget {
@@ -105,7 +107,18 @@ class HomeBannerPage extends ConsumerWidget {
         }
         final route = bannerHotelRoute(uri);
         if (route == null) return false;
-        context.go(route);
+        context.go(
+          route,
+          extra: route == '/hotel-booking/host-miles'
+              ? null
+              : HotelDetailRouteArgs(
+                  criteria: HotelSearchCriteria.initial(
+                    DateTime.now(),
+                  ).copyWith(stayBenefit: true),
+                  buildingCode: '',
+                  mode: HotelBookingMode.hostMiles,
+                ),
+        );
         return true;
       },
     );
