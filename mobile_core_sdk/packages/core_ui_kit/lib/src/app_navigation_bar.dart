@@ -19,6 +19,31 @@ class AppNavigationBar extends StatelessWidget implements PreferredSizeWidget {
     this.showDivider = true,
   });
 
+  factory AppNavigationBar.standardBack(
+    BuildContext context, {
+    required String title,
+    required VoidCallback? onBack,
+  }) {
+    final colors = context.appColors;
+    return AppNavigationBar(
+      title: title,
+      backgroundColor: colors.surface,
+      foregroundColor: colors.textPrimary,
+      leading: onBack == null
+          ? null
+          : Semantics(
+              label: MaterialLocalizations.of(context).backButtonTooltip,
+              button: true,
+              child: AppNavigationIconButton(
+                icon: Icons.arrow_back_rounded,
+                onTap: onBack,
+                backgroundColor: colors.surface.withValues(alpha: 0),
+                foregroundColor: colors.textPrimary,
+              ),
+            ),
+    );
+  }
+
   final String title;
   final Widget? leading;
   final Widget? trailing;

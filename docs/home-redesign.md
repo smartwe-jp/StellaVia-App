@@ -131,3 +131,15 @@ App 启动时等待会话恢复，未登录直接揭幕到 `/guest-guide` 视频
 宿主优待详情的静态文案以 https://staging.stellavia.co.jp/miles 为准，包含等级适用范围、试算说明和两个投资示例的阶段及期末结果。等级数值继续由 App 接口提供。
 
 首页轮播紧贴导航栏并横向铺满。下方等级卡显示宿主等级、可用及即将失效的里程，提供里程订房、查看预订和查看持有基金入口。等级卡及四个快捷入口仅会员可见。试算入口紧接快捷区，访客则从轮播下方直接进入试算。
+
+02-2 已登录、本人确认完成前的首页顶部使用基金活动轮播、现有认证流程提示、真实会员姓名与等级，以及基金、酒店、预约记录、保有基金四个入口。认证提示按现有可操作状态显示；通知角标使用实际未读数。
+
+## Configurable home banners (2026-11-30)
+
+All home variants read the ordered entries in `fundex/assets/content/home_banners.json`. The current entries use bundled photographs and the static features, FAQ and host benefits pages in `fundex/assets/banner-h5/`. An entry's `image` and `url` can independently be replaced with HTTPS addresses. Bundled photos have localized title labels. A hosted banner image supplies its own artwork.
+
+The public route `/home/banner/:id` opens the configured H5 inside the app. Main-frame StellaVia hotel links leave the H5 and switch to the hotel tab. A hotel link opens its detail above the hotel list, so Back returns to that list. The features-to-FAQ link pushes the Settings FAQ route and preserves the service features page on the back stack. The Settings FAQ route opens the same configured FAQ page as the home FAQ banner.
+
+The three configured H5 pages and Settings FAQ use the shared app navigation bar, centered brand loading indicator and retry state from configuration lookup through WebView navigation.
+
+The first home carousel entry is the fund campaign from Figma 02-1. Its detail button opens the bundled replica for fund 470699310157004800 using the common App WebView. The JSON retains the canonical staging URL and a separate local HTML asset. The remaining carousel entries are service features and host benefits. Settings and the service features page still open FAQ. The campaign checks the fund status from the app API and routes eligible investments through the same native login, verification and application flow as the fund detail screen. The fund campaign’s デモ投資 button pushes the native calculator and returns to the same fund WebView on back. The campaign OVERVIEW fetches the public staging project detail on open and foreground. Its remaining-days displays count down from the offering deadline and use API daysRemaining only when the deadline is unavailable.

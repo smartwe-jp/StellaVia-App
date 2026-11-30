@@ -1,0 +1,2256 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>STELLAVIAのサービス特徴</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Jost:wght@300;400;500;600;700&amp;family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Noto+Sans+TC:wght@300;400;500;700&amp;family=Zen+Kaku+Gothic+Antique:wght@400;500;700&amp;display=swap"
+    />
+    <style>
+      :root {
+        --sv-navy: #070e2b;
+        --sv-purple: #4c0679;
+        --sv-violet: #9652c2;
+        --sv-lilac: #c8abe2;
+        --sv-cream: #eee9e1;
+        --sv-sand: #eee9e1;
+        --sv-white: #ffffff;
+        --sv-ink: #070e2b;
+        --sv-muted: #5c6070;
+        --sv-line: rgba(7, 14, 43, 0.12);
+        --sv-gray: #979797;
+        --sv-rank-regular-head: #e6e1d8;
+        --sv-rank-regular-acc: #070e2b;
+        --sv-rank-regular-tint: #f6f4f0;
+        --sv-rank-bronze: #a85a2a;
+        --sv-rank-bronze-tint: #f6ece5;
+        --sv-rank-silver: #8d9096;
+        --sv-rank-silver-tint: #eff0f2;
+        --sv-rank-gold: #9c6a10;
+        --sv-rank-gold-tint: #f4ede1;
+        --sv-rank-master: #3a0a5c;
+        --sv-rank-master-head-from: #1e0533;
+        --sv-rank-master-head-to: #3a0a5c;
+        --sv-rank-master-tint: #efe8f4;
+        --sv-rank-master-line: #9652c2;
+        --sv-font-en: "Jost", system-ui, sans-serif;
+        --sv-font-jp:
+          "Zen Kaku Gothic Antique", "Noto Sans JP", "Hiragino Sans",
+          "Yu Gothic", sans-serif;
+        --sv-type-section-en: 50px;
+        --sv-type-section-jp: 20px;
+        --sv-type-lead: 18px;
+        --sv-type-body: 16px;
+        --sv-type-link: 14px;
+        --sv-type-meta: 12px;
+        --sv-type-label: 10px;
+        --sv-type-btn: 13px;
+        --sv-lh-tight: 1.25;
+        --sv-lh-title: 1.55;
+        --sv-lh-body: 1.9;
+        --sv-track: 0.03em;
+        --sv-optical-period: 0px;
+        --sv-wrap-max: calc(1920px * 1160 / 1440);
+        --sv-gut-max: calc(1920px * 140 / 1440);
+        --sv-wrap: clamp(280px, calc(100vw * 1160 / 1440), var(--sv-wrap-max));
+        --sv-gut: clamp(24px, calc(100vw * 140 / 1440), var(--sv-gut-max));
+        --sv-sec-pad: clamp(90px, 9vh, 130px);
+        --sv-stack-gap: clamp(42px, 4.2vh, 58px);
+        --sv-radius-card: 16px;
+        --sv-radius-sm: 10px;
+        --sv-shadow-card: 0 12px 28px rgba(7, 14, 43, 0.08);
+        --sv-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --sv-dur: 0.5s;
+      }
+      @media (max-width: 900px) {
+        :root {
+          --sv-wrap: min(100%, calc(100vw - 32px));
+          --sv-gut: 16px;
+          --sv-type-section-en: 32px;
+          --sv-type-section-jp: 16px;
+          --sv-type-lead: 14px;
+          --sv-type-body: 13px;
+          --sv-type-link: 12px;
+          --sv-type-meta: 11px;
+          --sv-type-label: 10px;
+          --sv-type-btn: 12px;
+          --sv-sec-pad: 72px;
+          --sv-stack-gap: 28px;
+        }
+      }
+      html[data-locale="ja"] {
+        --sv-font-jp:
+          "Zen Kaku Gothic Antique", "Noto Sans JP", "Hiragino Sans",
+          "Yu Gothic", "Meiryo", sans-serif;
+        --sv-optical-period: 0.5em;
+      }
+      html,
+      :host {
+        line-height: 1.5;
+        text-size-adjust: 100%;
+        tab-size: 4;
+        font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+        font-feature-settings: normal;
+        font-variation-settings: normal;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0px;
+        line-height: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: inherit;
+      }
+      b,
+      strong {
+        font-weight: bolder;
+      }
+      button,
+      input,
+      optgroup,
+      select,
+      textarea {
+        font-family: inherit;
+        font-feature-settings: inherit;
+        font-variation-settings: inherit;
+        font-size: 100%;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        margin: 0px;
+        padding: 0px;
+      }
+      button,
+      select {
+        text-transform: none;
+      }
+      button,
+      input:where([type="button"]),
+      input:where([type="reset"]),
+      input:where([type="submit"]) {
+        appearance: button;
+        background-color: transparent;
+        background-image: none;
+      }
+      blockquote,
+      dl,
+      dd,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      hr,
+      figure,
+      p,
+      pre {
+        margin: 0px;
+      }
+      ol,
+      ul,
+      menu {
+        list-style: none;
+        margin: 0px;
+        padding: 0px;
+      }
+      button,
+      [role="button"] {
+        cursor: pointer;
+      }
+      img,
+      svg,
+      video,
+      canvas,
+      audio,
+      iframe,
+      embed,
+      object {
+        display: block;
+        vertical-align: middle;
+      }
+      img,
+      video {
+        max-width: 100%;
+        height: auto;
+      }
+      .flex-1 {
+        flex: 1 1 0%;
+      }
+      :root {
+        --type-emphasis-fluid: clamp(1.0625rem, 0.45vi + 0.82rem, 1.3125rem);
+        --type-subtitle-fluid: clamp(1rem, 0.34vi + 0.8rem, 1.1875rem);
+        --type-body-fluid: clamp(0.9375rem, 0.28vi + 0.8rem, 1.0625rem);
+        --type-note-fluid: clamp(0.875rem, 0.24vi + 0.72rem, 1rem);
+        --type-support-fluid: clamp(0.8125rem, 0.2vi + 0.7rem, 0.9375rem);
+        --type-eyebrow-fluid: clamp(0.9375rem, 0.26vi + 0.76rem, 1.0625rem);
+        --type-legal-fluid: clamp(0.625rem, 0.1vi + 0.52rem, 0.75rem);
+        --type-display-fluid: clamp(1.875rem, 2.2vi + 0.85rem, 3.125rem);
+        --type-display-jp-fluid: clamp(1.5rem, 1.35vi + 0.75rem, 2.375rem);
+        --type-emphasis: var(--type-emphasis-fluid);
+        --type-subtitle: var(--type-subtitle-fluid);
+        --type-body: var(--type-body-fluid);
+        --type-note: var(--type-note-fluid);
+        --type-support: var(--type-support-fluid);
+        --type-eyebrow: var(--type-eyebrow-fluid);
+        --type-legal: var(--type-legal-fluid);
+        --type-display: var(--type-display-fluid);
+        --type-display-jp: var(--type-display-jp-fluid);
+        --type-hero-display-fluid: clamp(1.625rem, 2.8vi + 0.65rem, 3.125rem);
+        --type-hero-display: var(--type-hero-display-fluid);
+        --type-page-hero-fluid: clamp(1.625rem, 2.5vi + 0.82rem, 3.5rem);
+        --type-page-hero: var(--type-page-hero-fluid);
+      }
+      @media (min-width: 1024px) {
+        :root {
+          --type-subtitle: max(0.9375rem, var(--type-subtitle-fluid));
+          --type-body: max(0.875rem, var(--type-body-fluid));
+          --type-note: max(0.875rem, var(--type-note-fluid));
+          --type-support: max(0.875rem, var(--type-support-fluid));
+          --type-eyebrow: max(0.9375rem, var(--type-eyebrow-fluid));
+        }
+      }
+      .sv-main
+        :where(p, li, dd, dt, td, th, label, input, textarea, select, button) {
+        font-size: max(14px, 1em);
+      }
+      html[data-locale="ja"]
+        .sv-main
+        :where(
+          p,
+          li,
+          dd,
+          dt,
+          td,
+          th,
+          label,
+          input,
+          textarea,
+          select,
+          button,
+          a,
+          span
+        ) {
+        word-break: normal;
+        overflow-wrap: break-word;
+        line-break: strict;
+      }
+      html[data-locale="ja"]
+        .sv-main
+        :where(p, li, dd, dt, td, th, label, input, textarea, select, button) {
+        letter-spacing: 0.02em;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sv-font-jp), var(--sv-font-sans);
+        background: var(--sv-white, #fff);
+        color: var(--sv-ink, #070e2b);
+        font-size: 14px;
+        line-height: 1.95;
+        letter-spacing: 0.06em;
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      :root {
+        --sv-font-sans:
+          "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo",
+          sans-serif;
+        --sv-font-serif-ja:
+          "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho",
+          serif;
+        --cream: #f4f4f4;
+        --beige: #eee9e1;
+        --beige-dk: #dddddd;
+        --gold: #4c0679;
+        --gold-lt: #9652c2;
+        --gold-dk: #4c0679;
+        --charcoal: #070e2b;
+        --navy: #070e2b;
+        --gray: #6b6560;
+        --gray-lt: #9a9490;
+        --max-w: var(--sv-wrap, 1160px);
+        --site-header-offset: 92px;
+        --green: #2d8b55;
+        --red: #c44040;
+        --amber: #b8860b;
+      }
+      html[data-locale="ja"] {
+        --sv-font-jp:
+          "Zen Kaku Gothic Antique", "Noto Sans JP", "Hiragino Sans",
+          "Yu Gothic", "Meiryo", sans-serif;
+        --sv-font-sans:
+          "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo",
+          sans-serif;
+        --sv-font-serif-ja:
+          "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho",
+          serif;
+      }
+      @media (max-width: 1200px) {
+        :root {
+          --site-header-offset: 64px;
+        }
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(44px);
+        transition:
+          opacity 0.85s,
+          transform 0.85s;
+      }
+      .d1 {
+        transition-delay: 0.15s;
+      }
+      .d2 {
+        transition-delay: 0.3s;
+      }
+      .d3 {
+        transition-delay: 0.45s;
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.85s,
+          transform 0.85s;
+      }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      }
+      @media (max-width: 768px) {
+        .steps::before {
+          left: 32px;
+        }
+      }
+      body {
+        font-family: var(--sv-font-jp), var(--sv-font-sans), sans-serif;
+        background: var(--sv-white);
+        color: var(--sv-ink);
+      }
+      .sv-top {
+        --gold: var(--sv-purple);
+        --gold-lt: var(--sv-violet);
+        --gold-dk: var(--sv-purple);
+        --cream: var(--sv-white);
+        --beige: var(--sv-sand);
+        --beige-dk: var(--sv-line);
+        --charcoal: var(--sv-ink);
+        --navy: var(--sv-navy);
+        --gray: var(--sv-muted);
+        --gray-lt: var(--sv-muted);
+        --max-w: var(--sv-wrap);
+        background: var(--sv-white);
+        color: var(--sv-ink);
+        font-family: var(--sv-font-jp);
+      }
+      .sv-top .steps::before,
+      .sv-top .sec::before,
+      .sv-top .cdiv,
+      .sv-top .hero-div,
+      .sv-top .hero-tag::before {
+        content: none !important;
+        display: none !important;
+        background: none !important;
+        border-width: medium !important;
+        border-style: none !important;
+        border-color: currentcolor !important;
+        border-image: none !important;
+      }
+      .sv-top #faq {
+        background: transparent;
+        padding-inline: 0px;
+      }
+      .sv-top .faq-item {
+        border-bottom-width: medium;
+        border-bottom-style: none;
+        border-bottom-color: currentcolor;
+      }
+      .sv-top .fade-up.is-in,
+      .sv-top .fade-up.vis {
+        opacity: 1;
+        transform: none;
+      }
+      :root {
+        --site-header-offset: 92px;
+      }
+      @media (max-width: 900px) {
+        :root {
+          --site-header-offset: 56px;
+        }
+      }
+      .sv-top {
+        color: var(--sv-ink);
+        font-family: var(--sv-font-jp);
+        font-size: var(--sv-type-body, 16px);
+        line-height: var(--sv-lh-body, 1.9);
+        letter-spacing: var(--sv-track, 0.03em);
+        background: var(--sv-white);
+        overflow-x: clip;
+      }
+      .sv-top .en {
+        font-family: var(--sv-font-en);
+      }
+      .sv-top .num {
+        font-family: var(--sv-font-en);
+        font-variant-numeric: tabular-nums;
+      }
+      .sv-top .wrap {
+        width: 100%;
+        max-width: calc(var(--sv-wrap) + var(--sv-gut) * 2);
+        margin-inline: auto;
+        padding-inline: var(--sv-gut);
+        box-sizing: border-box;
+      }
+      .sv-top .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sv-stack-gap, 36px);
+      }
+      .sv-top .sec {
+        padding-top: var(--sv-sec-pad, clamp(64px, 7vh, 96px));
+        scroll-margin-top: 88px;
+      }
+      .sv-top .f-screen {
+        min-height: min(100svh, 860px);
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: var(--sv-sec-pad, clamp(80px, 9vh, 120px));
+        box-sizing: border-box;
+      }
+      .sv-top .f-screen > .wrap {
+        width: 100%;
+      }
+      .sv-top .hgroup,
+      .sv-top .head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+      }
+      .sv-top .hgroup .en,
+      .sv-top .head .big {
+        font-family: var(--sv-font-en);
+        font-weight: 500;
+        font-size: var(--sv-type-section-en, 32px);
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+        color: var(--sv-purple);
+        margin: 0px;
+      }
+      .sv-top .hgroup h2,
+      .sv-top .head h2 {
+        margin: 0px;
+        font-size: var(--sv-type-section-jp, 20px);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: var(--sv-lh-title, 1.55);
+        color: var(--sv-purple);
+      }
+      .sv-top .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: var(--sv-type-btn, 13px);
+        line-height: 1;
+        letter-spacing: 0.06em;
+        padding: 10px 10px 10px 20px;
+        text-decoration: none;
+        transition:
+          transform var(--sv-dur) var(--sv-ease),
+          background-color 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
+        white-space: nowrap;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .sv-top .btn .arw {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        transition: transform var(--sv-dur) var(--sv-ease);
+      }
+      .sv-top .btn .arw svg {
+        width: 12px;
+        height: 12px;
+      }
+      .sv-top .btn:hover {
+        transform: translateY(-2px);
+      }
+      .sv-top .btn:hover .arw {
+        transform: translate(4px);
+      }
+      .sv-top .btn-primary {
+        background: var(--sv-purple);
+        color: rgb(255, 255, 255);
+      }
+      .sv-top .btn-primary .arw,
+      .sv-top .btn-white {
+        background: rgb(255, 255, 255);
+        color: var(--sv-purple);
+      }
+      .sv-top .cta-row {
+        display: flex;
+        justify-content: center;
+      }
+      .sv-top .fade-up {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.8s var(--sv-ease),
+          transform 0.8s var(--sv-ease);
+      }
+      .sv-top .fade-up.vis,
+      .sv-top .fade-up.is-in {
+        opacity: 1;
+        transform: none;
+      }
+      .sv-top .d1 {
+        transition-delay: 0.08s;
+      }
+      .sv-top .d2 {
+        transition-delay: 0.16s;
+      }
+      .sv-top .d3 {
+        transition-delay: 0.24s;
+      }
+      .sv-top .returns {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        width: 100%;
+      }
+      .sv-top .returns-cards {
+        display: contents;
+      }
+      .sv-top .rc2 {
+        position: relative;
+        padding: 40px 36px 36px;
+        min-height: 0px;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        overflow: hidden;
+      }
+      .sv-top .rc2.future {
+        background: var(--sv-navy);
+        color: rgb(255, 255, 255);
+      }
+      .sv-top .rc2.now {
+        background: var(--sv-cream);
+        color: var(--sv-navy);
+      }
+      .sv-top .rc2 .ey {
+        display: inline-block;
+        margin: 0px;
+        padding: 5px 12px 4px;
+        border-radius: 4px;
+        font-family: var(--sv-font-en);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: rgb(255, 255, 255) !important;
+      }
+      .sv-top .rc2.future .ey {
+        background: var(--sv-violet);
+      }
+      .sv-top .rc2.now .ey {
+        background: var(--sv-purple);
+      }
+      .sv-top .rc2 .ttl {
+        margin: 14px 0px 0px;
+        font-family: var(--sv-font-en);
+        font-size: clamp(24px, 2.4vw, 32px);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        line-height: 1.15;
+      }
+      .sv-top .rc2.now .ttl {
+        color: var(--sv-purple);
+      }
+      .sv-top .rc2 h3 {
+        margin: 10px 0px 0px;
+        font-size: var(--sv-type-section-jp, 20px);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        line-height: 1.45;
+        color: inherit;
+      }
+      .sv-top .rc2 .bar {
+        display: block;
+        width: 48px;
+        height: 2px;
+        margin: 20px 0px 0px;
+        transform-origin: left center;
+      }
+      .sv-top .rc2.future .bar {
+        background: var(--sv-violet);
+      }
+      .sv-top .rc2.now .bar {
+        background: var(--sv-purple);
+      }
+      .sv-top .rc2 .tx {
+        margin: 18px 0px 0px;
+        max-width: 420px;
+        font-size: var(--sv-type-body, 16px);
+        line-height: 2;
+        letter-spacing: var(--sv-track, 0.03em);
+      }
+      .sv-top .rc2.future .tx {
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .sv-top .rc2-note {
+        margin: 14px 0px 0px;
+        max-width: 460px;
+        font-size: 11px;
+        line-height: 1.7;
+        letter-spacing: 0.04em;
+      }
+      .sv-top .rc2.future .rc2-note {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .sv-top .rc2.now .tx {
+        color: rgba(7, 14, 43, 0.75);
+      }
+      .sv-top .rc2-pic {
+        position: absolute;
+        top: 36px;
+        right: 36px;
+        width: 60px;
+        height: 60px;
+      }
+      .sv-top .rc2-pic svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .sv-top .times {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 64px;
+        height: 64px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 2;
+        filter: drop-shadow(rgba(7, 14, 43, 0.12) 0px 8px 20px);
+      }
+      .sv-top .times svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .sv-top #hotels.f-screen {
+        gap: var(--sv-stack-gap, 36px);
+      }
+      .sv-top .fh-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0px, 1fr));
+        gap: 16px;
+        width: 100%;
+        max-width: calc(var(--sv-wrap) + var(--sv-gut) * 2);
+        margin-inline: auto;
+        padding-inline: var(--sv-gut);
+        box-sizing: border-box;
+        position: relative;
+        left: auto;
+        transform: none;
+      }
+      .sv-top #hotels > .wrap .fh-cta {
+        margin-top: 0px;
+      }
+      .sv-top .fh-card {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        color: rgb(255, 255, 255);
+        isolation: isolate;
+        text-decoration: none;
+        display: block;
+      }
+      .sv-top .fh-card .ph {
+        position: absolute;
+        inset: 0px;
+      }
+      .sv-top .fh-card .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 1.2s var(--sv-ease);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .sv-top .fh-card:hover .ph img {
+          transform: scale(1.04);
+        }
+      }
+      .sv-top .fh-card::after {
+        content: "";
+        position: absolute;
+        inset: 0px;
+        z-index: 1;
+        background: linear-gradient(
+          to top,
+          rgba(7, 14, 43, 0.85) 0%,
+          rgba(7, 14, 43, 0.5) 35%,
+          rgba(7, 14, 43, 0) 68%
+        );
+        pointer-events: none;
+      }
+      .sv-top .fh-txt {
+        position: absolute;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        z-index: 2;
+        padding: 0px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .sv-top .fh-txt h3 {
+        margin: 4px 0px 0px;
+        font-family: var(--sv-font-en), var(--sv-font-jp);
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
+        color: rgb(255, 255, 255);
+        height: 2.8em;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+      .sv-top .fh-txt .ar {
+        margin: 0px;
+        font-size: var(--sv-type-label, 10px);
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 1.4;
+        height: 1.4em;
+        flex-shrink: 0;
+        color: rgba(255, 255, 255, 0.8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sv-top .fh-txt .ds {
+        margin: 8px 0px 0px;
+        font-size: var(--sv-type-meta, 12px);
+        font-weight: 300;
+        line-height: 1.7;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.92);
+        height: 5.1em;
+        white-space: pre-line;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+      }
+      .sv-top .start {
+        margin-top: var(--sv-sec-pad, clamp(64px, 7vh, 96px));
+        background: var(--sv-purple);
+        color: rgb(255, 255, 255);
+        padding-block: clamp(64px, 7vh, 88px);
+      }
+      .sv-top .start .head .big,
+      .sv-top .start .head h2 {
+        color: rgb(255, 255, 255);
+      }
+      .sv-top .steps {
+        list-style: none;
+        margin: 40px auto 0px;
+        padding: 0px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0px, 1fr));
+        gap: 20px;
+        text-align: center;
+        max-width: var(--sv-wrap);
+        position: relative;
+      }
+      .sv-top .steps::before {
+        content: none;
+        display: none;
+      }
+      .sv-top .steps li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .sv-top .steps .ic {
+        width: 72px;
+        height: 72px;
+        display: grid;
+        place-items: center;
+        color: rgb(255, 255, 255);
+      }
+      .sv-top .steps .ic svg {
+        width: 44px;
+        height: 44px;
+        display: block;
+      }
+      .sv-top .steps .sn {
+        color: var(--sv-lilac);
+        letter-spacing: 0.1em;
+        font-family: var(--sv-font-en);
+        font-size: 12px;
+      }
+      .sv-top .steps b {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .sv-top .steps p {
+        margin: 0px;
+        opacity: 0.85;
+        font-size: var(--sv-type-meta, 12px);
+        font-weight: 300;
+        line-height: 1.8;
+      }
+      .sv-top .faq-wrap {
+        max-width: 960px;
+        margin-inline: auto;
+        padding-bottom: var(--sv-sec-pad, clamp(64px, 7vh, 96px));
+      }
+      .sv-top .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sv-top .faq-item {
+        background: rgb(255, 255, 255);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px var(--sv-line);
+      }
+      .sv-top .faq-item button {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+        padding: 18px 22px;
+        font-weight: 500;
+        font-size: 14px;
+        background: none;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        cursor: pointer;
+        font-family: inherit;
+        color: inherit;
+      }
+      .sv-top .faq-item .pm {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--sv-purple);
+        position: relative;
+      }
+      .sv-top .faq-item .pm::before,
+      .sv-top .faq-item .pm::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 10px;
+        height: 2px;
+        background: rgb(255, 255, 255);
+        transform: translate(-50%, -50%);
+      }
+      .sv-top .faq-item .pm::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+        transition: transform 0.4s;
+      }
+      .sv-top .faq-item.is-open .pm::after {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      .sv-top .faq-item .ans {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.45s var(--sv-ease);
+      }
+      .sv-top .faq-item.is-open .ans {
+        grid-template-rows: 1fr;
+      }
+      .sv-top .faq-item .ans > div {
+        overflow: hidden;
+      }
+      .sv-top .faq-item .ans p {
+        margin: 0px;
+        padding: 0px 22px 18px;
+        color: var(--sv-muted);
+        font-size: 14px;
+      }
+      .sv-top .sp-br {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .sv-top .f-screen {
+          min-height: 0px;
+          display: block;
+          padding-block: var(--sv-sec-pad, 56px);
+        }
+        .sv-top .stack {
+          gap: var(--sv-stack-gap, 24px);
+        }
+        .sv-top .hgroup .en,
+        .sv-top .head .big {
+          font-size: var(--sv-type-section-en, 20px);
+        }
+        .sv-top .hgroup h2,
+        .sv-top .head h2 {
+          font-size: var(--sv-type-section-jp, 16px);
+        }
+        .sv-top .returns {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .sv-top .rc2 {
+          min-height: 287px;
+          padding: 32px 24px 36px;
+          border-radius: 12px;
+        }
+        .sv-top .rc2 .ttl {
+          font-size: 24px;
+          margin-top: 12px;
+        }
+        .sv-top .rc2 h3 {
+          font-size: 20px;
+          margin-top: 8px;
+        }
+        .sv-top .rc2 .bar {
+          margin-top: 18px;
+          width: 48px;
+          height: 2px;
+        }
+        .sv-top .rc2 .tx {
+          margin-top: 16px;
+          font-size: 14px;
+          line-height: 2;
+        }
+        .sv-top .rc2-note {
+          margin-top: 10px;
+          font-size: 10px;
+          line-height: 1.65;
+        }
+        .sv-top .rc2-pic {
+          top: 20px;
+          right: 20px;
+          width: 44px;
+          height: 44px;
+        }
+        .sv-top .times {
+          position: relative;
+          left: auto;
+          top: auto;
+          width: 48px;
+          height: 48px;
+          transform: none;
+          margin: -10px auto;
+          order: 1;
+        }
+        .sv-top .rc2.future {
+          order: 0;
+        }
+        .sv-top .rc2.now {
+          order: 2;
+        }
+        .sv-top .sp-br {
+          display: inline;
+        }
+        .sv-top .fh-card .ph img,
+        .sv-top .fh-card:hover .ph img,
+        .sv-top .fh-card:active .ph img {
+          transform: none;
+          transition: none;
+        }
+        .sv-top #hotels > .fh-grid {
+          margin-top: var(--sv-stack-gap, 24px);
+        }
+        .sv-top #hotels > .wrap:has(.fh-cta) {
+          margin-top: var(--sv-stack-gap, 24px);
+        }
+        .sv-top .fh-grid {
+          width: 100%;
+          max-width: none;
+          margin-inline: 0px;
+          padding-inline: calc(50% - 32.5vw);
+          scroll-padding-inline: calc(50% - 32.5vw);
+          box-sizing: border-box;
+          display: grid;
+          grid-template-columns: none;
+          grid-auto-flow: column;
+          grid-auto-columns: 65vw;
+          gap: 10px;
+          overflow: auto hidden;
+          scroll-snap-type: x mandatory;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+          touch-action: pan-x;
+        }
+        .sv-top .fh-grid::-webkit-scrollbar {
+          display: none;
+        }
+        .sv-top .fh-grid > .fade-up {
+          transform: none;
+        }
+        .sv-top .fh-card {
+          width: auto;
+          min-width: 0px;
+          scroll-snap-align: center;
+        }
+        .sv-top .fh-txt {
+          padding: 0px 16px 16px;
+        }
+        .sv-top .fh-txt h3 {
+          margin-top: 4px;
+          font-size: 16px;
+          height: 2.8em;
+        }
+        .sv-top .fh-txt .ar {
+          font-size: 10px;
+        }
+        .sv-top .fh-txt .ds {
+          font-size: 12px;
+          margin-top: 8px;
+          line-height: 1.75;
+          height: 5.25em;
+        }
+        .sv-top .steps {
+          display: flex;
+          flex-direction: column;
+          gap: 32px;
+          max-width: 320px;
+          margin: 32px auto 0px;
+          text-align: left;
+        }
+        .sv-top .steps li {
+          display: grid;
+          grid-template-columns: 44px auto 1fr;
+          gap: 6px 16px;
+          align-items: center;
+        }
+        .sv-top .steps .ic {
+          grid-row: 1 / 3;
+          width: 44px;
+          height: 44px;
+          align-self: start;
+        }
+        .sv-top .steps .ic svg {
+          width: 38px;
+          height: 38px;
+        }
+        .sv-top .steps .sn {
+          grid-column: 2;
+          font-size: 13px;
+          color: rgb(255, 255, 255);
+          letter-spacing: 0.06em;
+        }
+        .sv-top .steps b {
+          grid-column: 3;
+          font-size: 15px;
+          font-weight: 700;
+        }
+        .sv-top .steps p {
+          grid-column: 2 / 4;
+        }
+        .sv-top .faq-wrap {
+          padding-bottom: 64px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sv-top .fade-up {
+          transform: none;
+          transition: opacity 0.35s;
+        }
+      }
+      .sv-top .sv-page-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: var(--sv-sec-pad, 64px) var(--sv-gut, 24px);
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .sv-top > .sv-page-hero {
+        gap: 8px;
+        padding: clamp(64px, 8vh, 88px) var(--sv-gut, 64px);
+        margin-bottom: 0px;
+        background: var(--sv-purple, #4c0679);
+        color: rgb(255, 255, 255);
+      }
+      .sv-top > .sv-page-hero.sv-page-hero--kv {
+        min-height: 0px;
+        padding: calc(120px + var(--site-header-offset, 72px))
+          var(--sv-gut, 64px) clamp(56px, 7vh, 80px);
+        box-sizing: border-box;
+      }
+      .features-page > .sv-page-intro {
+        gap: var(--sv-stack-gap, 32px);
+        padding-block: var(--sv-sec-pad, 64px) clamp(64px, 8vh, 96px);
+      }
+      .features-page > .sv-page-intro .sv-page-intro__h {
+        font-size: clamp(22px, 2.4vw, 28px);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-wrap: balance;
+      }
+      .features-page > .sv-page-intro .sv-page-intro__p {
+        font-size: var(--sv-type-body, 16px);
+        line-height: 2.1;
+        letter-spacing: var(--sv-track, 0.03em);
+      }
+      .features-page #returns {
+        padding-block: 0 var(--sv-sec-pad, 96px);
+      }
+      .features-page #returns .stack {
+        gap: var(--sv-stack-gap, 32px);
+      }
+      .sv-top > .sv-page-hero.sv-page-hero--kv.is-kv-ready {
+        clip-path: inset(0%);
+      }
+      .sv-top
+        > .sv-page-hero.sv-page-hero--kv.is-kv-ready
+        .sv-page-hero__jp[data-kv-fade] {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sv-top > .sv-page-hero.sv-page-hero--kv.is-kv-prepare,
+        .sv-top > .sv-page-hero.sv-page-hero--kv .ch,
+        .sv-top
+          > .sv-page-hero.sv-page-hero--kv
+          .sv-page-hero__jp[data-kv-fade] {
+          clip-path: none;
+          opacity: 1;
+          transform: none;
+          filter: none;
+          transition: none;
+        }
+      }
+      .sv-top > .sv-page-hero + .sv-page-intro {
+        padding-top: 56px;
+      }
+      .sv-top .sv-page-hero__en {
+        margin: 0px;
+        font-family: var(--sv-font-en, Jost, sans-serif);
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0.2em;
+        color: var(--sv-purple, #4c0679);
+      }
+      .sv-top > .sv-page-hero .sv-page-hero__en {
+        font-size: var(--sv-type-section-en);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.15;
+        color: rgb(255, 255, 255);
+      }
+      .sv-top .sv-page-hero__jp {
+        margin: 0px;
+        font-family: var(--sv-font-jp);
+        font-size: var(--sv-type-section-jp);
+        font-weight: 600;
+        line-height: var(--sv-lh-title, 1.55);
+        letter-spacing: 0.06em;
+        color: var(--sv-purple, #4c0679);
+      }
+      .sv-top > .sv-page-hero .sv-page-hero__jp {
+        font-size: var(--sv-type-section-jp);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        line-height: var(--sv-lh-title, 1.55);
+        color: rgb(255, 255, 255);
+      }
+      .sv-top .sv-page-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 8px 24px 96px;
+        text-align: center;
+      }
+      .sv-top .sv-page-intro__h {
+        margin: 0px;
+        max-width: 820px;
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 700;
+        line-height: 1.6;
+        letter-spacing: 0.04em;
+        color: var(--sv-purple, #4c0679);
+      }
+      .sv-top .sv-page-intro__p {
+        margin: 0px;
+        max-width: 680px;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 2.2;
+        color: var(--sv-navy, #070e2b);
+      }
+      .sv-trio {
+        padding: var(--sv-sec-pad, 64px) var(--sv-gut, 24px);
+      }
+      .sv-trio--dark {
+        background: var(--sv-navy, #070e2b);
+        color: rgb(255, 255, 255);
+      }
+      .sv-trio--light {
+        background: var(--sv-cream, #eee9e1);
+        color: var(--sv-navy, #070e2b);
+      }
+      .sv-trio__head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .sv-trio__en {
+        margin: 0px;
+        font-family: var(--sv-font-en, Jost, sans-serif);
+        font-size: var(--sv-type-section-en);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+      }
+      .sv-trio--dark .sv-trio__en,
+      .sv-trio--dark .sv-trio__jp {
+        color: rgb(255, 255, 255);
+      }
+      .sv-trio--light .sv-trio__en,
+      .sv-trio--light .sv-trio__jp {
+        color: var(--sv-purple, #4c0679);
+      }
+      .sv-trio__jp {
+        margin: 0px;
+        font-size: var(--sv-type-section-jp);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: var(--sv-lh-title, 1.55);
+      }
+      .sv-trio__kicker {
+        margin: 0px;
+        font-family: var(--sv-font-en, Jost, sans-serif);
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+      }
+      .sv-trio--dark .sv-trio__kicker {
+        color: var(--sv-lilac, #c8abe2);
+      }
+      .sv-trio--light .sv-trio__kicker {
+        color: var(--sv-violet, #9652c2);
+      }
+      .sv-trio__items {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0px, 1fr));
+        gap: 64px;
+        max-width: var(--sv-wrap);
+        margin: 0px auto;
+      }
+      .sv-trio__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+        min-width: 0px;
+      }
+      .sv-trio__icon {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+      }
+      .sv-trio__icon svg {
+        width: 100%;
+        height: 100%;
+      }
+      .sv-trio--dark .sv-trio__icon {
+        color: var(--sv-lilac, #c8abe2);
+      }
+      .sv-trio--light .sv-trio__icon {
+        color: var(--sv-violet, #9652c2);
+      }
+      .sv-trio__no {
+        margin: 0px;
+        font-family: var(--sv-font-en, Jost, sans-serif);
+        font-size: 18px;
+        letter-spacing: 0.14em;
+      }
+      .sv-trio--dark .sv-trio__no {
+        color: var(--sv-lilac, #c8abe2);
+      }
+      .sv-trio--light .sv-trio__no {
+        color: var(--sv-violet, #9652c2);
+      }
+      .sv-trio__title {
+        margin: 0px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      .sv-trio__body {
+        margin: 0px;
+        font-size: 15px;
+        line-height: 2;
+      }
+      .sv-trio--dark .sv-trio__body {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .sv-trio__note {
+        max-width: var(--sv-wrap);
+        margin: 48px auto 0px;
+        font-size: 12px;
+        line-height: 1.8;
+        opacity: 0.72;
+      }
+      @media (max-width: 900px) {
+        .sv-top > .sv-page-hero .sv-page-hero__en,
+        .sv-top > .sv-page-hero.sv-page-hero--list .sv-page-hero__en,
+        .news-v2 > .sv-page-hero .sv-page-hero__en,
+        .news-detail-v2__related .sv-page-hero__en,
+        .sv-trio__en {
+          font-size: var(--sv-type-section-en);
+        }
+      }
+      .about-v2 .mask,
+      .features-page .mask {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.08em;
+      }
+      .about-v2 .mask-in,
+      .features-page .mask-in {
+        display: block;
+        transform: translateY(110%);
+        transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+        line-height: inherit;
+      }
+      .about-v2 [data-mask].is-in .mask-in,
+      .features-page [data-mask].is-in .mask-in {
+        transform: none;
+      }
+      .about-v2 [data-fade],
+      .features-page [data-fade] {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+      .about-v2 [data-fade].is-in,
+      .features-page [data-fade].is-in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .about-v2 .mask-in,
+        .about-v2 [data-split] .ch,
+        .about-v2 [data-fade],
+        .about-v2 [data-img],
+        .about-v2 [data-img] img,
+        .features-page .mask-in,
+        .features-page [data-split] .ch,
+        .features-page [data-fade] {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+          clip-path: none !important;
+          transition: none !important;
+        }
+      }
+      .about-v2 [data-stagger] > *,
+      .features-page [data-stagger] > *,
+      .sv-top [data-stagger] > * {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 1.05s var(--sv-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+          transform 1.05s var(--sv-ease, cubic-bezier(0.16, 1, 0.3, 1));
+      }
+      .about-v2 [data-stagger].is-in > :nth-child(1),
+      .features-page [data-stagger].is-in > :nth-child(1),
+      .sv-top [data-stagger].is-in > :nth-child(1) {
+        transition-delay: 0s;
+      }
+      .about-v2 [data-stagger].is-in > :nth-child(2),
+      .features-page [data-stagger].is-in > :nth-child(2),
+      .sv-top [data-stagger].is-in > :nth-child(2) {
+        transition-delay: 0.1s;
+      }
+      .about-v2 [data-stagger].is-in > :nth-child(3),
+      .features-page [data-stagger].is-in > :nth-child(3),
+      .sv-top [data-stagger].is-in > :nth-child(3) {
+        transition-delay: 0.2s;
+      }
+      .about-v2 [data-stagger].is-in > *,
+      .features-page [data-stagger].is-in > *,
+      .sv-top [data-stagger].is-in > * {
+        opacity: 1;
+        transform: none;
+      }
+      .sv-top [data-bar] {
+        transform: scaleX(0);
+        transition: transform 1.1s cubic-bezier(0.87, 0, 0.13, 1) 0.5s;
+      }
+      .sv-top [data-stagger].is-in [data-bar] {
+        transform: scaleX(1);
+      }
+      .sv-top [data-pop] {
+        transform: translate(-50%, -50%) scale(0) rotate(-90deg);
+        transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s;
+      }
+      .sv-top [data-pop].is-in {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      @media (max-width: 900px) {
+        .sv-top [data-pop] {
+          transform: scale(0) rotate(-90deg);
+        }
+        .sv-top [data-pop].is-in {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      @media (min-width: 901px) {
+        .features-page .sv-trio--dark[data-expand] {
+          clip-path: inset(6% 4% 0% round 48px);
+          transition: clip-path 0.01s linear;
+        }
+        .features-page .sv-trio--dark[data-expand].is-in {
+          clip-path: inset(0%);
+          transition: clip-path 1.1s
+            var(--sv-ease, cubic-bezier(0.16, 1, 0.3, 1));
+        }
+      }
+      .about-v2 .pc-only,
+      .features-page .pc-only,
+      .sv-top .pc-only {
+        display: inline;
+      }
+      @media (max-width: 900px) {
+        .about-v2 .pc-only,
+        .features-page .pc-only,
+        .sv-top .pc-only {
+          display: none !important;
+        }
+      }
+      @media (max-width: 760px) {
+        .sv-trio__items {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 720px) {
+        .sv-top .sv-page-hero {
+          padding: 40px 20px 32px;
+          gap: 8px;
+        }
+        .sv-top > .sv-page-hero {
+          padding: 56px 24px;
+          margin-bottom: 0px;
+        }
+        .sv-top > .sv-page-hero.sv-page-hero--kv,
+        .about-v2 > .sv-page-hero.sv-page-hero--kv {
+          min-height: 0px;
+          padding: calc(56px + var(--site-header-offset, 56px)) 24px 56px;
+        }
+        .sv-top > .sv-page-hero + .sv-page-intro {
+          padding-top: 36px;
+        }
+        .sv-top > .sv-page-hero .sv-page-hero__en,
+        .sv-top > .sv-page-hero.sv-page-hero--list .sv-page-hero__en,
+        .news-v2 > .sv-page-hero .sv-page-hero__en,
+        .news-detail-v2__related .sv-page-hero__en {
+          font-size: var(--sv-type-section-en);
+          letter-spacing: 0.04em;
+        }
+        .sv-top > .sv-page-hero .sv-page-hero__jp,
+        .sv-top > .sv-page-hero.sv-page-hero--list .sv-page-hero__jp {
+          font-size: var(--sv-type-section-jp);
+        }
+        .sv-top .sv-page-intro {
+          padding: 32px 24px 64px;
+          gap: 24px;
+        }
+        .sv-top .sv-page-intro__h {
+          font-size: 22px;
+          line-height: 1.6;
+        }
+        .sv-top .sv-page-intro__p {
+          font-size: 13px;
+          line-height: 1.9;
+          letter-spacing: 0.02em;
+          text-align: left;
+          text-wrap: pretty;
+        }
+        .fund-list-page .fl-grid.funds,
+        .hotel-list-page .hl-grid,
+        .sv-trio__items,
+        .news-v2__grid {
+          grid-template-columns: 1fr;
+        }
+        .features-page > .sv-page-intro {
+          gap: 24px;
+          padding: 32px 24px 64px;
+        }
+        .features-page > .sv-page-intro .sv-page-intro__h {
+          font-size: 21px;
+          letter-spacing: 0.035em;
+          text-wrap: balance;
+          max-width: 100%;
+          box-sizing: border-box;
+          padding-inline: 0px;
+        }
+        .features-page > .sv-page-intro .sv-page-intro__p {
+          font-size: 14px;
+          line-height: 1.9;
+          letter-spacing: 0.02em;
+          text-align: justify;
+          text-wrap: wrap;
+        }
+        .features-page #returns {
+          padding-block: 64px 131px;
+        }
+        .features-page #returns .stack {
+          gap: 24px;
+        }
+        .sv-trio__en {
+          font-size: var(--sv-type-section-en);
+        }
+        .sv-trio {
+          padding: 64px 20px;
+        }
+        .sv-trio__items {
+          gap: 40px;
+        }
+        .sv-trio__icon {
+          width: 36px;
+          height: 36px;
+        }
+        .sv-trio__title {
+          font-size: 16px;
+          line-height: 1.5;
+          text-wrap: pretty;
+          line-break: strict;
+          word-break: keep-all;
+          overflow-wrap: break-word;
+        }
+        .sv-trio__body {
+          font-size: 13px;
+          line-height: 2;
+        }
+      }
+      .hotel-rich[data-v-9e5fa0c5] {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+      .hotel-rich.is-clamp[data-v-9e5fa0c5] {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--hotel-rich-lines, 3);
+        overflow: hidden;
+        white-space: normal;
+        max-height: none;
+      }
+      main.sv-main {
+        padding-top: 0;
+      }
+      .features-page .fade-up,
+      .features-page [data-fade],
+      .features-page [data-stagger] > *,
+      .features-page .mask-in {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main data-v-1ee67ae8="" class="sv-main flex-1 sv-main--min-viewport">
+      <div data-v-1ee67ae8="" class="sv-top features-page">
+        <header class="sv-page-hero sv-page-hero--kv is-kv-ready">
+          <p
+            class="sv-page-hero__en"
+            data-kv-split=""
+            data-kv-text="WHY STELLAVIA"
+            aria-label="WHY STELLAVIA"
+            data-split-done="1"
+          >
+            WHY&nbsp;STELLAVIA
+          </p>
+          <h1 class="sv-page-hero__jp" data-kv-fade="">
+            STELLAVIAのサービス特徴
+          </h1>
+        </header>
+        <div class="sv-page-intro">
+          <h2 class="sv-page-intro__h is-in" data-split="" data-split-done="1">
+            未来のゆとりも、今の楽しみも。
+          </h2>
+          <p class="sv-page-intro__p is-in" data-fade="">
+            将来のために今を我慢するのではなく、資産を育てながら、<br
+              class="pc-only"
+            />家族やパートナー、大切な人との“今”の時間も楽しむ。<br
+              class="pc-only"
+            />宿主ファンドへの投資で、運用によるリターンに加えて、<br
+              class="pc-only"
+            />ホテルの宿泊に使える「宿主マイル」が貯まる『宿主優待』。<br
+              class="pc-only"
+            />それが、STELLAVIAが提案する新しい投資のかたちです。
+          </p>
+          <!---->
+        </div>
+        <section class="sec f-screen" id="returns">
+          <div class="wrap stack">
+            <div class="hgroup">
+              <p class="en mask is-in" data-mask="" data-mask-done="1">
+                <span class="mask-in">TWO RETURNS</span>
+              </p>
+              <h2 data-split="" data-split-done="1" class="is-in">
+                投資から、ふたつのリターンを。
+              </h2>
+            </div>
+            <div class="returns">
+              <div class="returns-cards is-in" data-stagger="">
+                <article class="rc2 future">
+                  <p class="ey">FUTURE</p>
+                  <p class="ttl">FINANCIAL RETURN</p>
+                  <h3>運用によるリターンを狙う</h3>
+                  <span class="bar" data-bar=""></span>
+                  <p class="tx">
+                    想定年利回り6〜10%の宿主<br
+                      class="sp-br"
+                    />ファンドへ投資。日々の相場を見て売買を判断する必要がなく、<br
+                      class="sp-br"
+                    />中長期の資産形成を目指せます。
+                  </p>
+                  <p class="rc2-note">
+                    ※想定年利回りは、募集する宿主ファンドごとに異なります。将来の運用成果を保証するものではありません。<br />※不動産市況などの要因で、損益が変動することがあります。
+                  </p>
+                  <span class="rc2-pic" aria-hidden="true"
+                    ><svg viewBox="0 0 60 60" fill="none">
+                      <rect
+                        width="60"
+                        height="60"
+                        rx="30"
+                        fill="#9652C2"
+                      ></rect>
+                      <path
+                        d="M20.666 38.1667H39.3327"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                      <path
+                        d="M22.999 34.6667L27.6657 30.0001L31.1657 32.9167L36.999 25.9167"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path>
+                      <path
+                        d="M33.499 25.9167H36.999V29.4167"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path></svg
+                  ></span>
+                </article>
+                <article class="rc2 now">
+                  <p class="ey">NOW</p>
+                  <p class="ttl">EXPERIENCE RETURN</p>
+                  <h3>宿主マイルで旅に出る</h3>
+                  <span class="bar" data-bar=""></span>
+                  <p class="tx">
+                    貯まった宿主マイルを使って、STELLAVIAのホテルを予約。旅という体験で今も楽しめます。
+                  </p>
+                  <span class="rc2-pic" aria-hidden="true"
+                    ><svg viewBox="0 0 60 60" fill="none">
+                      <rect
+                        width="60"
+                        height="60"
+                        rx="30"
+                        fill="#4C0679"
+                      ></rect>
+                      <path
+                        d="M36.7667 38.4L34.6667 28.8333L38.75 24.75C40.5 23 41.0833 20.6667 40.5 19.5C39.3333 18.9167 37 19.5 35.25 21.25L31.1667 25.3333L21.6 23.2333C21.0167 23.1167 20.55 23.35 20.3167 23.8167L19.9667 24.4C19.7333 24.9833 19.85 25.5667 20.3167 25.9167L26.5 30L24.1667 33.5H20.6667L19.5 34.6667L23 37L25.3333 40.5L26.5 39.3333V35.8333L30 33.5L34.0833 39.6833C34.4333 40.15 35.0167 40.2667 35.6 40.0333L36.1833 39.8C36.65 39.45 36.8833 38.9833 36.7667 38.4Z"
+                        stroke="#fff"
+                        stroke-width="1.63"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ></path></svg
+                  ></span>
+                </article>
+              </div>
+              <span class="times is-in" data-pop="" aria-hidden="true"
+                ><svg viewBox="0 0 64 64" fill="none">
+                  <rect width="64" height="64" rx="32" fill="#fff"></rect>
+                  <path
+                    d="M26.667 26.6667L37.3337 37.3334M37.3337 26.6667L26.667 37.3334"
+                    stroke="#9652C2"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path></svg
+              ></span>
+            </div>
+            <!---->
+          </div>
+        </section>
+        <section class="sv-trio sv-trio--dark is-in" data-expand="">
+          <header class="sv-trio__head">
+            <p class="sv-trio__en mask" data-mask="" data-mask-done="1">
+              <span class="mask-in">FUTURE</span>
+            </p>
+            <h2 class="sv-trio__jp" data-split="" data-split-done="1">
+              投資が、未来を育てる
+            </h2>
+            <p class="sv-trio__kicker is-in" data-fade="">
+              Why STELLAVIA — Investment
+            </p>
+          </header>
+          <div class="sv-trio__items is-in" data-stagger="">
+            <article class="sv-trio__item">
+              <span class="sv-trio__icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M36 4H12C9.79086 4 8 5.79086 8 8V40C8 42.2091 9.79086 44 12 44H36C38.2091 44 40 42.2091 40 40V8C40 5.79086 38.2091 4 36 4Z"
+                  ></path>
+                  <path d="M18 44V36H30V44"></path>
+                  <path
+                    d="M16 12H16.02M32 12H32.02M24 12H24.02M24 20H24.02M24 28H24.02M32 20H32.02M32 28H32.02M16 20H16.02M16 28H16.02"
+                  ></path></svg
+              ></span>
+              <p class="sv-trio__no">01</p>
+              <h3 class="sv-trio__title">
+                1口1万円から、<br />ホテルの宿主になる
+              </h3>
+              <p class="sv-trio__body">
+                1口1万円から宿主ファンドへ投資可能。まとまった資金がなくても、少額からホテルへの投資をはじめられます。
+              </p>
+            </article>
+            <article class="sv-trio__item">
+              <span class="sv-trio__icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 40H34"></path>
+                  <path d="M20 40C31 35 21.6 27.2 26 20"></path>
+                  <path
+                    d="M19 18.7999C21.2 20.3999 22.6 23.1999 23.6 26.1999C19.6 26.9999 16.6 26.9999 14 25.5999C11.6 24.3999 9.4 21.7999 8 17.1999C13.6 16.1999 16.8 17.1999 19 18.7999Z"
+                  ></path>
+                  <path
+                    d="M28.1996 12C26.6747 14.3831 25.9077 17.1723 25.9996 20C29.7996 19.8 32.5996 18.8 34.5996 17.2C36.5996 15.2 37.7996 12.6 37.9996 8C32.5996 8.2 29.9996 10 28.1996 12Z"
+                  ></path></svg
+              ></span>
+              <p class="sv-trio__no">02</p>
+              <h3 class="sv-trio__title">
+                日々の売買判断にとらわれず、<br />未来の資産を育てる
+              </h3>
+              <p class="sv-trio__body">
+                想定利回りと運用期間を募集時に明確にしているため、日々の相場を見て売買を判断する必要がなく、中長期の資産形成を目指せます。
+              </p>
+            </article>
+            <article class="sv-trio__item">
+              <span class="sv-trio__icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M16 6L8 14L16 22"></path>
+                  <path d="M8 14H40"></path>
+                  <path d="M32 42L40 34L32 26"></path>
+                  <path d="M40 34H8"></path></svg
+              ></span>
+              <p class="sv-trio__no">03</p>
+              <h3 class="sv-trio__title">手数料無料で、<br />途中売却も可能</h3>
+              <p class="sv-trio__body">
+                毎月配当を受け取りながら、手数料無料で途中売却も可能。ライフプランの変化にあわせて、柔軟に投資計画が立てられます。
+              </p>
+            </article>
+          </div>
+          <div class="sv-trio__note" data-fade="">
+            ※
+            利回りと運用期間は想定であり、将来の運用成果を保証するものではありません。<br />※
+            不動産市況などの要因で、損益が変動することがあります。<br />※
+            毎月配当は、インカムゲイン型の対象ファンドに限ります。分配は、ファンドに利益が生じた場合に行われます。<br />※
+            売却は買い手が見つかった場合にのみ可能となります。換金保証ではありません。<br />※
+            無料となるのは、当社が受領する譲渡手数料です。
+          </div>
+        </section>
+        <section class="sv-trio sv-trio--light">
+          <header class="sv-trio__head">
+            <p class="sv-trio__en mask" data-mask="" data-mask-done="1">
+              <span class="mask-in">NOW</span>
+            </p>
+            <h2 class="sv-trio__jp" data-split="" data-split-done="1">
+              旅が、今を豊かにする
+            </h2>
+            <p class="sv-trio__kicker is-in" data-fade="">
+              Why STELLAVIA — Hotel Stay
+            </p>
+          </header>
+          <div class="sv-trio__items is-in" data-stagger="">
+            <article class="sv-trio__item">
+              <span class="sv-trio__icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28Z"
+                  ></path>
+                  <path
+                    d="M36.1797 20.7402C38.0703 21.4451 39.7527 22.6153 41.0712 24.1426C42.3897 25.67 43.3018 27.5051 43.7232 29.4784C44.1445 31.4516 44.0615 33.4993 43.4818 35.4319C42.9021 37.3646 41.8444 39.1199 40.4065 40.5355C38.9687 41.951 37.1971 42.9812 35.2557 43.5307C33.3142 44.0802 31.2655 44.1312 29.2991 43.6791C27.3326 43.2271 25.5119 42.2864 24.0053 40.9442C22.4988 39.602 21.355 37.9016 20.6797 36.0002"
+                  ></path>
+                  <path d="M14 12H16V20"></path>
+                  <path
+                    d="M33.4197 27.7598L34.8197 29.1798L29.1797 34.8198"
+                  ></path></svg
+              ></span>
+              <p class="sv-trio__no">01</p>
+              <h3 class="sv-trio__title">
+                持っているだけで、<br />宿主マイルが毎月貯まる
+              </h3>
+              <p class="sv-trio__body">
+                宿主ファンドの運用残高に応じて、宿泊に使える「宿主マイル」を毎月獲得。ランクによって、獲得率や予約可能期間が変わります。
+              </p>
+            </article>
+            <article class="sv-trio__item">
+              <span class="sv-trio__icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M35.6 38.4L32 22L39 15C42 12 43 8 42 6C40 5 36 6 33 9L26 16L9.6 12.4C8.6 12.2 7.8 12.6 7.4 13.4L6.8 14.4C6.4 15.4 6.6 16.4 7.4 17L18 24L14 30H8L6 32L12 36L16 42L18 40V34L24 30L31 40.6C31.6 41.4 32.6 41.6 33.6 41.2L34.6 40.8C35.4 40.2 35.8 39.4 35.6 38.4Z"
+                  ></path></svg
+              ></span>
+              <p class="sv-trio__no">02</p>
+              <h3 class="sv-trio__title">
+                宿主マイルで、<br />ホテルを予約する
+              </h3>
+              <p class="sv-trio__body">
+                貯まった宿主マイルを使って、STELLAVIAのホテルを予約。運用によるリターンだけでなく、旅という体験で今も楽しめます。
+              </p>
+            </article>
+            <article class="sv-trio__item">
+              <span class="sv-trio__icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 40V24C4 22.9391 4.42143 21.9217 5.17157 21.1716C5.92172 20.4214 6.93913 20 8 20H40C41.0609 20 42.0783 20.4214 42.8284 21.1716C43.5786 21.9217 44 22.9391 44 24V40"
+                  ></path>
+                  <path
+                    d="M8 20V12C8 10.9391 8.42143 9.92172 9.17157 9.17157C9.92172 8.42143 10.9391 8 12 8H36C37.0609 8 38.0783 8.42143 38.8284 9.17157C39.5786 9.92172 40 10.9391 40 12V20"
+                  ></path>
+                  <path d="M24 8V20"></path>
+                  <path d="M4 36H44"></path></svg
+              ></span>
+              <p class="sv-trio__no">03</p>
+              <h3 class="sv-trio__title">
+                予約したホテルに、<br />泊まって体験する
+              </h3>
+              <p class="sv-trio__body">
+                自分が投資したホテルや予約したホテルに実際に宿泊。数字や写真だけではわからないホテルの魅力を、自分自身でリアルに体験できます。
+              </p>
+            </article>
+          </div>
+          <div class="sv-trio__note is-in" data-fade="">
+            ※ 宿主マイル制度の内容は、今後変更となる場合があります。<br />※
+            現在のランクやマイル獲得率は、マイページをご確認ください。
+          </div>
+        </section>
+        <section class="sec f-screen" id="hotels">
+          <div class="wrap stack">
+            <div class="hgroup">
+              <p class="en fade-up is-in">HOTELS</p>
+              <h2 class="fade-up d1 is-in">宿主マイルで、旅に出る。</h2>
+            </div>
+            <!---->
+          </div>
+          <div class="fh-grid">
+            <a
+              href="https://staging.stellavia.co.jp/hotels/39"
+              class="fh-card fade-up d0 is-in"
+              ><div class="ph">
+                <img
+                  src="https://img.gutingjun.com/hotel/451996407788011520.png"
+                  alt="MR.T Dotonfukui 道頓福居"
+                  loading="lazy"
+                />
+              </div>
+              <div class="fh-txt">
+                <p class="ar">大阪市中央区</p>
+                <h3>MR.T Dotonfukui 道頓福居</h3>
+                <div
+                  data-v-9e5fa0c5=""
+                  class="hotel-rich is-clamp ds"
+                  style="--hotel-rich-lines: 3"
+                >
+                  道頓堀まで徒歩約1分。ミナミの中心に泊まるアパートメントホテル。
+                </div>
+              </div></a
+            ><a
+              href="https://staging.stellavia.co.jp/hotels/4"
+              class="fh-card fade-up d1 is-in"
+              ><div class="ph">
+                <img
+                  src="https://img.gutingjun.com/hotel/439487665563303936.jpg"
+                  alt="MR.T Ebisucho 72 恵美須町"
+                  loading="lazy"
+                />
+              </div>
+              <div class="fh-txt">
+                <p class="ar">大阪市浪速区</p>
+                <h3>MR.T Ebisucho 72 恵美須町</h3>
+                <div
+                  data-v-9e5fa0c5=""
+                  class="hotel-rich is-clamp ds"
+                  style="--hotel-rich-lines: 3"
+                >
+                  新世界・通天閣へ徒歩約6分。下町情緒を感じる広々アパートメントホテル。
+                </div>
+              </div></a
+            ><a
+              href="https://staging.stellavia.co.jp/hotels/11"
+              class="fh-card fade-up d2 is-in"
+              ><div class="ph">
+                <img
+                  src="https://img.gutingjun.com/hotel/450435214854914048.jpg"
+                  alt="MR.T Harehaku 晴博"
+                  loading="lazy"
+                />
+              </div>
+              <div class="fh-txt">
+                <p class="ar">京都市西京区</p>
+                <h3>MR.T Harehaku 晴博</h3>
+                <div
+                  data-v-9e5fa0c5=""
+                  class="hotel-rich is-clamp ds"
+                  style="--hotel-rich-lines: 3"
+                >
+                  渡月橋まで徒歩約2分。嵐山の一棟貸し町屋。
+                </div>
+              </div></a
+            ><a
+              href="https://staging.stellavia.co.jp/hotels/89"
+              class="fh-card fade-up d3 is-in"
+              ><div class="ph">
+                <img
+                  src="https://img.gutingjun.com/hotel/467168129393164288.png"
+                  alt="MR.T VILLA ECHOLAND"
+                  loading="lazy"
+                />
+              </div>
+              <div class="fh-txt">
+                <p class="ar">北安曇郡白馬村</p>
+                <h3>MR.T VILLA ECHOLAND</h3>
+                <div
+                  data-v-9e5fa0c5=""
+                  class="hotel-rich is-clamp ds"
+                  style="--hotel-rich-lines: 3"
+                >
+                  エコーランドエリアにある、160㎡のシャレー。
+                </div>
+              </div></a
+            >
+          </div>
+          <div class="wrap">
+            <div class="cta-row fh-cta fade-up is-in">
+              <a
+                href="https://staging.stellavia.co.jp/hotels"
+                class="btn btn-primary"
+                >ホテル一覧へ
+                <span class="arw" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"></path></svg></span
+              ></a>
+            </div>
+          </div>
+        </section>
+        <section class="start" id="start">
+          <div class="wrap">
+            <div class="head">
+              <p class="big fade-up is-in">HOW TO START</p>
+              <h2 class="fade-up d1 is-in">STELLAVIAの始め方</h2>
+            </div>
+            <ol class="steps">
+              <li class="fade-up d0 is-in">
+                <span class="ic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="11" y="4" width="18" height="32" rx="3"></rect>
+                    <path d="M18 31h4"></path>
+                    <path d="M15.5 17.5l3 3 6-6"></path></svg></span
+                ><span class="sn num">01</span><b>無料で宿主登録</b>
+                <p>
+                  スマホひとつで、いつでもどこでも
+                  かんたんに会員登録（宿主登録）できます。
+                </p>
+              </li>
+              <li class="fade-up d1 is-in">
+                <span class="ic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M6 35V15L20 6l14 9v20z"></path>
+                    <path d="M16 35v-9h8v9"></path>
+                    <path d="M13 19h3M24 19h3"></path></svg></span
+                ><span class="sn num">02</span><b>宿主ファンドを選ぶ</b>
+                <p>
+                  想定利回りや運用期間などを確認し、
+                  投資する宿主ファンドを選びます。
+                </p>
+              </li>
+              <li class="fade-up d2 is-in">
+                <span class="ic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <ellipse cx="20" cy="10" rx="11" ry="4"></ellipse>
+                    <path d="M9 10v7c0 2.2 4.9 4 11 4s11-1.8 11-4v-7"></path>
+                    <path d="M9 17v7c0 2.2 4.9 4 11 4s11-1.8 11-4v-7"></path>
+                    <path
+                      d="M9 24v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6"
+                    ></path></svg></span
+                ><span class="sn num">03</span><b>宿主マイルを貯める</b>
+                <p>
+                  運用残高を基準として、各ランクに応じた
+                  宿主マイルが毎月貯まります。
+                </p>
+              </li>
+              <li class="fade-up d3 is-in">
+                <span class="ic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 40 40"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="5" y="12" width="30" height="21" rx="3"></rect>
+                    <path d="M15 12V8h10v4"></path>
+                    <path d="M5 21h30"></path>
+                    <path d="M18 21v3h4v-3"></path></svg></span
+                ><span class="sn num">04</span><b>ホテルに泊まる</b>
+                <p>
+                  貯まった宿主マイルを使って、 STELLAVIAのホテルを予約します。
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section class="sec f-screen" id="faq">
+          <div class="wrap faq-wrap stack">
+            <div class="head">
+              <p class="big fade-up is-in">FAQ</p>
+              <h2 class="fade-up d1 is-in">よくあるご質問</h2>
+            </div>
+            <div class="faq-list">
+              <div class="fade-up d0 is-in">
+                <div class="faq-item is-open">
+                  <button type="button" aria-expanded="true">
+                    STELLAVIAはどのようなサービスですか？
+                    <span class="pm" aria-hidden="true"></span>
+                  </button>
+                  <div class="ans">
+                    <div>
+                      <p>
+                        ホテルを対象とした宿主ファンドに、1口1万円から投資できるサービスです。運用による配当に加えて、運用残高に応じて宿泊に使える「宿主マイル」が貯まる『宿主優待』が最大の特徴です。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fade-up d1 is-in">
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false">
+                    宿主登録（会員登録）に費用はかかりますか？
+                    <span class="pm" aria-hidden="true"></span>
+                  </button>
+                  <div class="ans">
+                    <div><p>宿主登録は無料です。</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="fade-up d2 is-in">
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false">
+                    いくらから投資できますか？
+                    <span class="pm" aria-hidden="true"></span>
+                  </button>
+                  <div class="ans">
+                    <div><p>1口1万円から投資できます。</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="fade-up d3 is-in">
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false">
+                    宿主マイルはどのように貯まりますか？
+                    <span class="pm" aria-hidden="true"></span>
+                  </button>
+                  <div class="ans">
+                    <div>
+                      <p>
+                        運用残高（すべてのファンドの合計）に、宿主ランクごとの獲得率（月0.5〜0.6％）をかけた宿主マイルが、毎月貯まります。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fade-up d3 is-in">
+                <div class="faq-item">
+                  <button type="button" aria-expanded="false">
+                    宿主マイルでの予約方法を教えてください。
+                    <span class="pm" aria-hidden="true"></span>
+                  </button>
+                  <div class="ans">
+                    <div>
+                      <p>
+                        マイページの「泊まれるホテル」から、空室がある日の中から日付・人数・客室を選んでご予約ください。宿主マイルを消費した時点で予約が確定し、予約確認のメールがすぐに届きます。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cta-row fade-up is-in">
+              <a
+                href="./faq.html"
+                class="btn btn-primary"
+                >FAQ一覧へ
+                <span class="arw" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"></path></svg></span
+              ></a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      for (const button of document.querySelectorAll(".faq-item button")) {
+        button.addEventListener("click", () => {
+          const open = button.closest(".faq-item").classList.toggle("is-open");
+          button.setAttribute("aria-expanded", String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

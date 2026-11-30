@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class AppWebViewerTexts {
@@ -60,6 +61,10 @@ class AppWebViewerPage<T> extends StatefulWidget {
   const AppWebViewerPage({
     super.key,
     required this.pageUri,
+    this.assetKey,
+    this.configureController,
+    this.useAppNavigation = false,
+    this.onInterceptNavigation,
     required this.title,
     this.texts = const AppWebViewerTexts(),
     this.onPageFinishedResult,
@@ -67,6 +72,10 @@ class AppWebViewerPage<T> extends StatefulWidget {
   });
 
   final Uri pageUri;
+  final String? assetKey;
+  final bool useAppNavigation;
+  final Future<void> Function(WebViewController)? configureController;
+  final bool Function(Uri uri)? onInterceptNavigation;
   final String title;
   final AppWebViewerTexts texts;
   final AppWebViewerResultMatcher<T>? onPageFinishedResult;
@@ -89,61 +98,78 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onProgress: (int progress) {
-            if (!mounted) {
+    _controller = WebViewController();
+    unawaited(_initialize());
+  }
+
+  Future<void> _initialize() async {
+    await _controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+    await widget.configureController?.call(_controller);
+    await _controller.setNavigationDelegate(
+      NavigationDelegate(
+        onNavigationRequest: widget.onInterceptNavigation == null
+            ? null
+            : (request) {
+                final uri = Uri.tryParse(request.url);
+                if (mounted &&
+                    request.isMainFrame &&
+                    uri != null &&
+                    widget.onInterceptNavigation!(uri)) {
+                  return NavigationDecision.prevent;
+                }
+                return NavigationDecision.navigate;
+              },
+        onProgress: (int progress) {
+          if (!mounted) {
+            return;
+          }
+          setState(() {
+            _progress = progress.clamp(0, 100);
+          });
+        },
+        onPageStarted: (_) {
+          if (!mounted) {
+            return;
+          }
+          setState(() {
+            _hasMainFrameError = false;
+            _pageLoaded = false;
+            _progress = _progress == 0 ? 5 : _progress;
+          });
+        },
+        onPageFinished: (String url) {
+          if (!mounted) {
+            return;
+          }
+          final matcher = widget.onPageFinishedResult;
+          if (matcher != null) {
+            final uri = Uri.tryParse(url);
+            final result = uri == null ? null : matcher(uri);
+            if (result != null) {
+              _allowRoutePop = true;
+              Navigator.of(context).pop<T>(result);
               return;
             }
-            setState(() {
-              _progress = progress.clamp(0, 100);
-            });
-          },
-          onPageStarted: (_) {
-            if (!mounted) {
-              return;
-            }
-            setState(() {
-              _hasMainFrameError = false;
-              _pageLoaded = false;
-              _progress = _progress == 0 ? 5 : _progress;
-            });
-          },
-          onPageFinished: (String url) {
-            if (!mounted) {
-              return;
-            }
-            final matcher = widget.onPageFinishedResult;
-            if (matcher != null) {
-              final uri = Uri.tryParse(url);
-              final result = uri == null ? null : matcher(uri);
-              if (result != null) {
-                _allowRoutePop = true;
-                Navigator.of(context).pop<T>(result);
-                return;
-              }
-            }
-            setState(() {
-              _hasMainFrameError = false;
-              _pageLoaded = true;
-              _progress = 100;
-            });
-          },
-          onWebResourceError: (WebResourceError error) {
-            if (error.isForMainFrame != true || !mounted) {
-              return;
-            }
-            setState(() {
-              _hasMainFrameError = true;
-              _pageLoaded = false;
-              _progress = 0;
-            });
-          },
-        ),
-      );
-    unawaited(_controller.loadRequest(widget.pageUri));
+          }
+          setState(() {
+            _hasMainFrameError = false;
+            _pageLoaded = true;
+            _progress = 100;
+          });
+        },
+        onWebResourceError: (WebResourceError error) {
+          if (error.isForMainFrame != true || !mounted) {
+            return;
+          }
+          setState(() {
+            _hasMainFrameError = true;
+            _pageLoaded = false;
+            _progress = 0;
+          });
+        },
+      ),
+    );
+    if (mounted) await _load();
   }
 
   @override
@@ -163,7 +189,27 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
       _pageLoaded = false;
       _progress = 0;
     });
-    await _controller.loadRequest(widget.pageUri);
+    await _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final asset = widget.assetKey;
+      if (asset != null) {
+        try {
+          await _controller.loadFlutterAsset(asset);
+        } on PlatformException catch (error) {
+          // Hot reload can add Dart assets before iOS can resolve their bundle URLs.
+          if (error.code != 'FWFURLParsingError') rethrow;
+          final html = await rootBundle.loadString(asset, cache: false);
+          if (mounted) await _controller.loadHtmlString(html);
+        }
+      } else {
+        await _controller.loadRequest(widget.pageUri);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _hasMainFrameError = true);
+    }
   }
 
   Future<void> _handleExitRequest() async {
@@ -200,47 +246,117 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
           unawaited(_handleExitRequest());
         }
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            widget.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        body: Stack(
-          children: <Widget>[
-            if (_hasMainFrameError)
-              _WebLoadErrorPanel(
-                message: widget.texts.loadFailedLabel,
-                retryLabel: widget.texts.retryLabel,
-                onRetry: _reload,
-              )
-            else
-              WebViewWidget(controller: _controller),
-            if (!_hasMainFrameError && !_pageLoaded)
-              Container(
-                color: colors.surface.withValues(alpha: 0.94),
-                alignment: Alignment.center,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    const CircularProgressIndicator.adaptive(),
-                    const SizedBox(height: 12),
-                    Text(widget.texts.loadingLabel, style: appText.body),
-                  ],
+      child: widget.useAppNavigation
+          ? AppWebPageScaffold(
+              title: widget.title,
+              texts: widget.texts,
+              loading: !_pageLoaded,
+              failed: _hasMainFrameError,
+              onRetry: _reload,
+              child: WebViewWidget(controller: _controller),
+            )
+          : Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  widget.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-            if (!_hasMainFrameError && _progress > 0 && _progress < 100)
-              Align(
-                alignment: Alignment.topCenter,
-                child: LinearProgressIndicator(
-                  value: _progress / 100,
-                  minHeight: 2,
+              body: Stack(
+                children: <Widget>[
+                  if (_hasMainFrameError)
+                    _WebLoadErrorPanel(
+                      message: widget.texts.loadFailedLabel,
+                      retryLabel: widget.texts.retryLabel,
+                      onRetry: _reload,
+                    )
+                  else
+                    WebViewWidget(controller: _controller),
+                  if (!_hasMainFrameError && !_pageLoaded)
+                    Container(
+                      color: colors.surface.withValues(alpha: 0.94),
+                      alignment: Alignment.center,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          const CircularProgressIndicator.adaptive(),
+                          const SizedBox(height: 12),
+                          Text(widget.texts.loadingLabel, style: appText.body),
+                        ],
+                      ),
+                    ),
+                  if (!_hasMainFrameError && _progress > 0 && _progress < 100)
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: LinearProgressIndicator(
+                        value: _progress / 100,
+                        minHeight: 2,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+    );
+  }
+}
+
+/// Shared navigation and load states for app-hosted web content.
+class AppWebPageScaffold extends StatelessWidget {
+  const AppWebPageScaffold({
+    super.key,
+    required this.title,
+    required this.texts,
+    required this.loading,
+    required this.failed,
+    required this.onRetry,
+    this.child,
+  });
+
+  final String title;
+  final AppWebViewerTexts texts;
+  final bool loading;
+  final bool failed;
+  final VoidCallback onRetry;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    return Scaffold(
+      backgroundColor: colors.surface,
+      appBar: AppNavigationBar.standardBack(
+        context,
+        title: title,
+        onBack: Navigator.of(context).canPop()
+            ? () => Navigator.of(context).maybePop()
+            : null,
+      ),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (child != null) child!,
+          if (failed)
+            ColoredBox(
+              color: colors.surface,
+              child: _WebLoadErrorPanel(
+                message: texts.loadFailedLabel,
+                retryLabel: texts.retryLabel,
+                onRetry: onRetry,
+              ),
+            )
+          else if (loading)
+            ColoredBox(
+              color: colors.surface,
+              child: Center(
+                child: Semantics(
+                  label: texts.loadingLabel,
+                  liveRegion: true,
+                  child: const AppLoadingIndicator(),
                 ),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }

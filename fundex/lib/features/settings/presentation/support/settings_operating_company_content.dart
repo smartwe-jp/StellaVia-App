@@ -58,6 +58,9 @@ class SettingsOperatingCompanyContent {
   String? get termsConditionsUrl =>
       _findLinkUrlBySuffix('terms_conditions.pdf');
 
+  String? get mileageTermsConditionsUrl =>
+      _findLinkUrlBySuffix('mileage_terms_conditions.pdf');
+
   String? get antiSocialRuleUrl => _findLinkUrlBySuffix('antisocialrule.pdf');
 
   String? get personalInformationUrl =>
@@ -69,7 +72,7 @@ class SettingsOperatingCompanyContent {
       if (url.isEmpty) {
         continue;
       }
-      if (_canonicalPdfPath(url).endsWith(suffix.toLowerCase())) {
+      if (_canonicalPdfPath(url).split('/').last == suffix.toLowerCase()) {
         return url;
       }
     }

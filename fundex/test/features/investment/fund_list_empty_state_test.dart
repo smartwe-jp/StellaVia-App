@@ -86,8 +86,18 @@ void main() {
         ],
       );
       await tester.pumpAndSettle();
-      expect(find.textContaining('募集金額 ¥1,000,000'), findsOneWidget);
-      expect(find.textContaining('応募金額 ¥900,000（100.00%）'), findsWidgets);
+      final cover = find.byType(FundHeroMediaBackground);
+      final title = find.text('Test fund');
+      expect(tester.getSize(cover).height, 160);
+      expect(
+        tester.getTopLeft(title).dy,
+        greaterThan(tester.getBottomLeft(cover).dy),
+      );
+      expect(tester.widget<Text>(title).maxLines, 2);
+      expect(find.byIcon(Icons.star_border_rounded), findsOneWidget);
+      expect(find.text('募集金額'), findsOneWidget);
+      expect(find.text('¥1,000,000'), findsOneWidget);
+      expect(find.textContaining('応募金額 ¥900,000（100.00%）'), findsOneWidget);
     },
   );
 

@@ -1,5 +1,6 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../support/home_text_styles.dart';
 
@@ -15,9 +16,11 @@ class HomeSimulationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    const ink = AppColorTokens.travelOverlayBlackSoft;
     return AppCard(
-      variant: AppCardVariant.filled,
-      backgroundColor: colors.brandPrimaryDark,
+      variant: AppCardVariant.outlined,
+      backgroundColor: colors.brandWhite,
+      borderColor: colors.brandPrimary,
       onTap: onTap,
       child: Row(
         children: [
@@ -25,12 +28,13 @@ class HomeSimulationCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: colors.brandPrimaryBright.withValues(alpha: .35),
+              color: AppColorTokens.fundexAccentSuperLight,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
-              child: Image.asset(
-                'assets/images/home_simulation_icon.png',
+              child: SvgPicture.asset(
+                'assets/images/home-simulation-calculator.svg',
+                colorFilter: const ColorFilter.mode(ink, BlendMode.srcIn),
                 width: 22,
                 height: 22,
               ),
@@ -45,21 +49,22 @@ class HomeSimulationCard extends StatelessWidget {
                   eyebrow ?? context.l10n.homeSimulationEyebrow,
                   style: HomeTextStyles.simulationEyebrow(
                     context,
-                  ).copyWith(color: colors.onDark),
+                  ).copyWith(color: ink),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   title ?? context.l10n.homeSimulationTitle,
                   style: HomeTextStyles.entryTitle(
                     context,
-                  ).copyWith(color: colors.onDark),
+                  ).copyWith(color: ink),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          Image.asset(
-            'assets/images/home_simulation_arrow.png',
+          SvgPicture.asset(
+            'assets/images/hotel-management-chevron.svg',
+            colorFilter: const ColorFilter.mode(ink, BlendMode.srcIn),
             width: 8,
             height: 14,
           ),

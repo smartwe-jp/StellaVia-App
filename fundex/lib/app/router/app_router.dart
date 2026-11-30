@@ -1,3 +1,4 @@
+import '../../features/home/presentation/pages/home_banner_page.dart';
 import '../../features/guest_onboarding/presentation/pages/guest_welcome_page.dart';
 import '../../features/guest_onboarding/presentation/pages/guest_discovery_page.dart';
 import '../../features/guest_onboarding/presentation/pages/guest_registration_complete_page.dart';
@@ -167,6 +168,7 @@ String? resolveAuthRedirect({
       location == '/guest-guide/register' ||
       location == '/guest-guide/simulation' ||
       location == '/home/service' ||
+      location.startsWith('/home/banner/') ||
       location == '/home/features' ||
       location == '/home/miles' ||
       location == '/home/ranks' ||
@@ -415,6 +417,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'simulation',
                     parentNavigatorKey: _rootNavigatorKey,
                     builder: (context, state) => const HomeSimulationPage(),
+                  ),
+                  GoRoute(
+                    path: 'banner/:id',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (_, state) =>
+                        HomeBannerPage(id: state.pathParameters['id']!),
                   ),
                   GoRoute(
                     path: 'features',

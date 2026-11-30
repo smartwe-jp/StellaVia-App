@@ -147,10 +147,7 @@ void main() {
         final carousel = tester.getRect(find.byType(HomeServiceBanners));
         expect(carousel.topLeft, tester.getTopLeft(list));
         expect(carousel.width, tester.getSize(list).width);
-        expect(
-          tester.getTopLeft(find.text('WHY STELLAVIA').hitTestable()).dy,
-          carousel.top + 18,
-        );
+        expect(tester.getTopLeft(find.byType(PageView).first).dy, carousel.top);
         final strings = AppLocalizations.of(tester.element(list));
         expect(find.text(strings.homeQuickActionsTitle), findsNothing);
         expect(find.byType(HomeMilesAccountSection), findsNothing);

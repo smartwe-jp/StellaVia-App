@@ -1,0 +1,177 @@
+import 'package:core_ui_kit/core_ui_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
+import '../../../member_profile/presentation/providers/member_profile_providers.dart';
+import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
+import '../../../member_profile/presentation/support/my_page_identity_display.dart';
+import '../support/home_member_profile_reminder_support.dart';
+import 'home_verification_reminder.dart';
+
+class HomeUnverifiedMember extends ConsumerWidget {
+  const HomeUnverifiedMember({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final profile = ref.watch(memberBasicProfileProvider);
+    final locale = Localizations.localeOf(context);
+    final name = profile == null ? '—' : myPageDisplayName(locale, profile);
+    final japaneseName = [profile?.familyName, profile?.givenName]
+        .whereType<String>()
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .join(' ');
+    final rank = ref.watch(myPageTierProvider).valueOrNull?.currentTier?.trim();
+    final entry = ref.watch(homeVerificationReminderProvider).valueOrNull;
+    final colors = context.appColors;
+    final actions = [
+      ('funds', l.homeFindFunds, () => context.go('/funds')),
+      ('hotels', l.homeFindHotels, () => context.go('/hotel-booking')),
+      (
+        'reservations',
+        l.homeViewReservations,
+        () => context.push('/bookings/history'),
+      ),
+      (
+        'holdings',
+        l.homeViewHeldFunds,
+        () => context.push('/profile/my/section-list?type=active'),
+      ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (entry != null && shouldShowHomeMemberProfileReminder(entry)) ...[
+          const HomeVerificationReminder(compact: true),
+          const SizedBox(height: 12),
+        ],
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 36),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Wrap(
+                    spacing: 10,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        locale.languageCode == 'ja' && japaneseName.isNotEmpty
+                            ? l.homeAccountName(japaneseName)
+                            : name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.appTextTheme.bodyStrong.copyWith(
+                          fontSize: 15,
+                        ),
+                      ),
+                      if (rank != null && rank.isNotEmpty)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 3,
+                          ),
+                          decoration: ShapeDecoration(
+                            shape: const StadiumBorder(),
+                            color:
+                                HostMilesRankTheme.of(rank) ==
+                                    HostMilesRankTheme.regular
+                                ? colors.surfaceAlt
+                                : HostMilesRankTheme.of(rank).surface,
+                          ),
+                          child: Text(
+                            rank,
+                            style: context.appTextTheme.chip.copyWith(
+                              fontFamily: 'Jost',
+                              fontSize: 12,
+                              height: 16 / 12,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: .72,
+                              color: HostMilesRankTheme.ink,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                InkWell(
+                  onTap: () => context.go('/profile'),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l.mainTabProfile,
+                        style: context.appTextTheme.bodyStrong.copyWith(
+                          color: colors.brandPrimaryBright,
+                          fontSize: 12,
+                        ),
+                      ),
+                      SvgPicture.asset(
+                        'assets/images/home-unverified-profile-chevron.svg',
+                        width: 14,
+                        height: 14,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        for (var row = 0; row < 2; row++) ...[
+          if (row != 0) const SizedBox(height: 10),
+          IntrinsicHeight(
+            child: Row(
+              spacing: 10,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (icon, label, open) in actions.skip(row * 2).take(2))
+                  Expanded(
+                    child: AppCard(
+                      onTap: open,
+                      borderRadius: BorderRadius.circular(14),
+                      padding: const EdgeInsets.fromLTRB(15, 13, 11, 13),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/images/home-unverified-$icon.svg',
+                            width: 22,
+                            height: 22,
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  label,
+                                  style: context.appTextTheme.bodyStrong
+                                      .copyWith(fontSize: 13, height: 20 / 13),
+                                ),
+                              ),
+                              SvgPicture.asset(
+                                'assets/images/home-unverified-chevron.svg',
+                                width: 14,
+                                height: 14,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
@@ -10,6 +11,7 @@ import '../../../member_profile/presentation/pages/corporate_verification_modal.
 import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 import '../../../member_profile/presentation/widgets/verification_entry_content.dart';
 import '../support/home_member_profile_reminder_support.dart';
+import '../support/home_design_theme.dart';
 
 final homeVerificationReminderProvider =
     FutureProvider.autoDispose<VerificationEntry>((ref) {
@@ -20,7 +22,8 @@ final homeVerificationReminderProvider =
 enum _InvestorType { personal, corporate }
 
 class HomeVerificationReminder extends ConsumerStatefulWidget {
-  const HomeVerificationReminder({super.key});
+  const HomeVerificationReminder({super.key, this.compact = false});
+  final bool compact;
   @override
   ConsumerState<HomeVerificationReminder> createState() =>
       _HomeVerificationReminderState();
@@ -94,6 +97,58 @@ class _HomeVerificationReminderState
       return const SizedBox.shrink();
     }
     final l = context.l10n;
+    if (widget.compact) {
+      final colors = context.appColors;
+      return Material(
+        color: HomeDesignTheme.verificationNotice,
+        borderRadius: BorderRadius.circular(12),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: open,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              spacing: 10,
+              children: [
+                SvgPicture.asset(
+                  'assets/images/home-unverified-alert.svg',
+                  width: 20,
+                  height: 20,
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 2,
+                    children: [
+                      Text(
+                        l.homeReminderProfileTitle,
+                        style: context.appTextTheme.bodyStrong.copyWith(
+                          fontSize: 14,
+                          height: 20 / 14,
+                        ),
+                      ),
+                      Text(
+                        l.homeReminderProfileBody,
+                        style: context.appTextTheme.caption.copyWith(
+                          color: colors.textSecondary,
+                          fontSize: 12,
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SvgPicture.asset(
+                  'assets/images/home-unverified-warning-chevron.svg',
+                  width: 16,
+                  height: 16,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
       child: FundReminderCard(

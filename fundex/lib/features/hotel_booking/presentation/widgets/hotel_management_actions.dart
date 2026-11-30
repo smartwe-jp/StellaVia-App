@@ -1,13 +1,8 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../support/hotel_management_styles.dart';
-
-const _checkInIcon = IconData(
-  0xf561,
-  fontFamily: 'MaterialSymbolsOutlined',
-  fontPackage: 'material_symbols_icons',
-);
 
 class HotelManagementActions extends StatelessWidget {
   const HotelManagementActions({
@@ -22,29 +17,41 @@ class HotelManagementActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final items = [
-      (Icons.receipt_long_outlined, l.hotelQuickActionOrders, onOrders),
-      (_checkInIcon, l.hotelQuickActionCheckIn, onCheckIn),
-      (Icons.confirmation_num_outlined, l.hotelQuickActionCoupons, onCoupons),
-      (Icons.group_add_outlined, l.hotelQuickActionContacts, onContacts),
+      ('orders', l.hotelQuickActionOrders, onOrders),
+      ('checkin', l.hotelQuickActionCheckIn, onCheckIn),
+      ('coupons', l.hotelQuickActionCoupons, onCoupons),
+      ('contacts', l.hotelOrderDetailGuestInfo, onContacts),
     ];
     return LayoutBuilder(
       builder: (context, constraints) => Wrap(
-        spacing: 12,
-        runSpacing: 12,
+        spacing: 10,
+        runSpacing: 10,
         children: [
           for (final item in items)
             SizedBox(
-              width: (constraints.maxWidth - 12) / 2,
+              width: (constraints.maxWidth - 10) / 2,
               child: AppCard(
                 onTap: item.$3,
+                padding: const EdgeInsets.fromLTRB(8, 15, 8, 13),
+                borderRadius: BorderRadius.circular(12),
                 child: Column(
                   children: [
-                    Icon(item.$1, size: 30, color: context.appColors.primary),
-                    const SizedBox(height: 10),
+                    SvgPicture.asset(
+                      'assets/images/hotel-management-${item.$1}.svg',
+                      width: 24,
+                      height: 24,
+                      colorFilter: ColorFilter.mode(
+                        context.appColors.primary,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
                     Text(
                       item.$2,
                       textAlign: TextAlign.center,
-                      style: HotelManagementStyles.label(context),
+                      style: HotelManagementStyles.label(
+                        context,
+                      ).copyWith(fontSize: 13, height: 20 / 13),
                     ),
                   ],
                 ),

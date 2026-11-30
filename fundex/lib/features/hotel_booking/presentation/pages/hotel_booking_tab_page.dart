@@ -119,7 +119,7 @@ class _HotelBookingTabContentState
                         )
                       else ...<Widget>[
                         SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
                           sliver: SliverList.separated(
                             itemCount: state.hotels.length,
                             separatorBuilder: (_, __) =>

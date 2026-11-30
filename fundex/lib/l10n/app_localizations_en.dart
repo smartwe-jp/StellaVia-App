@@ -254,6 +254,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authModeMobile => 'Phone';
 
   @override
+  String get splashCompanyName => 'STELLA ASSET CO., LTD.';
+
+  @override
   String get splashBrandName => 'StellaVia';
 
   @override
@@ -1024,6 +1027,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invest in curated fund opportunities';
 
   @override
+  String get homeCampaignRegistrationBonus => '+ 3,000 miles for registering';
+
+  @override
+  String get homeFundCampaign => 'Fund campaign';
+
+  @override
+  String get homeFirstInvestment => 'On your first fund investment';
+
+  @override
+  String get homeCampaignMaximum => 'Up to';
+
+  @override
+  String homeAccountName(String name) {
+    return '$name';
+  }
+
+  @override
   String get homeReminderProfileTitle => 'Complete your verification';
 
   @override
@@ -1598,6 +1618,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String hotelGuestSummary(int guests, int rooms) {
     return '$guests adults · $rooms rooms';
+  }
+
+  @override
+  String hotelSummaryAdults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adults',
+      one: '1 adult',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hotelSummaryChildren(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count children',
+      one: '1 child',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hotelSummaryRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rooms',
+      one: '1 room',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3371,6 +3424,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCompanyRelatedLinksTitle => 'Related links';
+
+  @override
+  String get settingsCompanyLinkMileageTerms =>
+      'Terms of Use for Host Benefits and Host Miles Services';
 
   @override
   String get settingsCompanyLinkTerms => 'Terms of use';
@@ -7192,6 +7249,9 @@ class AppLocalizationsEn extends AppLocalizations {
       '※ Miles shown are the lowest estimate among dates bookable within the next year. Actual miles required vary by stay date, room type, and availability.';
 
   @override
+  String get simResultEyebrow => 'RESULT';
+
+  @override
   String get simReadyToRun =>
       'Enter conditions and tap\nSimulate to see estimated\ndividends and Host Benefits.';
 
@@ -7663,6 +7723,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myPageShowAmounts => 'Show amounts';
+
+  @override
+  String get hotelManagementNextStay => 'Next stay';
+
+  @override
+  String get hotelManagementNoStays => 'You have no upcoming stays.';
+
+  @override
+  String get hotelManagementConcurrent => 'Concurrent bookings';
+
+  @override
+  String hotelManagementRoomQuota(String used, String max) {
+    return '$used / $max rooms';
+  }
 
   @override
   String get hotelManagementCapacity => 'Concurrent reservations';
@@ -8861,7 +8935,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestSubmitHint =>
-      'Enter the code and agree to all four items to register.';
+      'Enter the code and agree to all items to register.';
 
   @override
   String get guestNextSteps =>

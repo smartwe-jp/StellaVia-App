@@ -76,6 +76,7 @@
   "registerModeTitle": "註冊方式",
   "authModeEmail": "電子郵件",
   "authModeMobile": "手機",
+  "splashCompanyName": "STELLA ASSET CO., LTD.",
   "splashBrandName": "StellaVia",
   "splashBrandSlogan": "投資將成為通往未來的道路，照亮明天。",
   "splashTagline": "不動產眾籌投資",
@@ -322,6 +323,18 @@
   "homeInvestmentFlowStep2Body": "安全完成本人認證",
   "homeInvestmentFlowStep3Title": "開始投資",
   "homeInvestmentFlowStep3Body": "即可投資嚴選基金",
+  "homeCampaignRegistrationBonus": "＋ 註冊宿主獲 3,000 里程",
+  "homeFundCampaign": "基金活動",
+  "homeFirstInvestment": "首次投資基金",
+  "homeCampaignMaximum": "最高",
+  "homeAccountName": "{name}",
+  "@homeAccountName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeReminderProfileTitle": "請完成認證",
   "homeReminderProfileBody": "請確認登記資料，繼續辦理認證。",
   "homeReminderProfileBadge": "待處理",
@@ -561,6 +574,30 @@
         "type": "int"
       },
       "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryAdults": "{count}位成人",
+  "@hotelSummaryAdults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryChildren": "{count}名兒童",
+  "@hotelSummaryChildren": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryRooms": "{count}間客房",
+  "@hotelSummaryRooms": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -1415,6 +1452,7 @@
   "settingsCompanyBusinessLabel": "主要業務",
   "settingsCompanyManagerLabel": "業務管理者",
   "settingsCompanyRelatedLinksTitle": "相關連結",
+  "settingsCompanyLinkMileageTerms": "宿主優待與宿主里程服務使用條款",
   "settingsCompanyLinkTerms": "使用條款",
   "settingsCompanyLinkPrivacy": "隱私權政策",
   "settingsCompanyLinkSolicitation": "招攬方針",
@@ -2841,6 +2879,7 @@
   },
   "simResultTitle": "試算結果",
   "simHotelPriceNote": "※ 所示里程為未來一年內可預訂日期中的最低參考值，實際所需里程因入住日期、房型及空房情況而異。",
+  "simResultEyebrow": "RESULT",
   "simReadyToRun": "輸入條件後點擊\n「開始試算」\n即可查看配息與宿主優待預估。",
   "simConditionsChanged": "條件已變更，請重新試算。",
   "simRunAction": "試算",
@@ -3037,6 +3076,20 @@
   "@myPageAssetGreeting": {
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hotelManagementNextStay": "下一次住宿",
+  "hotelManagementNoStays": "暫無已預約的住宿",
+  "hotelManagementConcurrent": "同時預約",
+  "hotelManagementRoomQuota": "{used} / {max} 間",
+  "@hotelManagementRoomQuota": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
@@ -3445,7 +3498,7 @@
   "guestElectronic": "以電子方式提供資訊",
   "guestAntiSocial": "排除反社會勢力",
   "guestPersonal": "個人資料處理",
-  "guestSubmitHint": "輸入驗證碼並同意以上四項後即可註冊。",
+  "guestSubmitHint": "輸入驗證碼並同意以上所有事項後即可註冊。",
   "guestNextSteps": "可以繼續進行身分驗證，也可以返回基金列表瀏覽。",
   "guestVerifyRequired": "申請投資須完成身分驗證。",
   "guestGuideCheckEmail": "請查看電子郵件",

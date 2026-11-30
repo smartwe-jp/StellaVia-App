@@ -66,3 +66,22 @@ Future<VerificationEntry?> checkInvestmentAccess(
   }
   return null;
 }
+
+Future<void> openFundApplication(
+  BuildContext context,
+  WidgetRef ref,
+  String projectId, {
+  required bool isAuthenticated,
+}) async {
+  if (!isAuthenticated) {
+    context.push('/login');
+    return;
+  }
+  final entry = await checkInvestmentAccess(
+    context,
+    ref,
+    InvestmentAction.fundApplication,
+  );
+  if (!context.mounted || entry == null) return;
+  context.push('/funds/$projectId/lottery-apply');
+}

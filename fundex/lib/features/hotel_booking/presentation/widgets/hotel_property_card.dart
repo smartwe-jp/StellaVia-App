@@ -2,6 +2,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../support/hotel_home_text_styles.dart';
+import 'hotel_card_photo.dart';
 
 class HotelPropertyCard extends StatelessWidget {
   const HotelPropertyCard({
@@ -12,6 +13,7 @@ class HotelPropertyCard extends StatelessWidget {
     required this.details,
     this.onTap,
     this.onMapTap,
+    this.bookingList = false,
     this.previewImageAsset,
   });
 
@@ -19,6 +21,7 @@ class HotelPropertyCard extends StatelessWidget {
   final List<Widget> details;
   final VoidCallback? onTap, onMapTap;
   final String? previewImageAsset;
+  final bool bookingList;
 
   @override
   Widget build(BuildContext context) {
@@ -33,27 +36,13 @@ class HotelPropertyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: AspectRatio(
-              aspectRatio: 334 / 164,
-              child: previewImageAsset != null
-                  ? Image.asset(previewImageAsset!, fit: BoxFit.cover)
-                  : AppRemoteImage(
-                      imageUrl: imageUrl,
-                      fit: BoxFit.cover,
-                      errorWidget: ColoredBox(
-                        color: colors.surfaceAlt,
-                        child: Icon(
-                          Icons.hotel_outlined,
-                          color: colors.textTertiary,
-                        ),
-                      ),
-                    ),
-            ),
+          HotelCardPhoto(
+            imageUrl: imageUrl,
+            previewImageAsset: previewImageAsset,
+            aspectRatio: bookingList ? 2 : 334 / 164,
           ),
           const SizedBox(height: 8),
-          if (location.isNotEmpty)
+          if (!bookingList && location.isNotEmpty)
             InkWell(
               onTap: onMapTap,
               child: Text(
@@ -68,6 +57,25 @@ class HotelPropertyCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
+          if (bookingList && location.isNotEmpty)
+            if (onMapTap != null)
+              InkWell(
+                onTap: onMapTap,
+                child: Text(
+                  location,
+                  style: text.labelSmall?.copyWith(color: colors.primary),
+                ),
+              )
+            else
+              GestureDetector(
+                // Keep taps on a plain address from opening the enclosing card.
+                excludeFromSemantics: true,
+                onTap: () {},
+                child: Text(
+                  location,
+                  style: text.labelSmall?.copyWith(color: colors.textSecondary),
+                ),
+              ),
           ...details,
           const SizedBox(height: 8),
         ],

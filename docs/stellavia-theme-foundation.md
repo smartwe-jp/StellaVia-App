@@ -54,7 +54,7 @@ Shared primitives and component geometry are now covered by [stage 2](stellavia-
 
 ## 2026-10-30 默认页面背景统一
 
-- `AppColorTokens.fundexBackground`（`lightBackground`别名）统一为首页浅灰 `#F5F5F2`；`surface`仍为白色，`surfaceAlt`仍为奶油色，深色主题色值不变。
+- `AppColorTokens.fundexBackground`（`lightBackground`别名）统一为白色 `#FFFFFF`；`surface`仍为白色，`surfaceAlt`仍为奶油色，深色主题色值不变。
 - 首页移除独立浅色背景常量，直接读取`appColors.background`。My Page、酒店Tab的根ColoredBox也改用background。
 - 普通设置、会员、资金、交易及酒店页面移除Scaffold的surface/surfaceAlt覆盖，继承全局scaffoldBackgroundColor。卡片、导航栏、底部操作栏及弹窗的surface不改。
 - 登录/注册品牌布局、邀请页、地图及头像编辑属于独立背景场景，保留其显式设置。基金详情的白色内容面板及酒店详情的独立容器保留。新增普通页面默认不设置Scaffold背景；仅有明确特殊设计时覆盖。
@@ -64,7 +64,6 @@ Shared primitives and component geometry are now covered by [stage 2](stellavia-
 - 按 [02｜カラー](https://www.figma.com/design/I9xMTxYMyek9AvMWtDvkFi?node-id=6443-29514) 分配颜色。浅色主题中，CTA 和选中态使用 Purple，正文和普通金额使用 Navy，图表线、进度和装饰强调使用 Violet；文字强调使用随明暗模式调整的 infoForeground。
 - Gold 等级标题使用 `#9C6A10`，浅色卡面使用 `#F4EDE1`。首页、等级说明、酒店里程和 My Page 共用 Gold 等级颜色。保留 SDK 旧金色 API 的紫色兼容映射，业务组件使用语义色。
 - 抽奖转盘和图例共用 Purple / Violet 奖项与 Cream 未中奖扇区。基金募集前标签使用浅色表面；二级市场步骤、筛选和交易金额不使用警告色。真正的警告（如到期、风险和验证提醒）继续使用功能色。
-- 默认浅色页面背景继续使用 `#F5F5F2`。
 
 ## 2026-11-09 基金状态标签
 

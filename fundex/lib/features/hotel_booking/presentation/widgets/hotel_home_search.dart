@@ -32,16 +32,13 @@ class HotelHomeSearch extends ConsumerWidget {
     final filters =
         ref.watch(hotelBuildingFiltersProvider).asData?.value ??
         const <HotelBuildingFilter>[];
-    final guests = showRoomCount
-        ? context.l10n.hotelGuestDetailedSummary(
-            criteria.occupancy,
-            criteria.kids,
-            criteria.roomCount,
-          )
-        : context.l10n.hotelSearchGuestCounts(
-            criteria.occupancy,
-            criteria.kids,
-          );
+    final l = context.l10n;
+    final guests = [
+      if (criteria.occupancy > 0) l.hotelSummaryAdults(criteria.occupancy),
+      if (criteria.kids > 0) l.hotelSummaryChildren(criteria.kids),
+      if (showRoomCount && criteria.roomCount > 0)
+        l.hotelSummaryRooms(criteria.roomCount),
+    ].join(' · ');
     final colors = context.appColors;
     return Material(
       color: colors.surface,
@@ -75,22 +72,22 @@ class HotelHomeSearch extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.l10n.hotelHomeDatesGuests,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.textSecondary,
-                      ),
+                      '${presenter.stayRange(criteria)} · ${l.hotelSearchNights(criteria.nights)}',
+                      style: Theme.of(context).textTheme.labelLarge,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${presenter.stayRange(criteria)} · $guests',
-                      style: Theme.of(context).textTheme.labelLarge,
+                      guests,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
               CircleAvatar(
-                radius: 28,
+                radius: 21,
                 backgroundColor: colors.primary,
                 child: Icon(Icons.search, color: colors.onDark),
               ),

@@ -41,38 +41,34 @@ void main() {
       );
     });
 
-    test(
-      'every UI language opens the same five Japanese policy PDFs',
-      () async {
-        for (final locale in [
-          'ja-JP',
-          'en-US',
-          'zh-CN',
-          'zh-Hant-HK',
-          'fr-FR',
-        ]) {
-          final content = await SettingsOperatingCompanyContent.load(locale);
-          const base = 'https://stellavia.co.jp/';
-          expect(content.termsConditionsUrl, '${base}terms_conditions.ja.pdf');
-          expect(
-            content.electronicInformationUrl,
-            '${base}electronic_information.ja.pdf',
-          );
-          expect(
-            content.personalInformationUrl,
-            '${base}personal_information.ja.pdf',
-          );
-          expect(content.antiSocialRuleUrl, '${base}antisocialrule.ja.pdf');
-          expect(content.links.map((link) => link.url), [
-            content.termsConditionsUrl,
-            content.electronicInformationUrl,
-            content.personalInformationUrl,
-            '${base}solicitation_policy.ja.pdf',
-            content.antiSocialRuleUrl,
-          ]);
-        }
-      },
-    );
+    test('every UI language opens the same six Japanese policy PDFs', () async {
+      for (final locale in ['ja-JP', 'en-US', 'zh-CN', 'zh-Hant-HK', 'fr-FR']) {
+        final content = await SettingsOperatingCompanyContent.load(locale);
+        const base = 'https://stellavia.co.jp/';
+        expect(content.termsConditionsUrl, '${base}terms_conditions.ja.pdf');
+        expect(
+          content.electronicInformationUrl,
+          '${base}electronic_information.ja.pdf',
+        );
+        expect(
+          content.personalInformationUrl,
+          '${base}personal_information.ja.pdf',
+        );
+        expect(content.antiSocialRuleUrl, '${base}antisocialrule.ja.pdf');
+        expect(
+          content.mileageTermsConditionsUrl,
+          '${base}mileage_terms_conditions.pdf',
+        );
+        expect(content.links.map((link) => link.url), [
+          content.termsConditionsUrl,
+          content.electronicInformationUrl,
+          content.personalInformationUrl,
+          '${base}solicitation_policy.ja.pdf',
+          content.antiSocialRuleUrl,
+          content.mileageTermsConditionsUrl,
+        ]);
+      }
+    });
   });
 
   group('settingsOperatingCompanyContentProvider', () {

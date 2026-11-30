@@ -557,6 +557,12 @@ abstract class AppLocalizations {
   /// **'Phone'**
   String get authModeMobile;
 
+  /// No description provided for @splashCompanyName.
+  ///
+  /// In en, this message translates to:
+  /// **'STELLA ASSET CO., LTD.'**
+  String get splashCompanyName;
+
   /// No description provided for @splashBrandName.
   ///
   /// In en, this message translates to:
@@ -1943,6 +1949,36 @@ abstract class AppLocalizations {
   /// **'Invest in curated fund opportunities'**
   String get homeInvestmentFlowStep3Body;
 
+  /// No description provided for @homeCampaignRegistrationBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'+ 3,000 miles for registering'**
+  String get homeCampaignRegistrationBonus;
+
+  /// No description provided for @homeFundCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund campaign'**
+  String get homeFundCampaign;
+
+  /// No description provided for @homeFirstInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'On your first fund investment'**
+  String get homeFirstInvestment;
+
+  /// No description provided for @homeCampaignMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to'**
+  String get homeCampaignMaximum;
+
+  /// No description provided for @homeAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String homeAccountName(String name);
+
   /// No description provided for @homeReminderProfileTitle.
   ///
   /// In en, this message translates to:
@@ -2996,6 +3032,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{guests} adults · {rooms} rooms'**
   String hotelGuestSummary(int guests, int rooms);
+
+  /// No description provided for @hotelSummaryAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 adult} other{{count} adults}}'**
+  String hotelSummaryAdults(int count);
+
+  /// No description provided for @hotelSummaryChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 child} other{{count} children}}'**
+  String hotelSummaryChildren(int count);
+
+  /// No description provided for @hotelSummaryRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 room} other{{count} rooms}}'**
+  String hotelSummaryRooms(int count);
 
   /// No description provided for @hotelSearchGuestCounts.
   ///
@@ -6146,6 +6200,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Related links'**
   String get settingsCompanyRelatedLinksTitle;
+
+  /// No description provided for @settingsCompanyLinkMileageTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use for Host Benefits and Host Miles Services'**
+  String get settingsCompanyLinkMileageTerms;
 
   /// No description provided for @settingsCompanyLinkTerms.
   ///
@@ -12975,6 +13035,12 @@ abstract class AppLocalizations {
   /// **'※ Miles shown are the lowest estimate among dates bookable within the next year. Actual miles required vary by stay date, room type, and availability.'**
   String get simHotelPriceNote;
 
+  /// No description provided for @simResultEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'RESULT'**
+  String get simResultEyebrow;
+
   /// No description provided for @simReadyToRun.
   ///
   /// In en, this message translates to:
@@ -13826,6 +13892,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show amounts'**
   String get myPageShowAmounts;
+
+  /// No description provided for @hotelManagementNextStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stay'**
+  String get hotelManagementNextStay;
+
+  /// No description provided for @hotelManagementNoStays.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no upcoming stays.'**
+  String get hotelManagementNoStays;
+
+  /// No description provided for @hotelManagementConcurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Concurrent bookings'**
+  String get hotelManagementConcurrent;
+
+  /// No description provided for @hotelManagementRoomQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} / {max} rooms'**
+  String hotelManagementRoomQuota(String used, String max);
 
   /// No description provided for @hotelManagementCapacity.
   ///
@@ -15978,7 +16068,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestSubmitHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter the code and agree to all four items to register.'**
+  /// **'Enter the code and agree to all items to register.'**
   String get guestSubmitHint;
 
   /// No description provided for @guestNextSteps.

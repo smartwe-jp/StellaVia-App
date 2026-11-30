@@ -337,23 +337,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final supportPhone = operatingCompanyAsync.asData?.value.tel.trim() ?? '';
 
     return Scaffold(
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.menuTitle,
-        // decoration: BoxDecoration(
-        //   gradient: LinearGradient(
-        //     begin: Alignment.topLeft,
-        //     end: Alignment.bottomRight,
-        //     colors: <Color>[colors.heroStart, colors.heroMiddle],
-        //   ),
-        // ),
-        backgroundColor: colors.surface,
-        foregroundColor: colors.textPrimary,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-          backgroundColor: colors.surface.withValues(alpha: 0),
-          foregroundColor: colors.textPrimary,
-        ),
+        onBack: () => context.pop(),
       ),
       body: ListView(
         key: const Key('settings_tab_content'),

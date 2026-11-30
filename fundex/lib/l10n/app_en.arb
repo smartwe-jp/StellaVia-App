@@ -76,6 +76,7 @@
   "registerModeTitle": "Registration method",
   "authModeEmail": "Email",
   "authModeMobile": "Phone",
+  "splashCompanyName": "STELLA ASSET CO., LTD.",
   "splashBrandName": "StellaVia",
   "splashBrandSlogan": "Investments become the road to tomorrow.",
   "splashTagline": "Real estate crowdfunding",
@@ -347,6 +348,18 @@
   "homeInvestmentFlowStep2Body": "Complete secure identity verification",
   "homeInvestmentFlowStep3Title": "Start Investing",
   "homeInvestmentFlowStep3Body": "Invest in curated fund opportunities",
+  "homeCampaignRegistrationBonus": "+ 3,000 miles for registering",
+  "homeFundCampaign": "Fund campaign",
+  "homeFirstInvestment": "On your first fund investment",
+  "homeCampaignMaximum": "Up to",
+  "homeAccountName": "{name}",
+  "@homeAccountName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeReminderProfileTitle": "Complete your verification",
   "homeReminderProfileBody": "Check your registration details and continue verification.",
   "homeReminderProfileBadge": "Action needed",
@@ -586,6 +599,30 @@
         "type": "int"
       },
       "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryAdults": "{count, plural, =1{1 adult} other{{count} adults}}",
+  "@hotelSummaryAdults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryChildren": "{count, plural, =1{1 child} other{{count} children}}",
+  "@hotelSummaryChildren": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryRooms": "{count, plural, =1{1 room} other{{count} rooms}}",
+  "@hotelSummaryRooms": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -1440,6 +1477,7 @@
   "settingsCompanyBusinessLabel": "Main business",
   "settingsCompanyManagerLabel": "Business manager",
   "settingsCompanyRelatedLinksTitle": "Related links",
+  "settingsCompanyLinkMileageTerms": "Terms of Use for Host Benefits and Host Miles Services",
   "settingsCompanyLinkTerms": "Terms of use",
   "settingsCompanyLinkPrivacy": "Privacy policy",
   "settingsCompanyLinkSolicitation": "Solicitation policy",
@@ -2871,6 +2909,7 @@
   },
   "simResultTitle": "Simulation result",
   "simHotelPriceNote": "※ Miles shown are the lowest estimate among dates bookable within the next year. Actual miles required vary by stay date, room type, and availability.",
+  "simResultEyebrow": "RESULT",
   "simReadyToRun": "Enter conditions and tap\nSimulate to see estimated\ndividends and Host Benefits.",
   "simConditionsChanged": "Conditions changed. Please simulate again.",
   "simRunAction": "Simulate",
@@ -3067,6 +3106,20 @@
   "@myPageAssetGreeting": {
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hotelManagementNextStay": "Next stay",
+  "hotelManagementNoStays": "You have no upcoming stays.",
+  "hotelManagementConcurrent": "Concurrent bookings",
+  "hotelManagementRoomQuota": "{used} / {max} rooms",
+  "@hotelManagementRoomQuota": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
@@ -3475,7 +3528,7 @@
   "guestElectronic": "Electronic delivery of information",
   "guestAntiSocial": "Exclusion of antisocial forces",
   "guestPersonal": "Handling of personal information",
-  "guestSubmitHint": "Enter the code and agree to all four items to register.",
+  "guestSubmitHint": "Enter the code and agree to all items to register.",
   "guestNextSteps": "Continue with identity verification or browse the funds.",
   "guestVerifyRequired": "Identity verification is required to invest.",
   "@guestSentTo": {"placeholders": {"email": {"type": "String"}}},

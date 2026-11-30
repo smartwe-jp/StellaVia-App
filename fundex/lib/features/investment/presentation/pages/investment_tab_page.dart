@@ -16,7 +16,7 @@ import '../providers/fund_project_favorite_providers.dart';
 import '../providers/fund_project_providers.dart';
 import '../support/fund_project_gain_type_label.dart';
 import '../support/fund_project_yield_display.dart';
-import '../widgets/fund_subscription_progress_bar.dart';
+import '../widgets/fund_list_card.dart';
 import '../widgets/fund_list_empty_state.dart';
 
 enum _FundListFilter {
@@ -62,16 +62,6 @@ class _FundListFilterOption {
   final String label;
   final AppFilterBarItemStyle style;
   final IconData? leadingIcon;
-}
-
-class _FundStatusPalette {
-  const _FundStatusPalette({
-    required this.heroGradientColors,
-    required this.amountGradientColors,
-  });
-
-  final List<Color> heroGradientColors;
-  final List<Color> amountGradientColors;
 }
 
 class InvestmentTabPage extends ConsumerStatefulWidget {
@@ -195,58 +185,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
     return DateFormat.yMMMd(locale.toLanguageTag()).format(value);
   }
 
-  String _resolveLocationHint(FundProject project) {
-    // final name = project.projectName.trim();
-    // if (name.contains(' ')) {
-    //   return name.split(' ').first;
-    // }
-    // if (name.contains('　')) {
-    //   return name.split('　').first;
-    // }
-    final company = project.operatingCompany?.trim();
-    if (company != null && company.isNotEmpty) {
-      return company;
-    }
-    return '-';
-  }
-
-  String _resolveMinimumInvestmentText(
-    BuildContext context,
-    FundProject project,
-    Locale locale,
-  ) {
-    final amount = project.investmentUnit;
-    if (amount == null || amount <= 0) {
-      return context.l10n.fundDetailUnknownValue;
-    }
-
-    final localizedAmount =
-        _formatMinimumInvestmentAmountForLocale(amount, locale) ??
-        NumberFormat.decimalPattern(locale.toLanguageTag()).format(amount);
-
-    return context.l10n.fundListMinimumInvestmentValue(localizedAmount);
-  }
-
-  String? _formatMinimumInvestmentAmountForLocale(int amount, Locale locale) {
-    if (amount < 10000 || amount % 10000 != 0) {
-      return null;
-    }
-
-    final manCount = amount ~/ 10000;
-    final manText = NumberFormat.decimalPattern(
-      locale.toLanguageTag(),
-    ).format(manCount);
-
-    switch (locale.languageCode) {
-      case 'ja':
-      case 'zh':
-        return '$manText万';
-      default:
-        return null;
-    }
-  }
-
-  _FundStatusPalette _resolveStatusPalette(BuildContext context, int? status) {
+  List<Color> _heroGradient(BuildContext context, int? status) {
     final colors = context.appColors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final openAccentColor = isDark
@@ -257,54 +196,21 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
           );
     switch (status) {
       case 4: // 运用中
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.infoForeground, colors.primary],
-          amountGradientColors: <Color>[colors.info, colors.primaryAlt],
-        );
+        return <Color>[colors.infoForeground, colors.primary];
       case 5: // 运用结束
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.heroMiddle, colors.heroEnd],
-          amountGradientColors: <Color>[
-            colors.textSecondary,
-            colors.heroMiddle,
-          ],
-        );
+        return <Color>[colors.heroMiddle, colors.heroEnd];
       case 1: // 募集中
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.brandPrimaryDark, openAccentColor],
-          amountGradientColors: <Color>[openAccentColor, colors.primary],
-        );
+        return <Color>[colors.brandPrimaryDark, openAccentColor];
       case 0: // 募集前
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.heroStart, colors.heroEnd],
-          amountGradientColors: <Color>[colors.textPrimary, colors.textPrimary],
-        );
+        return <Color>[colors.heroStart, colors.heroEnd];
       case 3: // 募集结束
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.heroMiddle, colors.heroEnd],
-          amountGradientColors: <Color>[
-            colors.textSecondary,
-            colors.heroMiddle,
-          ],
-        );
+        return <Color>[colors.heroMiddle, colors.heroEnd];
       case 7: // 募集完成
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.brandPrimaryDark, colors.primary],
-          amountGradientColors: <Color>[colors.primaryAlt, colors.primary],
-        );
+        return <Color>[colors.brandPrimaryDark, colors.primary];
       case 2: // 募集失败
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.dangerForeground, colors.danger],
-          amountGradientColors: <Color>[colors.dangerForeground, colors.danger],
-        );
+        return <Color>[colors.dangerForeground, colors.danger];
       default:
-        return _FundStatusPalette(
-          heroGradientColors: <Color>[colors.heroMiddle, colors.heroEnd],
-          amountGradientColors: <Color>[
-            colors.textSecondary,
-            colors.heroMiddle,
-          ],
-        );
+        return <Color>[colors.heroMiddle, colors.heroEnd];
     }
   }
 
@@ -312,7 +218,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
     return resolveFundProjectGainTypeLabel(context, gainType);
   }
 
-  String _resolveAmountBannerText(
+  ({String label, bool isOpeningDate}) _resolveAmountBanner(
     BuildContext context,
     FundProject project,
     NumberFormat currencyFormatter,
@@ -327,7 +233,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
           openDate,
           Localizations.localeOf(context),
         );
-        return l10n.fundListOpenStartAt(text);
+        return (label: l10n.fundListOpenStartAt(text), isOpeningDate: true);
       }
     }
 
@@ -336,12 +242,10 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
       currencyFormatter,
     );
     final progress = _formatProgressPercent(project.seniorRate);
-    return l10n.fundListAppliedAmount(amount, progress);
-  }
-
-  String _resolveVolumeLabel(BuildContext context, FundProject project) {
-    final numberText = project.times?.toString() ?? '--';
-    return context.l10n.fundListVolume(numberText);
+    return (
+      label: l10n.fundListAppliedAmount(amount, progress),
+      isOpeningDate: false,
+    );
   }
 
   @override
@@ -378,7 +282,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
 
     final content = AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
-        statusBarColor: Colors.transparent,
+        statusBarColor: colors.surface.withValues(alpha: 0),
       ),
       child: ColoredBox(
         color: colors.surface,
@@ -510,7 +414,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
                               itemBuilder: (BuildContext context, int index) {
                                 final project = visibleProjects[index];
                                 final projectId = project.id.trim();
-                                final palette = _resolveStatusPalette(
+                                final heroGradient = _heroGradient(
                                   context,
                                   project.projectStatus,
                                 );
@@ -523,36 +427,28 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
                                   project.gainType,
                                 );
                                 final minimumInvestmentText =
-                                    _resolveMinimumInvestmentText(
+                                    resolveMinimumInvestmentText(
                                       context,
                                       project,
                                       locale,
                                     );
-                                final periodText =
-                                    (project.investmentPeriod
-                                            ?.trim()
-                                            .isNotEmpty ??
-                                        false)
-                                    ? project.investmentPeriod!.trim()
-                                    : '--';
+                                final periodText = resolvePeriodValue(project);
 
-                                return _FundProjectCard(
+                                return FundListCard(
                                   project: project,
                                   isFavorite: favoriteProjectIds.contains(
                                     projectId,
                                   ),
-                                  palette: palette,
+                                  heroGradient: heroGradient,
                                   statusLabel: statusLabel,
                                   methodLabel: project.offeringMethod ?? '--',
                                   gainTypeLabel: gainType,
-                                  yieldLabel: l10n.fundListYieldLabel,
-                                  periodLabel: l10n.fundListPeriodLabel,
-                                  methodTitleLabel: l10n.fundListMethodLabel,
+
                                   fundingTargetText: _formatCurrency(
                                     project.seniorInvestorTotal,
                                     currencyFormatter,
                                   ),
-                                  appliedAmountText: _resolveAmountBannerText(
+                                  banner: _resolveAmountBanner(
                                     context,
                                     project,
                                     currencyFormatter,
@@ -560,15 +456,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
                                   annualYieldText:
                                       resolveFundProjectYieldDisplay(project),
                                   periodValueText: periodText,
-                                  minimumInvestmentLabel:
-                                      l10n.fundDetailMinimumInvestmentLabel,
                                   minimumInvestmentText: minimumInvestmentText,
-                                  locationText: _resolveLocationHint(project),
-                                  viewDetailText: l10n.fundListViewDetail,
-                                  volumeText: _resolveVolumeLabel(
-                                    context,
-                                    project,
-                                  ),
                                   onFavoriteTap: () {
                                     ref
                                         .read(
@@ -619,398 +507,4 @@ Future<void> _refreshInvestmentTab(WidgetRef ref) async {
   }
   ref.invalidate(fundProjectListProvider);
   await ref.refresh(fundProjectListProvider.future).then((_) {});
-}
-
-class _FundProjectCard extends StatelessWidget {
-  const _FundProjectCard({
-    required this.project,
-    required this.isFavorite,
-    required this.palette,
-    required this.statusLabel,
-    required this.methodLabel,
-    required this.gainTypeLabel,
-    required this.yieldLabel,
-    required this.periodLabel,
-    required this.methodTitleLabel,
-    required this.fundingTargetText,
-    required this.appliedAmountText,
-    required this.annualYieldText,
-    required this.periodValueText,
-    required this.minimumInvestmentLabel,
-    required this.minimumInvestmentText,
-    required this.locationText,
-    required this.viewDetailText,
-    required this.volumeText,
-    required this.onFavoriteTap,
-    required this.favoriteAddedMessage,
-    required this.favoriteRemovedMessage,
-  });
-
-  final FundProject project;
-  final bool isFavorite;
-  final _FundStatusPalette palette;
-  final String statusLabel;
-  final String methodLabel;
-  final String gainTypeLabel;
-  final String yieldLabel;
-  final String periodLabel;
-  final String methodTitleLabel;
-  final String fundingTargetText;
-  final String appliedAmountText;
-  final String annualYieldText;
-  final String periodValueText;
-  final String minimumInvestmentLabel;
-  final String minimumInvestmentText;
-  final String locationText;
-  final String viewDetailText;
-  final String volumeText;
-  final VoidCallback onFavoriteTap;
-  final String favoriteAddedMessage;
-  final String favoriteRemovedMessage;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final statusColors = fundProjectStatusColors(
-      context,
-      project.projectStatus,
-    );
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    final isDark = theme.brightness == Brightness.dark;
-    final cardRadius = BorderRadius.circular(UiTokens.radius16);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(2, 2, 2, 8),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: cardRadius,
-          boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: colors.scrim.withValues(alpha: 0.10),
-              blurRadius: 14,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Material(
-          color: colors.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: cardRadius,
-            //side: BorderSide(color: colors.border),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            borderRadius: cardRadius,
-            onTap: () => context.push('/funds/${project.id}'),
-            child: Column(
-              children: <Widget>[
-                SizedBox(
-                  height: 160,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: <Widget>[
-                      FundHeroMediaBackground(
-                        gradientColors: palette.heroGradientColors,
-                        imageUrls: project.photos,
-                      ),
-                      Positioned.fill(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(UiTokens.radius16),
-                            ),
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: <Color>[
-                                Colors.transparent,
-                                colors.scrim.withValues(alpha: 0.56),
-                              ],
-                              stops: const <double>[0.25, 1],
-                            ),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: 10,
-                        top: 10,
-                        child: FundFavoriteButton(
-                          selected: isFavorite,
-                          onTap: onFavoriteTap,
-                          selectedToastMessage: favoriteAddedMessage,
-                          unselectedToastMessage: favoriteRemovedMessage,
-                        ),
-                      ),
-
-                      Positioned(
-                        left: 10,
-                        top: 12,
-                        child: _PillTag(
-                          label: statusLabel,
-                          backgroundColor: statusColors.background,
-                          foregroundColor: statusColors.foreground,
-                        ),
-                      ),
-
-                      // Positioned(
-                      //   right: 10,
-                      //   top: 10,
-                      //   child: Container(
-                      //     padding: const EdgeInsets.symmetric(
-                      //       horizontal: 8,
-                      //       vertical: 3,
-                      //     ),
-                      //     decoration: BoxDecoration(
-                      //       color: heroGlassColor,
-                      //       borderRadius: BorderRadius.circular(6),
-                      //       border: Border.all(color: heroGlassBorderColor),
-                      //     ),
-                      //     child: Text(
-                      //       volumeText,
-                      //       style: appText.chip.copyWith(
-                      //         color: heroGlassSecondaryTextColor,
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      Positioned(
-                        left: 14,
-                        right: 14,
-                        bottom: 12,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              project.projectName,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: appText.pageTitle.copyWith(
-                                color: colors.onDark.withValues(
-                                  alpha: isDark ? 0.94 : 1,
-                                ),
-                                fontWeight: FontWeight.w800,
-                                height: 1.25,
-                                shadows: <Shadow>[
-                                  Shadow(
-                                    color: colors.scrim.withValues(
-                                      alpha: isDark ? 0.52 : 0.35,
-                                    ),
-                                    blurRadius: 6,
-                                    offset: const Offset(0, 1),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            // Wrap(
-                            //   spacing: 6,
-                            //   runSpacing: 6,
-                            //   children: <Widget>[
-                            //     _HeroInfoBubble(
-                            //       label: yieldLabel,
-                            //       value: annualYieldText,
-                            //       backgroundColor: heroGlassColor,
-                            //       borderColor: heroGlassBorderColor,
-                            //       labelColor: heroGlassSecondaryTextColor,
-                            //       valueColor: heroGlassPrimaryTextColor,
-                            //     ),
-                            //     _HeroInfoBubble(
-                            //       label: periodLabel,
-                            //       value: periodValueText,
-                            //       backgroundColor: heroGlassColor,
-                            //       borderColor: heroGlassBorderColor,
-                            //       labelColor: heroGlassSecondaryTextColor,
-                            //       valueColor: heroGlassPrimaryTextColor,
-                            //     ),
-                            //     _HeroInfoBubble(
-                            //       label: methodTitleLabel,
-                            //       value: methodLabel,
-                            //       backgroundColor: heroGlassColor,
-                            //       borderColor: heroGlassBorderColor,
-                            //       labelColor: heroGlassSecondaryTextColor,
-                            //       valueColor: heroGlassPrimaryTextColor,
-                            //     ),
-                            //   ],
-                            // ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Wrap(
-                        spacing: 4,
-                        runSpacing: 4,
-                        children: <Widget>[
-                          _PillTag(
-                            label: methodLabel,
-                            backgroundColor: colors.primary,
-                            foregroundColor: colors.infoSubtle,
-                          ),
-                          _PillTag(
-                            label: gainTypeLabel,
-                            backgroundColor: colors.communitySecondary
-                                .withValues(alpha: 0.24),
-                            foregroundColor: colors.textPrimary,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: UiTokens.spacing8),
-                      Text(
-                        '${context.l10n.fundDetailFundTotalLabel} $fundingTargetText',
-                        style: appText.meta,
-                      ),
-                      const SizedBox(height: UiTokens.spacing4),
-                      FundSubscriptionProgressBar(
-                        label: appliedAmountText,
-                        ratio: project.seniorRate,
-                      ),
-                      const SizedBox(height: UiTokens.spacing8),
-                      Container(
-                        padding: const EdgeInsets.only(top: UiTokens.spacing8),
-                        decoration: BoxDecoration(
-                          border: Border(top: BorderSide(color: colors.border)),
-                        ),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: _CardStatCell(
-                                label: yieldLabel,
-                                value: annualYieldText,
-                                valueColor: colors.textPrimary,
-                                useNumericValueStyle: true,
-                              ),
-                            ),
-                            SizedBox(
-                              height: 36,
-                              child: VerticalDivider(
-                                width: 16,
-                                thickness: 1,
-                                color: colors.border,
-                              ),
-                            ),
-                            Expanded(
-                              child: _CardStatCell(
-                                label: periodLabel,
-                                value: periodValueText,
-                              ),
-                            ),
-                            SizedBox(
-                              height: 36,
-                              child: VerticalDivider(
-                                width: 16,
-                                thickness: 1,
-                                color: colors.border,
-                              ),
-                            ),
-                            Expanded(
-                              child: _CardStatCell(
-                                label: minimumInvestmentLabel,
-                                value: minimumInvestmentText,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              locationText,
-                              style: appText.meta.copyWith(
-                                color: colors.textTertiary,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            viewDetailText,
-                            style: appText.link.copyWith(color: colors.primary),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PillTag extends StatelessWidget {
-  const _PillTag({
-    required this.label,
-    required this.backgroundColor,
-    required this.foregroundColor,
-  });
-
-  final String label;
-  final Color backgroundColor;
-  final Color foregroundColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Align(
-        alignment: Alignment.center,
-        widthFactor: 1.0,
-        heightFactor: 1.0,
-        child: Text(
-          label,
-          style: context.appTextTheme.micro.copyWith(color: foregroundColor),
-        ),
-      ),
-    );
-  }
-}
-
-class _CardStatCell extends StatelessWidget {
-  const _CardStatCell({
-    required this.label,
-    required this.value,
-    this.valueColor,
-    this.useNumericValueStyle = false,
-  });
-
-  final String label;
-  final String value;
-  final Color? valueColor;
-  final bool useNumericValueStyle;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.appColors;
-    final appText = context.appTextTheme;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Text(label, style: appText.meta.copyWith(color: colors.textTertiary)),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          maxLines: 1,
-          style: appText.body.copyWith(
-            color: valueColor ?? colors.textPrimary,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
 }

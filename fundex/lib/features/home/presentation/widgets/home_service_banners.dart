@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../providers/home_miles_providers.dart';
-import '../support/home_miles_display.dart';
-import 'home_brand_intro.dart';
-import 'home_service_features_card.dart';
+import '../../../../app/localization/app_localizations_ext.dart';
+import '../providers/home_banners_provider.dart';
+import 'home_fund_campaign_banner.dart';
 
 class HomeServiceBanners extends ConsumerStatefulWidget {
-  const HomeServiceBanners({super.key});
+  const HomeServiceBanners({super.key, this.beforeVerification = false});
+  final bool beforeVerification;
 
   @override
   ConsumerState<HomeServiceBanners> createState() => _HomeServiceBannersState();
@@ -41,6 +41,12 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
         TickerMode.valuesOf(context).enabled &&
         (ModalRoute.isCurrentOf(context) ?? true);
     _schedule();
+  }
+
+  @override
+  void reassemble() {
+    super.reassemble();
+    ref.invalidate(homeBannersProvider);
   }
 
   @override
@@ -74,8 +80,12 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
           return;
         }
         final slot = _pages.page!.round();
-        if (slot == 0 || slot == 3) _pages.jumpToPage(slot == 0 ? 2 : 1);
-        final selected = (slot + 1) % 2;
+        final count = ref.read(homeCarouselProvider).asData?.value.length ?? 0;
+        if (count < 2) return;
+        if (slot == 0 || slot == count + 1) {
+          _pages.jumpToPage(slot == 0 ? count : 1);
+        }
+        final selected = (slot - 1) % count;
         if (selected != _selected) setState(() => _selected = selected);
         _schedule();
       });
@@ -96,76 +106,59 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    final config = ref.watch(homeCarouselProvider);
+    final banners = config.asData?.value ?? const <HomeBanner>[];
+    if (config.hasError) {
+      return TextButton(
+        onPressed: () => ref.invalidate(homeBannersProvider),
+        child: Text(context.l10n.commonRetry),
+      );
+    }
+    if (config.hasValue && banners.isEmpty) return const SizedBox.shrink();
     return Column(
       children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            void openFeatures() => context.push('/home/features');
-            void openBenefits() => context.push('/home/miles');
-            final ranks = homeRankNames(ref.watch(homeMilesRulesProvider).data);
-            return Listener(
-              onPointerDown: (_) {
-                _touching = true;
-                _timer?.cancel();
-              },
-              onPointerUp: (_) {
-                _touching = false;
-                _schedule();
-              },
-              onPointerCancel: (_) {
-                _touching = false;
-                _schedule();
-              },
-              child: NotificationListener<ScrollNotification>(
-                onNotification: _onScroll,
-                child: SingleChildScrollView(
-                  controller: _pages,
-                  scrollDirection: Axis.horizontal,
-                  physics: const PageScrollPhysics(),
-                  child: Table(
-                    defaultColumnWidth: FixedColumnWidth(width),
-                    defaultVerticalAlignment:
-                        TableCellVerticalAlignment.intrinsicHeight,
-                    children: [
-                      TableRow(
-                        children: [
-                          for (final features in [false, true, false, true])
-                            if (features)
-                              GestureDetector(
-                                behavior: HitTestBehavior.opaque,
-                                onTap: openFeatures,
-                                child: HomeServiceFeaturesCard(
-                                  onTap: openFeatures,
-                                ),
-                              )
-                            else
-                              GestureDetector(
-                                behavior: HitTestBehavior.opaque,
-                                onTap: openBenefits,
-                                child: HomeBrandIntro(
-                                  ranks: ranks,
-                                  onServiceTap: openBenefits,
-                                ),
-                              ),
-                        ],
-                      ),
-                    ],
+        AspectRatio(
+          aspectRatio: widget.beforeVerification ? 390 / 184 : 1074 / 610,
+          child: Listener(
+            onPointerDown: (_) {
+              _touching = true;
+              _timer?.cancel();
+            },
+            onPointerUp: (_) {
+              _touching = false;
+              _schedule();
+            },
+            onPointerCancel: (_) {
+              _touching = false;
+              _schedule();
+            },
+            child: banners.isEmpty
+                ? const SizedBox.shrink()
+                : NotificationListener<ScrollNotification>(
+                    onNotification: _onScroll,
+                    child: banners.length == 1
+                        ? _BannerImage(banner: banners.first)
+                        : PageView.builder(
+                            controller: _pages,
+                            itemCount: banners.length + 2,
+                            itemBuilder: (context, slot) => _BannerImage(
+                              banner: banners[(slot - 1) % banners.length],
+                            ),
+                          ),
                   ),
-                ),
-              ),
-            );
-          },
+          ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: widget.beforeVerification ? 10 : 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 6,
+          spacing: widget.beforeVerification ? 4 : 6,
           children: [
-            for (var i = 0; i < 2; i++)
+            for (var i = 0; i < banners.length; i++)
               Container(
-                width: i == _selected ? 18 : 6,
-                height: 6,
+                width: widget.beforeVerification
+                    ? (i == _selected ? 16 : 4)
+                    : (i == _selected ? 18 : 6),
+                height: widget.beforeVerification ? 4 : 6,
                 decoration: BoxDecoration(
                   color: i == _selected
                       ? colors.primary
@@ -175,7 +168,85 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
               ),
           ],
         ),
+        if (widget.beforeVerification) const SizedBox(height: 4),
       ],
+    );
+  }
+}
+
+class _BannerImage extends StatelessWidget {
+  const _BannerImage({required this.banner});
+
+  final HomeBanner banner;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = banner.title(context.l10n);
+    final network = Uri.parse(banner.image).isScheme('https');
+    final image = network
+        ? NetworkImage(banner.image)
+        : AssetImage(banner.image) as ImageProvider;
+    return Semantics(
+      label: title,
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => context.push('/home/banner/${banner.id}'),
+        child: ExcludeSemantics(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (banner.id == 'fund-campaign')
+                HomeFundCampaignBanner(image: banner.image)
+              else
+                Image(
+                  image: image,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Center(child: Text(title)),
+                ),
+              Positioned(
+                right: 16,
+                bottom: 12,
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: context.appColors.brandPrimary,
+                    shape: StadiumBorder(
+                      side: BorderSide(color: context.appColors.brandWhite),
+                    ),
+                  ),
+                  child: Align(
+                    widthFactor: 1,
+                    heightFactor: 1.5,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 2,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            context.l10n.corpDetailExpand,
+                            style: context.appTextTheme.bodyStrong.copyWith(
+                              color: context.appColors.brandWhite,
+                              fontSize: 12,
+                            ),
+                          ),
+                          Icon(
+                            Icons.chevron_right,
+                            size: 16,
+                            color: context.appColors.brandWhite,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,6 +1,5 @@
-import 'package:fundex/features/home/presentation/widgets/home_brand_intro.dart';
-import 'package:fundex/features/home/presentation/widgets/home_service_features_card.dart';
 import 'dart:convert';
+import 'package:fundex/features/home/presentation/pages/home_banner_page.dart';
 import 'dart:io';
 import 'package:fundex/features/home/presentation/widgets/home_service_banners.dart';
 import 'package:fundex/features/home/presentation/pages/home_service_detail_page.dart';
@@ -88,6 +87,10 @@ GoRouter routerFor(String initial) => GoRouter(
       builder: (_, _) => const Scaffold(body: Text('home')),
     ),
     GoRoute(
+      path: '/home/banner/:id',
+      builder: (_, state) => Scaffold(body: Text(state.uri.path)),
+    ),
+    GoRoute(
       path: '/banners',
       builder: (_, _) => const Scaffold(body: HomeServiceBanners()),
     ),
@@ -146,6 +149,26 @@ Widget app(
   ),
 );
 void main() {
+  setUp(() => rootBundle.evict('assets/content/home_banners.json'));
+  test('banner hotel links map to the native tab and detail routes', () {
+    for (final id in [39, 4, 11, 89]) {
+      expect(
+        bannerHotelRoute(
+          Uri.parse('https://staging.stellavia.co.jp/hotels/$id'),
+        ),
+        '/hotel-booking/$id',
+      );
+    }
+    expect(
+      bannerHotelRoute(Uri.parse('https://stellavia.co.jp/hotels/')),
+      '/hotel-booking',
+    );
+    expect(bannerHotelRoute(Uri.parse('https://stellavia.co.jp/faq')), isNull);
+    expect(
+      bannerHotelRoute(Uri.parse('https://other.example/hotels/39')),
+      isNull,
+    );
+  });
   testWidgets('two returns panels stack on phones and align on wide screens', (
     tester,
   ) async {
@@ -187,18 +210,21 @@ void main() {
       tester.element(find.byType(HomeServiceBanners)),
     );
     await tester.pump(const Duration(seconds: 9));
-    expect(find.text(l.bannerFeatures).hitTestable(), findsOneWidget);
+    expect(find.text(l.homeFundCampaign).hitTestable(), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
-    expect(find.text(l.homeGuestBenefitsTitle).hitTestable(), findsOneWidget);
+    expect(find.bySemanticsLabel(l.featuresDetailTitle).hitTestable(), findsOneWidget);
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
-    expect(find.text(l.bannerFeatures).hitTestable(), findsOneWidget);
+    expect(find.bySemanticsLabel(l.homeServiceTitle).hitTestable(), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.text(l.homeFundCampaign).hitTestable(), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
   for (final member in [false, true]) {
     testWidgets(
-      'home banners swipe and open distinct native details member=$member',
+      'home banners open configured pages and native service routes remain available member=$member',
       (tester) async {
         final router = routerFor('/banners');
         addTearDown(router.dispose);
@@ -213,18 +239,17 @@ void main() {
         final l = AppLocalizations.of(
           tester.element(find.byType(HomeServiceBanners)),
         );
-        expect(
-          tester.getSize(find.byType(HomeServiceFeaturesCard).first).height,
-          tester.getSize(find.byType(HomeBrandIntro).first).height,
-        );
-        if (member) {
-          await tester.tap(find.text(l.bannerFeatures).hitTestable());
-        } else {
-          final card = tester.getRect(
-            find.byType(HomeServiceFeaturesCard).first,
-          );
-          await tester.tapAt(card.bottomLeft + const Offset(16, -16));
-        }
+        await tester.tap(find.text(l.homeFundCampaign).hitTestable());
+        await tester.pumpAndSettle();
+        expect(find.text('/home/banner/fund-campaign'), findsOneWidget);
+        router.pop();
+        await tester.pumpAndSettle();
+        await tester.drag(find.byType(PageView), const Offset(-320, 0));
+        await tester.pumpAndSettle();
+        await tester.tap(find.bySemanticsLabel(l.featuresDetailTitle).hitTestable());
+        await tester.pumpAndSettle();
+        expect(find.text('/home/banner/features'), findsOneWidget);
+        router.push('/home/features');
         await tester.pumpAndSettle();
         expect(find.text(l.featuresDetailTitle), findsOneWidget);
         expect(
@@ -255,27 +280,7 @@ void main() {
         await tester.tap(find.text(l.featuresFaq2Q));
         await tester.pumpAndSettle();
         expect(find.text(l.featuresFaq2A), findsNothing);
-        await tester.tap(find.byIcon(Icons.arrow_back_rounded));
-        await tester.pumpAndSettle();
-        await tester.drag(
-          find.byType(SingleChildScrollView),
-          Offset(
-            -tester.getSize(find.byType(HomeServiceBanners)).width * .8,
-            0,
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text(l.homeGuestEyebrow).hitTestable(), findsOneWidget);
-        expect(find.text('MASTER').hitTestable(), findsOneWidget);
-        await tester.tap(
-          find
-              .text(
-                member
-                    ? l.homeFeaturedFundViewDetailAction
-                    : l.homeGuestBenefitsTitle,
-              )
-              .hitTestable(),
-        );
+        router.push('/home/miles');
         await tester.pumpAndSettle();
         expect(find.text(l.homeServiceTitle), findsOneWidget);
         await tester.scrollUntilVisible(
@@ -289,7 +294,7 @@ void main() {
         expect(find.textContaining('37,650'), findsOneWidget);
         await tester.tap(find.byIcon(Icons.arrow_back_rounded));
         await tester.pumpAndSettle();
-        expect(find.byType(HomeServiceBanners), findsOneWidget);
+        expect(find.text(l.featuresDetailTitle), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

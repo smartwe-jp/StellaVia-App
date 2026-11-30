@@ -28,7 +28,7 @@ Use three layers of coordination:
 - Shared SDK: `mobile_core_sdk/`
 - Main architecture: Clean Architecture + Riverpod.
 - Main feature layout: `data / domain / presentation` inside each feature.
-- Online policy PDFs use the Japanese document URLs in every UI language. Server-issued contract and report files are opened as supplied.
+- Registration also requires consent to 宿主優待・宿主マイルサービス利用規約, available in the operating company documents. Online policy PDFs use the Japanese document URLs in every UI language. Server-issued contract and report files are opened as supplied.
 - Shared UI, tokens, dialogs, cards, avatar, PDF/image/video helpers live in `mobile_core_sdk/packages/core_ui_kit`.
 - Shared API clients, DTOs, envelope parsing, push sync, auth, investment, wallet, member profile and contact clients live in `mobile_core_sdk/packages/company_api_runtime`.
 - Release/CI documentation lives in `docs/github-actions-release-flow.md`.
@@ -83,7 +83,7 @@ Nationality and tax residence use the same ordered country list and preserve leg
 
 ### App Infrastructure
 
-- The startup entry `/splash` opens the brand animation over the restored session’s destination: guest video welcome or member Home. After 2.5 seconds the splash lifts upward for 900 ms, revealing the stationary destination. Reduced-motion settings skip the curtain transition.
+- The startup entry `/splash` opens the brand animation over the restored session’s destination: guest video welcome or member Home. The 3.6-second Figma 01-1/01-2 sequence reveals the wordmark from the center, sweeps purple upward, then fades in the slogan and company name. After the sequence the splash lifts upward for 900 ms, revealing the stationary destination. Reduced-motion settings skip the curtain transition.
 
 - Flavor/config/router/bootstrap structure exists in `fundex/lib/app`.
 - Routing uses `go_router` with `StatefulShellRoute.indexedStack` for root tabs.
@@ -305,7 +305,7 @@ My Page新增真实等级/可用里程/月获得率/升级差额/室数/过期�
 
 ### 2026-10-30 默认页面底色
 
-默认浅色页面背景统一为`#F5F5F2`，白色surface继续用于卡片/弹窗/导航栏。普通页面移除Scaffold白色/奶油色覆盖；首页、My Page及酒店Tab根容器统一读取background。特殊背景例外与维护规则见stellavia-theme-foundation.md最新章节。
+默认浅色页面背景统一为白色 `#FFFFFF`，白色surface继续用于卡片/弹窗/导航栏。普通页面移除Scaffold白色/奶油色覆盖；首页、My Page及酒店Tab根容器统一读取background。特殊背景例外与维护规则见stellavia-theme-foundation.md最新章节。
 
 ### 2026-10-30 宿泊管理独立首页
 
@@ -317,7 +317,7 @@ Hotel detail now shares the 04 room-selection layout for ordinary and host-miles
 
 ### 2026-11-09 StellaVia 通用界面颜色
 
-通用操作、金额、状态、转盘和筛选已按 Figma「02｜カラー」迁移。金色仅用于 Gold 会员等级；默认浅色页面背景仍为 `#F5F5F2`。SDK 兼容映射及各颜色用途见 [主题规范](stellavia-theme-foundation.md)。
+通用操作、金额、状态、转盘和筛选已按 Figma「02｜カラー」迁移。金色仅用于 Gold 会员等级。SDK 兼容映射及各颜色用途见 [主题规范](stellavia-theme-foundation.md)。
 
 基金详情的申请按钮仅在募集中（状态 1）启用。募集前（状态 0）显示灰色禁用按钮，原生详情与内嵌 Web 详情共用此规则。
 
@@ -342,3 +342,5 @@ My Page 首页在六个快捷入口处结束。首页进入和刷新只读取会
 - C11 确认页已接法人 submit。提交成功后显示成功页并刷新法人详情，修正申请完全省略 bank。
 - 法人认证成功后显示原本邮寄提示，可从成功页或会员信息进入六节点进度。详情的 verificationStatus、userOps 与 auditLogs 共同决定当前环节。
 - 法人进度页已接 C21/C22 寄件与收件。userOps 控制操作，寄件必填说明，收件经二次确认才写入 review，成功后重新读取详情。
+
+基金列表卡片保留 160 逻辑像素封面，标题位于图下，最多两行。募集开始日期以静态信息条显示。申请金额条按实际认购比例填充，到 100% 满格；超募时文字继续显示实际比例；点击卡片进入详情，右上角星标单独切换收藏。

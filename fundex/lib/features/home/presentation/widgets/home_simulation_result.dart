@@ -5,6 +5,8 @@ import '../../domain/entities/home_simulation.dart';
 import '../support/home_simulation_theme.dart';
 import '../support/home_simulation_display.dart';
 
+import 'simulation_note_heading.dart';
+
 class HomeSimulationResultCard extends StatelessWidget {
   const HomeSimulationResultCard({
     super.key,
@@ -30,9 +32,14 @@ class HomeSimulationResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l.simResultTitle,
-            style: HomeSimulationTheme.resultSectionTitle(context),
+          SimulationNoteHeading(
+            title: l.simResultTitle,
+            note: l.simEstimateNote,
+            iconColor: context.appColors.onDark,
+            heading: Text(
+              l.simResultTitle,
+              style: HomeSimulationTheme.resultSectionTitle(context),
+            ),
           ),
           const SizedBox(height: 12),
           _ResultHeading(

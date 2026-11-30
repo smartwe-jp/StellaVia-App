@@ -238,6 +238,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authModeMobile => '手机';
 
   @override
+  String get splashCompanyName => 'STELLA ASSET CO., LTD.';
+
+  @override
   String get splashBrandName => 'StellaVia';
 
   @override
@@ -950,6 +953,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeInvestmentFlowStep3Body => '即可投资严选基金';
 
   @override
+  String get homeCampaignRegistrationBonus => '＋ 注册宿主获 3,000 里程';
+
+  @override
+  String get homeFundCampaign => '基金活动';
+
+  @override
+  String get homeFirstInvestment => '首次投资基金';
+
+  @override
+  String get homeCampaignMaximum => '最高';
+
+  @override
+  String homeAccountName(String name) {
+    return '$name';
+  }
+
+  @override
   String get homeReminderProfileTitle => '请完成认证';
 
   @override
@@ -1506,6 +1526,21 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String hotelGuestSummary(int guests, int rooms) {
     return '$guests位成人 · $rooms间';
+  }
+
+  @override
+  String hotelSummaryAdults(int count) {
+    return '$count位成人';
+  }
+
+  @override
+  String hotelSummaryChildren(int count) {
+    return '$count名儿童';
+  }
+
+  @override
+  String hotelSummaryRooms(int count) {
+    return '$count间客房';
   }
 
   @override
@@ -3188,6 +3223,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsCompanyRelatedLinksTitle => '相关链接';
+
+  @override
+  String get settingsCompanyLinkMileageTerms => '宿主优待与宿主里程服务使用条款';
 
   @override
   String get settingsCompanyLinkTerms => '使用条款';
@@ -6770,6 +6808,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '※ 所示里程为未来一年内可预订日期中的最低参考值，实际所需里程因入住日期、房型及空房情况而异。';
 
   @override
+  String get simResultEyebrow => 'RESULT';
+
+  @override
   String get simReadyToRun => '输入条件后点击\n「开始试算」\n即可查看分红与宿主优待预估。';
 
   @override
@@ -7221,6 +7262,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myPageShowAmounts => '显示金额';
+
+  @override
+  String get hotelManagementNextStay => '下一次住宿';
+
+  @override
+  String get hotelManagementNoStays => '暂无已预约的住宿';
+
+  @override
+  String get hotelManagementConcurrent => '同时预约';
+
+  @override
+  String hotelManagementRoomQuota(String used, String max) {
+    return '$used / $max 间';
+  }
 
   @override
   String get hotelManagementCapacity => '同时预约持有数';
@@ -8333,7 +8388,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guestPersonal => '个人信息处理';
 
   @override
-  String get guestSubmitHint => '输入验证码并同意以上四项后即可注册。';
+  String get guestSubmitHint => '输入验证码并同意以上所有事项后即可注册。';
 
   @override
   String get guestNextSteps => '可以继续进行身份认证，也可以返回基金列表浏览。';
@@ -8592,6 +8647,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get authModeMobile => '手機';
+
+  @override
+  String get splashCompanyName => 'STELLA ASSET CO., LTD.';
 
   @override
   String get splashBrandName => 'StellaVia';
@@ -9307,6 +9365,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeInvestmentFlowStep3Body => '即可投資嚴選基金';
 
   @override
+  String get homeCampaignRegistrationBonus => '＋ 註冊宿主獲 3,000 里程';
+
+  @override
+  String get homeFundCampaign => '基金活動';
+
+  @override
+  String get homeFirstInvestment => '首次投資基金';
+
+  @override
+  String get homeCampaignMaximum => '最高';
+
+  @override
+  String homeAccountName(String name) {
+    return '$name';
+  }
+
+  @override
   String get homeReminderProfileTitle => '請完成認證';
 
   @override
@@ -9863,6 +9938,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String hotelGuestSummary(int guests, int rooms) {
     return '$guests位成人 · $rooms間';
+  }
+
+  @override
+  String hotelSummaryAdults(int count) {
+    return '$count位成人';
+  }
+
+  @override
+  String hotelSummaryChildren(int count) {
+    return '$count名兒童';
+  }
+
+  @override
+  String hotelSummaryRooms(int count) {
+    return '$count間客房';
   }
 
   @override
@@ -11547,6 +11637,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsCompanyRelatedLinksTitle => '相關連結';
+
+  @override
+  String get settingsCompanyLinkMileageTerms => '宿主優待與宿主里程服務使用條款';
 
   @override
   String get settingsCompanyLinkTerms => '使用條款';
@@ -15130,6 +15223,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '※ 所示里程為未來一年內可預訂日期中的最低參考值，實際所需里程因入住日期、房型及空房情況而異。';
 
   @override
+  String get simResultEyebrow => 'RESULT';
+
+  @override
   String get simReadyToRun => '輸入條件後點擊\n「開始試算」\n即可查看配息與宿主優待預估。';
 
   @override
@@ -15581,6 +15677,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myPageShowAmounts => '顯示金額';
+
+  @override
+  String get hotelManagementNextStay => '下一次住宿';
+
+  @override
+  String get hotelManagementNoStays => '暫無已預約的住宿';
+
+  @override
+  String get hotelManagementConcurrent => '同時預約';
+
+  @override
+  String hotelManagementRoomQuota(String used, String max) {
+    return '$used / $max 間';
+  }
 
   @override
   String get hotelManagementCapacity => '同時預約持有數';
@@ -16693,7 +16803,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get guestPersonal => '個人資料處理';
 
   @override
-  String get guestSubmitHint => '輸入驗證碼並同意以上四項後即可註冊。';
+  String get guestSubmitHint => '輸入驗證碼並同意以上所有事項後即可註冊。';
 
   @override
   String get guestNextSteps => '可以繼續進行身分驗證，也可以返回基金列表瀏覽。';

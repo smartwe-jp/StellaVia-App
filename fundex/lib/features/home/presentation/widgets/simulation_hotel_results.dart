@@ -10,6 +10,8 @@ import 'simulation_hotel_card.dart';
 import '../providers/simulation_hotels_provider.dart';
 import 'home_data_status.dart';
 
+import 'simulation_note_heading.dart';
+
 class SimulationHotelResults extends ConsumerWidget {
   const SimulationHotelResults({super.key, required this.points});
   final int points;
@@ -25,15 +27,14 @@ class SimulationHotelResults extends ConsumerWidget {
       children: [
         Padding(
           padding: inset,
-          child: Text(
-            l.simPointsHotelsTitle,
-            style: context.appTextTheme.sectionTitle,
+          child: SimulationNoteHeading(
+            title: l.simPointsHotelsTitle,
+            note: l.simHotelPriceNote,
+            heading: Text(
+              l.simPointsHotelsTitle,
+              style: context.appTextTheme.sectionTitle,
+            ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Padding(
-          padding: inset,
-          child: Text(l.simHotelPriceNote, style: context.appTextTheme.caption),
         ),
         const SizedBox(height: 8),
         hotels.when(

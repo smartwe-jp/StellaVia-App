@@ -2,6 +2,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/app/pages/splash_page.dart';
+import 'package:fundex/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -29,6 +30,8 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppThemeFactory.light(locale: const Locale('ja')),
         routerConfig: router,
       ),
@@ -36,7 +39,18 @@ void main() {
     await tester.pump();
     final splash = find.byType(SplashPage);
     final height = tester.getSize(splash).height;
-    await tester.pump(const Duration(milliseconds: 2500));
+    await tester.pump(const Duration(milliseconds: 1200));
+    final wordmarkPosition = tester.getCenter(
+      find.bySemanticsLabel('STELLAVIA'),
+    );
+    await tester.pump(const Duration(milliseconds: 2000));
+    expect(
+      tester.getCenter(find.bySemanticsLabel('STELLAVIA')),
+      wordmarkPosition,
+    );
+    expect(find.text('STELLA ASSET CO., LTD.'), findsOneWidget);
+    expect(tester.getTopLeft(splash), Offset.zero);
+    await tester.pump(const Duration(milliseconds: 401));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 450));
     expect(

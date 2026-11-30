@@ -414,6 +414,7 @@ void main() {
           l.guestElectronic,
           l.guestAntiSocial,
           l.guestPersonal,
+          l.settingsCompanyLinkMileageTerms,
         ]) {
           await tester.ensureVisible(find.bySemanticsLabel(label).first);
           await tester.tap(find.bySemanticsLabel(label).first);
@@ -433,6 +434,50 @@ void main() {
       },
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
     );
+
+    testWidgets('registration requires the host benefits and miles agreement', (
+      tester,
+    ) async {
+      await _pumpApp(tester);
+      tester.view.physicalSize = const Size(480, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await _openRoute(tester, '/guest-guide/register');
+      final l = AppLocalizations.of(tester.element(find.byType(RegisterPage)));
+      await tester.enterText(find.byType(TextField).first, 'new@example.com');
+      await tester.pump();
+      await tester.tap(find.text(l.guestSendCode));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '123456');
+      Future<void> toggle(String label) async {
+        final box = find.bySemanticsLabel(label).first;
+        await tester.ensureVisible(box);
+        await tester.pumpAndSettle();
+        await tester.tap(box);
+        await tester.pump();
+      }
+
+      for (final label in [
+        l.settingsCompanyLinkTerms,
+        l.guestElectronic,
+        l.guestAntiSocial,
+        l.guestPersonal,
+      ]) {
+        await toggle(label);
+      }
+      final submit = find.descendant(
+        of: find.byKey(const Key('guest_register_submit')),
+        matching: find.byType(FilledButton),
+      );
+      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+      await toggle(l.settingsCompanyLinkMileageTerms);
+      expect(tester.widget<FilledButton>(submit).onPressed, isNotNull);
+      await toggle(l.settingsCompanyLinkMileageTerms);
+      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 3));
+    });
 
     for (final path in [
       '/register?ref=demo',

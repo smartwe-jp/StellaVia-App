@@ -15,6 +15,7 @@ class FundFavoriteButton extends StatelessWidget {
     this.style = FundFavoriteButtonStyle.card,
     this.size = 34,
     this.iconSize = 18,
+    this.unselectedIcon = Icons.star_rounded,
     this.tooltip,
     this.selectedIconColor,
     this.unselectedIconColor,
@@ -29,6 +30,7 @@ class FundFavoriteButton extends StatelessWidget {
   final FundFavoriteButtonStyle style;
   final double size;
   final double iconSize;
+  final IconData unselectedIcon;
   final String? tooltip;
   final Color? selectedIconColor;
   final Color? unselectedIconColor;
@@ -74,7 +76,7 @@ class FundFavoriteButton extends StatelessWidget {
                 },
           child: Center(
             child: Icon(
-              Icons.star_rounded,
+              selected ? Icons.star_rounded : unselectedIcon,
               size: iconSize,
               color: effectiveIconColor,
             ),

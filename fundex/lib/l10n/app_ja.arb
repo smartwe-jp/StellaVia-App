@@ -76,6 +76,7 @@
   "registerModeTitle": "登録方法",
   "authModeEmail": "メール",
   "authModeMobile": "電話",
+  "splashCompanyName": "STELLA ASSET CO., LTD.",
   "splashBrandName": "StellaVia",
   "splashBrandSlogan": "投資は未来の「道」となり、明日を照らす。",
   "splashTagline": "不動産クラウドファンディング",
@@ -322,8 +323,20 @@
   "homeInvestmentFlowStep2Body": "安全に本人認証を行います",
   "homeInvestmentFlowStep3Title": "投資開始",
   "homeInvestmentFlowStep3Body": "厳選ファンドへの投資が可能に",
-  "homeReminderProfileTitle": "認証手続きを完了しましょう",
-  "homeReminderProfileBody": "登録内容を確認し、認証手続きを進めてください。",
+  "homeCampaignRegistrationBonus": "＋ 宿主登録で 3,000 マイル",
+  "homeFundCampaign": "ファンドキャンペーン",
+  "homeFirstInvestment": "初回のファンド投資で",
+  "homeCampaignMaximum": "最大",
+  "homeAccountName": "{name} さま",
+  "@homeAccountName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeReminderProfileTitle": "本人確認を完了してください",
+  "homeReminderProfileBody": "登録情報をご確認のうえ、お進みください。",
   "homeReminderProfileBadge": "要対応",
   "homeReminderVerifyAction": "認証する",
   "homeReminderEmailVerificationTitle": "メールアドレス確認",
@@ -561,6 +574,30 @@
         "type": "int"
       },
       "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryAdults": "大人{count}名",
+  "@hotelSummaryAdults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryChildren": "子ども{count}名",
+  "@hotelSummaryChildren": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryRooms": "{count}室",
+  "@hotelSummaryRooms": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -1415,6 +1452,7 @@
   "settingsCompanyBusinessLabel": "主な事業",
   "settingsCompanyManagerLabel": "業務管理者",
   "settingsCompanyRelatedLinksTitle": "関連リンク",
+  "settingsCompanyLinkMileageTerms": "宿主優待・宿主マイルサービス利用規約",
   "settingsCompanyLinkTerms": "利用規約",
   "settingsCompanyLinkPrivacy": "プライバシーポリシー",
   "settingsCompanyLinkSolicitation": "勧誘方針",
@@ -2841,6 +2879,7 @@
   },
   "simResultTitle": "シミュレーション結果",
   "simHotelPriceNote": "※ 表示の必要マイル数は、今後1年以内にご予約可能な日程のうち最も低い目安です。宿泊日・客室等により実際の必要マイルは変動します。",
+  "simResultEyebrow": "RESULT",
   "simReadyToRun": "条件を入力して\n「シミュレーションする」を押すと、\n配当と宿主優待の目安が表示されます。",
   "simConditionsChanged": "条件が変更されています。再度シミュレーションしてください。",
   "simRunAction": "シミュレーションする",
@@ -3037,6 +3076,20 @@
   "@myPageAssetGreeting": {
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hotelManagementNextStay": "次の宿泊",
+  "hotelManagementNoStays": "予約中の宿泊はありません",
+  "hotelManagementConcurrent": "同時予約",
+  "hotelManagementRoomQuota": "{used} / {max} 室",
+  "@hotelManagementRoomQuota": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
@@ -3445,7 +3498,7 @@
   "guestElectronic": "電磁的方法による情報提供",
   "guestAntiSocial": "反社会的勢力の排除",
   "guestPersonal": "個人情報の取扱い",
-  "guestSubmitHint": "コード入力と4項目への同意で登録できます。",
+  "guestSubmitHint": "コード入力と全項目への同意で登録できます。",
   "guestNextSteps": "続けて本人確認を始めるか、\nファンド一覧に戻って閲覧できます。",
   "guestVerifyRequired": "投資のお申し込みには本人確認が必要です。",
   "@guestSentTo": {"placeholders": {"email": {"type": "String"}}},

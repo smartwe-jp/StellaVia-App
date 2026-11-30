@@ -76,6 +76,7 @@
   "registerModeTitle": "注册方式",
   "authModeEmail": "邮箱",
   "authModeMobile": "手机",
+  "splashCompanyName": "STELLA ASSET CO., LTD.",
   "splashBrandName": "StellaVia",
   "splashBrandSlogan": "投资将成为通往未来的道路，照亮明天。",
   "splashTagline": "不动产众筹投资",
@@ -322,6 +323,18 @@
   "homeInvestmentFlowStep2Body": "安全完成本人认证",
   "homeInvestmentFlowStep3Title": "开始投资",
   "homeInvestmentFlowStep3Body": "即可投资严选基金",
+  "homeCampaignRegistrationBonus": "＋ 注册宿主获 3,000 里程",
+  "homeFundCampaign": "基金活动",
+  "homeFirstInvestment": "首次投资基金",
+  "homeCampaignMaximum": "最高",
+  "homeAccountName": "{name}",
+  "@homeAccountName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeReminderProfileTitle": "请完成认证",
   "homeReminderProfileBody": "请确认登记资料，继续办理认证。",
   "homeReminderProfileBadge": "待处理",
@@ -561,6 +574,30 @@
         "type": "int"
       },
       "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryAdults": "{count}位成人",
+  "@hotelSummaryAdults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryChildren": "{count}名儿童",
+  "@hotelSummaryChildren": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelSummaryRooms": "{count}间客房",
+  "@hotelSummaryRooms": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }
@@ -1415,6 +1452,7 @@
   "settingsCompanyBusinessLabel": "主要业务",
   "settingsCompanyManagerLabel": "业务管理者",
   "settingsCompanyRelatedLinksTitle": "相关链接",
+  "settingsCompanyLinkMileageTerms": "宿主优待与宿主里程服务使用条款",
   "settingsCompanyLinkTerms": "使用条款",
   "settingsCompanyLinkPrivacy": "隐私政策",
   "settingsCompanyLinkSolicitation": "招揽方针",
@@ -2841,6 +2879,7 @@
   },
   "simResultTitle": "试算结果",
   "simHotelPriceNote": "※ 所示里程为未来一年内可预订日期中的最低参考值，实际所需里程因入住日期、房型及空房情况而异。",
+  "simResultEyebrow": "RESULT",
   "simReadyToRun": "输入条件后点击\n「开始试算」\n即可查看分红与宿主优待预估。",
   "simConditionsChanged": "条件已变更，请重新试算。",
   "simRunAction": "试算",
@@ -3037,6 +3076,20 @@
   "@myPageAssetGreeting": {
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hotelManagementNextStay": "下一次住宿",
+  "hotelManagementNoStays": "暂无已预约的住宿",
+  "hotelManagementConcurrent": "同时预约",
+  "hotelManagementRoomQuota": "{used} / {max} 间",
+  "@hotelManagementRoomQuota": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
         "type": "String"
       }
     }
@@ -3445,7 +3498,7 @@
   "guestElectronic": "以电子方式提供信息",
   "guestAntiSocial": "排除反社会势力",
   "guestPersonal": "个人信息处理",
-  "guestSubmitHint": "输入验证码并同意以上四项后即可注册。",
+  "guestSubmitHint": "输入验证码并同意以上所有事项后即可注册。",
   "guestNextSteps": "可以继续进行身份认证，也可以返回基金列表浏览。",
   "guestVerifyRequired": "申请投资需完成身份认证。",
   "guestGuideCheckEmail": "请查看邮箱",

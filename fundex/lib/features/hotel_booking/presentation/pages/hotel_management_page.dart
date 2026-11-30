@@ -25,14 +25,15 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
     super.dispose();
   }
 
-  Future<void> _refresh() => refreshHotelManagementTier(ref);
+  Future<void> _refresh() => refreshHotelManagement(ref);
   Future<void> _open(String path) async {
     await context.push(path);
-    if (mounted) await _refresh();
+    if (mounted && !path.startsWith('/bookings/')) await _refresh();
   }
 
   @override
   Widget build(BuildContext context) {
+    final stay = ref.watch(hotelNextStayProvider);
     final tier = ref.watch(hotelManagementTierProvider);
     return MainShellTabRefreshScope(
       tabIndex: MainShellTab.bookings.index,
@@ -58,7 +59,7 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
               child: ListView(
                 controller: _scrollController,
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
                 children: [
                   HotelManagementActions(
                     onOrders: () => _open('/bookings/history'),
@@ -74,9 +75,13 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
                     hasError: tier.hasError,
                     onRetry: _refresh,
                   ),
-                  const SizedBox(height: 12),
-                  HotelManagementNextTrip(
-                    onTap: () => _open('/hotel-booking/host-miles'),
+                  const SizedBox(height: 20),
+                  HotelManagementStay(
+                    stay: stay,
+                    onRetry: _refresh,
+                    onOrder: (id) =>
+                        _open('/bookings/${Uri.encodeComponent(id)}'),
+                    onSearch: () => _open('/hotel-booking/host-miles'),
                   ),
                 ],
               ),

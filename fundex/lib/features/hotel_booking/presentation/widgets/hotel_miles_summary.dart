@@ -25,27 +25,36 @@ class HotelMilesSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            decoration: palette.headerDecoration,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Row(
               children: [
-                Text(
-                  context.l10n.homeRankLabel,
-                  style: textTheme.labelSmall?.copyWith(
-                    color: palette.headerInk,
+                Expanded(
+                  child: Text(
+                    context.l10n.homeRankLabel,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: HostMilesRankTheme.muted,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  rank,
-                  style: textTheme.titleLarge?.copyWith(
-                    color: palette.headerInk,
+                Expanded(
+                  child: Text(
+                    rank,
+                    textAlign: TextAlign.end,
+                    style: textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: HostMilesRankTheme.ink,
+                    ),
                   ),
                 ),
               ],
             ),
+          ),
+          Divider(
+            height: 1,
+            indent: 16,
+            endIndent: 16,
+            color: palette.marker.withValues(alpha: .2),
           ),
           Padding(
             padding: const EdgeInsets.all(16),
@@ -54,10 +63,11 @@ class HotelMilesSummary extends StatelessWidget {
               children: [
                 Expanded(
                   child: _Metric(
-                    label: context.l10n.homeHostMiles,
+                    label: context.l10n.myPageChartMilesBalance,
                     value: balance,
                   ),
                 ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: _Metric(
                     label: context.l10n.hotelMilesRooms,
@@ -88,11 +98,15 @@ class _Metric extends StatelessWidget {
         ).textTheme.bodySmall?.copyWith(color: HostMilesRankTheme.muted),
       ),
       const SizedBox(height: 8),
-      Text(
-        value,
-        style: HotelHomeTextStyles.milesValue(
-          context,
-        ).copyWith(color: HostMilesRankTheme.ink),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          value,
+          style: HotelHomeTextStyles.milesValue(
+            context,
+          ).copyWith(color: HostMilesRankTheme.ink),
+        ),
       ),
     ],
   );

@@ -9,6 +9,8 @@ import '../controllers/home_simulation_controller.dart';
 import '../providers/home_miles_providers.dart';
 import '../support/home_simulation_theme.dart';
 import '../widgets/home_simulation_inputs.dart';
+import '../widgets/home_simulation_result_hint.dart';
+import '../widgets/simulation_note_heading.dart';
 import '../widgets/simulation_hotel_results.dart';
 import '../providers/simulation_hotels_provider.dart';
 import '../widgets/home_simulation_result.dart';
@@ -118,7 +120,17 @@ class _HomeSimulationPageState extends ConsumerState<HomeSimulationPage> {
                 ),
                 child: Column(
                   children: [
-                    Text(l.benefitsSimLead, style: context.appTextTheme.body),
+                    if (result == null)
+                      SimulationNoteHeading(
+                        heading: Text(
+                          l.benefitsSimLead,
+                          style: context.appTextTheme.body,
+                        ),
+                        title: l.simResultTitle,
+                        note: l.simEstimateNote,
+                      )
+                    else
+                      Text(l.benefitsSimLead, style: context.appTextTheme.body),
                     const SizedBox(height: 12),
                     HomeSimulationInputs(
                       input: input,
@@ -129,11 +141,9 @@ class _HomeSimulationPageState extends ConsumerState<HomeSimulationPage> {
                       onType: controller.setType,
                     ),
                     const SizedBox(height: 12),
-                    if (result == null || _dirty) ...[
+                    if (result != null && _dirty) ...[
                       Text(
-                        result == null
-                            ? l.simReadyToRun
-                            : l.simConditionsChanged,
+                        l.simConditionsChanged,
                         style: context.appTextTheme.bodyStrong,
                       ),
                       const SizedBox(height: 8),
@@ -143,7 +153,9 @@ class _HomeSimulationPageState extends ConsumerState<HomeSimulationPage> {
                       onPressed: rules.isLoading ? null : _run,
                     ),
                     const SizedBox(height: 12),
-                    if (result != null)
+                    if (result == null)
+                      const HomeSimulationResultHint()
+                    else
                       HomeSimulationResultCard(
                         key: _resultKey,
                         result: result,
@@ -160,11 +172,6 @@ class _HomeSimulationPageState extends ConsumerState<HomeSimulationPage> {
                               .refresh(),
                         ),
                       ),
-                    const SizedBox(height: 12),
-                    Text(
-                      l.simEstimateNote,
-                      style: context.appTextTheme.caption,
-                    ),
                   ],
                 ),
               ),

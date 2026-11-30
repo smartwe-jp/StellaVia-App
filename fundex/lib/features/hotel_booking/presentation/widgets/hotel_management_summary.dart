@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../support/hotel_management_styles.dart';
+import '../../domain/entities/hotel_models.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class HotelManagementCapacity extends StatelessWidget {
   const HotelManagementCapacity({
@@ -17,76 +19,154 @@ class HotelManagementCapacity extends StatelessWidget {
   final bool loading, hasError;
   final VoidCallback onRetry;
   @override
-  Widget build(BuildContext context) => AppCard(
-    padding: const EdgeInsets.all(18),
-    backgroundColor: HotelManagementStyles.capacityBackground(context),
-    borderColor: HotelManagementStyles.capacityBorder(context),
-    child: Column(
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final l = context.l10n;
+    return Column(
       children: [
         Row(
           children: [
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.hotelManagementCapacity,
-                    style: HotelManagementStyles.label(
-                      context,
-                    ).copyWith(color: context.appColors.primary),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    context.l10n.hotelManagementCapacityHint,
-                    style: HotelManagementStyles.caption(context),
-                  ),
-                ],
+              child: Text(
+                l.hotelManagementNextStay,
+                style: HotelManagementStyles.nextTitle(context),
               ),
             ),
-            const SizedBox(width: 12),
-            if (loading && current == null && maximum == null)
-              const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            else
-              Text.rich(
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text.rich(
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: current?.toString() ?? '—',
-                      style: HotelManagementStyles.count(context),
+                      text: '${l.hotelManagementConcurrent}  ',
+                      style: context.appTextTheme.meta.copyWith(
+                        color: colors.textSecondary,
+                      ),
                     ),
                     TextSpan(
-                      text: ' / ${maximum?.toString() ?? '—'}',
+                      text: l.hotelManagementRoomQuota(
+                        current?.toString() ?? '—',
+                        maximum?.toString() ?? '—',
+                      ),
                       style: context.appTextTheme.numericBody.copyWith(
                         fontSize: 14,
-                        color: context.appColors.textSecondary,
+                        color: colors.textPrimary,
                       ),
                     ),
                   ],
+                ),
+                textAlign: TextAlign.end,
+              ),
+            ),
+            if (loading && current == null && maximum == null)
+              const Padding(
+                padding: EdgeInsets.only(left: 4),
+                child: SizedBox.square(
+                  dimension: 12,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
               ),
           ],
         ),
         if (hasError)
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.l10n.hotelManagementLoadFailed,
-                  style: HotelManagementStyles.caption(context),
-                ),
-              ),
-              TextButton(
-                onPressed: onRetry,
-                child: Text(context.l10n.commonRetry),
-              ),
-            ],
+          TextButton(
+            onPressed: onRetry,
+            child: Text('${l.hotelManagementLoadFailed} · ${l.commonRetry}'),
           ),
       ],
-    ),
-  );
+    );
+  }
+}
+
+class HotelManagementStay extends StatelessWidget {
+  const HotelManagementStay({
+    super.key,
+    required this.stay,
+    required this.onRetry,
+    required this.onSearch,
+    required this.onOrder,
+  });
+  final AsyncValue<HotelOrderSummary?> stay;
+  final VoidCallback onRetry, onSearch;
+  final ValueChanged<String> onOrder;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final colors = context.appColors;
+    final order = stay.valueOrNull;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (order != null) ...[
+          AppCard(
+            onTap: () => onOrder(order.id),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        order.hotelName.isEmpty
+                            ? order.buildingName
+                            : order.hotelName,
+                        style: HotelManagementStyles.nextTitle(context),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${order.checkIn} – ${order.checkOut}',
+                        style: HotelManagementStyles.caption(context),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: colors.textSecondary),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          HotelManagementNextTrip(onTap: onSearch),
+        ] else if (!stay.hasError && stay.hasValue)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
+            decoration: BoxDecoration(
+              color: Color.alphaBlend(
+                colors.textPrimary.withValues(alpha: .045),
+                colors.surface,
+              ),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  l.hotelManagementNoStays,
+                  style: context.appTextTheme.bodyMuted.copyWith(fontSize: 13),
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: onSearch,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    backgroundColor: colors.brandPrimaryDark,
+                    foregroundColor: colors.brandWhite,
+                  ),
+                  child: Text(l.homeFindHotels),
+                ),
+              ],
+            ),
+          )
+        else if (stay.isLoading && !stay.hasError)
+          const Center(child: CircularProgressIndicator.adaptive()),
+        if (stay.hasError)
+          TextButton(
+            onPressed: onRetry,
+            child: Text('${l.hotelLoadFailed} · ${l.commonRetry}'),
+          ),
+      ],
+    );
+  }
 }
 
 class HotelManagementNextTrip extends StatelessWidget {
@@ -102,7 +182,7 @@ class HotelManagementNextTrip extends StatelessWidget {
           width: 44,
           height: 44,
           decoration: BoxDecoration(
-            color: context.appColors.surfaceAlt,
+            color: context.appColors.primarySoft,
             borderRadius: BorderRadius.circular(12),
           ),
           alignment: Alignment.center,

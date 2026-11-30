@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'package:fundex/features/hotel_booking/domain/entities/hotel_models.dart';
+import 'package:fundex/features/hotel_booking/domain/usecases/fetch_hotel_order_list_usecase.dart';
+import 'package:fundex/features/hotel_booking/presentation/providers/hotel_booking_providers.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:core_ui_kit/core_ui_kit.dart';
@@ -27,6 +30,55 @@ class FakeMiles extends HostMilesRepository {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _BookedOrders implements FetchHotelOrderListUseCase {
+  final pages = <int>[];
+  @override
+  Future<HotelOrderListResult> call({
+    required String languageCode,
+    required HotelOrderStatusFilter status,
+    int page = 1,
+    int limit = 5,
+  }) async {
+    expect(status, HotelOrderStatusFilter.all);
+    expect(limit, 5);
+    pages.add(page);
+    final dates = page == 1
+        ? ['2000-01-01', '2098-01-01', '2098-02-01', '2099-12-01']
+        : ['2099-01-01'];
+    return HotelOrderListResult(
+      page: page,
+      limit: limit,
+      totalCount: 5,
+      orders: [
+        for (final date in dates)
+          HotelOrderSummary(
+            id: date,
+            hotelName: 'Test hotel',
+            buildingName: '',
+            hotelImageUrl: '',
+            hotelAddress: '',
+            checkIn: date,
+            checkOut: date,
+            bookingOrderTime: '',
+            paymentStatus: '',
+            paymentStatusCode: 45,
+            orderStatus: '',
+            orderStatusCode: switch (date) {
+              '2098-01-01' => 5,
+              '2098-02-01' => 1,
+              '2099-01-01' => 3,
+              _ => 2,
+            },
+            payCode: '',
+            totalAmount: null,
+            canPay: false,
+            canRefund: false,
+          ),
+      ],
+    );
+  }
 }
 
 final account = StateProvider<(String?, int?, String)?>((ref) => null);
@@ -82,6 +134,22 @@ void main() {
       expect(c.read(hotelManagementTierProvider).valueOrNull, isNull);
     },
   );
+  test(
+    'next stay selects the earliest upcoming booking across pages',
+    () async {
+      final orders = _BookedOrders();
+      final c = ProviderContainer(
+        overrides: [
+          fetchHotelOrderListUseCaseProvider.overrideWithValue(orders),
+          hotelLocaleLanguageCodeProvider.overrideWithValue('JP'),
+        ],
+      );
+      addTearDown(c.dispose);
+      final stay = await c.read(hotelNextStayResourceProvider('member').future);
+      expect(stay?.id, '2099-01-01');
+      expect(orders.pages, [1, 2]);
+    },
+  );
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('management layout and all entries $locale', (tester) async {
       tester.view.physicalSize = const Size(393, 852);
@@ -115,6 +183,7 @@ void main() {
         ProviderScope(
           overrides: [
             hotelManagementIdentityProvider.overrideWith((ref) => null),
+            hotelNextStayProvider.overrideWith((_) => const AsyncData(null)),
             hotelManagementTierProvider.overrideWith(
               (ref) => const AsyncData(
                 HostMilesTier(currentBookingRooms: 1, maxRooms: 3),
@@ -141,8 +210,8 @@ void main() {
         l.hotelQuickActionOrders,
         l.hotelQuickActionCheckIn,
         l.hotelQuickActionCoupons,
-        l.hotelQuickActionContacts,
-        l.hotelManagementNextTrip,
+        l.hotelOrderDetailGuestInfo,
+        l.homeFindHotels,
       ];
       if (locale.languageCode == 'ja') {
         await tester.runAsync(() async {

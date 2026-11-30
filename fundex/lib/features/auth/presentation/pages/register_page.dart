@@ -24,6 +24,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   late final TextEditingController _codeController;
   late final TextEditingController _inviteCodeController;
   bool _acceptPolicy = false;
+  bool _acceptMileageTerms = false;
   bool _acceptElectronicDelivery = false;
   bool _acceptAntiSocial = false;
   bool _acceptPersonalInformation = false;
@@ -78,6 +79,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         _isAccountFormatValid && _codeController.text.trim().isNotEmpty;
     return hasRequiredFields &&
         _acceptPolicy &&
+        _acceptMileageTerms &&
         _acceptElectronicDelivery &&
         _acceptAntiSocial &&
         _acceptPersonalInformation &&
@@ -151,7 +153,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     if (!await _ensureValidAccountInput()) {
       return;
     }
-    if (!mounted || _isSubmitting) {
+    if (!mounted || !_canSubmit) {
       return;
     }
 
@@ -250,6 +252,15 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         onActionTap: () => _showPolicySheet(
           title: l10n.registerPersonalInformationDocumentTitle,
           url: operatingCompanyContent?.personalInformationUrl,
+        ),
+      ),
+      _RegisterPolicyRow(
+        checked: _acceptMileageTerms,
+        label: l10n.settingsCompanyLinkMileageTerms,
+        onTap: () => setState(() => _acceptMileageTerms = !_acceptMileageTerms),
+        onActionTap: () => _showPolicySheet(
+          title: l10n.settingsCompanyLinkMileageTerms,
+          url: operatingCompanyContent?.mileageTermsConditionsUrl,
         ),
       ),
     ];

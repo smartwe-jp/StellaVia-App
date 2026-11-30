@@ -65,23 +65,6 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
     context.go('/funds');
   }
 
-  Future<void> _handleLotteryApplyTap(
-    String projectId, {
-    required bool isAuthenticated,
-  }) async {
-    if (!isAuthenticated) {
-      context.push('/login');
-      return;
-    }
-    final entry = await checkInvestmentAccess(
-      context,
-      ref,
-      InvestmentAction.fundApplication,
-    );
-    if (!mounted || entry == null) return;
-    context.push('/funds/$projectId/lottery-apply');
-  }
-
   Future<void> _openImageViewer(
     BuildContext context,
     List<String> imageUrls,
@@ -154,7 +137,9 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
         FundDetailStickyActionBar(
           label: resolveFundDetailActionLabel(context, project),
           enabled: isFundDetailActionEnabled(project),
-          onTap: () => _handleLotteryApplyTap(
+          onTap: () => openFundApplication(
+            context,
+            ref,
             projectId,
             isAuthenticated: isAuthenticated,
           ),

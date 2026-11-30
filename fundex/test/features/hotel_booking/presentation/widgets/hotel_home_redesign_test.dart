@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:fundex/features/hotel_booking/presentation/support/hotel_booking_presenter.dart';
+import 'package:fundex/features/hotel_booking/presentation/support/hotel_list_region.dart';
 import 'package:fundex/features/hotel_booking/presentation/support/hotel_miles_display.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fundex/features/hotel_booking/presentation/support/hotel_detail_route_args.dart';
@@ -82,7 +84,7 @@ void main() {
       expect(
         find.descendant(
           of: trigger,
-          matching: find.textContaining(l.hotelSearchGuestCounts(1, 0)),
+          matching: find.text(l.hotelSummaryAdults(1)),
         ),
         findsOneWidget,
       );
@@ -292,7 +294,7 @@ void main() {
     final remaining = find.text(l.hotelDetailRemainingRoomsShort(3));
     expect(
       tester.widget<Text>(remaining).style?.color,
-      tester.element(remaining).appColors.textPrimary,
+      tester.element(remaining).appColors.warningForeground,
     );
     await tester.tap(find.text('API Hotel'));
     await tester.pumpAndSettle();
@@ -301,6 +303,140 @@ void main() {
     expect(args?.criteria.stayBenefit, true);
     expect(find.text('detail destination'), findsOneWidget);
   });
+  testWidgets('list shows the regional address and hides high room counts', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      app(
+        Scaffold(
+          body: HotelHomeCard(
+            hotel: liveHotel(eligible: true),
+            presenter: HotelBookingPresenter('ja'),
+            hostMilesMode: true,
+            memberRoomLimit: 5,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l = AppLocalizations.of(tester.element(find.byType(HotelHomeCard)));
+    expect(hotelListRegion(l, 'kyoto', '〒600-8076 京都府京都市下京区泉正寺町'), '京都・下京区');
+    expect(find.text(l.hotelDetailRemainingRoomsShort(4)), findsNothing);
+  });
+  testWidgets('only ordinary hotel addresses open the map', (tester) async {
+    var maps = 0;
+    var details = 0;
+    for (final miles in [false, true]) {
+      await tester.pumpWidget(
+        app(
+          Scaffold(
+            body: HotelHomeCard(
+              hotel: liveHotel(eligible: true),
+              presenter: HotelBookingPresenter('ja'),
+              hostMilesMode: miles,
+              onMapTap: () => maps++,
+              onTap: () => details++,
+            ),
+          ),
+        ),
+      );
+      final address = find.text('京都');
+      final colors = tester.element(address).appColors;
+      expect(
+        tester.widget<Text>(address).style?.color,
+        miles ? colors.textSecondary : colors.primary,
+      );
+      await tester.tap(address);
+      expect(maps, 1);
+      expect(details, miles ? 1 : 0);
+      await tester.tap(find.text('API Hotel'));
+      expect(details, miles ? 2 : 1);
+    }
+  });
+  testWidgets(
+    'ordinary booking card groups the availability and inline prices below the address',
+    (tester) async {
+      final capture = GlobalKey();
+      const hotel = HotelSummary(
+        id: 'room',
+        name: 'MR.T Crush On',
+        address: '京都府京都市下京区',
+        area: 'kyoto',
+        imageUrl: '',
+        latitude: null,
+        longitude: null,
+        lowestPrice: 34840,
+        beforeDiscountPrice: 52000,
+        discount: 33,
+        discountName: '',
+        bookingType: 0,
+        buildingCode: '01',
+        bookingTypeLabel: '',
+        buildingType: '',
+        isBookable: true,
+        remainingRooms: 2,
+        stayBenefitParticipate: true,
+        tags: [],
+      );
+      await tester.pumpWidget(
+        app(
+          Scaffold(
+            body: Center(
+              child: RepaintBoundary(
+                key: capture,
+                child: SizedBox(
+                  width: 350,
+                  child: HotelHomeCard(
+                    hotel: hotel,
+                    presenter: HotelBookingPresenter('ja'),
+                    previewImageAsset:
+                        'assets/images/hotel-booking-ui/hotelbg.jpg',
+                    onMapTap: () {},
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.runAsync(
+        () => precacheImage(
+          const AssetImage('assets/images/hotel-booking-ui/hotelbg.jpg'),
+          tester.element(find.byType(HotelHomeCard)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final card = tester.getRect(find.byType(HotelHomeCard));
+      final image = tester.getRect(find.byType(Image));
+      final name = tester.getRect(find.text('MR.T Crush On'));
+      final address = tester.getRect(find.text('京都・下京区'));
+      final rooms = tester.getRect(find.text('残り2室'));
+      final price = tester.getRect(
+        find.textContaining('34,840', findRichText: true),
+      );
+      expect(card.bottom - price.bottom, closeTo(15, 1));
+      expect(image.width / image.height, 2);
+      expect(name.left - image.left, 4);
+      expect(name.top - image.bottom, 12);
+      expect(address.top - name.bottom, 2);
+      expect(price.right, closeTo(card.right - 15, 1));
+      expect(rooms.center.dy, closeTo(price.center.dy, 1));
+      expect(price.top - address.bottom, closeTo(12, 1));
+      if (Platform.environment['HOTEL_CAPTURE'] == '1') {
+        final boundary =
+            capture.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        await tester.runAsync(() async {
+          final img = await boundary.toImage(pixelRatio: 2);
+          final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+          await File(
+            '/tmp/stellavia-ordinary-hotel-card.png',
+          ).writeAsBytes(bytes!.buffer.asUint8List());
+          img.dispose();
+        });
+      }
+    },
+  );
   testWidgets('capture miles preview', (tester) async {
     if (Platform.environment['HOTEL_CAPTURE'] != '1') return;
     tester.view.devicePixelRatio = 1;

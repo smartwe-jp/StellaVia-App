@@ -82,6 +82,7 @@ flutter:
   assets:
     - assets/fonts/Jost-OFL.txt
     - assets/fonts/ZenKakuGothicAntique-OFL.txt
+    - assets/banner-h5/
     - assets/content/
     - assets/images/
     - assets/images/id-examples/

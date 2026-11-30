@@ -241,6 +241,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authModeMobile => '電話';
 
   @override
+  String get splashCompanyName => 'STELLA ASSET CO., LTD.';
+
+  @override
   String get splashBrandName => 'StellaVia';
 
   @override
@@ -959,10 +962,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeInvestmentFlowStep3Body => '厳選ファンドへの投資が可能に';
 
   @override
-  String get homeReminderProfileTitle => '認証手続きを完了しましょう';
+  String get homeCampaignRegistrationBonus => '＋ 宿主登録で 3,000 マイル';
 
   @override
-  String get homeReminderProfileBody => '登録内容を確認し、認証手続きを進めてください。';
+  String get homeFundCampaign => 'ファンドキャンペーン';
+
+  @override
+  String get homeFirstInvestment => '初回のファンド投資で';
+
+  @override
+  String get homeCampaignMaximum => '最大';
+
+  @override
+  String homeAccountName(String name) {
+    return '$name さま';
+  }
+
+  @override
+  String get homeReminderProfileTitle => '本人確認を完了してください';
+
+  @override
+  String get homeReminderProfileBody => '登録情報をご確認のうえ、お進みください。';
 
   @override
   String get homeReminderProfileBadge => '要対応';
@@ -1519,6 +1539,21 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String hotelGuestSummary(int guests, int rooms) {
     return '大人$guests名・$rooms室';
+  }
+
+  @override
+  String hotelSummaryAdults(int count) {
+    return '大人$count名';
+  }
+
+  @override
+  String hotelSummaryChildren(int count) {
+    return '子ども$count名';
+  }
+
+  @override
+  String hotelSummaryRooms(int count) {
+    return '$count室';
   }
 
   @override
@@ -3214,6 +3249,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCompanyRelatedLinksTitle => '関連リンク';
+
+  @override
+  String get settingsCompanyLinkMileageTerms => '宿主優待・宿主マイルサービス利用規約';
 
   @override
   String get settingsCompanyLinkTerms => '利用規約';
@@ -6839,6 +6877,9 @@ class AppLocalizationsJa extends AppLocalizations {
       '※ 表示の必要マイル数は、今後1年以内にご予約可能な日程のうち最も低い目安です。宿泊日・客室等により実際の必要マイルは変動します。';
 
   @override
+  String get simResultEyebrow => 'RESULT';
+
+  @override
   String get simReadyToRun => '条件を入力して\n「シミュレーションする」を押すと、\n配当と宿主優待の目安が表示されます。';
 
   @override
@@ -7291,6 +7332,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myPageShowAmounts => '金額を表示';
+
+  @override
+  String get hotelManagementNextStay => '次の宿泊';
+
+  @override
+  String get hotelManagementNoStays => '予約中の宿泊はありません';
+
+  @override
+  String get hotelManagementConcurrent => '同時予約';
+
+  @override
+  String hotelManagementRoomQuota(String used, String max) {
+    return '$used / $max 室';
+  }
 
   @override
   String get hotelManagementCapacity => '同時予約保有数';
@@ -8411,7 +8466,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guestPersonal => '個人情報の取扱い';
 
   @override
-  String get guestSubmitHint => 'コード入力と4項目への同意で登録できます。';
+  String get guestSubmitHint => 'コード入力と全項目への同意で登録できます。';
 
   @override
   String get guestNextSteps => '続けて本人確認を始めるか、\nファンド一覧に戻って閲覧できます。';
