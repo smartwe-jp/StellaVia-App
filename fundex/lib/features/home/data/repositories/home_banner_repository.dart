@@ -26,10 +26,19 @@ class HomeBannerRepository {
     final key = 'home_banners.v1.$manifest';
     try {
       final raw = await fetch(manifest);
-      final items = _parse(raw);
+      final items = _parse(
+        raw,
+        revision: DateTime.now().microsecondsSinceEpoch,
+      );
       _lastRemote = items;
       try {
-        await storage.write(key, raw);
+        await storage.write(
+          key,
+          jsonEncode([
+            for (final item in items)
+              {'id': item.id, 'image': item.image, 'url': item.url},
+          ]),
+        );
       } on Exception {
         // The current response remains usable when persistence fails.
       }
@@ -46,7 +55,7 @@ class HomeBannerRepository {
     }
   }
 
-  List<HomeBanner> _parse(String raw) {
+  List<HomeBanner> _parse(String raw, {int? revision}) {
     final rows = jsonDecode(raw);
     if (rows is! List) throw const FormatException('Expected a banner list.');
     final ids = <String>{};
@@ -57,18 +66,27 @@ class HomeBannerRepository {
           'image': final String image,
           'url': final String url,
         } when id.trim().isNotEmpty && ids.add(id))
-          HomeBanner(id, _location(image), _location(url))
+          HomeBanner(id, _location(image, revision), _location(url, revision))
         else
           throw const FormatException('Invalid or duplicate banner entry.'),
     ];
   }
 
-  String _location(String raw) {
+  String _location(String raw, int? revision) {
     final value = raw.trim();
     if (value.startsWith('assets/')) return value;
     final target = manifest.resolve(value);
     if (value.isEmpty || !target.isScheme('https') || target.host.isEmpty) {
       throw const FormatException('Expected an HTTPS URL or bundled asset.');
+    }
+    // Update our hosted resources together. External destinations can be signed.
+    if (revision != null && target.origin == manifest.origin) {
+      final query = target.query;
+      return target
+          .replace(
+            query: '${query.isEmpty ? '' : '$query&'}_bannerRev=$revision',
+          )
+          .toString();
     }
     return target.toString();
   }

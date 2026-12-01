@@ -36,8 +36,34 @@ void main() {
       final item = (await first).single;
       expect((await second).single.id, 'event');
       expect(calls, 1);
-      expect(item.image, 'https://example.org/app/images/event.png');
-      expect(item.url, 'https://example.org/summer');
+      expect(Uri.parse(item.image).path, '/app/images/event.png');
+      expect(Uri.parse(item.url).path, '/summer');
+    },
+  );
+  test(
+    'each successful manifest refresh versions hosted files together',
+    () async {
+      const config =
+          '[{"id":"a","image":"image.png?v=3","url":"page.html#details"},{"id":"b","image":"assets/image.png","url":"https://other.org/event?sig=abc"}]';
+      final repo = repository((_) async => config);
+      final first = (await repo.load()).first;
+      final next = await repo.load();
+      final image = Uri.parse(next.first.image);
+      final page = Uri.parse(next.first.url);
+      expect(image.queryParameters['v'], '3');
+      expect(page.fragment, 'details');
+      expect(image.queryParameters['_bannerRev'], isNotNull);
+      expect(
+        page.queryParameters['_bannerRev'],
+        image.queryParameters['_bannerRev'],
+      );
+      expect(first.image, isNot(next.first.image));
+      expect(next.last.image, 'assets/image.png');
+      expect(next.last.url, 'https://other.org/event?sig=abc');
+      final cached = await repository(
+        (_) async => throw TimeoutException('offline'),
+      ).load();
+      expect(cached.first.image, next.first.image);
     },
   );
   test(
