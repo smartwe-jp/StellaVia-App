@@ -13,6 +13,14 @@ import '../../../member_profile/domain/repositories/verification_entry_repositor
 import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
 import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 
+/// Only the bundled fund document implements the native application bridge.
+String? bundledCampaignProjectId(Uri page) {
+  if (page.hasScheme || page.hasAuthority) return null;
+  return RegExp(
+    r'^assets/banner-h5/fund-([0-9]+)\.html$',
+  ).firstMatch(page.path)?.group(1);
+}
+
 Future<void> configureFundCampaign(
   WebViewController controller,
   BuildContext context,

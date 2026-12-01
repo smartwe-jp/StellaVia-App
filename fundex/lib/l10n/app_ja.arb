@@ -324,6 +324,7 @@
   "homeInvestmentFlowStep3Title": "投資開始",
   "homeInvestmentFlowStep3Body": "厳選ファンドへの投資が可能に",
   "homeCampaignRegistrationBonus": "＋ 宿主登録で 3,000 マイル",
+  "homeCampaignTitle": "キャンペーン",
   "homeFundCampaign": "ファンドキャンペーン",
   "homeFirstInvestment": "初回のファンド投資で",
   "homeCampaignMaximum": "最大",
@@ -2392,6 +2393,7 @@
   "memberProfileFamilyNameKanaHint": "タナカ",
   "memberProfileGivenNameKanaLabel": "名（カナ）",
   "memberProfileGivenNameKanaHint": "タロウ",
+  "memberProfileFullNameRomanLabel": "氏名（ローマ字/大文字）",
   "memberProfileFamilyNameRomanLabel": "姓（ローマ字/大文字）",
   "memberProfileFamilyNameRomanHint": "TANAKA",
   "memberProfileGivenNameRomanLabel": "名（ローマ字/大文字）",
@@ -3065,6 +3067,7 @@
     }
   },
   "myPageRankAbout": "ランクについて",
+  "myPageMembershipMonthlyRate": "マイル獲得率（月間）",
   "myPageRankRate": "マイル獲得率",
   "myPageRankMax": "最高ランクに到達しています",
   "myPageNextRankTitle": "次のランクアップまで",

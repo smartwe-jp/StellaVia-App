@@ -3,6 +3,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../../app/widgets/app_settings_icon.dart';
 
 /// My Page composition. Money visibility applies to every amount in this card.
 class MyPageAssetSummary extends StatefulWidget {
@@ -231,13 +232,9 @@ class MyPageHeaderAction extends StatelessWidget {
         : context.l10n.notificationsTitle,
     icon: Badge(
       isLabelVisible: unreadCount > 0,
-      child: Icon(
-        icon,
-        size: 22,
-        color: icon == Symbols.settings
-            ? context.appColors.textPrimary
-            : context.appColors.primary,
-      ),
+      child: icon == Symbols.settings
+          ? const AppSettingsIcon()
+          : Icon(icon, size: 22, color: context.appColors.primary),
     ),
   );
 }

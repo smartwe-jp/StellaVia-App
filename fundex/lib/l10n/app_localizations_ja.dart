@@ -965,6 +965,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeCampaignRegistrationBonus => '＋ 宿主登録で 3,000 マイル';
 
   @override
+  String get homeCampaignTitle => 'キャンペーン';
+
+  @override
   String get homeFundCampaign => 'ファンドキャンペーン';
 
   @override
@@ -5601,6 +5604,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get memberProfileGivenNameKanaHint => 'タロウ';
 
   @override
+  String get memberProfileFullNameRomanLabel => '氏名（ローマ字/大文字）';
+
+  @override
   String get memberProfileFamilyNameRomanLabel => '姓（ローマ字/大文字）';
 
   @override
@@ -7293,6 +7299,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myPageRankAbout => 'ランクについて';
+
+  @override
+  String get myPageMembershipMonthlyRate => 'マイル獲得率（月間）';
 
   @override
   String get myPageRankRate => 'マイル獲得率';

@@ -34,13 +34,10 @@ class MyPageMembershipSection extends ConsumerWidget {
               onExpiryTap: openExpiry,
             )
           else ...[
-            MyPageMembershipCard(
-              tier: tier.valueOrNull,
-              account: account.valueOrNull,
-              onRankTap: openRanks,
-            ),
+            MyPageMembershipCard(tier: tier.valueOrNull, onRankTap: openRanks),
             const SizedBox(height: 12),
             MyPageMembershipRooms(
+              onHistoryTap: () => context.push('/profile/miles-history'),
               tier: tier.valueOrNull,
               account: account.valueOrNull,
               onExpiryTap: openExpiry,

@@ -169,41 +169,34 @@ class _MemberProfileOverviewPageState
                                   : null,
                               children: <Widget>[
                                 _OverviewFieldRow(
-                                  label: l10n.memberProfileFamilyNameLabel,
+                                  label: l10n.profileStepName,
                                   value: _displayValue(
-                                    resolvedFamilyName,
+                                    _joinName(
+                                      resolvedFamilyName,
+                                      resolvedGivenName,
+                                      fallback: profile.nameKanji,
+                                    ),
                                     l10n,
                                   ),
                                 ),
                                 _OverviewFieldRow(
-                                  label: l10n.memberProfileGivenNameLabel,
-                                  value: _displayValue(resolvedGivenName, l10n),
-                                ),
-                                _OverviewFieldRow(
-                                  label: l10n.memberProfileFamilyNameKanaLabel,
+                                  label: l10n.corpFormKana,
                                   value: _displayValue(
-                                    resolvedFamilyNameKana,
+                                    _joinName(
+                                      resolvedFamilyNameKana,
+                                      resolvedGivenNameKana,
+                                      fallback: profile.katakana,
+                                    ),
                                     l10n,
                                   ),
                                 ),
                                 _OverviewFieldRow(
-                                  label: l10n.memberProfileGivenNameKanaLabel,
+                                  label: l10n.memberProfileFullNameRomanLabel,
                                   value: _displayValue(
-                                    resolvedGivenNameKana,
-                                    l10n,
-                                  ),
-                                ),
-                                _OverviewFieldRow(
-                                  label: l10n.memberProfileFamilyNameRomanLabel,
-                                  value: _displayValue(
-                                    resolvedFamilyNameEn,
-                                    l10n,
-                                  ),
-                                ),
-                                _OverviewFieldRow(
-                                  label: l10n.memberProfileGivenNameRomanLabel,
-                                  value: _displayValue(
-                                    resolvedGivenNameEn,
+                                    _joinName(
+                                      resolvedFamilyNameEn,
+                                      resolvedGivenNameEn,
+                                    ),
                                     l10n,
                                   ),
                                 ),
@@ -914,6 +907,11 @@ _MemberProfileOverviewPresentation _resolveMemberProfileOverviewPresentation(
       colors.textSecondary,
     ),
   };
+}
+
+String _joinName(String family, String given, {String fallback = ''}) {
+  final name = [family, given].where((part) => part.isNotEmpty).join(' ');
+  return name.isEmpty ? fallback : name;
 }
 
 String _displayValue(String raw, AppLocalizations l10n) {

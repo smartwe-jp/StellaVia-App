@@ -956,6 +956,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeCampaignRegistrationBonus => '＋ 注册宿主获 3,000 里程';
 
   @override
+  String get homeCampaignTitle => '活动';
+
+  @override
   String get homeFundCampaign => '基金活动';
 
   @override
@@ -5549,6 +5552,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memberProfileGivenNameKanaHint => 'タロウ';
 
   @override
+  String get memberProfileFullNameRomanLabel => '姓名（罗马字/大写）';
+
+  @override
   String get memberProfileFamilyNameRomanLabel => '姓（罗马字/大写）';
 
   @override
@@ -7223,6 +7229,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myPageRankAbout => '关于等级';
+
+  @override
+  String get myPageMembershipMonthlyRate => '每月里程获得率';
 
   @override
   String get myPageRankRate => '里程获得率';
@@ -9392,6 +9401,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeCampaignRegistrationBonus => '＋ 註冊宿主獲 3,000 里程';
+
+  @override
+  String get homeCampaignTitle => '活動';
 
   @override
   String get homeFundCampaign => '基金活動';
@@ -13990,6 +14002,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get memberProfileGivenNameKanaHint => 'タロウ';
 
   @override
+  String get memberProfileFullNameRomanLabel => '姓名（羅馬字/大寫）';
+
+  @override
   String get memberProfileFamilyNameRomanLabel => '姓（羅馬字/大寫）';
 
   @override
@@ -15664,6 +15679,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myPageRankAbout => '關於等級';
+
+  @override
+  String get myPageMembershipMonthlyRate => '每月里程獲得率';
 
   @override
   String get myPageRankRate => '里程獲得率';

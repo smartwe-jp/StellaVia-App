@@ -47,11 +47,12 @@ class HomeBannerPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final banners = ref.watch(homeBannersProvider);
+    final bannerId = id == 'fund-campaign' ? 'campaign' : id;
     final banner = banners.asData?.value
-        .where((item) => item.id == id)
+        .where((item) => item.id == bannerId)
         .firstOrNull;
     final l = context.l10n;
-    final title = HomeBanner.titleFor(id, l);
+    final title = HomeBanner.titleFor(bannerId, l);
     final texts = AppWebViewerTexts(
       loadingLabel: l.webViewerLoadingLabel,
       loadFailedLabel: l.webViewerLoadFailedLabel,
@@ -67,9 +68,7 @@ class HomeBannerPage extends ConsumerWidget {
       );
     }
     final pageUri = Uri.parse(banner.url);
-    final projectId = id == 'fund-campaign' && _isStellaviaLink(pageUri)
-        ? RegExp(r'^/fund/([0-9]+)/?$').firstMatch(pageUri.path)?.group(1)
-        : null;
+    final projectId = bundledCampaignProjectId(pageUri);
     return AppWebViewerPage<void>(
       key: ValueKey(banner.url),
       pageUri: pageUri,
@@ -92,7 +91,7 @@ class HomeBannerPage extends ConsumerWidget {
               );
             }
           : null,
-      assetKey: banner.asset ?? (pageUri.hasScheme ? null : banner.url),
+      assetKey: pageUri.hasScheme ? null : banner.url,
       title: title,
       texts: texts,
       onInterceptNavigation: (uri) {

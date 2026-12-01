@@ -110,10 +110,10 @@ void main() {
       await t.pumpAndSettle();
       expect(
         find
-            .text(
+            .bySemanticsLabel(
               AppLocalizations.of(
                 t.element(find.byType(HomeServiceBanners)),
-              ).homeFundCampaign,
+              ).homeCampaignTitle,
             )
             .hitTestable(),
         findsOneWidget,

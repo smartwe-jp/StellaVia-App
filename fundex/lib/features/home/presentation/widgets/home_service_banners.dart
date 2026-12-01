@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/home_banners_provider.dart';
-import 'home_fund_campaign_banner.dart';
 
 class HomeServiceBanners extends ConsumerStatefulWidget {
   const HomeServiceBanners({super.key, this.memberLayout = false});
@@ -186,66 +185,18 @@ class _BannerImage extends StatelessWidget {
     final image = network
         ? NetworkImage(banner.image)
         : AssetImage(banner.image) as ImageProvider;
+    final artwork = Image(
+      image: image,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => Center(child: Text(title)),
+    );
     return Semantics(
       label: title,
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => context.push('/home/banner/${banner.id}'),
-        child: ExcludeSemantics(
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (banner.id == 'fund-campaign')
-                HomeFundCampaignBanner(image: banner.image)
-              else
-                Image(
-                  image: image,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => Center(child: Text(title)),
-                ),
-              Positioned(
-                right: 16,
-                bottom: 12,
-                child: DecoratedBox(
-                  decoration: ShapeDecoration(
-                    color: context.appColors.brandPrimary,
-                    shape: StadiumBorder(
-                      side: BorderSide(color: context.appColors.brandWhite),
-                    ),
-                  ),
-                  child: Align(
-                    widthFactor: 1,
-                    heightFactor: 1.5,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 2,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            context.l10n.corpDetailExpand,
-                            style: context.appTextTheme.bodyStrong.copyWith(
-                              color: context.appColors.brandWhite,
-                              fontSize: 12,
-                            ),
-                          ),
-                          Icon(
-                            Icons.chevron_right,
-                            size: 16,
-                            color: context.appColors.brandWhite,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        child: ExcludeSemantics(child: artwork),
       ),
     );
   }

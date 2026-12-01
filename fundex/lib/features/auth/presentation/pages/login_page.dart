@@ -3,6 +3,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fundex/features/auth/presentation/support/intl_code_picker_field.dart';
 
@@ -534,10 +535,10 @@ class _LoginHeroHeader extends StatelessWidget {
               ),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 64, vertical: 26),
-            child: Image.asset(
-              'assets/images/stellavia_login_white.png',
+            child: SvgPicture.asset(
+              'assets/images/stellavia_logo_vertical_white.svg',
               fit: BoxFit.contain,
-              semanticLabel: 'StellaVia',
+              semanticsLabel: 'STELLAVIA',
             ),
           ),
           Positioned(

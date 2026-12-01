@@ -5,17 +5,14 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
 import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
 import '../support/mypage_rank_display.dart';
-import '../support/mypage_rank_theme.dart';
 
 class MyPageMembershipCard extends StatelessWidget {
   const MyPageMembershipCard({
     super.key,
     required this.tier,
-    required this.account,
     required this.onRankTap,
   });
   final HostMilesTier? tier;
-  final HostMilesAccount? account;
   final VoidCallback onRankTap;
   @override
   Widget build(BuildContext context) {
@@ -23,154 +20,121 @@ class MyPageMembershipCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final rank = MyPageRankDisplay.name(tier);
     final palette = HostMilesRankTheme.of(rank);
-    final color = palette.header;
-    final ink = MyPageRankTheme.inkOn(color);
-    final metricInk = MyPageRankTheme.inkOn(
-      Color.alphaBlend(context.appColors.onDark.withValues(alpha: .14), color),
+    final regular = palette == HostMilesRankTheme.regular;
+    final ink = palette.headerInk;
+    final label = context.appTextTheme.caption.copyWith(
+      color: ink.withValues(alpha: .7),
+      fontSize: 12,
+      height: 1.5,
+    );
+    final unit = label.copyWith(color: ink, fontWeight: FontWeight.w700);
+    final number = context.appTextTheme.numericBody.copyWith(
+      color: ink,
+      fontWeight: FontWeight.w400,
     );
     final progress = MyPageRankDisplay.progress(tier);
     return AppCard(
       variant: AppCardVariant.filled,
-      backgroundColor: color,
-      borderRadius: BorderRadius.circular(20),
-      padding: const EdgeInsets.all(20),
+      backgroundColor: regular ? AppColorTokens.brandBaseCream : palette.header,
+      padding: const EdgeInsets.all(18),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  l.homeRankLabel,
-                  style: MyPageRankTheme.label(context, ink),
-                ),
-              ),
+              Expanded(child: Text(l.homeRankLabel, style: label)),
               InkWell(
                 onTap: onRankTap,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
+                child: Row(
+                  spacing: 2,
+                  children: [
+                    Text(l.myPageRankAbout, style: unit),
+                    SvgPicture.asset(
+                      regular
+                          ? 'assets/images/mypage-regular-rank-link.svg'
+                          : 'assets/images/mypage-rank-link.svg',
+                      colorFilter: ColorFilter.mode(ink, BlendMode.srcIn),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.start,
+            spacing: 8,
+            children: [
+              Text(
+                rank,
+                style: number.copyWith(
+                  fontSize: 28,
+                  height: 32 / 28,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 1.12,
+                ),
+              ),
+              Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(l.myPageMembershipMonthlyRate, style: label),
+                  Row(
                     mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    spacing: 2,
                     children: [
                       Text(
-                        l.myPageRankAbout,
-                        style: MyPageRankTheme.label(context, ink),
+                        MyPageRankDisplay.rate(tier?.pointRate, locale),
+                        style: number.copyWith(fontSize: 18, height: 24 / 18),
                       ),
-                      const SizedBox(width: 5),
-                      SvgPicture.asset(
-                        'assets/images/mypage-rank-chevron.svg',
-                        colorFilter: ColorFilter.mode(ink, BlendMode.srcIn),
-                        width: 6,
-                        height: 10,
-                      ),
+                      Text('%', style: unit),
                     ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Text(rank, style: MyPageRankTheme.rank(context, ink)),
-          const SizedBox(height: 14),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: _Metric(
-                  ink: metricInk,
-                  label: l.myPageChartMiles,
-                  value: MyPageRankDisplay.number(
-                    account?.availablePoints,
-                    locale,
-                  ),
-                  unit: l.myPageChartMileUnit,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _Metric(
-                  ink: metricInk,
-                  label: l.myPageRankRate,
-                  value: MyPageRankDisplay.rate(tier?.pointRate, locale),
-                  unit: '%',
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          AppCard(
-            variant: AppCardVariant.filled,
-            padding: const EdgeInsets.all(12),
-            borderRadius: BorderRadius.circular(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (MyPageRankDisplay.isMax(tier))
-                  Text(l.myPageRankMax, style: context.appTextTheme.bodySemi)
-                else
-                  Row(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: Text(
-                          l.myPageRankGap,
-                          style: MyPageRankTheme.gapLabel(context),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          '${MyPageRankDisplay.number(tier?.nextTierGap, locale)}${l.myPageChartYenUnit}',
-                          textAlign: TextAlign.end,
-                          style: MyPageRankTheme.gapValue(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                if (progress != null) ...[
-                  const SizedBox(height: 8),
-                  AppProgressBar(
-                    value: progress,
-                    color: palette.marker,
-                    height: 6,
                   ),
                 ],
-              ],
-            ),
+              ),
+            ],
+          ),
+          Divider(height: 1, thickness: 1, color: ink.withValues(alpha: .25)),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              if (MyPageRankDisplay.isMax(tier))
+                Text(l.myPageRankMax, style: unit)
+              else
+                OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  overflowAlignment: OverflowBarAlignment.end,
+                  spacing: 4,
+                  children: [
+                    Text(l.myPageRankGap, style: label),
+                    Wrap(
+                      spacing: 3,
+                      crossAxisAlignment: WrapCrossAlignment.end,
+                      children: [
+                        Text(
+                          MyPageRankDisplay.number(tier?.nextTierGap, locale),
+                          style: number.copyWith(fontSize: 24, height: 28 / 24),
+                        ),
+                        Text(l.myPageChartYenUnit, style: unit),
+                      ],
+                    ),
+                  ],
+                ),
+              if (progress != null)
+                AppProgressBar(
+                  value: progress,
+                  color: ink,
+                  trackColor: ink.withValues(alpha: .25),
+                  height: 6,
+                ),
+            ],
           ),
         ],
       ),
     );
   }
-}
-
-class _Metric extends StatelessWidget {
-  const _Metric({
-    required this.ink,
-    required this.label,
-    required this.value,
-    required this.unit,
-  });
-  final Color ink;
-  final String label, value, unit;
-  @override
-  Widget build(BuildContext context) => AppCard(
-    variant: AppCardVariant.filled,
-    backgroundColor: context.appColors.onDark.withValues(alpha: .14),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    borderRadius: BorderRadius.circular(12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: MyPageRankTheme.label(context, ink)),
-        Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 4,
-          children: [
-            Text(value, style: MyPageRankTheme.metric(context, ink)),
-            Text(unit, style: MyPageRankTheme.label(context, ink)),
-          ],
-        ),
-      ],
-    ),
-  );
 }

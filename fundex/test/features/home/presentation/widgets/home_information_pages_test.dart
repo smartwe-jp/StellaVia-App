@@ -210,7 +210,7 @@ void main() {
       tester.element(find.byType(HomeServiceBanners)),
     );
     await tester.pump(const Duration(seconds: 9));
-    expect(find.text(l.homeFundCampaign).hitTestable(), findsOneWidget);
+    expect(find.bySemanticsLabel(l.homeCampaignTitle).hitTestable(), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel(l.featuresDetailTitle).hitTestable(), findsOneWidget);
@@ -219,7 +219,7 @@ void main() {
     expect(find.bySemanticsLabel(l.homeServiceTitle).hitTestable(), findsOneWidget);
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
-    expect(find.text(l.homeFundCampaign).hitTestable(), findsOneWidget);
+    expect(find.bySemanticsLabel(l.homeCampaignTitle).hitTestable(), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
   for (final member in [false, true]) {
@@ -239,9 +239,9 @@ void main() {
         final l = AppLocalizations.of(
           tester.element(find.byType(HomeServiceBanners)),
         );
-        await tester.tap(find.text(l.homeFundCampaign).hitTestable());
+        await tester.tap(find.bySemanticsLabel(l.homeCampaignTitle).hitTestable());
         await tester.pumpAndSettle();
-        expect(find.text('/home/banner/fund-campaign'), findsOneWidget);
+        expect(find.text('/home/banner/campaign'), findsOneWidget);
         router.pop();
         await tester.pumpAndSettle();
         await tester.drag(find.byType(PageView), const Offset(-320, 0));

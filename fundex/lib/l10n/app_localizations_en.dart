@@ -1030,6 +1030,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCampaignRegistrationBonus => '+ 3,000 miles for registering';
 
   @override
+  String get homeCampaignTitle => 'Campaign';
+
+  @override
   String get homeFundCampaign => 'Fund campaign';
 
   @override
@@ -5903,6 +5906,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberProfileGivenNameKanaHint => 'TARO';
 
   @override
+  String get memberProfileFullNameRomanLabel => 'Full name (Roman, uppercase)';
+
+  @override
   String get memberProfileFamilyNameRomanLabel =>
       'Family name (Roman, uppercase)';
 
@@ -7683,6 +7689,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myPageRankAbout => 'About ranks';
+
+  @override
+  String get myPageMembershipMonthlyRate => 'Monthly miles rate';
 
   @override
   String get myPageRankRate => 'Miles earning rate';

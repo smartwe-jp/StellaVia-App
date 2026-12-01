@@ -324,6 +324,7 @@
   "homeInvestmentFlowStep3Title": "开始投资",
   "homeInvestmentFlowStep3Body": "即可投资严选基金",
   "homeCampaignRegistrationBonus": "＋ 注册宿主获 3,000 里程",
+  "homeCampaignTitle": "活动",
   "homeFundCampaign": "基金活动",
   "homeFirstInvestment": "首次投资基金",
   "homeCampaignMaximum": "最高",
@@ -2392,6 +2393,7 @@
   "memberProfileFamilyNameKanaHint": "タナカ",
   "memberProfileGivenNameKanaLabel": "名（片假名）",
   "memberProfileGivenNameKanaHint": "タロウ",
+  "memberProfileFullNameRomanLabel": "姓名（罗马字/大写）",
   "memberProfileFamilyNameRomanLabel": "姓（罗马字/大写）",
   "memberProfileFamilyNameRomanHint": "TANAKA",
   "memberProfileGivenNameRomanLabel": "名（罗马字/大写）",
@@ -3065,6 +3067,7 @@
     }
   },
   "myPageRankAbout": "关于等级",
+  "myPageMembershipMonthlyRate": "每月里程获得率",
   "myPageRankRate": "里程获得率",
   "myPageRankMax": "已达到最高等级",
   "myPageNextRankTitle": "距离下一等级",

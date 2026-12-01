@@ -349,6 +349,7 @@
   "homeInvestmentFlowStep3Title": "Start Investing",
   "homeInvestmentFlowStep3Body": "Invest in curated fund opportunities",
   "homeCampaignRegistrationBonus": "+ 3,000 miles for registering",
+  "homeCampaignTitle": "Campaign",
   "homeFundCampaign": "Fund campaign",
   "homeFirstInvestment": "On your first fund investment",
   "homeCampaignMaximum": "Up to",
@@ -2422,6 +2423,7 @@
   "memberProfileFamilyNameKanaHint": "TANAKA",
   "memberProfileGivenNameKanaLabel": "Given name (Kana)",
   "memberProfileGivenNameKanaHint": "TARO",
+  "memberProfileFullNameRomanLabel": "Full name (Roman, uppercase)",
   "memberProfileFamilyNameRomanLabel": "Family name (Roman, uppercase)",
   "memberProfileFamilyNameRomanHint": "TANAKA",
   "memberProfileGivenNameRomanLabel": "Given name (Roman, uppercase)",
@@ -3095,6 +3097,7 @@
     }
   },
   "myPageRankAbout": "About ranks",
+  "myPageMembershipMonthlyRate": "Monthly miles rate",
   "myPageRankRate": "Miles earning rate",
   "myPageRankMax": "Highest rank reached",
   "myPageNextRankTitle": "Next rank",

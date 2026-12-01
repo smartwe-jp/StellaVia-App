@@ -2,6 +2,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../../app/widgets/app_settings_icon.dart';
 
 class MyPageShortcuts extends StatelessWidget {
   const MyPageShortcuts({
@@ -102,16 +103,18 @@ class _Group extends StatelessWidget {
                           SizedBox.square(
                             dimension: 22,
                             child: Center(
-                              child: SvgPicture.asset(
-                                row.$1 == 'miles'
-                                    ? 'assets/images/mypage-shortcut-miles.svg'
-                                    : 'assets/images/mypage-menu-${row.$1}.svg',
-                                width: row.$1 == 'miles' ? 22 : null,
-                                colorFilter: ColorFilter.mode(
-                                  colors.textPrimary,
-                                  BlendMode.srcIn,
-                                ),
-                              ),
+                              child: row.$1 == 'security'
+                                  ? const AppSettingsIcon()
+                                  : SvgPicture.asset(
+                                      row.$1 == 'miles'
+                                          ? 'assets/images/mypage-shortcut-miles.svg'
+                                          : 'assets/images/mypage-menu-${row.$1}.svg',
+                                      width: row.$1 == 'miles' ? 22 : null,
+                                      colorFilter: ColorFilter.mode(
+                                        colors.textPrimary,
+                                        BlendMode.srcIn,
+                                      ),
+                                    ),
                             ),
                           ),
                           Expanded(

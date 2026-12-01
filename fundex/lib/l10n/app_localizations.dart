@@ -1955,6 +1955,12 @@ abstract class AppLocalizations {
   /// **'+ 3,000 miles for registering'**
   String get homeCampaignRegistrationBonus;
 
+  /// No description provided for @homeCampaignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get homeCampaignTitle;
+
   /// No description provided for @homeFundCampaign.
   ///
   /// In en, this message translates to:
@@ -10647,6 +10653,12 @@ abstract class AppLocalizations {
   /// **'TARO'**
   String get memberProfileGivenNameKanaHint;
 
+  /// No description provided for @memberProfileFullNameRomanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name (Roman, uppercase)'**
+  String get memberProfileFullNameRomanLabel;
+
   /// No description provided for @memberProfileFamilyNameRomanLabel.
   ///
   /// In en, this message translates to:
@@ -13814,6 +13826,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About ranks'**
   String get myPageRankAbout;
+
+  /// No description provided for @myPageMembershipMonthlyRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly miles rate'**
+  String get myPageMembershipMonthlyRate;
 
   /// No description provided for @myPageRankRate.
   ///
