@@ -1,0 +1,17 @@
+[
+  {
+    "id": "campaign",
+    "image": "https://stellavia.co.jp/banners/images/campaign.png",
+    "url": "https://stellavia.co.jp/banners/pages/fund-470699310157004800.html"
+  },
+  {
+    "id": "features",
+    "image": "https://stellavia.co.jp/banners/images/why_stellavia_banner.png",
+    "url": "https://stellavia.co.jp/banners/pages/features.html"
+  },
+  {
+    "id": "miles",
+    "image": "https://stellavia.co.jp/banners/images/campaign_fund.png",
+    "url": "https://stellavia.co.jp/banners/pages/miles.html"
+  }
+]

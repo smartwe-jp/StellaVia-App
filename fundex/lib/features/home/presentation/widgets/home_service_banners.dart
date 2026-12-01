@@ -79,7 +79,7 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
           return;
         }
         final slot = _pages.page!.round();
-        final count = ref.read(homeCarouselProvider).asData?.value.length ?? 0;
+        final count = ref.read(homeBannersProvider).asData?.value.length ?? 0;
         if (count < 2) return;
         if (slot == 0 || slot == count + 1) {
           _pages.jumpToPage(slot == 0 ? count : 1);
@@ -104,8 +104,21 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(homeBannersProvider, (previous, next) {
+      final items = next.asData?.value;
+      if (items == null) return;
+      final oldOrder = previous?.valueOrNull?.map((item) => item.id).join('/');
+      if (oldOrder != items.map((item) => item.id).join('/')) {
+        _selected = 0;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          if (_pages.hasClients) _pages.jumpToPage(1);
+          _schedule();
+        });
+      }
+    });
     final colors = context.appColors;
-    final config = ref.watch(homeCarouselProvider);
+    final config = ref.watch(homeBannersProvider);
     final banners = config.asData?.value ?? const <HomeBanner>[];
     if (config.hasError) {
       return TextButton(
@@ -148,8 +161,9 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
           ),
         ),
         SizedBox(height: widget.memberLayout ? 10 : 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          runSpacing: 4,
           spacing: widget.memberLayout ? 4 : 6,
           children: [
             for (var i = 0; i < banners.length; i++)
@@ -195,7 +209,8 @@ class _BannerImage extends StatelessWidget {
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => context.push('/home/banner/${banner.id}'),
+        onTap: () =>
+            context.push('/home/banner/${Uri.encodeComponent(banner.id)}'),
         child: ExcludeSemantics(child: artwork),
       ),
     );

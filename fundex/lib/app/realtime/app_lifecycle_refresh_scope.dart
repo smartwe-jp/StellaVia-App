@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/home/presentation/providers/home_banners_provider.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
 import '../network/app_network_connectivity_providers.dart';
 import 'app_realtime_refresh.dart';
@@ -21,11 +22,13 @@ class _AppLifecycleRefreshScopeState
     extends ConsumerState<AppLifecycleRefreshScope>
     with WidgetsBindingObserver {
   DateTime? _lastResumeRefreshAt;
+  bool _wasBackgrounded = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ref.read(homeBannersProvider);
   }
 
   @override
@@ -36,8 +39,18 @@ class _AppLifecycleRefreshScopeState
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _wasBackgrounded = true;
+    }
     if (state != AppLifecycleState.resumed) {
       return;
+    }
+
+    if (_wasBackgrounded) {
+      _wasBackgrounded = false;
+      ref.invalidate(homeBannersProvider);
+      ref.read(homeBannersProvider);
     }
 
     final isAuthenticated =

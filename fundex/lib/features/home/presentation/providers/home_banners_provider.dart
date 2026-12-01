@@ -1,18 +1,15 @@
-import 'dart:convert';
-
+import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/storage/app_storage_providers.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/repositories/home_banner_repository.dart';
+import '../../domain/entities/home_banner.dart';
 
-class HomeBanner {
-  const HomeBanner(this.id, this.image, this.url, {this.showOnHome = true});
+export '../../domain/entities/home_banner.dart';
 
-  final String id;
-  final String image;
-  final String url;
-  final bool showOnHome;
-
+extension HomeBannerTitle on HomeBanner {
   String title(AppLocalizations l) => titleFor(id, l);
 
   static String titleFor(String id, AppLocalizations l) => switch (id) {
@@ -23,27 +20,29 @@ class HomeBanner {
   };
 }
 
-final homeBannersProvider = FutureProvider<List<HomeBanner>>((ref) async {
-  final json = await rootBundle.loadString(
-    'assets/content/home_banners.json',
-    cache: false,
+final homeBannerRepositoryProvider = Provider<HomeBannerRepository>((ref) {
+  const url = String.fromEnvironment(
+    'HOME_BANNERS_URL',
+    defaultValue: 'https://stellavia.co.jp/home_banners.json',
   );
-  return [
-    for (final item in (jsonDecode(json) as List).cast<Map<String, dynamic>>())
-      HomeBanner(
-        item['id'] as String,
-        item['image'] as String,
-        item['url'] as String,
-        showOnHome: item['showOnHome'] as bool? ?? true,
-      ),
-  ];
+  final client = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 4),
+      receiveTimeout: const Duration(seconds: 4),
+      responseType: ResponseType.plain,
+      headers: {'Cache-Control': 'no-cache'},
+    ),
+  );
+  ref.onDispose(() => client.close(force: true));
+  return HomeBannerRepository(
+    manifest: Uri.parse(url),
+    storage: ref.watch(sharedPrefsStorageProvider),
+    fetch: (uri) async => (await client.getUri<String>(uri)).data ?? '',
+    loadBundled: () =>
+        rootBundle.loadString('assets/content/home_banners.json', cache: false),
+  );
 });
 
-final homeCarouselProvider = Provider(
-  (ref) => ref
-      .watch(homeBannersProvider)
-      .whenData(
-        (items) =>
-            items.where((item) => item.showOnHome).toList(growable: false),
-      ),
+final homeBannersProvider = FutureProvider<List<HomeBanner>>(
+  (ref) => ref.watch(homeBannerRepositoryProvider).load(),
 );

@@ -1,24 +1,17 @@
 [
   {
-    "id": "fund-campaign",
-    "image": "assets/images/home-unverified-campaign.jpg",
-    "url": "https://staging.stellavia.co.jp/fund/470699310157004800",
-    "asset": "assets/banner-h5/fund-470699310157004800.html"
+    "id": "campaign",
+    "image": "assets/images/campaign.png",
+    "url": "assets/banner-h5/fund-470699310157004800.html"
   },
   {
     "id": "features",
-    "image": "assets/images/home_service_chalet.png",
+    "image": "assets/images/why_stellavia_banner.png",
     "url": "assets/banner-h5/features.html"
   },
   {
     "id": "miles",
-    "image": "assets/images/home_member_hero.png",
+    "image": "assets/images/campaign_fund.png",
     "url": "assets/banner-h5/miles.html"
-  },
-  {
-    "id": "faq",
-    "image": "assets/images/home-unverified-campaign.jpg",
-    "url": "assets/banner-h5/faq.html",
-    "showOnHome": false
   }
 ]

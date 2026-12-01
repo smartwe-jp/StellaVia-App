@@ -47,18 +47,28 @@ class HomeBannerPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final banners = ref.watch(homeBannersProvider);
-    final bannerId = id == 'fund-campaign' ? 'campaign' : id;
-    final banner = banners.asData?.value
-        .where((item) => item.id == bannerId)
-        .firstOrNull;
+    final items = banners.asData?.value;
+    String? urlFor(String key) =>
+        items?.where((item) => item.id == key).firstOrNull?.url;
+    var url = urlFor(id);
+    if (url == null && id == 'fund-campaign') url = urlFor('campaign');
+    if (url == null && id == 'faq' && !banners.isLoading) {
+      final features = urlFor('features');
+      url =
+          features != null &&
+              Uri.parse(features).isScheme('https') &&
+              _isStellaviaLink(Uri.parse(features))
+          ? Uri.parse(features).resolve('faq.html').toString()
+          : 'assets/banner-h5/faq.html';
+    }
     final l = context.l10n;
-    final title = HomeBanner.titleFor(bannerId, l);
+    final title = HomeBannerTitle.titleFor(id, l);
     final texts = AppWebViewerTexts(
       loadingLabel: l.webViewerLoadingLabel,
       loadFailedLabel: l.webViewerLoadFailedLabel,
       retryLabel: l.commonRetry,
     );
-    if (banner == null) {
+    if (url == null) {
       return AppWebPageScaffold(
         title: title,
         texts: texts,
@@ -67,13 +77,17 @@ class HomeBannerPage extends ConsumerWidget {
         onRetry: () => ref.invalidate(homeBannersProvider),
       );
     }
-    final pageUri = Uri.parse(banner.url);
+    final pageUri = Uri.parse(url);
     final projectId = bundledCampaignProjectId(pageUri);
     return AppWebViewerPage<void>(
-      key: ValueKey(banner.url),
+      key: ValueKey(url),
       pageUri: pageUri,
       useAppNavigation: true,
-      configureController: id == 'miles' || projectId != null
+      configureController:
+          (id == 'miles' &&
+                  (url == 'assets/banner-h5/miles.html' ||
+                      _isStellaviaLink(pageUri))) ||
+              projectId != null
           ? (controller) async {
               if (projectId != null) {
                 await configureFundCampaign(
@@ -91,7 +105,7 @@ class HomeBannerPage extends ConsumerWidget {
               );
             }
           : null,
-      assetKey: pageUri.hasScheme ? null : banner.url,
+      assetKey: pageUri.hasScheme ? null : url,
       title: title,
       texts: texts,
       onInterceptNavigation: (uri) {
