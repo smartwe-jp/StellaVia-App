@@ -98,23 +98,20 @@ class HomeMemberShortcuts extends ConsumerWidget {
                     ],
                   ),
                 ),
-                InkWell(
-                  onTap: () => context.go('/profile'),
+                TextButton(
+                  onPressed: () => context.go('/profile'),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 36),
+                    textStyle: context.appTextTheme.bodyStrong.copyWith(
+                      fontSize: 12,
+                    ),
+                  ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        l.mainTabProfile,
-                        style: context.appTextTheme.bodyStrong.copyWith(
-                          color: colors.brandPrimaryBright,
-                          fontSize: 12,
-                        ),
-                      ),
-                      SvgPicture.asset(
-                        'assets/images/home-unverified-profile-chevron.svg',
-                        width: 14,
-                        height: 14,
-                      ),
+                      Text(l.mainTabProfile),
+                      const Icon(Icons.chevron_right, size: 14),
                     ],
                   ),
                 ),
