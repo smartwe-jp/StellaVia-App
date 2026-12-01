@@ -7,12 +7,9 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/hotel_booking_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
-import '../support/hotel_booking_presenter.dart';
-import '../support/hotel_order_cancel_flow.dart';
-import '../support/hotel_payment_route_args.dart';
 import '../widgets/hotel_order_list_widgets.dart';
 import '../widgets/hotel_bookings_refresh_scope.dart';
-import '../widgets/hotel_payment_method_widgets.dart';
+import '../widgets/hotel_reservation_order_card.dart';
 import '../widgets/hotel_state_views.dart';
 
 class HotelOrderListPage extends ConsumerWidget {
@@ -24,11 +21,6 @@ class HotelOrderListPage extends ConsumerWidget {
     final colors = Theme.of(context).appColors;
     final state = ref.watch(hotelOrderListControllerProvider);
     final controller = ref.read(hotelOrderListControllerProvider.notifier);
-    final languageCode = ref.watch(hotelLocaleLanguageCodeProvider);
-    final presenter = HotelBookingPresenter(
-      Localizations.localeOf(context).toLanguageTag(),
-    );
-
     final page = Scaffold(
       appBar: AppNavigationBar(
         title: isRootTab
@@ -118,40 +110,12 @@ class HotelOrderListPage extends ConsumerWidget {
                       );
                     }
 
-                    Future<void> openPayment() async {
-                      if (order.id.isEmpty) {
-                        return;
-                      }
-                      final paid = await context.push<bool>(
-                        '/hotel-booking/payment',
-                        extra: HotelPaymentRouteArgs(
-                          orderId: order.id,
-                          totalAmount: order.totalAmount ?? 0,
-                          initialPaymentMethod: hotelPaymentMethodFromCode(
-                            order.payCode,
-                          ),
-                          redirectToOrderDetailOnSuccess: false,
-                        ),
-                      );
-                      if (paid == true) {
-                        await controller.refresh();
-                      }
-                    }
-
-                    return HotelOrderSummaryCard(
+                    return HotelReservationOrderCard(
+                      key: ValueKey(order.id),
                       order: order,
-                      presenter: presenter,
                       onTap: openDetail,
-                      onCancel: () => runHotelOrderCancelFlow(
-                        context: context,
-                        ref: ref,
-                        languageCode: languageCode,
-                        orderId: order.id,
-                        onCancelled: controller.refresh,
-                      ),
-                      onPay: openPayment,
-                      onPaymentCountdownExpired: () =>
-                          controller.markPaymentExpired(order.id),
+                      onRefresh: controller.refresh,
+                      onExpired: () => controller.markPaymentExpired(order.id),
                     );
                   },
                 ),
