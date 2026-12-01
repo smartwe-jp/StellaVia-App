@@ -23,7 +23,7 @@ extension HomeBannerTitle on HomeBanner {
 final homeBannerRepositoryProvider = Provider<HomeBannerRepository>((ref) {
   const url = String.fromEnvironment(
     'HOME_BANNERS_URL',
-    defaultValue: 'https://stellavia.co.jp/home_banners.json',
+    defaultValue: 'https://stellavia.co.jp/c-assets/home_banners.json',
   );
   final client = Dio(
     BaseOptions(
