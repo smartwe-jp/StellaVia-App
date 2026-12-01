@@ -2029,6 +2029,12 @@
   "walletWithdrawAmountHint": "¥100,000",
   "walletWithdrawDestinationLabel": "Transfer destination",
   "walletWithdrawFeeLabel": "Fee",
+  "walletWithdrawMaxAfterFee": "After the fee, you can withdraw up to {amount}.",
+  "@walletWithdrawMaxAfterFee": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "walletWithdrawSelectDestination": "Select destination",
   "walletWithdrawNeedAccountMessage": "No withdrawal bank account is registered. Please add one first.",
   "walletWithdrawNeedAccountAction": "Add withdrawal account",

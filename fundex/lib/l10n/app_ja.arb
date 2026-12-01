@@ -1999,6 +1999,12 @@
   "walletWithdrawAmountHint": "¥100,000",
   "walletWithdrawDestinationLabel": "振込先",
   "walletWithdrawFeeLabel": "手数料",
+  "walletWithdrawMaxAfterFee": "手数料を差し引いた今回の出金上限は {amount} です。",
+  "@walletWithdrawMaxAfterFee": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "walletWithdrawSelectDestination": "振込先を選択",
   "walletWithdrawNeedAccountMessage": "出金先口座が未登録です。先に口座を追加してください。",
   "walletWithdrawNeedAccountAction": "出金口座を追加",

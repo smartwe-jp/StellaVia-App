@@ -4705,6 +4705,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get walletWithdrawFeeLabel => '手数料';
 
   @override
+  String walletWithdrawMaxAfterFee(String amount) {
+    return '手数料を差し引いた今回の出金上限は $amount です。';
+  }
+
+  @override
   String get walletWithdrawSelectDestination => '振込先を選択';
 
   @override

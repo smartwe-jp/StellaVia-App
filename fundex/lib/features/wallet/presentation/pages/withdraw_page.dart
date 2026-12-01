@@ -403,6 +403,12 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
       error: (_, __) => '--',
     );
     final feeValue = feeAsync.asData?.value;
+    final maxWithdrawAmount = availableAmount != null &&
+            feeValue != null &&
+            selectedBankId != null &&
+            selectedBankId.isNotEmpty
+        ? (availableAmount - feeValue).clamp(0, double.infinity).floor()
+        : null;
     final canSubmit =
         isProfileVerified &&
         _canSubmitWithdraw(
@@ -522,6 +528,13 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
                       _openDestinationSelector(context, accounts, selected!);
                     },
                   ),
+                  if (maxWithdrawAmount != null) ...<Widget>[
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.walletWithdrawMaxAfterFee(currency.format(maxWithdrawAmount)),
+                      style: Theme.of(context).appTextTheme.bodyMuted,
+                    ),
+                  ],
                   if (accounts.isEmpty) ...<Widget>[
                     const SizedBox(height: 12),
                     _WithdrawEmptyAccountCard(

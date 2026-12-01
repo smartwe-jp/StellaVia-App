@@ -4664,6 +4664,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletWithdrawFeeLabel => '手续费';
 
   @override
+  String walletWithdrawMaxAfterFee(String amount) {
+    return '扣除手续费后，本次最多可提现 $amount。';
+  }
+
+  @override
   String get walletWithdrawSelectDestination => '请选择汇款账户';
 
   @override
@@ -13098,6 +13103,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get walletWithdrawFeeLabel => '手續費';
+
+  @override
+  String walletWithdrawMaxAfterFee(String amount) {
+    return '扣除手續費後，本次最多可提領 $amount。';
+  }
 
   @override
   String get walletWithdrawSelectDestination => '請選擇匯款帳戶';

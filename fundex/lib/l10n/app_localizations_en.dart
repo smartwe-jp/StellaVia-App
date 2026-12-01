@@ -4955,6 +4955,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletWithdrawFeeLabel => 'Fee';
 
   @override
+  String walletWithdrawMaxAfterFee(String amount) {
+    return 'After the fee, you can withdraw up to $amount.';
+  }
+
+  @override
   String get walletWithdrawSelectDestination => 'Select destination';
 
   @override

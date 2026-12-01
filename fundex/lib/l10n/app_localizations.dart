@@ -8961,6 +8961,12 @@ abstract class AppLocalizations {
   /// **'Fee'**
   String get walletWithdrawFeeLabel;
 
+  /// No description provided for @walletWithdrawMaxAfterFee.
+  ///
+  /// In en, this message translates to:
+  /// **'After the fee, you can withdraw up to {amount}.'**
+  String walletWithdrawMaxAfterFee(String amount);
+
   /// No description provided for @walletWithdrawSelectDestination.
   ///
   /// In en, this message translates to:

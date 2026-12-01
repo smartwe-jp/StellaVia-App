@@ -1999,6 +1999,12 @@
   "walletWithdrawAmountHint": "¥100,000",
   "walletWithdrawDestinationLabel": "汇款账户",
   "walletWithdrawFeeLabel": "手续费",
+  "walletWithdrawMaxAfterFee": "扣除手续费后，本次最多可提现 {amount}。",
+  "@walletWithdrawMaxAfterFee": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "walletWithdrawSelectDestination": "请选择汇款账户",
   "walletWithdrawNeedAccountMessage": "尚未登记出金账户，请先添加。",
   "walletWithdrawNeedAccountAction": "添加出金账户",
