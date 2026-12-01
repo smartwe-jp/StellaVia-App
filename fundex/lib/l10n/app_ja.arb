@@ -3096,8 +3096,8 @@
       }
     }
   },
-  "hotelManagementNextStay": "次の宿泊",
-  "hotelManagementNoStays": "予約中の宿泊はありません",
+  "hotelManagementUnpaidOrders": "お支払い待ちの予約",
+  "hotelManagementNoUnpaidOrders": "お支払い待ちの予約はありません",
   "hotelManagementConcurrent": "マイルで同時予約",
   "hotelManagementRoomQuota": "{used} / {max} 室",
   "@hotelManagementRoomQuota": {

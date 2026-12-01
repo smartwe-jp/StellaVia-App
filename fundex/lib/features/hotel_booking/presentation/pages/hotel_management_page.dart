@@ -34,8 +34,7 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
 
   @override
   Widget build(BuildContext context) {
-    final stay = ref.watch(hotelNextStayProvider);
-    final tier = ref.watch(hotelManagementTierProvider);
+    final orders = ref.watch(hotelUnpaidOrdersProvider);
     return MainShellTabRefreshScope(
       tabIndex: MainShellTab.bookings.index,
       scrollController: _scrollController,
@@ -69,16 +68,8 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
                     onContacts: () => _open('/hotel-booking/contacts'),
                   ),
                   const SizedBox(height: 20),
-                  HotelManagementCapacity(
-                    current: tier.valueOrNull?.currentBookingRooms,
-                    maximum: tier.valueOrNull?.maxRooms,
-                    loading: tier.isLoading,
-                    hasError: tier.hasError,
-                    onRetry: _refresh,
-                  ),
-                  const SizedBox(height: 20),
-                  HotelManagementStay(
-                    stay: stay,
+                  HotelManagementUnpaidOrders(
+                    orders: orders,
                     onRetry: _refresh,
                     onOrder: (id) =>
                         _open('/bookings/${Uri.encodeComponent(id)}'),

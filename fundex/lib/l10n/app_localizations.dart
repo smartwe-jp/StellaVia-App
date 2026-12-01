@@ -13959,17 +13959,17 @@ abstract class AppLocalizations {
   /// **'Show amounts'**
   String get myPageShowAmounts;
 
-  /// No description provided for @hotelManagementNextStay.
+  /// No description provided for @hotelManagementUnpaidOrders.
   ///
   /// In en, this message translates to:
-  /// **'Next stay'**
-  String get hotelManagementNextStay;
+  /// **'Reservations awaiting payment'**
+  String get hotelManagementUnpaidOrders;
 
-  /// No description provided for @hotelManagementNoStays.
+  /// No description provided for @hotelManagementNoUnpaidOrders.
   ///
   /// In en, this message translates to:
-  /// **'You have no upcoming stays.'**
-  String get hotelManagementNoStays;
+  /// **'You have no reservations awaiting payment.'**
+  String get hotelManagementNoUnpaidOrders;
 
   /// No description provided for @hotelManagementConcurrent.
   ///

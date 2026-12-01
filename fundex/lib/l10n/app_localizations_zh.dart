@@ -7299,10 +7299,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPageShowAmounts => '显示金额';
 
   @override
-  String get hotelManagementNextStay => '下一次住宿';
+  String get hotelManagementUnpaidOrders => '待支付的预约';
 
   @override
-  String get hotelManagementNoStays => '暂无已预约的住宿';
+  String get hotelManagementNoUnpaidOrders => '暂无待支付的预约';
 
   @override
   String get hotelManagementConcurrent => '里程同时预约';
@@ -15749,10 +15749,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get myPageShowAmounts => '顯示金額';
 
   @override
-  String get hotelManagementNextStay => '下一次住宿';
+  String get hotelManagementUnpaidOrders => '待付款的預約';
 
   @override
-  String get hotelManagementNoStays => '暫無已預約的住宿';
+  String get hotelManagementNoUnpaidOrders => '暫無待付款的預約';
 
   @override
   String get hotelManagementConcurrent => '里程同時預約';

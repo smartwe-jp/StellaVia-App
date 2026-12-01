@@ -41,7 +41,7 @@ class _BookedOrders implements FetchHotelOrderListUseCase {
     int page = 1,
     int limit = 5,
   }) async {
-    expect(status, HotelOrderStatusFilter.all);
+    expect(status, HotelOrderStatusFilter.awaitingPayment);
     expect(limit, 5);
     pages.add(page);
     final dates = page == 1
@@ -63,7 +63,7 @@ class _BookedOrders implements FetchHotelOrderListUseCase {
             checkOut: date,
             bookingOrderTime: '',
             paymentStatus: '',
-            paymentStatusCode: 45,
+            paymentStatusCode: date == '2099-12-01' ? 45 : 40,
             orderStatus: '',
             orderStatusCode: switch (date) {
               '2098-01-01' => 5,
@@ -135,7 +135,7 @@ void main() {
     },
   );
   test(
-    'next stay selects the earliest upcoming booking across pages',
+    'unpaid reservations exclude paid and cancelled orders across pages',
     () async {
       final orders = _BookedOrders();
       final c = ProviderContainer(
@@ -145,8 +145,10 @@ void main() {
         ],
       );
       addTearDown(c.dispose);
-      final stay = await c.read(hotelNextStayResourceProvider('member').future);
-      expect(stay?.id, '2099-01-01');
+      final stay = await c.read(
+        hotelUnpaidOrdersResourceProvider('member').future,
+      );
+      expect(stay.map((o) => o.id), ['2000-01-01', '2098-02-01', '2099-01-01']);
       expect(orders.pages, [1, 2]);
     },
   );
@@ -183,7 +185,7 @@ void main() {
         ProviderScope(
           overrides: [
             hotelManagementIdentityProvider.overrideWith((ref) => null),
-            hotelNextStayProvider.overrideWith((_) => const AsyncData(null)),
+            hotelUnpaidOrdersProvider.overrideWith((_) => const AsyncData([])),
             hotelManagementTierProvider.overrideWith(
               (ref) => const AsyncData(
                 HostMilesTier(currentBookingRooms: 1, maxRooms: 3),

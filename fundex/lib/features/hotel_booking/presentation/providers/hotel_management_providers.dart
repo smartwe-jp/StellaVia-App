@@ -28,61 +28,55 @@ final hotelManagementTierProvider =
       if (identity == null) return const AsyncLoading();
       return ref.watch(hotelManagementTierResourceProvider(identity));
     });
-final hotelNextStayResourceProvider = FutureProvider.autoDispose
-    .family<HotelOrderSummary?, Object>((ref, identity) async {
+final hotelUnpaidOrdersResourceProvider = FutureProvider.autoDispose
+    .family<List<HotelOrderSummary>, Object>((ref, identity) async {
       final fetch = ref.watch(fetchHotelOrderListUseCaseProvider);
       final language = ref.watch(hotelLocaleLanguageCodeProvider);
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
       var active = true;
       ref.onDispose(() => active = false);
-      HotelOrderSummary? nearest;
-      DateTime? nearestDate;
+      final orders = <HotelOrderSummary>[];
+      final ids = <String>{};
       var seen = 0;
       for (var page = 1; active; page++) {
         final result = await fetch(
           languageCode: language,
-          status: HotelOrderStatusFilter.all,
+          status: HotelOrderStatusFilter.awaitingPayment,
           page: page,
           limit: 5,
         );
         for (final order in result.orders) {
-          if (order.orderStatusCode != 2 && order.orderStatusCode != 3) {
-            continue;
-          }
-          final date = DateTime.tryParse(
-            order.checkIn.trim().replaceAll('/', '-'),
-          );
-          if (date == null || date.isBefore(today) || order.id.trim().isEmpty) {
-            continue;
-          }
-          if (nearestDate == null || date.isBefore(nearestDate)) {
-            nearest = order;
-            nearestDate = date;
+          final closed = switch (order.orderStatusCode) {
+            5 || 6 || 70 || 80 || 98 => true,
+            _ => false,
+          };
+          final unpaid =
+              order.paymentStatusCode == 40 ||
+              (order.paymentStatusCode == null && order.orderStatusCode == 1);
+          if (unpaid && !closed && order.id.isNotEmpty && ids.add(order.id)) {
+            orders.add(order);
           }
         }
         seen += result.orders.length;
         if (result.orders.isEmpty || seen >= result.totalCount) break;
       }
-      return nearest;
+      return orders;
     });
 
-final hotelNextStayProvider =
-    Provider.autoDispose<AsyncValue<HotelOrderSummary?>>((ref) {
+final hotelUnpaidOrdersProvider =
+    Provider.autoDispose<AsyncValue<List<HotelOrderSummary>>>((ref) {
       final identity = ref.watch(hotelManagementIdentityProvider);
       if (identity == null) return const AsyncLoading();
-      return ref.watch(hotelNextStayResourceProvider(identity));
+      return ref.watch(hotelUnpaidOrdersResourceProvider(identity));
     });
 
 Future<void> refreshHotelManagement(WidgetRef ref) async {
   final identity = ref.read(hotelManagementIdentityProvider);
   if (identity == null) return;
   try {
-    await Future.wait<Object?>([
-      ref.refresh(hotelManagementTierResourceProvider(identity).future),
-      ref.refresh(hotelNextStayResourceProvider(identity).future),
-    ]);
+    final orders = hotelUnpaidOrdersResourceProvider(identity);
+    ref.invalidate(orders);
+    await ref.read(orders.future);
   } catch (_) {
-    // Each resource exposes its own error alongside its last successful value.
+    // The orders provider exposes the error alongside its last successful value.
   }
 }

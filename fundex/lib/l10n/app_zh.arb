@@ -3096,8 +3096,8 @@
       }
     }
   },
-  "hotelManagementNextStay": "下一次住宿",
-  "hotelManagementNoStays": "暂无已预约的住宿",
+  "hotelManagementUnpaidOrders": "待支付的预约",
+  "hotelManagementNoUnpaidOrders": "暂无待支付的预约",
   "hotelManagementConcurrent": "里程同时预约",
   "hotelManagementRoomQuota": "{used} / {max} 间",
   "@hotelManagementRoomQuota": {

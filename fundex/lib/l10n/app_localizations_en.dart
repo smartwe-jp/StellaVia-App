@@ -7760,10 +7760,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myPageShowAmounts => 'Show amounts';
 
   @override
-  String get hotelManagementNextStay => 'Next stay';
+  String get hotelManagementUnpaidOrders => 'Reservations awaiting payment';
 
   @override
-  String get hotelManagementNoStays => 'You have no upcoming stays.';
+  String get hotelManagementNoUnpaidOrders =>
+      'You have no reservations awaiting payment.';
 
   @override
   String get hotelManagementConcurrent => 'Concurrent miles bookings';

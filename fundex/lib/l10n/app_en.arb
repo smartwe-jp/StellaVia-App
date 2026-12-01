@@ -3126,8 +3126,8 @@
       }
     }
   },
-  "hotelManagementNextStay": "Next stay",
-  "hotelManagementNoStays": "You have no upcoming stays.",
+  "hotelManagementUnpaidOrders": "Reservations awaiting payment",
+  "hotelManagementNoUnpaidOrders": "You have no reservations awaiting payment.",
   "hotelManagementConcurrent": "Concurrent miles bookings",
   "hotelManagementRoomQuota": "{used} / {max} rooms",
   "@hotelManagementRoomQuota": {

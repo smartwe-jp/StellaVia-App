@@ -3096,8 +3096,8 @@
       }
     }
   },
-  "hotelManagementNextStay": "下一次住宿",
-  "hotelManagementNoStays": "暫無已預約的住宿",
+  "hotelManagementUnpaidOrders": "待付款的預約",
+  "hotelManagementNoUnpaidOrders": "暫無待付款的預約",
   "hotelManagementConcurrent": "里程同時預約",
   "hotelManagementRoomQuota": "{used} / {max} 間",
   "@hotelManagementRoomQuota": {

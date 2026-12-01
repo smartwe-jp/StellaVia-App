@@ -7369,10 +7369,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myPageShowAmounts => '金額を表示';
 
   @override
-  String get hotelManagementNextStay => '次の宿泊';
+  String get hotelManagementUnpaidOrders => 'お支払い待ちの予約';
 
   @override
-  String get hotelManagementNoStays => '予約中の宿泊はありません';
+  String get hotelManagementNoUnpaidOrders => 'お支払い待ちの予約はありません';
 
   @override
   String get hotelManagementConcurrent => 'マイルで同時予約';
