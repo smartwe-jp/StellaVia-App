@@ -11,7 +11,6 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/support/app_request_error_message_resolver.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/support/identity_auth_guard.dart';
-import '../../../investment/domain/entities/fund_project.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../domain/entities/mypage_models.dart';
 import '../providers/mypage_providers.dart';
@@ -55,10 +54,7 @@ class _MyPageActiveFundDetailState
     );
 
     final benefitAsync = ref.watch(myPageProjectBenefitProvider(projectId));
-    final fundProjects =
-        ref.watch(fundProjectListProvider).valueOrNull ?? const <FundProject>[];
-    final project = _findFundProject(fundProjects, projectId);
-    final operationPeriod = formatMyPageActiveFundPeriod(context, project);
+    final project = ref.watch(holdingProjectProvider(projectId));
     final fallbackRecords = ref
         .watch(myPageInvestmentListProvider)
         .asData
@@ -72,6 +68,22 @@ class _MyPageActiveFundDetailState
       initialSeed: initialSeed,
     );
     final latestRecord = _latestInvestmentRecord(records);
+    final seed = initialSeed?.projectId == projectId ? initialSeed : null;
+    final selectedRecord = seed?.processId == null
+        ? latestRecord
+        : records
+              .where((record) => record.processId == seed!.processId)
+              .firstOrNull;
+    final dates = resolveMyPageOperationDates(
+      beginDate:
+          selectedRecord?.beginDate ??
+          seed?.beginDate ??
+          latestRecord?.beginDate,
+      endDate:
+          selectedRecord?.endDate ?? seed?.endDate ?? latestRecord?.endDate,
+      project: project,
+    );
+    final operationPeriod = formatMyPageActiveFundPeriod(context, dates);
     final investorSummary = buildActiveFundInvestorSummaryData(
       l10n,
       record: latestRecord,
@@ -83,7 +95,7 @@ class _MyPageActiveFundDetailState
       records
           .expand((MyPageInvestmentRecord record) => record.hiwariJobs)
           .toList(growable: false),
-      operationStart: project?.scheduledStartDate,
+      operationStart: dates.start,
     );
     final sellingUnits = _subtractCounts(
       summary.investNum,
@@ -426,6 +438,7 @@ class _MyPageActiveFundDetailState
 }
 
 Future<void> _refresh(WidgetRef ref, {required String projectId}) async {
+  ref.invalidate(fundProjectDetailProvider(projectId));
   ref.invalidate(myPageInvestmentListProvider);
   ref.invalidate(myPageProjectBenefitProvider(projectId));
   await Future.wait<void>(<Future<void>>[
@@ -517,16 +530,6 @@ MyPageInvestmentRecord? _latestInvestmentRecord(
   final sorted = [...records]
     ..sort((a, b) => compareByDateDesc(a.createTime, b.createTime));
   return sorted.first;
-}
-
-FundProject? _findFundProject(List<FundProject> projects, String projectId) {
-  final normalizedProjectId = projectId.trim();
-  for (final project in projects) {
-    if (project.id.trim() == normalizedProjectId) {
-      return project;
-    }
-  }
-  return null;
 }
 
 String _formatCount(num? value) {

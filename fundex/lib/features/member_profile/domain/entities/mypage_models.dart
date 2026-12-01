@@ -219,6 +219,8 @@ class MyPageInvestmentRecord {
     required this.projectId,
     required this.projectName,
     this.processId,
+    this.beginDate,
+    this.endDate,
     this.investNum,
     this.investMoney,
     this.investNumValid,
@@ -244,6 +246,8 @@ class MyPageInvestmentRecord {
   final String projectId;
   final String projectName;
   final String? processId;
+  final String? beginDate;
+  final String? endDate;
   final int? investNum;
   final num? investMoney;
   final int? investNumValid;

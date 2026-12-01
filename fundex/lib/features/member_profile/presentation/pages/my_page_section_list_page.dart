@@ -288,13 +288,6 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
       symbol: '¥',
       decimalDigits: 0,
     );
-    final projects =
-        ref.watch(fundProjectListProvider).asData?.value ??
-        const <FundProject>[];
-    final projectsById = <String, FundProject>{
-      for (final project in projects) project.id: project,
-    };
-
     final list = RefreshIndicator(
       onRefresh: () async {
         await Future.wait([
@@ -314,11 +307,7 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
             ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            sliver: _buildSliverContent(
-              context,
-              formatter: currencyFormatter,
-              fundProjectsById: projectsById,
-            ),
+            sliver: _buildSliverContent(context, formatter: currencyFormatter),
           ),
         ],
       ),
@@ -571,7 +560,7 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
   Widget _buildActiveFundCard(
     BuildContext context,
     MyPageInvestmentGroup group, {
-    required Map<String, FundProject> fundProjectsById,
+    required FundProject? project,
     MyPageActiveFundDetailSeed? seed,
     MyPageInvestorType? investorType,
   }) {
@@ -581,7 +570,11 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
       symbol: '¥',
       decimalDigits: 0,
     );
-    final project = fundProjectsById[group.projectId];
+    final dates = resolveMyPageOperationDates(
+      beginDate: seed?.beginDate,
+      endDate: seed?.endDate,
+      project: project,
+    );
     final status = group.projectStatus ?? project?.projectStatus;
     final investorTypeDisplay = resolveInvestorTypeDisplayText(
       l10n,
@@ -593,6 +586,7 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
     return MyPageActiveFundSummaryCard(
       data: MyPageActiveFundSummaryCardData(
         title: group.projectName,
+        periodText: formatMyPageActiveFundPeriod(context, dates),
         investorCode: investorTypeDisplay.investorCode,
         investorType: investorTypeDisplay.investorType,
         returnText: investorTypeDisplay.returnText,
@@ -617,7 +611,7 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
           status,
           investNumValid: group.investNumValid,
         ),
-        progress: resolveMyPageActiveFundProgress(project),
+        progress: resolveMyPageActiveFundProgress(dates),
         imageUrls: project?.photos ?? const <String>[],
         detailLabel: l10n.homeFeaturedFundViewDetailAction,
         onTap: _buildActiveFundTapHandler(context, group, seed: seed),
@@ -628,7 +622,6 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
   Widget _buildSliverContent(
     BuildContext context, {
     required NumberFormat formatter,
-    required Map<String, FundProject> fundProjectsById,
   }) {
     final l10n = context.l10n;
 
@@ -661,12 +654,14 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
       MyPageSectionType.activeFunds =>
         _filteredInvestmentRecords
             .map(
-              (record) => _buildActiveFundCard(
-                context,
-                investmentRecordToGroup(record),
-                fundProjectsById: fundProjectsById,
-                seed: MyPageActiveFundDetailSeed.fromRecord(record),
-                investorType: record.investorType,
+              (record) => Consumer(
+                builder: (context, ref, _) => _buildActiveFundCard(
+                  context,
+                  investmentRecordToGroup(record),
+                  project: ref.watch(holdingProjectProvider(record.projectId)),
+                  seed: MyPageActiveFundDetailSeed.fromRecord(record),
+                  investorType: record.investorType,
+                ),
               ),
             )
             .toList(growable: false),

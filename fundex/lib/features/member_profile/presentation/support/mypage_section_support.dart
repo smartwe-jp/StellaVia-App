@@ -293,9 +293,22 @@ Color resolveMyPageActiveFundStatusForegroundColor(
   return fundProjectStatusColors(context, projectStatus).foreground;
 }
 
-double? resolveMyPageActiveFundProgress(FundProject? project) {
-  final startDate = _parseProjectDate(project?.scheduledStartDate);
-  final endDate = _parseProjectDate(project?.scheduledEndDate);
+typedef MyPageOperationDates = ({String? start, String? end});
+
+MyPageOperationDates resolveMyPageOperationDates({
+  String? beginDate,
+  String? endDate,
+  FundProject? project,
+}) => (
+  start: _parseProjectDate(beginDate) != null
+      ? beginDate
+      : project?.scheduledStartDate,
+  end: _parseProjectDate(endDate) != null ? endDate : project?.scheduledEndDate,
+);
+
+double? resolveMyPageActiveFundProgress(MyPageOperationDates dates) {
+  final startDate = _parseProjectDate(dates.start);
+  final endDate = _parseProjectDate(dates.end);
   if (startDate == null || endDate == null || !endDate.isAfter(startDate)) {
     return null;
   }
@@ -319,10 +332,10 @@ double? resolveMyPageActiveFundProgress(FundProject? project) {
 
 String? formatMyPageActiveFundPeriod(
   BuildContext context,
-  FundProject? project,
+  MyPageOperationDates dates,
 ) {
-  final startDate = _parseProjectDate(project?.scheduledStartDate);
-  final endDate = _parseProjectDate(project?.scheduledEndDate);
+  final startDate = _parseProjectDate(dates.start);
+  final endDate = _parseProjectDate(dates.end);
   if (startDate == null || endDate == null) {
     return null;
   }
@@ -463,9 +476,11 @@ bool canShowApplyCancelAction(int? status) {
 void handlePendingApplyTap(BuildContext context, MyPageApplyRecord record) {
   if (record.secondaryMarketSellId?.trim().isNotEmpty == true) {
     final processId = record.processId;
-    context.push(processId == null
-      ? '/profile/my/secondary-market?tab=buy'
-      : '/profile/my/secondary-market/purchases/${Uri.encodeComponent(processId)}');
+    context.push(
+      processId == null
+          ? '/profile/my/secondary-market?tab=buy'
+          : '/profile/my/secondary-market/purchases/${Uri.encodeComponent(processId)}',
+    );
     return;
   }
   final projectId = record.projectId?.trim();
@@ -982,6 +997,8 @@ class MyPageActiveFundDetailSeed {
     required this.projectStatus,
     required this.earningRatio,
     required this.processId,
+    this.beginDate,
+    this.endDate,
     required this.investorCode,
     required this.createTime,
     required this.withdrawalTime,
@@ -999,6 +1016,8 @@ class MyPageActiveFundDetailSeed {
       projectStatus: record.projectStatus,
       earningRatio: record.earningRadio,
       processId: record.processId,
+      beginDate: record.beginDate,
+      endDate: record.endDate,
       investorCode: record.investorCode,
       createTime: record.createTime,
       withdrawalTime: record.withdrawalTime,
@@ -1015,6 +1034,8 @@ class MyPageActiveFundDetailSeed {
   final int? projectStatus;
   final double? earningRatio;
   final String? processId;
+  final String? beginDate;
+  final String? endDate;
   final String? investorCode;
   final String? createTime;
   final String? withdrawalTime;

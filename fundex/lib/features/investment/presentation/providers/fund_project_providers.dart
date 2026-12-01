@@ -63,6 +63,19 @@ final fundProjectDetailProvider = FutureProvider.family<FundProject, String>((
   return ref.watch(fetchFundProjectDetailUseCaseProvider).call(id: id);
 });
 
+// Reuse listed metadata and fetch hidden projects only for mounted holdings.
+final holdingProjectProvider = Provider.autoDispose
+    .family<FundProject?, String>((ref, projectId) {
+      final id = projectId.trim();
+      if (id.isEmpty) return null;
+      final list = ref.watch(fundProjectListProvider);
+      for (final project in list.valueOrNull ?? const <FundProject>[]) {
+        if (project.id.trim() == id) return project;
+      }
+      if (list.isLoading) return null;
+      return ref.watch(fundProjectDetailProvider(id)).valueOrNull;
+    });
+
 final fundProjectApplyDetailProvider =
     FutureProvider.family<FundProjectApplyDetail, String>((ref, String id) {
       return ref

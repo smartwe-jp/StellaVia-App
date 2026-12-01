@@ -555,6 +555,8 @@ class UserInvestmentRecordDto {
     required this.projectId,
     required this.projectName,
     this.processId,
+    this.beginDate,
+    this.endDate,
     this.investNum,
     this.investMoney,
     this.investNumValid,
@@ -582,6 +584,8 @@ class UserInvestmentRecordDto {
       projectId: _stringOrNull(json['projectId']) ?? '',
       projectName: _stringOrNull(json['projectName']) ?? '',
       processId: _stringOrNull(json['processId']),
+      beginDate: _stringOrNull(json['beginDate']),
+      endDate: _stringOrNull(json['endDate']),
       investNum: _intOrNull(json['investNum']),
       investMoney: _numOrNull(json['investMoney']),
       investNumValid: _intOrNull(json['investNumValid']),
@@ -620,6 +624,8 @@ class UserInvestmentRecordDto {
   final String projectId;
   final String projectName;
   final String? processId;
+  final String? beginDate;
+  final String? endDate;
   final int? investNum;
   final num? investMoney;
   final int? investNumValid;

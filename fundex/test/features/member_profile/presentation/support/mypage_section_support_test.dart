@@ -1,10 +1,80 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fundex/features/investment/presentation/providers/fund_project_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fundex/features/investment/domain/entities/fund_project.dart';
 import 'package:fundex/features/member_profile/domain/entities/mypage_models.dart';
 import 'package:fundex/features/member_profile/presentation/support/mypage_section_support.dart';
 import 'package:fundex/l10n/app_localizations_ja.dart';
 import 'package:intl/intl.dart';
 
 void main() {
+  for (final detailAvailable in [true, false]) {
+    test(
+      'unlisted holding metadata when detailAvailable=$detailAvailable',
+      () async {
+        const project = FundProject(
+          id: 'hidden',
+          projectName: 'Fund',
+          photos: ['cover.jpg'],
+        );
+        final detail = fundProjectDetailProvider(project.id);
+        final container = ProviderContainer(
+          overrides: [
+            fundProjectListProvider.overrideWith((ref) async => []),
+            detail.overrideWith((ref) async {
+              if (detailAvailable) return project;
+              throw StateError('Detail unavailable');
+            }),
+          ],
+        );
+        addTearDown(container.dispose);
+        final provider = holdingProjectProvider(project.id);
+        container.listen(provider, (_, __) {});
+        await container.read(fundProjectListProvider.future);
+        container.read(provider);
+        if (detailAvailable) {
+          await container.read(detail.future);
+          expect(container.read(provider)?.photos, ['cover.jpg']);
+        } else {
+          await expectLater(container.read(detail.future), throwsStateError);
+          expect(container.read(provider), isNull);
+        }
+      },
+    );
+  }
+  test(
+    'keeps holding dates for an unlisted project and fills missing dates from metadata',
+    () {
+      const record = MyPageInvestmentRecord(
+        projectId: 'hidden',
+        projectName: 'Fund',
+        beginDate: '2026-01-01',
+        endDate: '2026-12-31',
+      );
+      final seed = MyPageActiveFundDetailSeed.fromRecord(record);
+      expect(
+        resolveMyPageOperationDates(
+          beginDate: seed.beginDate,
+          endDate: seed.endDate,
+        ),
+        (start: record.beginDate, end: record.endDate),
+      );
+      const project = FundProject(
+        id: 'hidden',
+        projectName: 'Fund',
+        scheduledStartDate: '2025-12-01',
+        scheduledEndDate: '2026-12-31',
+      );
+      expect(
+        resolveMyPageOperationDates(
+          beginDate: record.beginDate,
+          endDate: '',
+          project: project,
+        ),
+        (start: record.beginDate, end: project.scheduledEndDate),
+      );
+    },
+  );
   group('buildActiveFundInvestorSummaryData', () {
     final l10n = AppLocalizationsJa();
 

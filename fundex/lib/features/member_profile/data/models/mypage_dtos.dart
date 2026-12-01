@@ -225,6 +225,8 @@ extension MyPageInvestmentRecordDtoMapper on MyPageInvestmentRecordDto {
       projectId: projectId,
       projectName: projectName,
       processId: processId,
+      beginDate: beginDate,
+      endDate: endDate,
       investNum: investNum,
       investMoney: investMoney,
       investNumValid: investNumValid,

@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
-import '../../../investment/domain/entities/fund_project.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../../member_profile/domain/entities/mypage_models.dart';
 import '../../../member_profile/presentation/providers/mypage_providers.dart';
@@ -258,12 +257,6 @@ class _KizunarkComposerFundPickerSheetState
     final l10n = context.l10n;
     final mediaQuery = MediaQuery.of(context);
     final sheetHeight = mediaQuery.size.height * 0.8;
-    final fundProjects =
-        ref.watch(fundProjectListProvider).valueOrNull ?? const <FundProject>[];
-    final fundProjectsById = <String, FundProject>{
-      for (final project in fundProjects) project.id: project,
-    };
-
     return SizedBox(
       height: sheetHeight,
       child: Column(
@@ -306,11 +299,7 @@ class _KizunarkComposerFundPickerSheetState
           ),
           const SizedBox(height: 12),
           Flexible(
-            child: _buildFundListContent(
-              context,
-              sheetHeight: sheetHeight,
-              fundProjectsById: fundProjectsById,
-            ),
+            child: _buildFundListContent(context, sheetHeight: sheetHeight),
           ),
         ],
       ),
@@ -320,7 +309,6 @@ class _KizunarkComposerFundPickerSheetState
   Widget _buildFundListContent(
     BuildContext context, {
     required double sheetHeight,
-    required Map<String, FundProject> fundProjectsById,
   }) {
     final theme = Theme.of(context);
     final colors = theme.appColors;
@@ -427,68 +415,84 @@ class _KizunarkComposerFundPickerSheetState
           final record = displayRecords[index];
           final selectionKey = _selectionKeyForRecord(record);
           final group = investmentRecordToGroup(record);
-          final project = fundProjectsById[record.projectId];
-          final status = project?.projectStatus ?? record.projectStatus;
-          final periodText = formatMyPageActiveFundPeriod(context, project);
-          final investorTypeDisplay = resolveInvestorTypeDisplayText(
-            l10n,
-            record.investorType,
-            fallbackInvestorCode: record.investorCode,
-            fallbackEarningType: group.earningType,
-            fallbackEarningRatio: group.earningRatio,
-          );
-          final isSelected = _isRecordSelected(displayRecords, record, index);
-          return _ComposerFundPickerCard(
-            data: MyPageActiveFundSummaryCardData(
-              title: group.projectName,
-              periodText: periodText != null
-                  ? '${l10n.fundListPeriodLabel}：$periodText'
-                  : l10n.myPageResultAnnouncementTbd,
-              investorCode: investorTypeDisplay.investorCode,
-              investorType: investorTypeDisplay.investorType,
-              returnText: investorTypeDisplay.returnText,
-              investmentAmountLabel: l10n.myPageInvestmentAmountLabel,
-              investmentAmountValue: formatCurrency(
-                group.investMoney,
-                currencyFormatter,
-              ),
-              accumulatedEarningsLabel: l10n.myPageAccumulatedDistributionLabel,
-              accumulatedEarningsValue: formatCurrency(
-                group.earnings,
-                currencyFormatter,
-              ),
-              statusLabel: resolveMyPageActiveFundStatusLabel(
+          return Consumer(
+            builder: (context, ref, _) {
+              final project = ref.watch(
+                holdingProjectProvider(record.projectId),
+              );
+              final dates = resolveMyPageOperationDates(
+                beginDate: record.beginDate,
+                endDate: record.endDate,
+                project: project,
+              );
+              final status = record.projectStatus ?? project?.projectStatus;
+              final periodText = formatMyPageActiveFundPeriod(context, dates);
+              final investorTypeDisplay = resolveInvestorTypeDisplayText(
                 l10n,
-                status,
-                investNumValid: group.investNumValid,
-              ),
-              statusBackgroundColor:
-                  resolveMyPageActiveFundStatusBackgroundColor(
-                    context,
+                record.investorType,
+                fallbackInvestorCode: record.investorCode,
+                fallbackEarningType: group.earningType,
+                fallbackEarningRatio: group.earningRatio,
+              );
+              final isSelected = _isRecordSelected(
+                displayRecords,
+                record,
+                index,
+              );
+              return _ComposerFundPickerCard(
+                data: MyPageActiveFundSummaryCardData(
+                  title: group.projectName,
+                  periodText: periodText != null
+                      ? '${l10n.fundListPeriodLabel}：$periodText'
+                      : l10n.myPageResultAnnouncementTbd,
+                  investorCode: investorTypeDisplay.investorCode,
+                  investorType: investorTypeDisplay.investorType,
+                  returnText: investorTypeDisplay.returnText,
+                  investmentAmountLabel: l10n.myPageInvestmentAmountLabel,
+                  investmentAmountValue: formatCurrency(
+                    group.investMoney,
+                    currencyFormatter,
+                  ),
+                  accumulatedEarningsLabel:
+                      l10n.myPageAccumulatedDistributionLabel,
+                  accumulatedEarningsValue: formatCurrency(
+                    group.earnings,
+                    currencyFormatter,
+                  ),
+                  statusLabel: resolveMyPageActiveFundStatusLabel(
+                    l10n,
                     status,
                     investNumValid: group.investNumValid,
                   ),
-              statusForegroundColor:
-                  resolveMyPageActiveFundStatusForegroundColor(
-                    context,
-                    status,
-                    investNumValid: group.investNumValid,
-                  ),
-              progress: resolveMyPageActiveFundProgress(project),
-              imageUrls: project?.photos ?? const <String>[],
-              onTap: () {
-                Navigator.of(context).pop(
-                  isSelected
-                      ? const SelectedComposerFund.clear()
-                      : SelectedComposerFund(
-                          projectId: record.projectId,
-                          projectName: record.projectName,
-                          selectionKey: selectionKey,
-                        ),
-                );
-              },
-            ),
-            isSelected: isSelected,
+                  statusBackgroundColor:
+                      resolveMyPageActiveFundStatusBackgroundColor(
+                        context,
+                        status,
+                        investNumValid: group.investNumValid,
+                      ),
+                  statusForegroundColor:
+                      resolveMyPageActiveFundStatusForegroundColor(
+                        context,
+                        status,
+                        investNumValid: group.investNumValid,
+                      ),
+                  progress: resolveMyPageActiveFundProgress(dates),
+                  imageUrls: project?.photos ?? const <String>[],
+                  onTap: () {
+                    Navigator.of(context).pop(
+                      isSelected
+                          ? const SelectedComposerFund.clear()
+                          : SelectedComposerFund(
+                              projectId: record.projectId,
+                              projectName: record.projectName,
+                              selectionKey: selectionKey,
+                            ),
+                    );
+                  },
+                ),
+                isSelected: isSelected,
+              );
+            },
           );
         },
       ),
