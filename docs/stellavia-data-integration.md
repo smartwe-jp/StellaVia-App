@@ -147,7 +147,7 @@ My Page 的 /profile/miles 按[测试站里程管理页](https://testoa.gutingju
 
 - 2026-11-18：运用中持仓卡标题采用12／700，金额和口数采用Jost 14／400，货币及单位10，收益说明12／500，详情入口12／500。字段标签维持12／700；本地化金额字符串保持原内容，由presentation support划分数字和单位样式。
 
-Dev, staging and production fund detail screens embed the OA web origin at /app/fund/{projectId}. The fixed application button uses the native project status, login and verification flow. Production embeds https://stellavia.co.jp/app/fund/{projectId} and shares the public https://stellavia.co.jp/fund/{projectId} URL.
+Dev and staging fund detail screens embed the configured OA web origin at /app/fund/{projectId}. The fixed application button uses the native project status, login and verification flow. Production embeds https://stellavia.co.jp/app/fund/{projectId} regardless of the configured OA API host and shares the public https://stellavia.co.jp/fund/{projectId} URL.
 
 The embedded fund detail extends behind a transparent native navigation bar and status bar so the web hero begins at the top screen edge. The bottom native application action remains in the scaffold bottom bar.
 

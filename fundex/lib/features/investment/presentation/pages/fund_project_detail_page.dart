@@ -100,9 +100,10 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
         ? project!.id.trim()
         : projectId;
     final isFavorite = favoriteProjectIds.contains(favoriteProjectId);
-    final uri = Uri.parse(
-      environment.oaApiBaseUrl,
-    ).replace(pathSegments: ['app', 'fund', projectId]);
+    final webOrigin = environment.isProduction
+        ? Uri.https('stellavia.co.jp')
+        : Uri.parse(environment.oaApiBaseUrl);
+    final uri = webOrigin.replace(pathSegments: ['app', 'fund', projectId]);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: FundProjectWebNavigation(
