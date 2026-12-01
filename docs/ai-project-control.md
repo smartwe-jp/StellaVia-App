@@ -41,7 +41,7 @@ Personal verification requires a successfully uploaded selfie (front camera or p
 
 Login, registration and account recovery display nonempty backend error messages, including HTTP error responses. Missing messages use the operation-specific App localization.
 
-Successful registration exchanges the one-time UUID immediately for an OAuth session and opens the registration completion page, with actions to start verification or browse funds. If the exchange fails after account creation, manual login is available without registering again.
+Successful registration exchanges the one-time UUID immediately for an OAuth session using the same Basic client authorization as code login, with the UUID in both multipart username and password fields. The registration completion page offers actions to start verification or browse funds. If the exchange fails after account creation, manual login is available without registering again.
 
 Personal verification collects nationality and country of tax residence separately. After document upload, the member completes live face verification, then fills or skips the bank account before consent. Skipping the bank omits it from the submission. Document examples are bundled with the app.
 

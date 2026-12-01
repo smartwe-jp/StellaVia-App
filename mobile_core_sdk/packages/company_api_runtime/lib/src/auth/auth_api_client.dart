@@ -359,9 +359,12 @@ class AuthApiClient {
             'auth_type': 'uuid',
             'code': '86',
           }),
-          options: authRequired(
-            false,
-          ).copyWith(contentType: Headers.multipartFormDataContentType),
+          options: authRequired(false).copyWith(
+            headers: <String, dynamic>{
+              'Authorization': oauthClientAuthorization,
+            },
+            contentType: Headers.multipartFormDataContentType,
+          ),
         );
     return _loginResult(response);
   }

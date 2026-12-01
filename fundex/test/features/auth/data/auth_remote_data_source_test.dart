@@ -342,11 +342,16 @@ void main() {
       () async {
         final client = _buildClient((options) async {
           if (options.path == AuthApiPaths.verifyRegisterEmailCode) {
-            return _jsonOk('{"code":200,"data":"test-uuid"}');
+            return _jsonOk(
+              '{"code":200,"data":{"memberId":123,"uuid":"test-uuid"}}',
+            );
           }
           expect(options.method, 'POST');
           expect(options.path, AuthApiPaths.oauthToken);
-          expect(options.headers.containsKey('Authorization'), isFalse);
+          expect(
+            options.headers['Authorization'],
+            AuthApiDefaults.oauthClientAuthorization,
+          );
           expect(options.extra['auth_required'], false);
           expect(Map.fromEntries((options.data as FormData).fields), {
             'username': 'test-uuid',
