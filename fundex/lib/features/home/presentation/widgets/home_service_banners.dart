@@ -79,7 +79,7 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
           return;
         }
         final slot = _pages.page!.round();
-        final count = ref.read(homeBannersProvider).asData?.value.length ?? 0;
+        final count = ref.read(homeBannersProvider).valueOrNull?.length ?? 0;
         if (count < 2) return;
         if (slot == 0 || slot == count + 1) {
           _pages.jumpToPage(slot == 0 ? count : 1);
@@ -107,20 +107,27 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
     ref.listen(homeBannersProvider, (previous, next) {
       final items = next.asData?.value;
       if (items == null) return;
-      final oldOrder = previous?.valueOrNull?.map((item) => item.id).join('/');
-      if (oldOrder != items.map((item) => item.id).join('/')) {
-        _selected = 0;
+      final oldItems = previous?.valueOrNull;
+      final currentId = oldItems != null && _selected < oldItems.length
+          ? oldItems[_selected].id
+          : null;
+      final nextIndex = items.indexWhere((item) => item.id == currentId);
+      final selected = nextIndex < 0 ? 0 : nextIndex;
+      if (oldItems == null ||
+          selected != _selected ||
+          (oldItems.length < 2 && items.length >= 2)) {
+        _selected = selected;
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
-          if (_pages.hasClients) _pages.jumpToPage(1);
+          if (_pages.hasClients) _pages.jumpToPage(selected + 1);
           _schedule();
         });
       }
     });
     final colors = context.appColors;
     final config = ref.watch(homeBannersProvider);
-    final banners = config.asData?.value ?? const <HomeBanner>[];
-    if (config.hasError) {
+    final banners = config.valueOrNull ?? const <HomeBanner>[];
+    if (config.hasError && !config.hasValue) {
       return TextButton(
         onPressed: () => ref.invalidate(homeBannersProvider),
         child: Text(context.l10n.commonRetry),
@@ -200,7 +207,9 @@ class _BannerImage extends StatelessWidget {
         ? NetworkImage(banner.image)
         : AssetImage(banner.image) as ImageProvider;
     final artwork = Image(
+      key: ValueKey(banner.id),
       image: image,
+      gaplessPlayback: true,
       fit: BoxFit.contain,
       errorBuilder: (_, _, _) => Center(child: Text(title)),
     );
