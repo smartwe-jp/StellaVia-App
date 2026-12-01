@@ -9,6 +9,7 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/network/app_network_connectivity_providers.dart';
 import '../../../../app/navigation/app_root_tab_refresh.dart';
 import '../providers/home_featured_hotels_provider.dart';
+import '../providers/home_banners_provider.dart';
 import '../widgets/home_miles_hotels_section.dart';
 import '../widgets/home_featured_section.dart';
 import '../support/home_featured_fund_card_mapper.dart';
@@ -262,6 +263,9 @@ Future<void> _refreshHomeOverviewTab(
   await Future.wait<void>([
     _refreshHomeMiles(ref),
     refreshRootTabSharedData(ref),
+    ref
+        .refresh(homeBannersProvider.future)
+        .then<void>((_) {}, onError: (Object _) {}),
     ref.refresh(fundProjectListProvider.future).then((_) {}),
     if (refreshHotels)
       ref

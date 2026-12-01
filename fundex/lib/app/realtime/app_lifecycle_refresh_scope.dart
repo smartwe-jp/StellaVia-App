@@ -28,7 +28,6 @@ class _AppLifecycleRefreshScopeState
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    ref.read(homeBannersProvider);
   }
 
   @override
@@ -50,7 +49,6 @@ class _AppLifecycleRefreshScopeState
     if (_wasBackgrounded) {
       _wasBackgrounded = false;
       ref.invalidate(homeBannersProvider);
-      ref.read(homeBannersProvider);
     }
 
     final isAuthenticated =
@@ -87,6 +85,18 @@ class _AppLifecycleRefreshScopeState
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(homeBannersProvider, (previous, next) {
+      final banners = next.asData?.value;
+      if (banners == null || identical(previous?.valueOrNull, banners)) return;
+      for (final url in banners.map((banner) => banner.image).toSet()) {
+        if (Uri.parse(url).isScheme('https')) {
+          // The carousel uses this same NetworkImage key, including its revision.
+          unawaited(
+            precacheImage(NetworkImage(url), context, onError: (_, _) {}),
+          );
+        }
+      }
+    });
     return widget.child;
   }
 }
