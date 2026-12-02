@@ -221,7 +221,7 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-          expect(hotelRequests, isEmpty);
+          expect(hotelRequests, [100000]);
           expect(find.text('¥5,000'), findsNothing);
           final strings = AppLocalizations.of(
             tester.element(find.byType(HomeSimulationPage)),
@@ -234,12 +234,12 @@ void main() {
             await tester.pump(const Duration(milliseconds: 400));
           }
           expect(find.text(strings.simReadyToRun), findsOneWidget);
-          expect(hotelRequests, isEmpty);
+          expect(hotelRequests, [100000]);
           final run = find.text(strings.simRunAction);
           await tester.ensureVisible(run);
           await tester.tap(run);
           await tester.pumpAndSettle();
-          expect(hotelRequests, [63000]);
+          expect(hotelRequests, [100000, 63000]);
           expect(find.text('¥5,000'), findsOneWidget);
           expect(find.text('¥1,060,000'), findsOneWidget);
           expect(find.text('FINANCIAL RETURN'), findsOneWidget);
@@ -372,19 +372,19 @@ void main() {
           expect(find.text('¥1,060,000'), findsOneWidget);
           expect(find.text('¥1,120,000'), findsNothing);
           expect(find.byType(SimulationHotelResults), findsNothing);
-          expect(hotelRequests, [63000]);
+          expect(hotelRequests, [100000, 63000]);
           final capital = find.byKey(const ValueKey('simulation-capital'));
           await tester.ensureVisible(capital);
           await tester.tap(capital);
           await tester.pumpAndSettle();
-          expect(hotelRequests, [63000]);
+          expect(hotelRequests, [100000, 63000]);
           await tester.ensureVisible(run);
           await tester.tap(run);
           await tester.pumpAndSettle();
           expect(find.text(strings.simConditionsChanged), findsNothing);
           expect(find.text('¥1,120,000'), findsOneWidget);
           expect(find.text('¥120,000'), findsNWidgets(2));
-          expect(hotelRequests, [63000, 126000]);
+          expect(hotelRequests, [100000, 63000, 126000]);
           tester.view.physicalSize = const Size(320, 852);
           tester.platformDispatcher.textScaleFactorTestValue = 1.3;
           await tester.pumpAndSettle();

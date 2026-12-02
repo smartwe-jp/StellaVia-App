@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/config/environment_provider.dart';
+import '../../../../app/storage/app_storage_providers.dart';
+import '../../data/datasources/points_hotel_search_cache.dart';
 import '../../../../app/localization/app_locale_providers.dart';
 import '../../../../app/network/app_network_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
@@ -66,9 +68,19 @@ final hotelBookingRemoteDataSourceProvider =
       );
     });
 
+final _pointsHotelCacheProvider = Provider<PointsHotelSearchCache>((ref) {
+  final baseUrl = ref.watch(hotelApiBaseUrlProvider);
+  final language = ref.watch(appEffectiveLocaleProvider).toLanguageTag();
+  return PointsHotelSearchCache(
+    ref.watch(largeDataStoreProvider),
+    scope: '$baseUrl:$language',
+  );
+});
+
 final hotelBookingRepositoryProvider = Provider<HotelBookingRepository>((ref) {
   return HotelBookingRepositoryImpl(
     remote: ref.watch(hotelBookingRemoteDataSourceProvider),
+    pointsCache: ref.watch(_pointsHotelCacheProvider),
   );
 });
 

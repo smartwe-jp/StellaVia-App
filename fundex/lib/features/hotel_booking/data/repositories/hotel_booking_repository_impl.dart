@@ -6,17 +6,27 @@ import 'package:intl/intl.dart';
 import '../../domain/entities/hotel_models.dart';
 import '../../domain/repositories/hotel_booking_repository.dart';
 import '../datasources/hotel_booking_remote_data_source.dart';
+import '../datasources/points_hotel_search_cache.dart';
 
 class HotelBookingRepositoryImpl implements HotelBookingRepository {
-  HotelBookingRepositoryImpl({required HotelBookingRemoteDataSource remote})
-    : _remote = remote;
+  HotelBookingRepositoryImpl({
+    required HotelBookingRemoteDataSource remote,
+    PointsHotelSearchCache? pointsCache,
+  }) : _remote = remote,
+       _pointsCache = pointsCache;
+
+  final PointsHotelSearchCache? _pointsCache;
 
   final HotelBookingRemoteDataSource _remote;
   final DateFormat _wireDateFormat = DateFormat('yyyy-MM-dd');
   final DateFormat _wireDateTimeFormat = DateFormat('yyyy-MM-dd 00:00:00');
 
   @override
-  Future<List<PointsHotel>> searchHotelsByPoints(int points) async {
+  Future<List<PointsHotel>> searchHotelsByPoints(int points) =>
+      _pointsCache?.search(points, _fetchPointsHotels) ??
+      _fetchPointsHotels(points);
+
+  Future<List<PointsHotel>> _fetchPointsHotels(int points) async {
     final rows = await _remote.searchHotelsByPoints(points);
     final hotels = <PointsHotel>[];
     for (final row in rows) {

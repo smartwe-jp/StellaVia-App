@@ -28,6 +28,13 @@ class _HomeSimulationPageState extends ConsumerState<HomeSimulationPage> {
   HomeSimulationResult? _result;
   bool _dirty = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // Warm the hotel cache without presenting the preview budget as earned miles.
+    ref.read(simulationHotelsProvider(100000).future).ignore();
+  }
+
   void _markDirty() {
     if (!_dirty) setState(() => _dirty = true);
   }

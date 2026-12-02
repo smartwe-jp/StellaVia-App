@@ -3,7 +3,6 @@ import '../../features/guest_onboarding/presentation/pages/guest_welcome_page.da
 import '../../features/guest_onboarding/presentation/pages/guest_discovery_page.dart';
 import '../../features/guest_onboarding/presentation/pages/guest_registration_complete_page.dart';
 import '../../features/home/presentation/controllers/home_simulation_controller.dart';
-import '../../features/home/domain/entities/home_simulation.dart';
 import '../../features/member_profile/presentation/pages/host_fund_management_page.dart';
 import '../../features/member_profile/presentation/pages/my_page_summary_page.dart';
 import '../../features/member_profile/presentation/pages/my_page_miles_history_page.dart';
@@ -297,9 +296,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (_, _) => ProviderScope(
               overrides: [
                 homeSimulationInputProvider.overrideWith(
-                  (ref) => HomeSimulationController(
-                    const HomeSimulationInput(units: 10),
-                  ),
+                  (ref) => HomeSimulationController(),
                 ),
               ],
               child: const HomeSimulationPage(),
