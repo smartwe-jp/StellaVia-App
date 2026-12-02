@@ -325,6 +325,8 @@ Hotel detail now shares the 04 room-selection layout for ordinary and host-miles
 
 宿主等级卡按 Figma 第 06 节「ランクカード（5段階）」统一标题、卡面与标记色，入口与配色见[主题规范](stellavia-theme-foundation.md)。
 
+首页的邮箱、手机号与本人确认提醒共用同一浅黄色提醒条，My Page 的本人确认入口沿用同一组件。
+
 ### My Page 快捷入口
 
 My Page 上下滚动时底部 TabBar 保持可见。

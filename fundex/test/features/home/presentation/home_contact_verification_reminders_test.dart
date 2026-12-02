@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fundex/features/home/presentation/widgets/home_contact_verification_reminders.dart';
 import 'package:fundex/features/home/presentation/widgets/home_verification_reminder.dart';
+import 'package:fundex/features/home/presentation/widgets/home_verification_notice_bar.dart';
 import 'package:fundex/features/member_profile/domain/repositories/verification_entry_repository.dart';
 import 'package:fundex/features/settings/presentation/providers/settings_two_factor_providers.dart';
 import 'package:fundex/l10n/app_localizations.dart';
@@ -118,7 +119,7 @@ void main() {
       expect(find.text(l.homeReminderPhoneVerificationTitle), findsOneWidget);
       container.read(phone.notifier).state = '09000000000';
       await t.pumpAndSettle();
-      expect(find.byType(FundReminderCard), findsNothing);
+      expect(find.byType(HomeVerificationNoticeBar), findsNothing);
     },
   );
 }
