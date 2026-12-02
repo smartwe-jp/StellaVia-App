@@ -3267,10 +3267,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsDeleteAccountSupportMessage =>
-      '当前应用内暂不支持删除账户。请联系客户支持并通过电话办理。';
-
-  @override
-  String get settingsDeleteAccountCallAction => '拨打电话';
+      '如需注销账户，请在「联系我们」页面发送消息，说明您希望注销账户。';
 
   @override
   String get menuDeleteAccountConfirmTitle => '确认删除账户？';
@@ -11729,10 +11726,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsDeleteAccountSupportMessage =>
-      '目前應用內暫不支援刪除帳戶。請聯絡客戶支援並透過電話辦理。';
-
-  @override
-  String get settingsDeleteAccountCallAction => '撥打電話';
+      '如需註銷帳戶，請在「聯絡我們」頁面傳送訊息，說明您希望註銷帳戶。';
 
   @override
   String get menuDeleteAccountConfirmTitle => '確認刪除帳戶？';

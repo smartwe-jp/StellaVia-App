@@ -152,6 +152,7 @@ Nationality and tax residence use the same ordered country list and preserve leg
 
 ### Settings / Documents / Contact
 
+- Account deletion requests use the contact form. The settings dialog links to the form, and the contact and operating company pages display email as their direct support channel.
 - Settings contains FAQ, company information, contract documents, contact form, phone/email verification, and face verification pages.
 - Static documents should use localized URL suffixes where available.
 - Contact form has confirmation and success flow.

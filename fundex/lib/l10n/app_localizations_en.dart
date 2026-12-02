@@ -3470,10 +3470,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDeleteAccountSupportMessage =>
-      'Account deletion is not available in the app yet. Please contact customer support by phone.';
-
-  @override
-  String get settingsDeleteAccountCallAction => 'Call';
+      'To request account deletion, send us a message using the contact form.';
 
   @override
   String get menuDeleteAccountConfirmTitle => 'Delete account?';

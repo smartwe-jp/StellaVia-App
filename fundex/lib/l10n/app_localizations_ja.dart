@@ -3293,10 +3293,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsDeleteAccountSupportMessage =>
-      '退会のお手続きは現在アプリ内で対応していません。お手数ですが、カスタマーサポートまでお電話でお問い合わせください。';
-
-  @override
-  String get settingsDeleteAccountCallAction => '電話をかける';
+      '退会をご希望の方は、お問い合わせフォームから退会希望の旨をお送りください。';
 
   @override
   String get menuDeleteAccountConfirmTitle => '退会しますか？';

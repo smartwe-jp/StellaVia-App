@@ -46,7 +46,6 @@ class SettingsContactPage extends ConsumerStatefulWidget {
 }
 
 class _SettingsContactPageState extends ConsumerState<SettingsContactPage> {
-  static const String _fallbackSupportPhoneNumber = '06-6940-4777';
   static const String _fallbackSupportEmail = 'info@stellavia.co.jp';
 
   late final TextEditingController _familyNameController;
@@ -335,20 +334,6 @@ class _SettingsContactPageState extends ConsumerState<SettingsContactPage> {
     }
   }
 
-  Future<void> _callSupportPhone(String phoneNumber) async {
-    final target = phoneNumber.trim().isEmpty
-        ? _fallbackSupportPhoneNumber
-        : phoneNumber.trim();
-    final launched = await launchUrl(
-      Uri(scheme: 'tel', path: target),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!mounted || launched) {
-      return;
-    }
-    AppNotice.show(context, message: context.l10n.settingsContactCallFailed);
-  }
-
   Future<void> _sendSupportEmail(String email) async {
     final target = email.trim().isEmpty ? _fallbackSupportEmail : email.trim();
     final launched = await launchUrl(
@@ -372,10 +357,6 @@ class _SettingsContactPageState extends ConsumerState<SettingsContactPage> {
         .watch(settingsOperatingCompanyContentProvider(localeTag))
         .asData
         ?.value;
-    final supportPhone = _firstNonEmpty(<String>[
-      operatingCompanyContent?.tel ?? '',
-      _fallbackSupportPhoneNumber,
-    ]);
     final supportEmail = _firstNonEmpty(<String>[
       operatingCompanyContent?.email ?? '',
       _fallbackSupportEmail,
@@ -478,13 +459,6 @@ class _SettingsContactPageState extends ConsumerState<SettingsContactPage> {
                   isLoading: _isSubmitting,
                 ),
                 const SizedBox(height: 16),
-                _ContactSupportTile(
-                  title: l10n.settingsContactPhoneSectionTitle,
-                  value: supportPhone,
-                  helper: l10n.settingsContactPhoneHours,
-                  onTap: () => _callSupportPhone(supportPhone),
-                ),
-                const SizedBox(height: 8),
                 _ContactSupportTile(
                   title: l10n.settingsCompanyEmailLabel,
                   value: supportEmail,
@@ -618,12 +592,10 @@ class _ContactSupportTile extends StatelessWidget {
     required this.title,
     required this.value,
     required this.onTap,
-    this.helper,
   });
 
   final String title;
   final String value;
-  final String? helper;
   final VoidCallback onTap;
 
   @override
@@ -631,7 +603,6 @@ class _ContactSupportTile extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.appColors;
     final appText = theme.appTextTheme;
-    final helperText = helper?.trim() ?? '';
     return InkWell(
       borderRadius: BorderRadius.circular(UiTokens.radius16),
       onTap: onTap,
@@ -656,16 +627,6 @@ class _ContactSupportTile extends StatelessWidget {
               value,
               style: appText.bodyStrong.copyWith(color: colors.primary),
             ),
-            if (helperText.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 2),
-              Text(
-                helperText,
-                style: appText.micro.copyWith(
-                  color: colors.textSecondary,
-                  height: 1.5,
-                ),
-              ),
-            ],
           ],
         ),
       ),

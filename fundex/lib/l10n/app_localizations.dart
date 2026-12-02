@@ -6282,14 +6282,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDeleteAccountSupportMessage.
   ///
   /// In en, this message translates to:
-  /// **'Account deletion is not available in the app yet. Please contact customer support by phone.'**
+  /// **'To request account deletion, send us a message using the contact form.'**
   String get settingsDeleteAccountSupportMessage;
-
-  /// No description provided for @settingsDeleteAccountCallAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Call'**
-  String get settingsDeleteAccountCallAction;
 
   /// No description provided for @menuDeleteAccountConfirmTitle.
   ///

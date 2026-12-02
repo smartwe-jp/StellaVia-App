@@ -11,17 +11,6 @@ import '../support/settings_operating_company_content.dart';
 class SettingsOperatingCompanyPage extends ConsumerWidget {
   const SettingsOperatingCompanyPage({super.key});
 
-  Future<void> _callPhone(BuildContext context, String phoneNumber) async {
-    final launched = await launchUrl(
-      Uri(scheme: 'tel', path: phoneNumber),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!context.mounted || launched) {
-      return;
-    }
-    AppNotice.show(context, message: context.l10n.settingsContactCallFailed);
-  }
-
   Future<void> _sendEmail(BuildContext context, String email) async {
     final launched = await launchUrl(
       Uri(scheme: 'mailto', path: email),
@@ -153,12 +142,6 @@ class SettingsOperatingCompanyPage extends ConsumerWidget {
                       _CompanyInfoRow(
                         label: l10n.settingsCompanyHeadOfficeLabel,
                         value: content.headOffice,
-                      ),
-                      _CompanyInfoRow(
-                        label: l10n.settingsCompanyTelLabel,
-                        value: content.tel,
-                        valueColor: colors.primary,
-                        onTap: () => _callPhone(context, content.tel),
                       ),
                       _CompanyInfoRow(
                         label: l10n.settingsCompanyEmailLabel,
