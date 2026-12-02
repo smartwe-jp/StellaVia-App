@@ -1,5 +1,6 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -36,6 +37,15 @@ class _HotelOrderDetailPageState extends ConsumerState<HotelOrderDetailPage> {
     );
 
     return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 0,
+        automaticallyImplyLeading: false,
+        backgroundColor: context.appColors.brandPrimaryDark,
+        scrolledUnderElevation: 0,
+        systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: context.appColors.brandPrimaryDark,
+        ),
+      ),
       body: SafeArea(
         top: false,
         bottom: false,
