@@ -16,9 +16,10 @@ class SimulationHotelsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppNavigationBar(
+    appBar: AppNavigationBar.standardBack(
+      context,
       title: context.l10n.simPointsHotelsTitle,
-      leading: BackButton(onPressed: () => Navigator.of(context).pop()),
+      onBack: () => Navigator.of(context).pop(),
     ),
     body: SafeArea(
       top: false,
