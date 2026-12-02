@@ -103,7 +103,12 @@ class HomeFeaturedFundCard extends StatelessWidget {
                     ratio: null,
                   )
                 else ...[
-                  LinearProgressIndicator(value: data.progress),
+                  AppProgressBar(
+                    showMinimumDot: true,
+                    value: data.progress,
+                    semanticLabel: l.fundDetailAchievementRateLabel,
+                    semanticValue: data.progressLabel,
+                  ),
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
                     children: [
@@ -122,18 +127,22 @@ class HomeFeaturedFundCard extends StatelessWidget {
                   spacing: 8,
                   children: [
                     Expanded(
+                      flex: 5,
                       child: FundCardStat(
                         l.fundDetailEstimatedYieldAnnualLabel,
                         data.annualYield,
+                        singleLineLabel: true,
                       ),
                     ),
                     Expanded(
+                      flex: 4,
                       child: FundCardStat(
                         l.fundListPeriodLabel,
                         data.periodValue,
                       ),
                     ),
                     Expanded(
+                      flex: 4,
                       child: FundCardStat(
                         l.fundDetailMinimumInvestmentLabel,
                         data.minimumInvestmentValue,
