@@ -2123,6 +2123,18 @@ abstract class AppLocalizations {
   /// **'View details'**
   String get homeFeaturedFundViewDetailAction;
 
+  /// No description provided for @homeFeaturedFundsViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get homeFeaturedFundsViewAll;
+
+  /// No description provided for @homeFeaturedHotelsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find hotels'**
+  String get homeFeaturedHotelsSearch;
+
   /// No description provided for @homeViewAllAction.
   ///
   /// In en, this message translates to:
@@ -2404,6 +2416,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Applied {amount} ({progress})'**
   String fundListAppliedAmount(Object amount, Object progress);
+
+  /// No description provided for @homeFundOfferingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Offering opens {start}'**
+  String homeFundOfferingStart(String start);
 
   /// No description provided for @fundListOpenStartAt.
   ///
@@ -6885,17 +6903,29 @@ abstract class AppLocalizations {
   /// **'The financial status page will be connected in a later implementation.'**
   String get fundDetailFinancialStatusToast;
 
-  /// No description provided for @fundDetailApplyNowAction.
+  /// No description provided for @fundDetailInvestAction.
   ///
   /// In en, this message translates to:
-  /// **'Apply for lottery'**
-  String get fundDetailApplyNowAction;
+  /// **'Invest'**
+  String get fundDetailInvestAction;
 
-  /// No description provided for @fundDetailOpenSoonAction.
+  /// No description provided for @fundDetailDemoAction.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for opening'**
-  String get fundDetailOpenSoonAction;
+  /// **'Demo investment'**
+  String get fundDetailDemoAction;
+
+  /// No description provided for @fundDetailWaitNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait until the offering opens.'**
+  String get fundDetailWaitNotice;
+
+  /// No description provided for @fundDetailWaitUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait until the offering opens.\nOpening time: {start}'**
+  String fundDetailWaitUntil(String start);
 
   /// No description provided for @fundDetailUnavailableAction.
   ///
@@ -12991,7 +13021,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'From {count} miles / night'**
-  String hotelMilesPerNight(int count);
+  String hotelMilesPerNight(num count);
 
   /// No description provided for @hotelMilesChoose.
   ///

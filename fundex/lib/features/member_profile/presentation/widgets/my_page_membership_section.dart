@@ -43,7 +43,7 @@ class MyPageMembershipSection extends ConsumerWidget {
               onExpiryTap: openExpiry,
             ),
           ],
-          if (tier.isLoading || account.isLoading)
+          if (summary && (tier.isLoading || account.isLoading))
             const Padding(
               padding: EdgeInsets.only(top: 8),
               child: LinearProgressIndicator(minHeight: 2),

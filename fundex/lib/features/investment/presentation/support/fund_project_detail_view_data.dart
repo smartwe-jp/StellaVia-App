@@ -693,18 +693,24 @@ List<Color> _resolveHeroGradientColors(BuildContext context, int? status) {
 }
 
 String resolveFundDetailActionLabel(BuildContext context, FundProject project) {
-  switch (project.projectStatus) {
-    case 1:
-      return context.l10n.fundDetailApplyNowAction;
-    case 0:
-      return context.l10n.fundDetailOpenSoonAction;
-    default:
-      return context.l10n.fundDetailUnavailableAction;
-  }
+  return isFundDetailActionEnabled(project)
+      ? context.l10n.fundDetailInvestAction
+      : fundProjectStatusLabel(context.l10n, project.projectStatus);
 }
 
-bool isFundDetailActionEnabled(FundProject project) {
-  return project.projectStatus == 1;
+bool isFundDetailActionEnabled(FundProject project) =>
+    project.projectStatus == 0 || project.projectStatus == 1;
+
+String fundDetailWaitNotice(BuildContext context, FundProject project) {
+  final raw = project.offeringStartDatetime?.trim();
+  if (raw == null || raw.isEmpty) return context.l10n.fundDetailWaitNotice;
+  final parsed = _parseDateTime(raw);
+  final start = parsed == null
+      ? raw
+      : DateFormat.yMd(
+          Localizations.localeOf(context).toLanguageTag(),
+        ).add_Hm().format(parsed.toLocal());
+  return context.l10n.fundDetailWaitUntil(start);
 }
 
 String _resolveMethodLabel(BuildContext context, String? offeringMethod) {

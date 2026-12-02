@@ -6,6 +6,7 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/fund_project.dart';
 import '../support/fund_project_status_style.dart';
 import 'fund_list_info_banner.dart';
+import 'fund_card_stat.dart';
 
 class FundListCard extends StatelessWidget {
   const FundListCard({
@@ -156,19 +157,19 @@ class FundListCard extends StatelessWidget {
                       spacing: 8,
                       children: [
                         Expanded(
-                          child: _Stat(
+                          child: FundCardStat(
                             l10n.fundListYieldLabel,
                             annualYieldText,
                           ),
                         ),
                         Expanded(
-                          child: _Stat(
+                          child: FundCardStat(
                             l10n.fundListPeriodLabel,
                             periodValueText,
                           ),
                         ),
                         Expanded(
-                          child: _Stat(
+                          child: FundCardStat(
                             l10n.fundDetailMinimumInvestmentLabel,
                             minimumInvestmentText,
                           ),
@@ -210,47 +211,4 @@ class _Tag extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat(this.label, this.value);
-  final String label, value;
-  static final _numbers = RegExp(r'[0-9０-９]+(?:[.,，．][0-9０-９]+)*');
-
-  @override
-  Widget build(BuildContext context) {
-    final text = context.appTextTheme;
-    final units = text.body.copyWith(
-      fontSize: 11,
-      fontWeight: FontWeight.bold,
-      color: context.appColors.textPrimary,
-    );
-    final digits = units.copyWith(fontSize: 18, fontWeight: FontWeight.w500);
-    final spans = <TextSpan>[];
-    value.splitMapJoin(
-      _numbers,
-      onMatch: (match) {
-        spans.add(TextSpan(text: match[0], style: digits));
-        return '';
-      },
-      onNonMatch: (part) {
-        spans.add(TextSpan(text: part));
-        return '';
-      },
-    );
-    return Column(
-      children: [
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: text.meta.copyWith(fontSize: 11),
-        ),
-        const SizedBox(height: 2),
-        Text.rich(
-          TextSpan(style: units, children: spans),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-  }
 }

@@ -364,6 +364,8 @@
   },
   "homeFeaturedFundApplyAction": "申請此基金",
   "homeFeaturedFundViewDetailAction": "查看詳情",
+  "homeFeaturedFundsViewAll": "查看全部",
+  "homeFeaturedHotelsSearch": "找飯店",
   "homeViewAllAction": "查看全部",
   "homeOfficialSiteAction": "StellaVia 官方網站",
   "homeOfficialSiteOpenFailed": "無法打開官網。",
@@ -422,6 +424,7 @@
       "progress": {}
     }
   },
+  "homeFundOfferingStart": "募集開始 {start}",
   "fundListOpenStartAt": "募集開始 {start}",
   "@fundListOpenStartAt": {
     "placeholders": {
@@ -1592,8 +1595,10 @@
   "fundDetailCommentsMoreAction": "在 KIZUNARK 查看更多",
   "fundDetailFinancialStatusAction": "查看營運方財務狀況 →",
   "fundDetailFinancialStatusToast": "財務狀況頁面會在後續實作中接入。",
-  "fundDetailApplyNowAction": "立即申請抽籤",
-  "fundDetailOpenSoonAction": "等待募集開始",
+  "fundDetailInvestAction": "投資",
+  "fundDetailDemoAction": "模擬投資",
+  "fundDetailWaitNotice": "請等待募集開始。",
+  "fundDetailWaitUntil": "請等待募集開始。\n募集開始時間：{start}",
   "fundDetailUnavailableAction": "當前不可申請",
   "fundDetailApplyComingSoonToast": "申購流程會在下一步實作中接入。",
   "lotteryApplyFlowTitle": "抽籤申請",
@@ -2848,7 +2853,7 @@
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {
-        "type": "int",
+        "type": "num",
         "format": "decimalPattern"
       }
     }

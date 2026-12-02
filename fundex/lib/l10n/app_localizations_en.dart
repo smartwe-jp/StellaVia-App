@@ -1127,6 +1127,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeFeaturedFundViewDetailAction => 'View details';
 
   @override
+  String get homeFeaturedFundsViewAll => 'View All';
+
+  @override
+  String get homeFeaturedHotelsSearch => 'Find hotels';
+
+  @override
   String get homeViewAllAction => 'View All';
 
   @override
@@ -1273,6 +1279,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String fundListAppliedAmount(Object amount, Object progress) {
     return 'Applied $amount ($progress)';
+  }
+
+  @override
+  String homeFundOfferingStart(String start) {
+    return 'Offering opens $start';
   }
 
   @override
@@ -3796,10 +3807,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The financial status page will be connected in a later implementation.';
 
   @override
-  String get fundDetailApplyNowAction => 'Apply for lottery';
+  String get fundDetailInvestAction => 'Invest';
 
   @override
-  String get fundDetailOpenSoonAction => 'Waiting for opening';
+  String get fundDetailDemoAction => 'Demo investment';
+
+  @override
+  String get fundDetailWaitNotice => 'Please wait until the offering opens.';
+
+  @override
+  String fundDetailWaitUntil(String start) {
+    return 'Please wait until the offering opens.\nOpening time: $start';
+  }
 
   @override
   String get fundDetailUnavailableAction => 'Unavailable now';
@@ -7214,7 +7233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String hotelMilesPerNight(int count) {
+  String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);

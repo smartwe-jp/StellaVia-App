@@ -12,7 +12,7 @@ import '../providers/home_featured_hotels_provider.dart';
 import '../providers/home_banners_provider.dart';
 import '../widgets/home_miles_hotels_section.dart';
 import '../widgets/home_featured_section.dart';
-import '../support/home_featured_fund_card_mapper.dart';
+import '../widgets/home_featured_fund_card.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../investment/domain/entities/fund_project.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
@@ -75,16 +75,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
     final projects = asyncProjects.valueOrNull ?? const <FundProject>[];
     final featuredProjects = projects.take(4).toList(growable: false);
     final featuredFundCards = featuredProjects
-        .map(
-          (FundProject project) => FundFeaturedFundCard(
-            shadowPadding: EdgeInsets.zero,
-            data: buildHomeFeaturedFundCardData(context, project),
-            yieldLabel: l10n.homeEstimatedYieldLabel,
-            periodLabel: l10n.fundListPeriodLabel,
-            minimumInvestmentLabel: l10n.fundDetailMinimumInvestmentLabel,
-            fundDetailAchievementRateLabel: l10n.fundDetailAchievementRateLabel,
-          ),
-        )
+        .map((FundProject project) => HomeFeaturedFundCard(project: project))
         .toList(growable: false);
     final loadError = asyncProjects.asError;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -152,14 +143,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             const SizedBox(height: 12),
-                            HomeSimulationCard(
-                              onTap: () => context.push(
-                                widget._guestGuide
-                                    ? '/guest-guide/simulation'
-                                    : '/home/simulation',
-                              ),
-                            ),
-                            const SizedBox(height: 20),
                             if (isAuthenticated)
                               const HomeContactVerificationReminders(),
                             if (asyncProjects.isLoading && projects.isEmpty)
@@ -191,7 +174,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                       if (featuredFundCards.isNotEmpty) ...[
                         HomeFeaturedSection(
                           title: l10n.homeFeaturedFundsTitle,
-                          actionLabel: l10n.homeViewAllAction,
+                          actionLabel: l10n.homeFeaturedFundsViewAll,
                           onActionTap: () {
                             if (isAuthenticated) {
                               context.go('/funds');
@@ -201,8 +184,18 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           },
                           cards: featuredFundCards,
                         ),
-                        const SizedBox(height: 20),
                       ],
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                        child: HomeSimulationCard(
+                          featured: true,
+                          onTap: () => context.push(
+                            widget._guestGuide
+                                ? '/guest-guide/simulation'
+                                : '/home/simulation',
+                          ),
+                        ),
+                      ),
                       HomeMilesHotelsSection(
                         state: featuredHotels,
                         onViewAll: () => context.go(hotelMilesTabLocation),

@@ -364,6 +364,8 @@
   },
   "homeFeaturedFundApplyAction": "このファンドに申し込む",
   "homeFeaturedFundViewDetailAction": "詳細を見る",
+  "homeFeaturedFundsViewAll": "すべて見る",
+  "homeFeaturedHotelsSearch": "探す",
   "homeViewAllAction": "一覧を見る",
   "homeOfficialSiteAction": "StellaVia公式サイト",
   "homeOfficialSiteOpenFailed": "公式サイトを開けませんでした。",
@@ -422,6 +424,7 @@
       "progress": {}
     }
   },
+  "homeFundOfferingStart": "募集開始 {start}",
   "fundListOpenStartAt": "募集開始 {start}〜",
   "@fundListOpenStartAt": {
     "placeholders": {
@@ -1592,8 +1595,10 @@
   "fundDetailCommentsMoreAction": "KIZUNARKでもっと見る",
   "fundDetailFinancialStatusAction": "事業者の財務状況を確認する →",
   "fundDetailFinancialStatusToast": "財務状況ページは次の実装で接続します。",
-  "fundDetailApplyNowAction": "抽選に申し込む",
-  "fundDetailOpenSoonAction": "募集開始を待つ",
+  "fundDetailInvestAction": "投資する",
+  "fundDetailDemoAction": "デモ投資",
+  "fundDetailWaitNotice": "募集開始までお待ちください。",
+  "fundDetailWaitUntil": "募集開始までお待ちください。\n募集開始日時：{start}",
   "fundDetailUnavailableAction": "現在申込できません",
   "fundDetailApplyComingSoonToast": "申込フローは次の実装で接続します。",
   "lotteryApplyFlowTitle": "抽選申込",
@@ -2848,7 +2853,7 @@
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {
-        "type": "int",
+        "type": "num",
         "format": "decimalPattern"
       }
     }

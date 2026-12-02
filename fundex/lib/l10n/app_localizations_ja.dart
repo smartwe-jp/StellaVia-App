@@ -1059,6 +1059,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeFeaturedFundViewDetailAction => '詳細を見る';
 
   @override
+  String get homeFeaturedFundsViewAll => 'すべて見る';
+
+  @override
+  String get homeFeaturedHotelsSearch => '探す';
+
+  @override
   String get homeViewAllAction => '一覧を見る';
 
   @override
@@ -1201,6 +1207,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String fundListAppliedAmount(Object amount, Object progress) {
     return '応募金額 $amount（$progress）';
+  }
+
+  @override
+  String homeFundOfferingStart(String start) {
+    return '募集開始 $start';
   }
 
   @override
@@ -3604,10 +3615,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fundDetailFinancialStatusToast => '財務状況ページは次の実装で接続します。';
 
   @override
-  String get fundDetailApplyNowAction => '抽選に申し込む';
+  String get fundDetailInvestAction => '投資する';
 
   @override
-  String get fundDetailOpenSoonAction => '募集開始を待つ';
+  String get fundDetailDemoAction => 'デモ投資';
+
+  @override
+  String get fundDetailWaitNotice => '募集開始までお待ちください。';
+
+  @override
+  String fundDetailWaitUntil(String start) {
+    return '募集開始までお待ちください。\n募集開始日時：$start';
+  }
 
   @override
   String get fundDetailUnavailableAction => '現在申込できません';
@@ -6842,7 +6861,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String hotelMilesPerNight(int count) {
+  String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);

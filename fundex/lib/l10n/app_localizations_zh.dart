@@ -1046,6 +1046,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeFeaturedFundViewDetailAction => '查看详情';
 
   @override
+  String get homeFeaturedFundsViewAll => '查看全部';
+
+  @override
+  String get homeFeaturedHotelsSearch => '找酒店';
+
+  @override
   String get homeViewAllAction => '查看全部';
 
   @override
@@ -1188,6 +1194,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String fundListAppliedAmount(Object amount, Object progress) {
     return '申请金额 $amount（$progress）';
+  }
+
+  @override
+  String homeFundOfferingStart(String start) {
+    return '募集开始 $start';
   }
 
   @override
@@ -3577,10 +3588,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fundDetailFinancialStatusToast => '财务状况页面会在后续实现中接入。';
 
   @override
-  String get fundDetailApplyNowAction => '立即申请抽签';
+  String get fundDetailInvestAction => '投资';
 
   @override
-  String get fundDetailOpenSoonAction => '等待募集开始';
+  String get fundDetailDemoAction => '模拟投资';
+
+  @override
+  String get fundDetailWaitNotice => '请等待募集开始。';
+
+  @override
+  String fundDetailWaitUntil(String start) {
+    return '请等待募集开始。\n募集开始时间：$start';
+  }
 
   @override
   String get fundDetailUnavailableAction => '当前不可申请';
@@ -6773,7 +6792,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String hotelMilesPerNight(int count) {
+  String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
@@ -9493,6 +9512,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeFeaturedFundViewDetailAction => '查看詳情';
 
   @override
+  String get homeFeaturedFundsViewAll => '查看全部';
+
+  @override
+  String get homeFeaturedHotelsSearch => '找飯店';
+
+  @override
   String get homeViewAllAction => '查看全部';
 
   @override
@@ -9635,6 +9660,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String fundListAppliedAmount(Object amount, Object progress) {
     return '申請金額 $amount（$progress）';
+  }
+
+  @override
+  String homeFundOfferingStart(String start) {
+    return '募集開始 $start';
   }
 
   @override
@@ -12026,10 +12056,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fundDetailFinancialStatusToast => '財務狀況頁面會在後續實作中接入。';
 
   @override
-  String get fundDetailApplyNowAction => '立即申請抽籤';
+  String get fundDetailInvestAction => '投資';
 
   @override
-  String get fundDetailOpenSoonAction => '等待募集開始';
+  String get fundDetailDemoAction => '模擬投資';
+
+  @override
+  String get fundDetailWaitNotice => '請等待募集開始。';
+
+  @override
+  String fundDetailWaitUntil(String start) {
+    return '請等待募集開始。\n募集開始時間：$start';
+  }
 
   @override
   String get fundDetailUnavailableAction => '當前不可申請';
@@ -15223,7 +15261,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String hotelMilesPerNight(int count) {
+  String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);

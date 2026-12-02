@@ -10,7 +10,7 @@ import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../domain/entities/fund_project.dart';
 import '../providers/fund_project_favorite_providers.dart';
 import '../providers/fund_project_providers.dart';
-import '../support/fund_project_detail_view_data.dart';
+import '../widgets/fund_project_detail_action_bar.dart';
 import '../widgets/fund_project_web_content.dart';
 import '../widgets/fund_project_web_navigation.dart';
 
@@ -72,9 +72,6 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
   Widget build(BuildContext context) {
     final projectId = widget.projectId;
     final detailAsync = ref.watch(fundProjectDetailProvider(projectId));
-    final applyDetailAsync = ref.watch(
-      fundProjectApplyDetailProvider(projectId),
-    );
     final isAuthenticated =
         ref.watch(isAuthenticatedProvider).asData?.value ?? false;
     final favoriteProjectIds = ref.watch(
@@ -83,17 +80,6 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
     final favoriteAddedMessage = context.l10n.favoriteAddedToast;
     final favoriteRemovedMessage = context.l10n.favoriteRemovedToast;
 
-    FundDetailStickyActionBar buildActionBar(FundProject project) =>
-        FundDetailStickyActionBar(
-          label: resolveFundDetailActionLabel(context, project),
-          enabled: isFundDetailActionEnabled(project),
-          onTap: () => openFundApplication(
-            context,
-            ref,
-            projectId,
-            isAuthenticated: isAuthenticated,
-          ),
-        );
     final environment = ref.watch(appEnvironmentProvider);
     final project = detailAsync.asData?.value;
     final favoriteProjectId = project?.id.trim().isNotEmpty == true
@@ -134,18 +120,23 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
           },
         ),
       ),
-      bottomNavigationBar:
-          project != null &&
-              applyDetailAsync.hasValue &&
-              !applyDetailAsync.hasError &&
-              !applyDetailAsync.isLoading
-          ? buildActionBar(project)
+      bottomNavigationBar: project != null
+          ? FundProjectDetailActionBar(
+              project: project,
+              onApply: () => openFundApplication(
+                context,
+                ref,
+                projectId,
+                isAuthenticated: isAuthenticated,
+              ),
+              onSimulate: () => context.push('/home/simulation'),
+            )
           : SafeArea(
               top: false,
               child: SizedBox(
                 height: 56,
                 child: Center(
-                  child: detailAsync.hasError || applyDetailAsync.hasError
+                  child: detailAsync.hasError
                       ? TextButton(
                           onPressed: _refreshInitialDetailData,
                           child: Text(context.l10n.fundListRetry),

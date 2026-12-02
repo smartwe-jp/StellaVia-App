@@ -1,6 +1,7 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../investment/presentation/support/fund_project_status_style.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
@@ -121,4 +122,26 @@ String _formatProgressPercent(double? ratio) {
       .toStringAsFixed(2)
       .replaceFirst(RegExp(r'\.?0+$'), '');
   return '$formatted%';
+}
+
+String? homeFundOpeningLabel(BuildContext context, FundProject project) {
+  if (project.projectStatus != 0) return null;
+  final start = DateTime.tryParse(project.offeringStartDatetime?.trim() ?? '');
+  final date = start == null
+      ? context.l10n.fundDetailUnknownValue
+      : DateFormat(
+          'yyyy/MM/dd',
+          Localizations.localeOf(context).toLanguageTag(),
+        ).format(start.toLocal());
+  return context.l10n.homeFundOfferingStart(date);
+}
+
+String homeFundFundingTarget(BuildContext context, FundProject project) {
+  final amount = project.seniorInvestorTotal;
+  if (amount == null) return '-';
+  return NumberFormat.currency(
+    locale: Localizations.localeOf(context).toLanguageTag(),
+    symbol: '¥',
+    decimalDigits: 0,
+  ).format(amount);
 }

@@ -38,6 +38,7 @@ export 'src/fund_property_map_widgets.dart';
 export 'src/currency_input_formatter.dart';
 export 'src/phone_country_codes.dart';
 export 'src/app_button.dart';
+export 'src/app_numeric_text.dart';
 export 'src/app_text_field.dart';
 export 'src/app_card.dart';
 export 'src/app_status_badge.dart';

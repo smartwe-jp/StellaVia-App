@@ -389,6 +389,8 @@
   },
   "homeFeaturedFundApplyAction": "Apply to this fund",
   "homeFeaturedFundViewDetailAction": "View details",
+  "homeFeaturedFundsViewAll": "View All",
+  "homeFeaturedHotelsSearch": "Find hotels",
   "homeViewAllAction": "View All",
   "homeOfficialSiteAction": "StellaVia Office Site",
   "homeOfficialSiteOpenFailed": "Unable to open the official site.",
@@ -445,6 +447,14 @@
     "placeholders": {
       "amount": {},
       "progress": {}
+    }
+  },
+  "homeFundOfferingStart": "Offering opens {start}",
+  "@homeFundOfferingStart": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
     }
   },
   "fundListOpenStartAt": "Subscription starts {start}",
@@ -1617,8 +1627,17 @@
   "fundDetailCommentsMoreAction": "View more in KIZUNARK",
   "fundDetailFinancialStatusAction": "View operator financial status →",
   "fundDetailFinancialStatusToast": "The financial status page will be connected in a later implementation.",
-  "fundDetailApplyNowAction": "Apply for lottery",
-  "fundDetailOpenSoonAction": "Waiting for opening",
+  "fundDetailInvestAction": "Invest",
+  "fundDetailDemoAction": "Demo investment",
+  "fundDetailWaitNotice": "Please wait until the offering opens.",
+  "fundDetailWaitUntil": "Please wait until the offering opens.\nOpening time: {start}",
+  "@fundDetailWaitUntil": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
   "fundDetailUnavailableAction": "Unavailable now",
   "fundDetailApplyComingSoonToast": "The application flow will be connected in the next implementation.",
   "lotteryApplyFlowTitle": "Lottery Application",
@@ -2878,7 +2897,7 @@
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {
-        "type": "int",
+        "type": "num",
         "format": "decimalPattern"
       }
     }

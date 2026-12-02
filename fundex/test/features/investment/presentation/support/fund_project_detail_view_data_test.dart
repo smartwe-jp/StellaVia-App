@@ -17,11 +17,16 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) {
-            final labels = AppLocalizations.of(context)!;
+            final labels = AppLocalizations.of(context);
             for (final (status, label, enabled) in [
-              (0, labels.fundDetailOpenSoonAction, false),
-              (1, labels.fundDetailApplyNowAction, true),
-              (2, labels.fundDetailUnavailableAction, false),
+              (0, labels.fundDetailInvestAction, true),
+              (1, labels.fundDetailInvestAction, true),
+              (2, labels.fundListStatusFailed, false),
+              (3, labels.fundListStatusClosed, false),
+              (4, labels.fundListStatusOperating, false),
+              (5, labels.fundListStatusOperatingEnded, false),
+              (7, labels.fundListStatusCompleted, false),
+              (null, labels.fundListStatusUnknown, false),
             ]) {
               final project = FundProject(
                 id: '1',

@@ -29,7 +29,7 @@ class HomeMilesHotelsSection extends StatelessWidget {
     final preview = state.valueOrNull;
     return HomeFeaturedSection(
       title: l.homeFeaturedHotelsTitle,
-      actionLabel: l.homeViewAllAction,
+      actionLabel: l.homeFeaturedHotelsSearch,
       onActionTap: onViewAll,
       status: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,6 +52,7 @@ class HomeMilesHotelsSection extends StatelessWidget {
               hotel: hotel,
               presenter: presenter,
               hostMilesMode: true,
+              showNightlyMiles: preview.criteria.nights == 1,
               onTap: () => context.push(
                 '/hotel-booking/${Uri.encodeComponent(hotel.id)}',
                 extra: HotelDetailRouteArgs(

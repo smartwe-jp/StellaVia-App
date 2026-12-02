@@ -22,6 +22,7 @@ class HotelHomeCard extends StatelessWidget {
     this.onDiscountTap,
     this.requiredMiles,
     this.hostMilesMode = false,
+    this.showNightlyMiles = false,
     this.memberRoomLimit,
     this.previewImageAsset,
   });
@@ -32,6 +33,7 @@ class HotelHomeCard extends StatelessWidget {
   final VoidCallback? onDiscountTap;
   final int? requiredMiles;
   final bool hostMilesMode;
+  final bool showNightlyMiles;
   final int? memberRoomLimit;
   final String? previewImageAsset;
   @override
@@ -90,13 +92,30 @@ class HotelHomeCard extends StatelessWidget {
                 ),
               ),
             Expanded(
-              child: Text(
-                miles == null
-                    ? context.l10n.hotelMilesRequiredUnknown
-                    : hotelReferenceMilesLabel(context, miles, starting: true),
-                textAlign: TextAlign.end,
-                style: HotelHomeTextStyles.sectionTitle(context),
-              ),
+              child: showNightlyMiles && miles != null
+                  ? AppNumericText(
+                      context.l10n.hotelMilesPerNight(miles),
+                      numberStyle: context.appTextTheme.numericBody.copyWith(
+                        fontSize: 18,
+                        color: colors.textPrimary,
+                      ),
+                      unitStyle: context.appTextTheme.micro.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: colors.textPrimary,
+                      ),
+                      textAlign: TextAlign.end,
+                    )
+                  : Text(
+                      miles == null
+                          ? context.l10n.hotelMilesRequiredUnknown
+                          : hotelReferenceMilesLabel(
+                              context,
+                              miles,
+                              starting: true,
+                            ),
+                      textAlign: TextAlign.end,
+                      style: HotelHomeTextStyles.sectionTitle(context),
+                    ),
             ),
           ],
         ),
