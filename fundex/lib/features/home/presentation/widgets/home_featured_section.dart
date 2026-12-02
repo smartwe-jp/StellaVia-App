@@ -37,7 +37,9 @@ class HomeFeaturedSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         if (status != null) Padding(padding: inset, child: status!),
-        if (cards.isNotEmpty)
+        if (cards.length == 1)
+          Padding(padding: inset, child: cards.single)
+        else if (cards.isNotEmpty)
           LayoutBuilder(
             builder: (context, constraints) {
               final width = math.min(
