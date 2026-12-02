@@ -13,19 +13,15 @@ import '../../../member_profile/domain/repositories/verification_entry_repositor
 import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
 import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 
-/// Only the bundled fund document implements the native application bridge.
-String? bundledCampaignProjectId(Uri page) {
-  if (page.hasScheme || page.hasAuthority) return null;
-  return RegExp(
-    r'^assets/banner-h5/fund-([0-9]+)\.html$',
-  ).firstMatch(page.path)?.group(1);
-}
+const bundledFundCampaignAsset = 'assets/banner-h5/fund.html';
 
 bool isHostedFundCampaign(Uri page) =>
     page.isScheme('https') &&
     page.host == 'stellavia.co.jp' &&
     page.port == 443 &&
-    RegExp(r'^/c-assets/banners/pages/fund-[0-9]+\.html$').hasMatch(page.path);
+    RegExp(
+      r'^/c-assets/banners/pages/fund(?:-[0-9]+)?\.html$',
+    ).hasMatch(page.path);
 
 Future<void> configureHostedCampaignCalculator(
   WebViewController controller,
@@ -58,9 +54,8 @@ Future<void> configureFundCampaign(
   WebViewController controller,
   BuildContext context,
   WidgetRef ref,
-  String projectId,
 ) {
-  bool canOpenApplication = false;
+  String? eligibleProjectId;
   bool navigating = false;
   int latestCheck = 0;
   Future<bool> isCampaignDocument() async {
@@ -68,10 +63,7 @@ Future<void> configureFundCampaign(
     return url != null &&
         (url.toString() == 'about:blank' ||
             (url.isScheme('file') &&
-                url.path.endsWith('/assets/banner-h5/fund-$projectId.html')) ||
-            (url.isScheme('https') &&
-                url.host == 'staging.stellavia.co.jp' &&
-                url.path == '/fund/$projectId'));
+                url.path.endsWith('/$bundledFundCampaignAsset')));
   }
 
   return controller.addJavaScriptChannel(
@@ -88,13 +80,14 @@ Future<void> configureFundCampaign(
         return;
       }
       final request = RegExp(
-        r'^applicationContext/(\d+)$',
+        r'^applicationContext/(\d+)/(\d+)$',
       ).firstMatch(message.message);
       if (request != null) {
         final requestId = int.tryParse(request.group(1)!);
         if (requestId == null) return;
+        final projectId = request.group(2)!;
         final check = ++latestCheck;
-        canOpenApplication = false;
+        eligibleProjectId = null;
         final data = <String, Object?>{};
         try {
           final signedIn = ref.read(isAuthenticatedProvider).requireValue;
@@ -111,12 +104,13 @@ Future<void> configureFundCampaign(
             data['memberStatus'] = entry.personalStatus;
             data['corporateStatus'] = entry.status;
             data['available'] = detail.availableApplyTotal;
-            canOpenApplication =
-                canProceedWithInvestment(
+            if (canProceedWithInvestment(
                   entry,
                   InvestmentAction.fundApplication,
                 ) &&
-                (detail.availableApplyTotal ?? 0) > 0;
+                (detail.availableApplyTotal ?? 0) > 0) {
+              eligibleProjectId = projectId;
+            }
           }
         } catch (_) {
           data['failed'] = true;
@@ -144,8 +138,9 @@ Future<void> configureFundCampaign(
           case 'verify':
             await openMemberProfileEntry(context, ref);
           case 'applicationReady':
-            if (!canOpenApplication) return;
-            canOpenApplication = false;
+            final projectId = eligibleProjectId;
+            if (projectId == null) return;
+            eligibleProjectId = null;
             await openFundApplication(
               context,
               ref,

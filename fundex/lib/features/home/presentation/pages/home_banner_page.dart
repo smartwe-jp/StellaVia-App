@@ -78,7 +78,7 @@ class HomeBannerPage extends ConsumerWidget {
       );
     }
     final pageUri = Uri.parse(url);
-    final projectId = bundledCampaignProjectId(pageUri);
+    final bundledFund = url == bundledFundCampaignAsset;
     return AppWebViewerPage<void>(
       key: ValueKey(url),
       pageUri: pageUri,
@@ -89,15 +89,10 @@ class HomeBannerPage extends ConsumerWidget {
           : (id == 'miles' &&
                     (url == 'assets/banner-h5/miles.html' ||
                         _isStellaviaLink(pageUri))) ||
-                projectId != null
+                bundledFund
           ? (controller) async {
-              if (projectId != null) {
-                await configureFundCampaign(
-                  controller,
-                  context,
-                  ref,
-                  projectId,
-                );
+              if (bundledFund) {
+                await configureFundCampaign(controller, context, ref);
                 if (!context.mounted) return;
               }
               await configureMilesHotelSearch(
