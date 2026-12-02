@@ -6,7 +6,8 @@ import 'package:fundex/l10n/app_localizations.dart';
 
 void main() {
   const cases = {
-    'EARN': (MilesHistoryKind.monthlyEarn, true),
+    'EARN': (MilesHistoryKind.earned, true),
+    'ISSUE': (MilesHistoryKind.earned, true),
     'EARN_FIRST_INVEST': (MilesHistoryKind.firstInvestEarn, true),
     'EARN_FIRST_IDENTIFY': (MilesHistoryKind.firstIdentifyEarn, true),
     'CONSUME': (MilesHistoryKind.used, false),
@@ -29,57 +30,74 @@ void main() {
           expect(kind.isCredit, entry.value.$2);
           expect(
             kind.amount(amount, 'en', 'mile'),
-            '${entry.value.$2 ? '+' : '-'}${amount == 0 ? '0' : '1,234'}mile',
+            '${entry.value.$2 ? '+' : '−'}${amount == 0 ? '0' : '1,234'}mile',
           );
         }
       },
     );
   }
 
-  test('six transaction labels are distinct in all four locales', () async {
+  test('history types use the requested labels in every locale', () async {
     final labels = {
+      const Locale('ja'): [
+        '獲得',
+        '初回ファンドキャンペーン',
+        '投資家登録キャンペーン',
+        '利用',
+        '失効',
+        '返還',
+        'その他',
+      ],
+      const Locale('zh'): ['获得', '首次基金活动', '投资人注册活动', '利用', '过期', '返还', '其他'],
+      const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'): [
+        '獲得',
+        '首次基金活動',
+        '投資人註冊活動',
+        '利用',
+        '過期',
+        '返還',
+        '其他',
+      ],
       const Locale('en'): [
-        'Monthly award',
-        'First investment reward',
-        'First identity verification reward',
+        'Earned',
+        'First fund campaign',
+        'Investor registration campaign',
         'Used',
         'Expired',
-        'Refund',
-      ],
-      const Locale('ja'): ['毎月定期付与', '初回投資特典', '初回本人確認特典', '利用', '失効', '払い戻し'],
-      const Locale('zh'): ['每月定期发放', '首次投资奖励', '首次身份认证奖励', '使用', '失效', '退款'],
-      const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'): [
-        '每月定期發放',
-        '首次投資獎勵',
-        '首次身分認證獎勵',
-        '使用',
-        '失效',
-        '退款',
+        'Returned',
+        'Other',
       ],
     };
     for (final entry in labels.entries) {
       final l = await AppLocalizations.delegate.load(entry.key);
-      expect(
-        cases.values.map((value) => value.$1.label(l)).toList(),
-        entry.value,
-      );
+      expect([
+        for (final kind in [
+          MilesHistoryKind.earned,
+          MilesHistoryKind.firstInvestEarn,
+          MilesHistoryKind.firstIdentifyEarn,
+          MilesHistoryKind.used,
+          MilesHistoryKind.expired,
+          MilesHistoryKind.refunded,
+          MilesHistoryKind.other,
+        ])
+          kind.label(l),
+      ], entry.value);
     }
   });
 
-  test('legacy descriptions remain compatible', () {
-    expect(
-      MilesHistoryKind.of(const HostMilesTransaction(typeDescription: 'earn')),
-      MilesHistoryKind.earned,
-    );
-    expect(
-      MilesHistoryKind.of(const HostMilesTransaction(bizType: 'SPEND')),
-      MilesHistoryKind.used,
-    );
-    expect(
-      MilesHistoryKind.of(
-        const HostMilesTransaction(typeDescription: 'expire_soon'),
-      ),
-      MilesHistoryKind.expiring,
-    );
+  test('unknown types remain other regardless of description or amount', () {
+    for (final code in [null, '', 'SPEND', 'EARN_NEW']) {
+      for (final amount in [-10, 10]) {
+        final kind = MilesHistoryKind.of(
+          HostMilesTransaction(
+            bizType: code,
+            typeDescription: 'earn',
+            amount: amount,
+          ),
+        );
+        expect(kind, MilesHistoryKind.other);
+        expect(kind.amount(amount, 'en', 'mi'), '${amount}mi');
+      }
+    }
   });
 }

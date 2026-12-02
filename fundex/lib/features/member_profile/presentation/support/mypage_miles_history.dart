@@ -4,77 +4,48 @@ import '../../../host_miles/domain/entities/host_miles_models.dart';
 
 enum MilesHistoryKind {
   earned,
-  monthlyEarn,
   firstInvestEarn,
   firstIdentifyEarn,
   refunded,
   used,
   expired,
-  expiring,
   other;
 
-  static final _expiring = RegExp(r'expire.?soon|失効予定|即将失效|即將失效');
-  static final _expired = RegExp(r'expire|失効|失效');
-  static final _earned = RegExp(r'earn|獲得|获得|grant|add|plus|\+');
-  static final _used = RegExp(r'use|消費|消费|redeem|spend|deduct|-');
-
-  static MilesHistoryKind of(HostMilesTransaction row) {
-    final known = switch (row.bizType?.trim().toUpperCase()) {
-      'EARN' => monthlyEarn,
-      'EARN_FIRST_INVEST' => firstInvestEarn,
-      'EARN_FIRST_IDENTIFY' => firstIdentifyEarn,
-      'CONSUME' => used,
-      'EXPIRE' => expired,
-      'CANCEL_CONSUMED' => refunded,
-      _ => null,
-    };
-    if (known != null) return known;
-    // Retain compatibility with legacy descriptions and transaction codes.
-    final type = '${row.typeDescription} ${row.bizType ?? ''}'.toLowerCase();
-    if (_expiring.hasMatch(type)) return expiring;
-    if (_expired.hasMatch(type)) return expired;
-    if (_earned.hasMatch(type)) return earned;
-    if (_used.hasMatch(type)) return used;
-    final value = row.amount ?? 0;
-    return value > 0
-        ? earned
-        : value < 0
-        ? expired
-        : other;
-  }
+  static MilesHistoryKind of(HostMilesTransaction row) =>
+      switch (row.bizType?.trim().toUpperCase()) {
+        'EARN' || 'ISSUE' => earned,
+        'EARN_FIRST_INVEST' => firstInvestEarn,
+        'EARN_FIRST_IDENTIFY' => firstIdentifyEarn,
+        'CONSUME' => used,
+        'EXPIRE' => expired,
+        'CANCEL_CONSUMED' => refunded,
+        _ => other,
+      };
 
   String label(AppLocalizations l) => switch (this) {
     earned => l.myPageMilesHistoryEarn,
-    monthlyEarn => l.myPageMilesHistoryMonthlyEarn,
     firstInvestEarn => l.myPageMilesHistoryFirstInvestEarn,
     firstIdentifyEarn => l.myPageMilesHistoryFirstIdentifyEarn,
     refunded => l.myPageMilesHistoryRefund,
     used => l.myPageMilesHistoryUse,
     expired => l.myPageMilesHistoryExpired,
-    expiring => l.myPageMilesHistoryExpiring,
     other => l.myPageMilesHistoryOther,
   };
 
   bool get isCredit => switch (this) {
-    earned ||
-    monthlyEarn ||
-    firstInvestEarn ||
-    firstIdentifyEarn ||
-    refunded => true,
+    earned || firstInvestEarn || firstIdentifyEarn || refunded => true,
     _ => false,
   };
 
   String amount(num? value, String locale, String unit) {
+    final formatter = NumberFormat.decimalPattern(locale);
+    if (this == other) return '${formatter.format(value ?? 0)}$unit';
     final prefix = switch (this) {
-      earned ||
-      monthlyEarn ||
-      firstInvestEarn ||
-      firstIdentifyEarn ||
-      refunded => '+',
-      used || expired => '-',
+      earned || firstInvestEarn || firstIdentifyEarn || refunded => '+',
+      used || expired => '−',
       _ => '',
     };
-    return '$prefix${NumberFormat.decimalPattern(locale).format((value ?? 0).abs())}$unit';
+    return '$prefix${formatter.format((value ?? 0).abs())}$unit';
   }
 }
 

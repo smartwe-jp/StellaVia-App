@@ -7508,17 +7508,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myPageMilesHistoryError => 'Failed to load mile history';
 
   @override
-  String get myPageMilesHistoryMonthlyEarn => 'Monthly award';
-
-  @override
-  String get myPageMilesHistoryFirstInvestEarn => 'First investment reward';
+  String get myPageMilesHistoryFirstInvestEarn => 'First fund campaign';
 
   @override
   String get myPageMilesHistoryFirstIdentifyEarn =>
-      'First identity verification reward';
+      'Investor registration campaign';
 
   @override
-  String get myPageMilesHistoryRefund => 'Refund';
+  String get myPageMilesHistoryRefund => 'Returned';
 
   @override
   String get myPageMilesHistoryEarn => 'Earned';
@@ -7528,9 +7525,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myPageMilesHistoryExpired => 'Expired';
-
-  @override
-  String get myPageMilesHistoryExpiring => 'Expiring soon (1 month)';
 
   @override
   String get myPageMilesHistoryOther => 'Other';

@@ -109,7 +109,7 @@ class _HistoryRow extends StatelessWidget {
                 ),
                 textAlign: TextAlign.end,
                 style: text.numericBody.copyWith(
-                  color: kind.isCredit || kind == MilesHistoryKind.expiring
+                  color: kind.isCredit
                       ? colors.infoForeground
                       : colors.textSecondary,
                 ),

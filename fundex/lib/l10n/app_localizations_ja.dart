@@ -7124,16 +7124,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myPageMilesHistoryError => 'マイル履歴の取得に失敗しました';
 
   @override
-  String get myPageMilesHistoryMonthlyEarn => '毎月定期付与';
+  String get myPageMilesHistoryFirstInvestEarn => '初回ファンドキャンペーン';
 
   @override
-  String get myPageMilesHistoryFirstInvestEarn => '初回投資特典';
+  String get myPageMilesHistoryFirstIdentifyEarn => '投資家登録キャンペーン';
 
   @override
-  String get myPageMilesHistoryFirstIdentifyEarn => '初回本人確認特典';
-
-  @override
-  String get myPageMilesHistoryRefund => '払い戻し';
+  String get myPageMilesHistoryRefund => '返還';
 
   @override
   String get myPageMilesHistoryEarn => '獲得';
@@ -7143,9 +7140,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myPageMilesHistoryExpired => '失効';
-
-  @override
-  String get myPageMilesHistoryExpiring => '失効予定（1ヶ月前）';
 
   @override
   String get myPageMilesHistoryOther => 'その他';

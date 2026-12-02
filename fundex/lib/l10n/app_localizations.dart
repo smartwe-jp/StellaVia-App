@@ -13479,28 +13479,22 @@ abstract class AppLocalizations {
   /// **'Failed to load mile history'**
   String get myPageMilesHistoryError;
 
-  /// No description provided for @myPageMilesHistoryMonthlyEarn.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly award'**
-  String get myPageMilesHistoryMonthlyEarn;
-
   /// No description provided for @myPageMilesHistoryFirstInvestEarn.
   ///
   /// In en, this message translates to:
-  /// **'First investment reward'**
+  /// **'First fund campaign'**
   String get myPageMilesHistoryFirstInvestEarn;
 
   /// No description provided for @myPageMilesHistoryFirstIdentifyEarn.
   ///
   /// In en, this message translates to:
-  /// **'First identity verification reward'**
+  /// **'Investor registration campaign'**
   String get myPageMilesHistoryFirstIdentifyEarn;
 
   /// No description provided for @myPageMilesHistoryRefund.
   ///
   /// In en, this message translates to:
-  /// **'Refund'**
+  /// **'Returned'**
   String get myPageMilesHistoryRefund;
 
   /// No description provided for @myPageMilesHistoryEarn.
@@ -13520,12 +13514,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get myPageMilesHistoryExpired;
-
-  /// No description provided for @myPageMilesHistoryExpiring.
-  ///
-  /// In en, this message translates to:
-  /// **'Expiring soon (1 month)'**
-  String get myPageMilesHistoryExpiring;
 
   /// No description provided for @myPageMilesHistoryOther.
   ///

@@ -7055,28 +7055,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPageMilesHistoryError => '里程明细加载失败';
 
   @override
-  String get myPageMilesHistoryMonthlyEarn => '每月定期发放';
+  String get myPageMilesHistoryFirstInvestEarn => '首次基金活动';
 
   @override
-  String get myPageMilesHistoryFirstInvestEarn => '首次投资奖励';
+  String get myPageMilesHistoryFirstIdentifyEarn => '投资人注册活动';
 
   @override
-  String get myPageMilesHistoryFirstIdentifyEarn => '首次身份认证奖励';
-
-  @override
-  String get myPageMilesHistoryRefund => '退款';
+  String get myPageMilesHistoryRefund => '返还';
 
   @override
   String get myPageMilesHistoryEarn => '获得';
 
   @override
-  String get myPageMilesHistoryUse => '使用';
+  String get myPageMilesHistoryUse => '利用';
 
   @override
-  String get myPageMilesHistoryExpired => '失效';
-
-  @override
-  String get myPageMilesHistoryExpiring => '即将失效（1个月前）';
+  String get myPageMilesHistoryExpired => '过期';
 
   @override
   String get myPageMilesHistoryOther => '其他';
@@ -15524,28 +15518,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get myPageMilesHistoryError => '里程明細載入失敗';
 
   @override
-  String get myPageMilesHistoryMonthlyEarn => '每月定期發放';
+  String get myPageMilesHistoryFirstInvestEarn => '首次基金活動';
 
   @override
-  String get myPageMilesHistoryFirstInvestEarn => '首次投資獎勵';
+  String get myPageMilesHistoryFirstIdentifyEarn => '投資人註冊活動';
 
   @override
-  String get myPageMilesHistoryFirstIdentifyEarn => '首次身分認證獎勵';
-
-  @override
-  String get myPageMilesHistoryRefund => '退款';
+  String get myPageMilesHistoryRefund => '返還';
 
   @override
   String get myPageMilesHistoryEarn => '獲得';
 
   @override
-  String get myPageMilesHistoryUse => '使用';
+  String get myPageMilesHistoryUse => '利用';
 
   @override
-  String get myPageMilesHistoryExpired => '失效';
-
-  @override
-  String get myPageMilesHistoryExpiring => '即將失效（1個月前）';
+  String get myPageMilesHistoryExpired => '過期';
 
   @override
   String get myPageMilesHistoryOther => '其他';
