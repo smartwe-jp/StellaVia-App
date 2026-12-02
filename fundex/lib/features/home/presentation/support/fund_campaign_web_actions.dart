@@ -21,6 +21,39 @@ String? bundledCampaignProjectId(Uri page) {
   ).firstMatch(page.path)?.group(1);
 }
 
+bool isHostedFundCampaign(Uri page) =>
+    page.isScheme('https') &&
+    page.host == 'stellavia.co.jp' &&
+    page.port == 443 &&
+    RegExp(r'^/c-assets/banners/pages/fund-[0-9]+\.html$').hasMatch(page.path);
+
+Future<void> configureHostedCampaignCalculator(
+  WebViewController controller,
+  BuildContext context,
+  Uri campaign,
+) {
+  bool opening = false;
+  return controller.addJavaScriptChannel(
+    'StellaCampaignCalculator',
+    onMessageReceived: (message) async {
+      if (opening || message.message != 'simulate') return;
+      opening = true;
+      try {
+        final current = Uri.tryParse(await controller.currentUrl() ?? '');
+        if (current != null &&
+            isHostedFundCampaign(current) &&
+            current.path == campaign.path &&
+            context.mounted &&
+            ModalRoute.of(context)?.isCurrent == true) {
+          await context.push('/home/simulation');
+        }
+      } finally {
+        opening = false;
+      }
+    },
+  );
+}
+
 Future<void> configureFundCampaign(
   WebViewController controller,
   BuildContext context,

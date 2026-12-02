@@ -83,11 +83,13 @@ class HomeBannerPage extends ConsumerWidget {
       key: ValueKey(url),
       pageUri: pageUri,
       useAppNavigation: true,
-      configureController:
-          (id == 'miles' &&
-                  (url == 'assets/banner-h5/miles.html' ||
-                      _isStellaviaLink(pageUri))) ||
-              projectId != null
+      configureController: isHostedFundCampaign(pageUri)
+          ? (controller) =>
+                configureHostedCampaignCalculator(controller, context, pageUri)
+          : (id == 'miles' &&
+                    (url == 'assets/banner-h5/miles.html' ||
+                        _isStellaviaLink(pageUri))) ||
+                projectId != null
           ? (controller) async {
               if (projectId != null) {
                 await configureFundCampaign(
