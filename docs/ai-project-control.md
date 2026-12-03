@@ -310,7 +310,7 @@ My Page新增真实等级/可用里程/月获得率/升级差额/室数/过期�
 
 ### 2026-10-30 宿泊管理独立首页
 
-`/bookings`现在展示四宫格旧酒店入口和Figma 07最后两块（真实预约室数/等级上限、宿主マイル酒店入口）。预定历史下移至`/bookings/history`，旧订单路径保持兼容。详见hotel-booking-roadmap.md。
+`/bookings`现在展示四宫格旧酒店入口和Figma 07最后两块（真实预约室数/等级上限、默认普通模式的酒店入口）。预定历史下移至`/bookings/history`，旧订单路径保持兼容。详见hotel-booking-roadmap.md。
 
 ### Hotel detail redesign — 2026-10-30
 

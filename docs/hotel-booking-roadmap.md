@@ -423,7 +423,7 @@ Run broader `flutter analyze` / `flutter test` only when the change affects shar
 
 - `/bookings` 改为独立 `HotelManagementPage`，顶部2×2入口恢复预约列表、入住办理、优惠券、常用宿泊者；保留既有页面、鉴权和业务流程。
 - 预约历史迁至 `/bookings/history`，注册在动态orderId之前；`/hotel-booking/orders`兼容重定向到历史页。`/bookings/:orderId`及旧详情别名不变。历史页显示返回按钮，兜底返回宿泊管理。
-- 下方参考Figma `8190:1492`「07 宿泊管理」最后两块：同時予約保有数与次の旅を予約する。前者使用user-tier-info的currentBookingRooms/maxRooms（不根据订单列表估算）；后者进入宿主マイル酒店首页。缺失数字显示—，加载失败保留旧值并可重试。
+- 下方参考Figma `8190:1492`「07 宿泊管理」最后两块：同時予約保有数与次の旅を予約する。前者使用user-tier-info的currentBookingRooms/maxRooms（不根据订单列表估算）；「查找酒店」进入酒店 Tab 的默认普通模式（`/hotel-booking`）。缺失数字显示—，加载失败保留旧值并可重试。
 - tier资源按当前账号身份隔离，未登录不请求；支持下拉、根Tab、前台恢复及子页返回刷新。原四入口组件保留，新组合留在hotel_booking/presentation/widgets，复用SDK AppCard。
 - 四语言布局及五入口跳转、账号隔离/错误缓存、主路由顺序与鉴权回归已覆盖；未新增预定提交流程。
 

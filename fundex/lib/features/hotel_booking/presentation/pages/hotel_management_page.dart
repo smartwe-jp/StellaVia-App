@@ -1,4 +1,3 @@
-import '../support/hotel_detail_route_args.dart';
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,7 +72,7 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
                     onRetry: _refresh,
                     onOrder: (id) =>
                         _open('/bookings/${Uri.encodeComponent(id)}'),
-                    onSearch: () => context.go(hotelMilesTabLocation),
+                    onSearch: () => context.go('/hotel-booking'),
                   ),
                 ],
               ),

@@ -235,7 +235,7 @@ void main() {
         if (i == labels.length - 1) {
           expect(
             router.routerDelegate.state.uri.queryParameters['mode'],
-            'miles',
+            isNull,
           );
           break;
         }
