@@ -5363,7 +5363,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myPageHiwariReturnPeriod => 'Earnings period';
 
   @override
-  String get myPageHiwariEffectiveDays => 'Eligible days';
+  String get myPageHiwariEligibleUnits => 'Eligible units';
 
   @override
   String get myPageHiwariMissingValue => '—';

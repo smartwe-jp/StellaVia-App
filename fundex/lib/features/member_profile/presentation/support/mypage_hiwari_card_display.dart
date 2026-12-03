@@ -74,7 +74,7 @@ MyPageHiwariCardDisplayData buildMyPageHiwariCardDisplayData(
                 value: period(job.headStartDate, job.headEndDate),
               ),
               MyPageHiwariCardRowData(
-                label: l10n.myPageHiwariEffectiveDays,
+                label: l10n.myPageHiwariEligibleUnits,
                 value: job.num?.toString() ?? l10n.myPageHiwariMissingValue,
               ),
               MyPageHiwariCardRowData(

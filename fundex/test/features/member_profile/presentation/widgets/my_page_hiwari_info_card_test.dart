@@ -44,7 +44,7 @@ void main() {
                         label: '収益期間',
                         value: '2026-04-01～2026-04-17',
                       ),
-                      MyPageHiwariCardRowData(label: '対象日数', value: '17'),
+                      MyPageHiwariCardRowData(label: '対象口数', value: '17'),
                     ],
                   ),
                 ],
@@ -62,6 +62,6 @@ void main() {
     expect(find.text('約定口数'), findsOneWidget);
     expect(find.text('運用開始前の日割り収益'), findsOneWidget);
     expect(find.text('収益期間'), findsOneWidget);
-    expect(find.text('対象日数'), findsOneWidget);
+    expect(find.text('対象口数'), findsOneWidget);
   });
 }

@@ -2173,7 +2173,7 @@
   "myPageHiwariContractUnits": "成交口数",
   "myPageHiwariPreOpProRataBadge": "运用开始前的按日收益",
   "myPageHiwariReturnPeriod": "收益期间",
-  "myPageHiwariEffectiveDays": "适用天数",
+  "myPageHiwariEligibleUnits": "适用份数",
   "myPageHiwariMissingValue": "—",
   "myPageHiwariPeriodRange": "{start}～{end}",
   "@myPageHiwariPeriodRange": {

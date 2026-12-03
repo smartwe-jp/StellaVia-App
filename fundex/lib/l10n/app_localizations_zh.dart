@@ -5042,7 +5042,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPageHiwariReturnPeriod => '收益期间';
 
   @override
-  String get myPageHiwariEffectiveDays => '适用天数';
+  String get myPageHiwariEligibleUnits => '适用份数';
 
   @override
   String get myPageHiwariMissingValue => '—';
@@ -13502,7 +13502,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get myPageHiwariReturnPeriod => '收益期間';
 
   @override
-  String get myPageHiwariEffectiveDays => '適用天數';
+  String get myPageHiwariEligibleUnits => '適用份數';
 
   @override
   String get myPageHiwariMissingValue => '—';

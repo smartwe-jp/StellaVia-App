@@ -2217,7 +2217,7 @@
   "myPageHiwariContractUnits": "Contracted units",
   "myPageHiwariPreOpProRataBadge": "Pre-operation prorated earnings",
   "myPageHiwariReturnPeriod": "Earnings period",
-  "myPageHiwariEffectiveDays": "Eligible days",
+  "myPageHiwariEligibleUnits": "Eligible units",
   "myPageHiwariMissingValue": "—",
   "myPageHiwariPeriodRange": "{start}–{end}",
   "@myPageHiwariPeriodRange": {

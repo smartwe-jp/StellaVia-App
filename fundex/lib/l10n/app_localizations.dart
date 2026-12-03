@@ -9669,11 +9669,11 @@ abstract class AppLocalizations {
   /// **'Earnings period'**
   String get myPageHiwariReturnPeriod;
 
-  /// No description provided for @myPageHiwariEffectiveDays.
+  /// No description provided for @myPageHiwariEligibleUnits.
   ///
   /// In en, this message translates to:
-  /// **'Eligible days'**
-  String get myPageHiwariEffectiveDays;
+  /// **'Eligible units'**
+  String get myPageHiwariEligibleUnits;
 
   /// No description provided for @myPageHiwariMissingValue.
   ///
