@@ -46,9 +46,9 @@ void main() {
   test('web example, rank thresholds, missing rules and rounding', () {
     const calculate = CalculateHomeSimulation();
     final result = calculate(const HomeSimulationInput(), rules);
-    expect(result.monthlyDividend, 5000);
-    expect(result.termDividend, 60000);
-    expect(result.totalReceived, 1060000);
+    expect(result.monthlyDividend, 6666);
+    expect(result.termDividend, 80000);
+    expect(result.totalReceived, 1080000);
     expect(result.miles, 63000);
     expect(result.monthlyMiles, 5250);
     expect(result.monthlyPointRate, .00525);
@@ -222,7 +222,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
           expect(hotelRequests, [100000]);
-          expect(find.text('¥5,000'), findsNothing);
+          expect(find.text('¥6,666'), findsNothing);
           final strings = AppLocalizations.of(
             tester.element(find.byType(HomeSimulationPage)),
           );
@@ -240,8 +240,8 @@ void main() {
           await tester.tap(run);
           await tester.pumpAndSettle();
           expect(hotelRequests, [100000, 63000]);
-          expect(find.text('¥5,000'), findsOneWidget);
-          expect(find.text('¥1,060,000'), findsOneWidget);
+          expect(find.text('¥6,666'), findsOneWidget);
+          expect(find.text('¥1,080,000'), findsOneWidget);
           expect(find.text('FINANCIAL RETURN'), findsOneWidget);
           expect(find.text('EXPERIENCE RETURN'), findsOneWidget);
           expect(find.text('BRONZE'), findsOneWidget);
@@ -369,7 +369,7 @@ void main() {
           slider.onChanged!(24);
           await tester.pumpAndSettle();
           expect(find.text(strings.simConditionsChanged), findsOneWidget);
-          expect(find.text('¥1,060,000'), findsOneWidget);
+          expect(find.text('¥1,080,000'), findsOneWidget);
           expect(find.text('¥1,120,000'), findsNothing);
           expect(find.byType(SimulationHotelResults), findsNothing);
           expect(hotelRequests, [100000, 63000]);

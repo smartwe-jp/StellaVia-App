@@ -32,6 +32,9 @@ enum MilesHistoryKind {
     other => l.myPageMilesHistoryOther,
   };
 
+  bool get isEarned =>
+      this == earned || this == firstInvestEarn || this == firstIdentifyEarn;
+
   bool get isCredit => switch (this) {
     earned || firstInvestEarn || firstIdentifyEarn || refunded => true,
     _ => false,

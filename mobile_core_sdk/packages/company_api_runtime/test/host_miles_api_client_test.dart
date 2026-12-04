@@ -175,6 +175,7 @@ void main() {
     final dio = fixtureDio(
       [
         {'amount': '15', 'expireDate': 1790833387000},
+        {'amount': 100, 'expireDate': DateTime.utc(2200).millisecondsSinceEpoch ~/ 1000},
       ],
       inspect: (options) {
         expect(options.path, '/crowdfunding/points/user-expire-alert');
@@ -190,8 +191,9 @@ void main() {
       },
     );
     final value = await api.fetchExpiryAlerts();
-    expect(value.single.amount, 15);
-    expect(value.single.expireDate!.millisecondsSinceEpoch, 1790833387000);
+    expect(value.first.amount, 15);
+    expect(value.first.expireDate!.millisecondsSinceEpoch, 1790833387000);
+    expect(value.last.expireDate, DateTime.utc(2200));
   });
   test('fetchExpiryAlerts rejects backend failure', () async {
     final api = HostMilesApiClient(

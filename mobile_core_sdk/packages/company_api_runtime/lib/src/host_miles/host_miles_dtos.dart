@@ -96,7 +96,7 @@ class HostMilesExpiryDto {
   factory HostMilesExpiryDto.fromJson(Map<String, dynamic> json) =>
       HostMilesExpiryDto(
         amount: readInteger(json['amount']),
-        expireDate: readTimestamp(json['expireDate']),
+        expireDate: _transactionDate(json['expireDate']),
       );
 }
 

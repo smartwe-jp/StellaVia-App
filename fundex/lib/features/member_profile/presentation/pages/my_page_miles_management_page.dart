@@ -55,11 +55,7 @@ class _MilesBodyState extends ConsumerState<_MilesBody> {
         tier.asData?.value.cumulativeMiles ??
         tier.asData?.value.pointsBalance ??
         daily.data.valueOrNull?.total;
-    final alerts = expiry.asData?.value;
-    final expiryTotal =
-        alerts == null || alerts.any((row) => row.amount == null)
-        ? null
-        : alerts.fold<num>(0, (sum, item) => sum + item.amount!);
+    final expiryTotal = ref.watch(myPageExpiringMilesTotalProvider);
     return RefreshIndicator(
       onRefresh: () async {
         if (shouldSkipAppNetworkRefresh(ref)) return;
@@ -93,7 +89,6 @@ class _MilesBodyState extends ConsumerState<_MilesBody> {
         children: [
           MyPageSummaryRankCard(
             tier: tier.asData?.value,
-            account: null,
             management: true,
             cumulativeMiles: total,
             expiringMiles: expiryTotal,

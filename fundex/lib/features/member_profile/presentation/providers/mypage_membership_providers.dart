@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../host_miles/domain/entities/host_miles_expiry_policy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
@@ -64,3 +65,9 @@ final myPageMilesExpiryProvider =
       }
       return ref.watch(myPageMembershipUseCaseProvider).loadExpiry();
     });
+
+final myPageExpiringMilesTotalProvider = Provider.autoDispose<int?>((ref) {
+  return HostMilesExpiryPolicy.total(
+    ref.watch(myPageMilesExpiryProvider).valueOrNull,
+  );
+});

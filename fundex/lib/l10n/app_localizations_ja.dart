@@ -7142,6 +7142,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myPageMilesHistoryOther => 'その他';
 
   @override
+  String get hostMilesNoExpiry => '無期限';
+
+  @override
   String myPageMilesHistoryExpiryDate(String date) {
     return '有効期限：$date';
   }

@@ -12,20 +12,25 @@ class HomeMilesAccountSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(homeMilesAccountProvider);
+    final expiry = ref.watch(myPageMilesExpiryProvider);
     final tier = ref.watch(myPageTierProvider);
     final locale = Localizations.localeOf(context).toLanguageTag();
     return HomeMilesCard(
       onTap: onTap,
       rank: tier.valueOrNull?.currentTier ?? '—',
-      expiring: homeMilesBalance(state.data?.expiringSoonPoints, locale),
+      expiring: homeMilesBalance(
+        ref.watch(myPageExpiringMilesTotalProvider),
+        locale,
+      ),
       balance: homeMilesBalance(state.data?.availablePoints, locale),
       hasBalance: state.data?.availablePoints != null,
       isLoading:
           state.isLoading ||
           (tier.isLoading &&
               ref.watch(myPageMembershipIdentityProvider) != null),
-      hasError: state.hasError || tier.hasError,
+      hasError: state.hasError || tier.hasError || expiry.hasError,
       onRetry: () {
+        ref.invalidate(myPageMilesExpiryProvider);
         ref.read(homeMilesAccountProvider.notifier).refresh();
         ref.read(myPageTierProvider.notifier).refresh();
       },

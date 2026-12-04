@@ -1859,6 +1859,33 @@
         font-size: min(24px, 13cqw - 5px);
         margin-right: 1px;
       }
+      .sv-top .rank .bd .val.is-promotional-term:has(em) {
+        position: relative;
+        width: max-content;
+        color: color-mix(in srgb, var(--sv-navy) 48%, transparent);
+      }
+      .sv-top .rank .bd .val.is-promotional-term:has(em)::after {
+        content: "";
+        position: absolute;
+        inset: 54% 0 auto;
+        border-top: 2px solid var(--sv-navy);
+      }
+      .sv-top .rank .bd [data-miles-notice]:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+        margin-top: 6px;
+        font-size: clamp(14px, 9cqw, 19px);
+        font-weight: 700;
+      }
+      .sv-top .rank .bd .miles-now-badge {
+        padding: 0.24em 0.65em;
+        border-radius: 999px;
+        background: var(--acc);
+        color: var(--sv-white);
+        font-size: 0.56em;
+        line-height: 1.2;
+      }
       .sv-top .rank .bd .rsec {
         display: flex;
         align-items: center;
@@ -6451,7 +6478,8 @@
                     </div>
                     <div>
                       <p class="lbl">宿主マイル有効期限</p>
-                      <p class="val"><em>13</em>ヶ月</p>
+                      <p class="val" data-miles-months><em>13</em>ヶ月</p>
+                      <p class="val" data-miles-notice hidden><span class="miles-now-badge">今なら</span>無期限</p>
                     </div>
                     <p class="rsec">宿泊予約</p>
                     <div>
@@ -6478,7 +6506,8 @@
                     </div>
                     <div>
                       <p class="lbl">宿主マイル有効期限</p>
-                      <p class="val"><em>15</em>ヶ月</p>
+                      <p class="val" data-miles-months><em>15</em>ヶ月</p>
+                      <p class="val" data-miles-notice hidden><span class="miles-now-badge">今なら</span>無期限</p>
                     </div>
                     <p class="rsec">宿泊予約</p>
                     <div>
@@ -6505,7 +6534,8 @@
                     </div>
                     <div>
                       <p class="lbl">宿主マイル有効期限</p>
-                      <p class="val"><em>18</em>ヶ月</p>
+                      <p class="val" data-miles-months><em>18</em>ヶ月</p>
+                      <p class="val" data-miles-notice hidden><span class="miles-now-badge">今なら</span>無期限</p>
                     </div>
                     <p class="rsec">宿泊予約</p>
                     <div>
@@ -6532,7 +6562,8 @@
                     </div>
                     <div>
                       <p class="lbl">宿主マイル有効期限</p>
-                      <p class="val"><em>21</em>ヶ月</p>
+                      <p class="val" data-miles-months><em>21</em>ヶ月</p>
+                      <p class="val" data-miles-notice hidden><span class="miles-now-badge">今なら</span>無期限</p>
                     </div>
                     <p class="rsec">宿泊予約</p>
                     <div>
@@ -6559,7 +6590,8 @@
                     </div>
                     <div>
                       <p class="lbl">宿主マイル有効期限</p>
-                      <p class="val"><em>24</em>ヶ月</p>
+                      <p class="val" data-miles-months><em>24</em>ヶ月</p>
+                      <p class="val" data-miles-notice hidden><span class="miles-now-badge">今なら</span>無期限</p>
                     </div>
                     <p class="rsec">宿泊予約</p>
                     <div>
@@ -6625,7 +6657,7 @@
                           max="10"
                           step="0.1"
                           style="width: 3.6em"
-                          value="6"
+                          value="8"
                         /><span class="sv-unit">%</span></span
                       >
                     </div>
@@ -6636,8 +6668,8 @@
                       max="10"
                       step="0.1"
                       aria-label="想定利回り（年率）"
-                      style="--p: 42.857142857142854%"
-                      value="6"
+                      style="--p: 71.42857142857143%"
+                      value="8"
                     />
                     <div class="sv-limits"><span>3%</span><span>10%</span></div>
                   </div>
@@ -7298,6 +7330,33 @@
       </div>
     </main>
     <script>
+      const cutoff = Date.parse("2028-01-01T00:00:00+09:00");
+      let expiryTimer;
+      function updateExpiryNotice() {
+        clearTimeout(expiryTimer);
+        const remaining = cutoff - Date.now();
+        document.querySelectorAll("[data-miles-notice]").forEach(el => {
+          el.hidden = remaining <= 0;
+          el.previousElementSibling.classList.toggle("is-promotional-term", !el.hidden);
+        });
+        if (remaining > 0) expiryTimer = setTimeout(updateExpiryNotice, Math.min(remaining, 86400000));
+      }
+      updateExpiryNotice();
+      document.addEventListener("visibilitychange", updateExpiryNotice);
+      window.receiveMilesRankMonths = months => {
+        document.querySelectorAll("[data-miles-months]").forEach(el => {
+          const rank = el.closest(".rank").querySelector(".hd b").textContent.trim();
+          const value = months[rank];
+          if (!Number.isInteger(value)) { el.textContent = "—"; return; }
+          const number = document.createElement("em");
+          number.textContent = value;
+          el.replaceChildren(number, "ヶ月");
+        });
+      };
+      if (window.StellaMilesRanks) {
+        window.receiveMilesRankMonths({});
+        window.StellaMilesRanks.postMessage("listRules");
+      }
       const select = (selector) => document.querySelector(selector);
       const ranges = [...document.querySelectorAll(".sv-range")];
       const numbers = [...document.querySelectorAll(".sv-num")];

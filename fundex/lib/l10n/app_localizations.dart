@@ -13515,6 +13515,12 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get myPageMilesHistoryOther;
 
+  /// No description provided for @hostMilesNoExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get hostMilesNoExpiry;
+
   /// No description provided for @myPageMilesHistoryExpiryDate.
   ///
   /// In en, this message translates to:

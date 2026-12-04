@@ -387,7 +387,9 @@ void main() {
                 const MyPageAccountStatistic(firstLevelAccountTotal: 14500),
           ),
           ...[
-            myPageMilesExpiryProvider.overrideWith((ref) async => []),
+            myPageMilesExpiryProvider.overrideWith(
+              (ref) async => const [HostMilesExpiry(amount: 1200)],
+            ),
             myPageTierProvider.overrideWith((ref) {
               final c = MyPageMembershipController(
                 () async => const HostMilesTier(
@@ -407,7 +409,7 @@ void main() {
               final c = MyPageMembershipController(
                 () async => const HostMilesAccount(
                   availablePoints: 30000,
-                  expiringSoonPoints: 1200,
+                  expiringSoonPoints: 2400,
                 ),
               );
               Future.microtask(c.refresh);

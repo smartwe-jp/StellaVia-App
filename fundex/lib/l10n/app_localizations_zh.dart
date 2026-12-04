@@ -7073,6 +7073,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPageMilesHistoryOther => '其他';
 
   @override
+  String get hostMilesNoExpiry => '无期限';
+
+  @override
   String myPageMilesHistoryExpiryDate(String date) {
     return '过期时间：$date';
   }
@@ -15531,6 +15534,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myPageMilesHistoryOther => '其他';
+
+  @override
+  String get hostMilesNoExpiry => '無期限';
 
   @override
   String myPageMilesHistoryExpiryDate(String date) {

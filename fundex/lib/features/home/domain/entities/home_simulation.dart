@@ -5,7 +5,7 @@ enum SimulationDividendType { income, capital }
 class HomeSimulationInput {
   const HomeSimulationInput({
     this.units = 100,
-    this.annualRateTenths = 60,
+    this.annualRateTenths = 80,
     this.months = 12,
     this.type = SimulationDividendType.income,
   });

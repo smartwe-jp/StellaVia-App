@@ -1,11 +1,13 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/home_miles_providers.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
 import '../support/home_rank_content.dart';
 import '../support/home_text_styles.dart';
 
-class HomeRankDetailCard extends StatelessWidget {
+class HomeRankDetailCard extends ConsumerWidget {
   const HomeRankDetailCard({
     super.key,
     required this.rank,
@@ -14,9 +16,11 @@ class HomeRankDetailCard extends StatelessWidget {
   final TextScaler? rankTextScaler;
   final HomeRankContent rank;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final palette = HostMilesRankTheme.of(rank.name);
+    final months = rank.validityMonths;
+    final validity = months == null ? '—' : l.homeRankMonths(months);
     return AppCard(
       backgroundColor: palette.surface,
       variant: AppCardVariant.filled,
@@ -68,9 +72,9 @@ class HomeRankDetailCard extends StatelessWidget {
                 ),
                 _Metric(
                   label: l.homeRankValidityLabel,
-                  value: rank.validityMonths == null
-                      ? '—'
-                      : l.homeRankMonths(rank.validityMonths!),
+                  value: ref.watch(showPermanentMilesNoticeProvider)
+                      ? '$validity\n${l.hostMilesNoExpiry}'
+                      : validity,
                 ),
                 _GroupHeading(
                   marker: palette.marker,

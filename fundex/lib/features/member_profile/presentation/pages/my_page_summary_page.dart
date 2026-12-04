@@ -36,6 +36,9 @@ class MyPageSummaryPage extends ConsumerWidget {
         ref.invalidate(myPageAccountStatisticProvider);
         await Future.wait([
           ref.read(myPageTierProvider.notifier).refresh(),
+          ref
+              .refresh(myPageMilesExpiryProvider.future)
+              .then<void>((_) {}, onError: (Object _) {}),
           ref.read(myPageMilesAccountProvider.notifier).refresh(),
           for (final kind in MyPageChartKind.values)
             ref.read(myPageChartProvider(kind).notifier).refresh(),

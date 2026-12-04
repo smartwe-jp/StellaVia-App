@@ -3006,6 +3006,7 @@
   "myPageMilesHistoryUse": "利用",
   "myPageMilesHistoryExpired": "失効",
   "myPageMilesHistoryOther": "その他",
+  "hostMilesNoExpiry": "無期限",
   "myPageMilesHistoryExpiryDate": "有効期限：{date}",
   "@myPageMilesHistoryExpiryDate": {"placeholders": {"date": {"type": "String"}}},
   "myPageMilesHistoryNext": "次へ",

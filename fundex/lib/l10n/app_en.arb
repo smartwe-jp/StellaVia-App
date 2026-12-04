@@ -3050,6 +3050,7 @@
   "myPageMilesHistoryUse": "Used",
   "myPageMilesHistoryExpired": "Expired",
   "myPageMilesHistoryOther": "Other",
+  "hostMilesNoExpiry": "No expiry",
   "myPageMilesHistoryExpiryDate": "Expires: {date}",
   "@myPageMilesHistoryExpiryDate": {"placeholders": {"date": {"type": "String"}}},
   "myPageMilesHistoryNext": "Next",

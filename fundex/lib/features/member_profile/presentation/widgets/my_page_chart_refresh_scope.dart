@@ -70,6 +70,7 @@ class _MyPageChartRefreshScopeState
       _queued = false;
       if (!mounted || shouldSkipAppNetworkRefresh(ref)) return;
       unawaited(ref.read(myPageTierProvider.notifier).refresh());
+      ref.invalidate(myPageMilesExpiryProvider);
       unawaited(ref.read(myPageMilesAccountProvider.notifier).refresh());
       if (!widget.isSummary) return;
       ref.invalidate(myPageAccountStatisticProvider);

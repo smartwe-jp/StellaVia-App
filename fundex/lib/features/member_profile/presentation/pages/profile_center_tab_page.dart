@@ -107,6 +107,9 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
       refreshMemberProfileVerificationState(ref, isMounted: () => mounted),
       refreshRootTabSharedData(ref),
       ref.read(myPageTierProvider.notifier).refresh(),
+      ref
+          .refresh(myPageMilesExpiryProvider.future)
+          .then<void>((_) {}, onError: (Object _) {}),
       ref.read(myPageMilesAccountProvider.notifier).refresh(),
     ]);
   }

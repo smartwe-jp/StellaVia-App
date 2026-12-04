@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/home_banners_provider.dart';
 import '../support/miles_web_hotel_search.dart';
+import '../support/miles_web_rank_validity.dart';
+import '../../../host_miles/presentation/providers/host_miles_providers.dart';
 import '../support/fund_campaign_web_actions.dart';
 import '../../../hotel_booking/domain/entities/hotel_models.dart';
 import '../../../hotel_booking/presentation/providers/hotel_booking_providers.dart';
@@ -93,6 +95,14 @@ class HomeBannerPage extends ConsumerWidget {
           ? (controller) async {
               if (bundledFund) {
                 await configureFundCampaign(controller, context, ref);
+                if (!context.mounted) return;
+              }
+              if (id == 'miles') {
+                await configureMilesRankValidity(
+                  controller,
+                  ref.read(hostMilesRepositoryProvider).fetchTierRules,
+                  () => context.mounted,
+                );
                 if (!context.mounted) return;
               }
               await configureMilesHotelSearch(

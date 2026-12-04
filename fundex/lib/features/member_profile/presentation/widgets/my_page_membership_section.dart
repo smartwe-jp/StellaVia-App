@@ -16,6 +16,8 @@ class MyPageMembershipSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tier = ref.watch(myPageTierProvider);
     final account = ref.watch(myPageMilesAccountProvider);
+    final expiring = ref.watch(myPageExpiringMilesTotalProvider);
+    final expiry = ref.watch(myPageMilesExpiryProvider);
     void openRanks() => context.push('/home/ranks');
     void openExpiry() => AppBottomSheet.showAdaptive(
       context: context,
@@ -29,7 +31,7 @@ class MyPageMembershipSection extends ConsumerWidget {
           if (summary)
             MyPageSummaryRankCard(
               tier: tier.valueOrNull,
-              account: account.valueOrNull,
+              expiringMiles: expiring,
               onRankTap: openRanks,
               onExpiryTap: openExpiry,
             )
@@ -37,9 +39,10 @@ class MyPageMembershipSection extends ConsumerWidget {
             MyPageMembershipCard(tier: tier.valueOrNull, onRankTap: openRanks),
             const SizedBox(height: 12),
             MyPageMembershipRooms(
+              account: account.valueOrNull,
               onHistoryTap: () => context.push('/profile/miles-history'),
               tier: tier.valueOrNull,
-              account: account.valueOrNull,
+              expiringMiles: expiring,
               onExpiryTap: openExpiry,
             ),
           ],
@@ -48,7 +51,7 @@ class MyPageMembershipSection extends ConsumerWidget {
               padding: EdgeInsets.only(top: 8),
               child: LinearProgressIndicator(minHeight: 2),
             ),
-          if (tier.hasError || account.hasError)
+          if (tier.hasError || account.hasError || expiry.hasError)
             Row(
               children: [
                 Expanded(
@@ -59,6 +62,9 @@ class MyPageMembershipSection extends ConsumerWidget {
                 ),
                 TextButton(
                   onPressed: () {
+                    if (expiry.hasError) {
+                      ref.invalidate(myPageMilesExpiryProvider);
+                    }
                     if (tier.hasError) {
                       ref.read(myPageTierProvider.notifier).refresh();
                     }

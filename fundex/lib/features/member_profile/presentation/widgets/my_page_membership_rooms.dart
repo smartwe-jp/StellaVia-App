@@ -11,10 +11,12 @@ class MyPageMembershipRooms extends StatelessWidget {
     super.key,
     required this.tier,
     required this.account,
+    required this.expiringMiles,
     required this.onExpiryTap,
     required this.onHistoryTap,
   });
   final HostMilesTier? tier;
+  final int? expiringMiles;
   final HostMilesAccount? account;
   final VoidCallback onExpiryTap, onHistoryTap;
   @override
@@ -32,7 +34,7 @@ class MyPageMembershipRooms extends StatelessWidget {
       color: colors.textPrimary,
       fontWeight: FontWeight.w400,
     );
-    final expiring = account?.expiringSoonPoints;
+    final expiring = expiringMiles;
     final warning = MyPageRankTheme.expiryForeground(context);
     return AppCard(
       padding: const EdgeInsets.all(16),

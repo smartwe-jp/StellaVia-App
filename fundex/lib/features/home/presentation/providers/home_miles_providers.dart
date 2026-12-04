@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../host_miles/domain/entities/host_miles_expiry_policy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
@@ -65,3 +66,14 @@ final homeRankDetailsRulesProvider =
       });
       return controller;
     });
+
+final showPermanentMilesNoticeProvider = Provider.autoDispose<bool>((ref) {
+  final remaining = HostMilesExpiryPolicy.cutoff.difference(DateTime.now());
+  if (remaining <= Duration.zero) return false;
+  final timer = Timer(
+    remaining > const Duration(days: 1) ? const Duration(days: 1) : remaining,
+    ref.invalidateSelf,
+  );
+  ref.onDispose(timer.cancel);
+  return true;
+});

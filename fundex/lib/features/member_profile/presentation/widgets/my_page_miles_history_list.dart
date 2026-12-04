@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
 import '../support/mypage_miles_history.dart';
+import '../../../host_miles/domain/entities/host_miles_expiry_policy.dart';
 
 class MyPageMilesHistoryList extends StatelessWidget {
   const MyPageMilesHistoryList({super.key, required this.history});
@@ -90,7 +91,10 @@ class _HistoryRow extends StatelessWidget {
                 if (row.expireTime != null)
                   Text(
                     context.l10n.myPageMilesHistoryExpiryDate(
-                      date.format(row.expireTime!.toLocal()),
+                      kind.isEarned &&
+                              HostMilesExpiryPolicy.isPermanent(row.expireTime)
+                          ? context.l10n.hostMilesNoExpiry
+                          : date.format(row.expireTime!.toLocal()),
                     ),
                     style: text.caption.copyWith(color: colors.textSecondary),
                   ),

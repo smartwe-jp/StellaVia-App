@@ -11,7 +11,6 @@ class MyPageSummaryRankCard extends StatelessWidget {
   const MyPageSummaryRankCard({
     super.key,
     required this.tier,
-    required this.account,
     required this.onRankTap,
     required this.onExpiryTap,
     this.management = false,
@@ -19,7 +18,6 @@ class MyPageSummaryRankCard extends StatelessWidget {
     this.expiringMiles,
   });
   final HostMilesTier? tier;
-  final HostMilesAccount? account;
   final VoidCallback onRankTap, onExpiryTap;
   final bool management;
   final num? cumulativeMiles, expiringMiles;
@@ -104,12 +102,7 @@ class MyPageSummaryRankCard extends StatelessWidget {
                   Expanded(
                     child: _RankRow(
                       label: l.myPageRankExpiring,
-                      value: MyPageRankDisplay.number(
-                        management
-                            ? expiringMiles
-                            : account?.expiringSoonPoints,
-                        locale,
-                      ),
+                      value: MyPageRankDisplay.number(expiringMiles, locale),
                       unit: l.myPageChartMileUnit,
                       ink: colors.textPrimary,
                       compact: true,

@@ -272,7 +272,11 @@ Future<void> _refreshHomeMiles(WidgetRef ref) async {
   if (shouldSkipAppNetworkRefresh(ref)) return;
   await Future.wait<void>([
     ref.read(homeMilesRulesProvider.notifier).refresh(),
-    if (ref.read(myPageMembershipIdentityProvider) != null)
+    if (ref.read(myPageMembershipIdentityProvider) != null) ...[
       ref.read(myPageTierProvider.notifier).refresh(),
+      ref
+          .refresh(myPageMilesExpiryProvider.future)
+          .then<void>((_) {}, onError: (Object _) {}),
+    ],
   ]);
 }
