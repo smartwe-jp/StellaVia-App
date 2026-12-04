@@ -2953,6 +2953,7 @@
       }
     }
   },
+  "simFundTermsUnavailable": "Fund terms are unavailable for this estimate.",
   "simTitle": "Simulation",
   "simInvestment": "Investment",
   "simTenThousandYen": "× ¥10,000",

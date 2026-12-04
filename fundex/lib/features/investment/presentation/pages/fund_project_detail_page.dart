@@ -129,7 +129,9 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
                 projectId,
                 isAuthenticated: isAuthenticated,
               ),
-              onSimulate: () => context.push('/home/simulation'),
+              onSimulate: () => context.push(
+                Uri(path: '/home/simulation', queryParameters: {'projectId': projectId}).toString(),
+              ),
             )
           : SafeArea(
               top: false,

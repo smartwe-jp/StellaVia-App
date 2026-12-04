@@ -2,8 +2,16 @@ import '../../../host_miles/domain/entities/host_miles_models.dart';
 
 enum SimulationDividendType { income, capital }
 
+class FundSimulationTerms {
+  const FundSimulationTerms(this.annualPercent, this.months, this.type);
+  final double annualPercent;
+  final int months;
+  final SimulationDividendType type;
+}
+
 class HomeSimulationInput {
   const HomeSimulationInput({
+    this.fundTerms,
     this.units = 100,
     this.annualRateTenths = 80,
     this.months = 12,
@@ -11,6 +19,11 @@ class HomeSimulationInput {
   });
   final int units, annualRateTenths, months;
   final SimulationDividendType type;
+  final FundSimulationTerms? fundTerms;
+  double get effectivePercent =>
+      fundTerms?.annualPercent ?? annualRateTenths / 10;
+  int get effectiveMonths => fundTerms?.months ?? months;
+  SimulationDividendType get effectiveType => fundTerms?.type ?? type;
   int get principal => units * 10000;
   HomeSimulationInput copyWith({
     int? units,
@@ -18,6 +31,7 @@ class HomeSimulationInput {
     int? months,
     SimulationDividendType? type,
   }) => HomeSimulationInput(
+    fundTerms: fundTerms,
     units: units ?? this.units,
     annualRateTenths: annualRateTenths ?? this.annualRateTenths,
     months: months ?? this.months,
@@ -56,6 +70,8 @@ class CalculateHomeSimulation {
         input.months > 36) {
       throw ArgumentError('Simulation inputs are outside supported ranges.');
     }
+    final months = input.effectiveMonths;
+    final rateMicros = (input.effectivePercent * 1000000).round();
     final candidates =
         rules
             .where((r) => r.minAum != null && r.minAum! <= input.principal)
@@ -70,11 +86,10 @@ class CalculateHomeSimulation {
         : null;
     final miles = rate == null
         ? null
-        : (input.principal * rate * input.months + 1e-8).floor();
-    final term =
-        input.principal * input.annualRateTenths * input.months ~/ 12000;
+        : (input.principal * rate * months + 1e-8).floor();
+    final term = input.principal * rateMicros * months ~/ 1200000000;
     return HomeSimulationResult(
-      monthlyDividend: input.principal * input.annualRateTenths ~/ 12000,
+      monthlyDividend: input.principal * rateMicros ~/ 1200000000,
       termDividend: term,
       totalReceived: input.principal + term,
       miles: miles,

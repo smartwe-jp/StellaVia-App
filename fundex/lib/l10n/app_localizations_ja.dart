@@ -6930,6 +6930,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get simFundTermsUnavailable => 'ファンドの試算条件を取得できませんでした。';
+
+  @override
   String get simTitle => 'シミュレーション';
 
   @override

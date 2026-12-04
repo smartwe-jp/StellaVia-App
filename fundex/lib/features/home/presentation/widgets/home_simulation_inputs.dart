@@ -46,63 +46,99 @@ class HomeSimulationInputs extends StatelessWidget {
             onChanged: onUnits,
           ),
           const SizedBox(height: 16),
-          _SimulationSlider(
-            onTextEdited: onTextEdited,
-            id: 'rate',
-            label: l.simAnnualRate,
-            value: input.annualRateTenths.toDouble(),
-            min: 30,
-            max: 100,
-            divisions: 70,
-            display: (input.annualRateTenths / 10).toStringAsFixed(1),
-            unit: '%',
-            minimum: '3%',
-            maximum: '10%',
-            onChanged: onRate,
-          ),
-          const SizedBox(height: 16),
-          _SimulationSlider(
-            onTextEdited: onTextEdited,
-            id: 'months',
-            label: l.simTerm,
-            value: input.months.toDouble(),
-            min: 1,
-            max: 36,
-            divisions: 35,
-            display: number.format(input.months),
-            unit: l.simMonthsUnit,
-            minimum: l.homeRankMonths(1),
-            maximum: l.homeRankMonths(36),
-            onChanged: onMonths,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l.simDividendType,
-            style: HomeSimulationTheme.inputLabel(context),
-          ),
-          const SizedBox(height: 8),
-          AppTwoLineSegmentedControl<SimulationDividendType>(
-            style: HomeSimulationTheme.segments(context),
-            height: 48,
-            value: input.type,
-            onChanged: onType,
-            first: AppTwoLineSegmentItem(
-              value: SimulationDividendType.income,
-              label: l.simIncome,
-              caption: l.simMonthlyPayment,
-              key: const ValueKey('simulation-income'),
+          if (input.fundTerms case final terms?) ...[
+            _FixedValue(
+              l.simAnnualRate,
+              '${NumberFormat("0.0#####", number.locale).format(terms.annualPercent)}%',
             ),
-            second: AppTwoLineSegmentItem(
-              value: SimulationDividendType.capital,
-              label: l.simCapital,
-              caption: l.simMaturityPayment,
-              key: const ValueKey('simulation-capital'),
+            const SizedBox(height: 16),
+            _FixedValue(l.simTerm, l.homeRankMonths(terms.months)),
+            const SizedBox(height: 16),
+            _FixedValue(
+              l.simDividendType,
+              terms.type == SimulationDividendType.capital
+                  ? l.simCapital
+                  : l.simIncome,
             ),
-          ),
+          ] else ...[
+            _SimulationSlider(
+              onTextEdited: onTextEdited,
+              id: 'rate',
+              label: l.simAnnualRate,
+              value: input.annualRateTenths.toDouble(),
+              min: 30,
+              max: 100,
+              divisions: 70,
+              display: (input.annualRateTenths / 10).toStringAsFixed(1),
+              unit: '%',
+              minimum: '3%',
+              maximum: '10%',
+              onChanged: onRate,
+            ),
+            const SizedBox(height: 16),
+            _SimulationSlider(
+              onTextEdited: onTextEdited,
+              id: 'months',
+              label: l.simTerm,
+              value: input.months.toDouble(),
+              min: 1,
+              max: 36,
+              divisions: 35,
+              display: number.format(input.months),
+              unit: l.simMonthsUnit,
+              minimum: l.homeRankMonths(1),
+              maximum: l.homeRankMonths(36),
+              onChanged: onMonths,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l.simDividendType,
+              style: HomeSimulationTheme.inputLabel(context),
+            ),
+            const SizedBox(height: 8),
+            AppTwoLineSegmentedControl<SimulationDividendType>(
+              style: HomeSimulationTheme.segments(context),
+              height: 48,
+              value: input.type,
+              onChanged: onType,
+              first: AppTwoLineSegmentItem(
+                value: SimulationDividendType.income,
+                label: l.simIncome,
+                caption: l.simMonthlyPayment,
+                key: const ValueKey('simulation-income'),
+              ),
+              second: AppTwoLineSegmentItem(
+                value: SimulationDividendType.capital,
+                label: l.simCapital,
+                caption: l.simMaturityPayment,
+                key: const ValueKey('simulation-capital'),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
+}
+
+class _FixedValue extends StatelessWidget {
+  const _FixedValue(this.label, this.value);
+  final String label, value;
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: Text(label, style: HomeSimulationTheme.inputLabel(context)),
+      ),
+      Flexible(
+        child: Text(
+          value,
+          textAlign: TextAlign.end,
+          style: HomeSimulationTheme.inputUnit(context),
+        ),
+      ),
+    ],
+  );
 }
 
 class _SimulationSlider extends StatelessWidget {

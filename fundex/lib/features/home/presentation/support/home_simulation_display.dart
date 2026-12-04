@@ -17,15 +17,15 @@ class HomeSimulationDisplay {
   final HomeSimulationInput input;
   final AppLocalizations l;
   final NumberFormat yen, number, percentage;
-  bool get income => input.type == SimulationDividendType.income;
+  bool get income => input.effectiveType == SimulationDividendType.income;
   String get dividendLabel => income ? l.simMonthlyDividend : l.simTermDividend;
   String get dividend =>
       yen.format(income ? result.monthlyDividend : result.termDividend);
   String get totalDividend => yen.format(result.termDividend);
   String get totalReceived => yen.format(result.totalReceived);
   String get timing => income
-      ? l.simTimingIncome(input.months)
-      : l.simTimingCapital(input.months);
+      ? l.simTimingIncome(input.effectiveMonths)
+      : l.simTimingCapital(input.effectiveMonths);
   String get rank => result.tierCode?.trim().isNotEmpty == true
       ? result.tierCode!.trim()
       : '—';

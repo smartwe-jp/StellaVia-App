@@ -13125,6 +13125,12 @@ abstract class AppLocalizations {
   /// **'From {points} miles per night · {nights, plural, =1{About 1 night} other{About {nights} nights}}'**
   String simPointsHotelStay(String points, int nights);
 
+  /// No description provided for @simFundTermsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund terms are unavailable for this estimate.'**
+  String get simFundTermsUnavailable;
+
   /// No description provided for @simTitle.
   ///
   /// In en, this message translates to:

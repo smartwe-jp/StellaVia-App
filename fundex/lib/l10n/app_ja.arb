@@ -2909,6 +2909,7 @@
       }
     }
   },
+  "simFundTermsUnavailable": "ファンドの試算条件を取得できませんでした。",
   "simTitle": "シミュレーション",
   "simInvestment": "投資金額",
   "simTenThousandYen": "万円",

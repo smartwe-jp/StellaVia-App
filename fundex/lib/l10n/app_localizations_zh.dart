@@ -6861,6 +6861,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get simFundTermsUnavailable => '暂时无法获取该基金的试算条件。';
+
+  @override
   String get simTitle => '模拟试算';
 
   @override
@@ -15322,6 +15325,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String simPointsHotelStay(String points, int nights) {
     return '每晚 $points 里程起 · 約 $nights 晚';
   }
+
+  @override
+  String get simFundTermsUnavailable => '暫時無法取得此基金的試算條件。';
 
   @override
   String get simTitle => '模擬試算';

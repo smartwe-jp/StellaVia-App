@@ -7310,6 +7310,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get simFundTermsUnavailable =>
+      'Fund terms are unavailable for this estimate.';
+
+  @override
   String get simTitle => 'Simulation';
 
   @override

@@ -2909,6 +2909,7 @@
       }
     }
   },
+  "simFundTermsUnavailable": "暂时无法获取该基金的试算条件。",
   "simTitle": "模拟试算",
   "simInvestment": "投资金额",
   "simTenThousandYen": "万日元",

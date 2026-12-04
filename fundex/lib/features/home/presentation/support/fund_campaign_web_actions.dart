@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../../../app/localization/app_localizations_ext.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +24,25 @@ bool isHostedFundCampaign(Uri page) =>
       r'^/c-assets/banners/pages/fund(?:-[0-9]+)?\.html$',
     ).hasMatch(page.path);
 
+Future<void> _openCampaignSimulation(
+  WebViewController controller,
+  BuildContext context,
+) async {
+  // The current and previously deployed campaign pages expose the ID as a string.
+  final raw = await controller.runJavaScriptReturningResult(
+    "typeof campaignProjectId === 'string' ? 'fund/' + campaignProjectId : ''",
+  );
+  final id = RegExp(r'^"?fund/(\d+)"?$').firstMatch(raw.toString())?.group(1);
+  if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
+  if (id == null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.simFundTermsUnavailable)),
+    );
+    return;
+  }
+  await context.push('/home/simulation?projectId=$id');
+}
+
 Future<void> configureHostedCampaignCalculator(
   WebViewController controller,
   BuildContext context,
@@ -41,7 +61,7 @@ Future<void> configureHostedCampaignCalculator(
             current.path == campaign.path &&
             context.mounted &&
             ModalRoute.of(context)?.isCurrent == true) {
-          await context.push('/home/simulation');
+          await _openCampaignSimulation(controller, context);
         }
       } finally {
         opening = false;
@@ -132,7 +152,7 @@ Future<void> configureFundCampaign(
       try {
         switch (message.message) {
           case 'simulate':
-            await context.push('/home/simulation');
+            await _openCampaignSimulation(controller, context);
           case 'login':
             await context.push('/login');
           case 'verify':

@@ -371,12 +371,35 @@ async function invest() {
 }
 for (const button of investButtons) button.onclick = invest;
 const demo=one('.fdv2-demo-mask'), units=demo.querySelector('input');
-one('.fdv2-hero-btn--demo').onclick = () => {
+let demoTerms;
+function fundDemoTerms(project) {
+  if (!project) return null;
+  const investorList = source => parseJson(source?.investorTypeList ?? source?.investorTypes ?? source?.investor_type_list ?? source?.investor_type);
+  const embedded = investorList(parseJson(project.detail));
+  const rows = Array.isArray(embedded) ? embedded : investorList(project);
+  const investor = Array.isArray(rows) && rows.find(row => /^(true|1|yes|y)$/i.test(String(row?.isOpen).trim()));
+  const fixed = ['FIXED','FIXED_FLOATING'].includes(investor?.earningsType) ? investor.earningsRadio :
+    investor?.investorType === 'BORROWING' ? investor.interestRadio : null;
+  const rate = numeric(fixed) ?? numeric(project.expectedDistributionRatioMin) ?? numeric(project.expectedDistributionRatioMax);
+  const period = String(project.investmentPeriod ?? '').normalize('NFKC').replace(/\s/g,'');
+  const match = period.match(/^(?:約)?(?:(\d+)年)?(?:(\d+)(?:[ヶケヵかカ箇个個]?月|months?)?)?$/i);
+  const months = match && Number(match[1] || 0) * 12 + Number(match[2] || 0);
+  if (rate == null || rate < 0 || !months) return null;
+  return {percent:rate <= 1 ? rate * 100 : rate, months, capital:project.gainType === 'CAPITAL_GAIN'};
+}
+one('.fdv2-hero-btn--demo').onclick = async () => {
   const calculator = window.StellaCampaignCalculator || window.StellaFundCampaign;
   if (calculator) {
     calculator.postMessage('simulate');
     return;
   }
+  demoTerms = fundDemoTerms(currentOverview || await refreshOverview());
+  if (!demoTerms) { window.alert('ファンドの試算条件を取得できませんでした。'); return; }
+  const fields = all('.fdv2-demo-row strong',demo);
+  fields[1].textContent = Number(demoTerms.percent.toFixed(6)) + '%';
+  fields[2].textContent = demoTerms.months + 'ヶ月';
+  fields[3].textContent = demoTerms.capital ? 'キャピタル型（満期配当）' : 'インカム型（毎月配当）';
+  one('.demo-empty').hidden=false;one('.fdv2-demo-result.is-live').hidden=true;
   demo.hidden = false;
   units.focus();
 };
@@ -392,10 +415,14 @@ window.receiveMilesHotels=(id,rows)=>{
 one('.fdv2-demo-submit').onclick=async()=>{
  const n=Number(units.value.replaceAll(',',''));if(!Number.isSafeInteger(n)||n<=0){units.focus();return;}
  const principal=n*10000, tiers=[['REGULAR',0,500],['BRONZE',50,525],['SILVER',200,550],['GOLD',500,575],['MASTER',1000,600]];
- const [rank,,rate]=tiers.filter(t=>n>=t[1]).pop(), points=Math.floor(principal*rate*12/100000);
+ const [rank,,rate]=tiers.filter(t=>n>=t[1]).pop(), points=Math.floor(principal*rate*demoTerms.months/100000);
  one('.demo-empty').hidden=true;const result=one('.fdv2-demo-result.is-live');result.hidden=false;
  const vals=all('.fdv2-demo-fin .fdv2-demo-metric strong',result);
- [Math.round(principal*.08/12),Math.round(principal*.08),Math.round(principal*1.08)].forEach((v,i)=>vals[i].textContent='¥'+v.toLocaleString('ja-JP'));
+ const rateMicros=Math.round(demoTerms.percent*1e6);
+ const total=Math.floor(principal*rateMicros*demoTerms.months/1.2e9);
+ one('.fdv2-demo-fin .fdv2-demo-metric > span').textContent=demoTerms.capital?'満期時の配当':'毎月の配当';
+ one('.fdv2-demo-metric--timing em').textContent=demoTerms.capital?demoTerms.months+'ヶ月後に元本と配当を一括受取':'毎月受取＋元本は'+demoTerms.months+'ヶ月後に償還';
+ [demoTerms.capital?total:Math.floor(principal*rateMicros/1.2e9),total,principal+total].forEach((v,i)=>vals[i].textContent='¥'+v.toLocaleString('ja-JP'));
  one('.fdv2-demo-rank-name').textContent=rank;one('.fdv2-demo-rank-badge').textContent=(rate/1000)+'%（月次）';
  const miles=all('.fdv2-demo-exp .fdv2-demo-metric:not(.fdv2-demo-metric--rank) strong',result);
  [Math.floor(principal*rate/100000),points].forEach((v,i)=>miles[i].textContent=v.toLocaleString('ja-JP')+' マイル');
