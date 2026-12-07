@@ -136,7 +136,9 @@ class _FixedValue extends StatelessWidget {
         child: Text(
           value,
           textAlign: TextAlign.end,
-          style: HomeSimulationTheme.inputUnit(context),
+          style: HomeSimulationTheme.inputUnit(
+            context,
+          ).copyWith(fontWeight: FontWeight.w700),
         ),
       ),
     ],
