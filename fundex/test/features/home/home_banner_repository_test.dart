@@ -1,5 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fundex/app/config/environment_provider.dart';
+import 'package:fundex/features/home/presentation/providers/home_banners_provider.dart';
 import 'package:core_storage/core_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/features/home/data/repositories/home_banner_repository.dart';
@@ -20,6 +24,46 @@ void main() {
         loadBundled: () async => bundled,
       );
 
+  test(
+    'exported images and pages resolve on each configured OA origin',
+    () async {
+      final export = await File(
+        '../exports/home-banners/home_banners.json',
+      ).readAsString();
+      for (final base in [
+        'https://testoa.gutingjun.com/api',
+        'https://stellavia.co.jp/api',
+        'https://example.org:8443/custom/api',
+      ]) {
+        final scope = ProviderContainer(
+          overrides: [oaApiBaseUrlProvider.overrideWithValue(base)],
+        );
+        addTearDown(scope.dispose);
+        final manifest = scope.read(homeBannerManifestProvider);
+        expect(
+          manifest.toString(),
+          '${Uri.parse(base).origin}/c-assets/home_banners.json',
+        );
+        final items = await HomeBannerRepository(
+          manifest: manifest,
+          storage: storage,
+          fetch: (_) async => export,
+          loadBundled: () async => bundled,
+        ).load();
+        expect(items.length, 3);
+        for (final item in items) {
+          for (final (url, dir) in [
+            (item.image, 'images'),
+            (item.url, 'pages'),
+          ]) {
+            final target = Uri.parse(url);
+            expect(target.origin, manifest.origin);
+            expect(target.path, startsWith('/c-assets/banners/$dir/'));
+          }
+        }
+      }
+    },
+  );
   test(
     'shares an in-flight request and resolves hosted media and links',
     () async {
@@ -76,6 +120,40 @@ void main() {
       );
       await repository((_) async => remote).load();
       expect((await repository(offline).load()).single.id, 'event');
+    },
+  );
+  test(
+    'test environments fall back to bundled images and HTML even after remote success',
+    () async {
+      final local = await File(
+        'assets/content/home_banners.json',
+      ).readAsString();
+      var reply = remote;
+      final repo = HomeBannerRepository(
+        manifest: uri,
+        storage: storage,
+        useRemoteCacheOnFailure: false,
+        fetch: (_) async {
+          if (reply.isEmpty) throw TimeoutException('offline');
+          return reply;
+        },
+        loadBundled: () async => local,
+      );
+      await repository((_) async => remote).load(); // Existing disk cache.
+      expect((await repo.load()).single.id, 'event');
+      for (final failure in ['', '<html>404 Not Found</html>']) {
+        reply = failure;
+        final items = await repo.load();
+        expect(items.map((item) => item.id), ['campaign', 'features', 'miles']);
+        for (final item in items) {
+          expect(item.image, startsWith('assets/images/'));
+          expect(item.url, startsWith('assets/banner-h5/'));
+          expect(
+            File(item.image).existsSync() && File(item.url).existsSync(),
+            isTrue,
+          );
+        }
+      }
     },
   );
   test(

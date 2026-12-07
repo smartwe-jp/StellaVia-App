@@ -13,16 +13,17 @@ import '../../../hotel_booking/domain/entities/hotel_models.dart';
 import '../../../hotel_booking/presentation/providers/hotel_booking_providers.dart';
 import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 
-bool _isStellaviaLink(Uri uri) =>
+bool _isStellaviaLink(Uri uri, [Uri? manifest]) =>
     uri.scheme == 'https' &&
-    const {
-      'staging.stellavia.co.jp',
-      'stellavia.co.jp',
-      'www.stellavia.co.jp',
-    }.contains(uri.host);
+    (uri.origin == manifest?.origin ||
+        const {
+          'staging.stellavia.co.jp',
+          'stellavia.co.jp',
+          'www.stellavia.co.jp',
+        }.contains(uri.host));
 
-bool _isFeaturesFaqLink(Uri target, Uri page) {
-  if (_isStellaviaLink(target) &&
+bool _isFeaturesFaqLink(Uri target, Uri page, Uri manifest) {
+  if (_isStellaviaLink(target, manifest) &&
       (target.path == '/faq' || target.path == '/faq/')) {
     return true;
   }
@@ -34,8 +35,8 @@ bool _isFeaturesFaqLink(Uri target, Uri page) {
       target.path.endsWith('/assets/banner-h5/faq.html');
 }
 
-String? bannerHotelRoute(Uri uri) {
-  if (!_isStellaviaLink(uri)) return null;
+String? bannerHotelRoute(Uri uri, [Uri? manifest]) {
+  if (!_isStellaviaLink(uri, manifest)) return null;
   final match = RegExp(r'^/hotels(?:/([0-9]+))?/?$').firstMatch(uri.path);
   if (match == null) return null;
   final id = match.group(1);
@@ -48,6 +49,7 @@ class HomeBannerPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final manifest = ref.watch(homeBannerManifestProvider);
     final banners = ref.watch(homeBannersProvider);
     final items = banners.asData?.value;
     String? urlFor(String key) =>
@@ -59,7 +61,7 @@ class HomeBannerPage extends ConsumerWidget {
       url =
           features != null &&
               Uri.parse(features).isScheme('https') &&
-              _isStellaviaLink(Uri.parse(features))
+              _isStellaviaLink(Uri.parse(features), manifest)
           ? Uri.parse(features).resolve('faq.html').toString()
           : 'assets/banner-h5/faq.html';
     }
@@ -85,12 +87,12 @@ class HomeBannerPage extends ConsumerWidget {
       key: ValueKey(url),
       pageUri: pageUri,
       useAppNavigation: true,
-      configureController: isHostedFundCampaign(pageUri)
+      configureController: isHostedFundCampaign(pageUri, manifest)
           ? (controller) =>
                 configureHostedCampaignCalculator(controller, context, pageUri)
           : (id == 'miles' &&
                     (url == 'assets/banner-h5/miles.html' ||
-                        _isStellaviaLink(pageUri))) ||
+                        _isStellaviaLink(pageUri, manifest))) ||
                 bundledFund
           ? (controller) async {
               if (bundledFund) {
@@ -116,16 +118,16 @@ class HomeBannerPage extends ConsumerWidget {
       title: title,
       texts: texts,
       onInterceptNavigation: (uri) {
-        if (id == 'features' && _isFeaturesFaqLink(uri, pageUri)) {
+        if (id == 'features' && _isFeaturesFaqLink(uri, pageUri, manifest)) {
           context.push('/profile/settings/faq');
           return true;
         }
-        if (_isStellaviaLink(uri) &&
+        if (_isStellaviaLink(uri, manifest) &&
             (uri.path == '/contact' || uri.path == '/contact/')) {
           context.push('/profile/settings/contact');
           return true;
         }
-        final route = bannerHotelRoute(uri);
+        final route = bannerHotelRoute(uri, manifest);
         if (route == null) return false;
         context.go(
           route,

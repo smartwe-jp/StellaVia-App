@@ -62,6 +62,7 @@ class AppWebViewerPage<T> extends StatefulWidget {
     super.key,
     required this.pageUri,
     this.assetKey,
+    this.fallbackAssetKey,
     this.configureController,
     this.useAppNavigation = false,
     this.onInterceptNavigation,
@@ -73,6 +74,9 @@ class AppWebViewerPage<T> extends StatefulWidget {
 
   final Uri pageUri;
   final String? assetKey;
+
+  /// Local copy used only if the remote document fails to load.
+  final String? fallbackAssetKey;
   final bool useAppNavigation;
   final Future<void> Function(WebViewController)? configureController;
   final bool Function(Uri uri)? onInterceptNavigation;
@@ -88,6 +92,7 @@ class AppWebViewerPage<T> extends StatefulWidget {
 class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
   late final WebViewController _controller;
 
+  bool _usingFallback = false;
   bool _hasMainFrameError = false;
   bool _pageLoaded = false;
   bool _allowRoutePop = false;
@@ -157,10 +162,18 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
             _progress = 100;
           });
         },
+        onHttpError: widget.fallbackAssetKey == null
+            ? null
+            : (error) {
+                final uri = error.request?.uri ?? error.response?.uri;
+                // WebKit may report the HTTP status without an associated URL.
+                if (uri == null || uri == widget.pageUri) _tryFallback();
+              },
         onWebResourceError: (WebResourceError error) {
           if (error.isForMainFrame != true || !mounted) {
             return;
           }
+          if (_tryFallback()) return;
           setState(() {
             _hasMainFrameError = true;
             _pageLoaded = false;
@@ -192,9 +205,18 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
     await _load();
   }
 
-  Future<void> _load() async {
+  bool _tryFallback() {
+    if (!mounted || _usingFallback || widget.fallbackAssetKey == null)
+      return false;
+    _usingFallback = true;
+    unawaited(_load(fallback: true));
+    return true;
+  }
+
+  Future<void> _load({bool fallback = false}) async {
+    if (!fallback) _usingFallback = false;
     try {
-      final asset = widget.assetKey;
+      final asset = fallback ? widget.fallbackAssetKey : widget.assetKey;
       if (asset != null) {
         try {
           await _controller.loadFlutterAsset(asset);
@@ -208,6 +230,7 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
         await _controller.loadRequest(widget.pageUri);
       }
     } catch (_) {
+      if (_tryFallback()) return;
       if (mounted) setState(() => _hasMainFrameError = true);
     }
   }

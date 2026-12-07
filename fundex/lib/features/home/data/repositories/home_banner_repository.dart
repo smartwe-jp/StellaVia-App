@@ -10,9 +10,11 @@ class HomeBannerRepository {
     required this.fetch,
     required this.storage,
     required this.loadBundled,
+    this.useRemoteCacheOnFailure = true,
   });
 
   final Uri manifest;
+  final bool useRemoteCacheOnFailure;
   final Future<String> Function(Uri) fetch;
   final KeyValueStorage storage;
   final Future<String> Function() loadBundled;
@@ -30,6 +32,7 @@ class HomeBannerRepository {
         raw,
         revision: DateTime.now().microsecondsSinceEpoch,
       );
+      if (!useRemoteCacheOnFailure) return items;
       _lastRemote = items;
       try {
         await storage.write(
@@ -44,6 +47,7 @@ class HomeBannerRepository {
       }
       return items;
     } on Exception {
+      if (!useRemoteCacheOnFailure) return _parse(await loadBundled());
       if (_lastRemote case final items?) return items;
       try {
         final saved = await storage.read(key);

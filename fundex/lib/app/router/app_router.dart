@@ -11,6 +11,7 @@ import '../../features/investment/presentation/pages/secondary_market_activity_p
 import '../../features/investment/presentation/pages/secondary_market_activity_detail_page.dart';
 import '../../features/hotel_booking/presentation/pages/hotel_management_page.dart';
 import '../../features/home/presentation/pages/home_simulation_entry.dart';
+import '../../features/home/domain/entities/home_simulation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -405,7 +406,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: 'simulation',
                     parentNavigatorKey: _rootNavigatorKey,
                     builder: (context, state) => HomeSimulationEntry(
-                      projectId: state.uri.queryParameters['projectId'],
+                      campaignTerms: state.extra is FundSimulationTerms
+                          ? state.extra as FundSimulationTerms
+                          : null,
                     ),
                   ),
                   GoRoute(

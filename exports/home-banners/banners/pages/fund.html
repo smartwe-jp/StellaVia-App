@@ -386,13 +386,28 @@ function fundDemoTerms(project) {
   const months = match && Number(match[1] || 0) * 12 + Number(match[2] || 0);
   return {percent:rate == null || rate < 0 ? null : rate <= 1 ? rate * 100 : rate, months:months || null, capital:project.gainType === 'CAPITAL_GAIN'};
 }
+// Use the overview the visitor sees, never the demo form's editable defaults.
+function campaignSimulationSnapshot() {
+  if (currentOverview) return {id:campaignProjectId, ...fundDemoTerms(currentOverview)};
+  const specs = all('.fdv2-spec-val');
+  const rateText = specs[0]?.textContent.normalize('NFKC').trim() || '';
+  const rate = rateText.match(/^(\d+(?:\.\d+)?)(?:[～~〜–-]\d+(?:\.\d+)?)?\s*%/);
+  const terms = fundDemoTerms({investmentPeriod:specs[1]?.textContent,
+    gainType:specs[3]?.textContent.includes('キャピタル') ? 'CAPITAL_GAIN' : 'INCOME_GAIN'});
+  return {id:campaignProjectId, ...terms, percent:rate ? Number(rate[1]) : null};
+}
+window.campaignSimulationSnapshot = campaignSimulationSnapshot;
 one('.fdv2-hero-btn--demo').onclick = async () => {
+  if (window.StellaSimulationTerms) {
+    window.StellaSimulationTerms.postMessage(JSON.stringify(campaignSimulationSnapshot()));
+    return;
+  }
   const calculator = window.StellaCampaignCalculator || window.StellaFundCampaign;
   if (calculator) {
     calculator.postMessage('simulate');
     return;
   }
-  demoTerms = fundDemoTerms(currentOverview || await refreshOverview());
+  demoTerms = campaignSimulationSnapshot();
   const fields = all('.fdv2-demo-row strong',demo);
   function showTerm(field, key, unit, label, initial, min, max, step) {
     field.classList.toggle('fund-term-readonly', demoTerms[key] != null);

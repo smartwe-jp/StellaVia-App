@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:fundex/features/home/presentation/support/fund_campaign_web_actions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/features/home/domain/entities/home_simulation.dart';
 import 'package:fundex/features/home/presentation/controllers/home_simulation_controller.dart';
@@ -5,6 +7,34 @@ import 'package:fundex/features/home/presentation/support/fund_simulation_terms.
 import 'package:fundex/features/investment/domain/entities/fund_project.dart';
 
 void main() {
+  test(
+    'campaign passes actual overview values, does not require an ID or a detail lookup',
+    () {
+      const id = '470699310157004800';
+      final json = jsonEncode({
+        'id': id,
+        'percent': 8,
+        'months': 12,
+        'capital': false,
+      });
+      for (final raw in [json, jsonEncode(json)]) {
+        final snapshot = decodeCampaignSimulation(raw);
+        final c = HomeSimulationController(
+          HomeSimulationInput(fundTerms: snapshot),
+        );
+        c.setRate(55);
+        c.setMonths(24);
+        expect([c.state.effectivePercent, c.state.effectiveMonths], [8, 12]);
+        c.dispose();
+      }
+      final missing = decodeCampaignSimulation(jsonEncode({'id': id}));
+      expect([missing.annualPercent, missing.months], [null, null]);
+      final partial = decodeCampaignSimulation(jsonEncode({'months': 42}));
+      expect(partial.months, 42);
+      expect(partial.annualPercent, isNull);
+    },
+  );
+
   test('SIT investment period 1年間 at 10% locks twelve months', () {
     for (final period in ['1年間', '１２ヶ月間', '１年０か月間']) {
       final project = FundProject(

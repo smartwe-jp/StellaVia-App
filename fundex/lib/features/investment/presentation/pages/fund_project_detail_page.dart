@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../support/investment_verification_guard.dart';
+import '../../../home/presentation/support/fund_simulation_terms.dart';
 import '../../../../app/config/environment_provider.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
@@ -130,7 +131,7 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
                 isAuthenticated: isAuthenticated,
               ),
               onSimulate: () => context.push(
-                Uri(path: '/home/simulation', queryParameters: {'projectId': projectId}).toString(),
+                '/home/simulation', extra: simulationTermsFor(project),
               ),
             )
           : SafeArea(

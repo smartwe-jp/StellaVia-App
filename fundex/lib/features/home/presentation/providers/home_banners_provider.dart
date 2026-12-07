@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/config/environment_provider.dart';
 import '../../../../app/storage/app_storage_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/repositories/home_banner_repository.dart';
@@ -20,11 +21,15 @@ extension HomeBannerTitle on HomeBanner {
   };
 }
 
+final homeBannerManifestProvider = Provider<Uri>((ref) {
+  const override = String.fromEnvironment('HOME_BANNERS_URL');
+  if (override.trim().isNotEmpty) return Uri.parse(override.trim());
+  return Uri.parse(
+    ref.watch(oaApiBaseUrlProvider),
+  ).resolve('/c-assets/home_banners.json');
+});
+
 final homeBannerRepositoryProvider = Provider<HomeBannerRepository>((ref) {
-  const url = String.fromEnvironment(
-    'HOME_BANNERS_URL',
-    defaultValue: 'https://stellavia.co.jp/c-assets/home_banners.json',
-  );
   final client = Dio(
     BaseOptions(
       connectTimeout: const Duration(seconds: 4),
@@ -35,7 +40,8 @@ final homeBannerRepositoryProvider = Provider<HomeBannerRepository>((ref) {
   );
   ref.onDispose(() => client.close(force: true));
   return HomeBannerRepository(
-    manifest: Uri.parse(url),
+    manifest: ref.watch(homeBannerManifestProvider),
+    useRemoteCacheOnFailure: ref.watch(appEnvironmentProvider).isProduction,
     storage: ref.watch(sharedPrefsStorageProvider),
     fetch: (uri) async => (await client.getUri<String>(uri)).data ?? '',
     loadBundled: () =>

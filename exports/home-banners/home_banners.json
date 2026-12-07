@@ -1,17 +1,17 @@
 [
   {
     "id": "campaign",
-    "image": "https://stellavia.co.jp/c-assets/banners/images/campaign.png",
-    "url": "https://stellavia.co.jp/c-assets/banners/pages/fund.html"
+    "image": "banners/images/campaign.png",
+    "url": "banners/pages/fund.html"
   },
   {
     "id": "features",
-    "image": "https://stellavia.co.jp/c-assets/banners/images/why_stellavia_banner.png",
-    "url": "https://stellavia.co.jp/c-assets/banners/pages/features.html"
+    "image": "banners/images/why_stellavia_banner.png",
+    "url": "banners/pages/features.html"
   },
   {
     "id": "miles",
-    "image": "https://stellavia.co.jp/c-assets/banners/images/campaign_fund.png",
-    "url": "https://stellavia.co.jp/c-assets/banners/pages/miles.html"
+    "image": "banners/images/campaign_fund.png",
+    "url": "banners/pages/miles.html"
   }
 ]
