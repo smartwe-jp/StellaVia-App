@@ -4,8 +4,8 @@ enum SimulationDividendType { income, capital }
 
 class FundSimulationTerms {
   const FundSimulationTerms(this.annualPercent, this.months, this.type);
-  final double annualPercent;
-  final int months;
+  final double? annualPercent;
+  final int? months;
   final SimulationDividendType type;
 }
 

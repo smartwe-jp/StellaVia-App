@@ -1,5 +1,4 @@
 import 'dart:convert';
-import '../../../../app/localization/app_localizations_ext.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -29,18 +28,22 @@ Future<void> _openCampaignSimulation(
   BuildContext context,
 ) async {
   // The current and previously deployed campaign pages expose the ID as a string.
-  final raw = await controller.runJavaScriptReturningResult(
-    "typeof campaignProjectId === 'string' ? 'fund/' + campaignProjectId : ''",
-  );
-  final id = RegExp(r'^"?fund/(\d+)"?$').firstMatch(raw.toString())?.group(1);
-  if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
-  if (id == null) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.simFundTermsUnavailable)),
+  String? id;
+  try {
+    final raw = await controller.runJavaScriptReturningResult(
+      "typeof campaignProjectId === 'string' ? 'fund/' + campaignProjectId : ''",
     );
-    return;
+    id = RegExp(r'^"?fund/(\d+)"?$').firstMatch(raw.toString())?.group(1);
+  } on PlatformException {
+    // A campaign without a readable project ID can still offer a manual estimate.
   }
-  await context.push('/home/simulation?projectId=$id');
+  if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
+  await context.push(
+    Uri(
+      path: '/home/simulation',
+      queryParameters: {'projectId': id ?? ''},
+    ).toString(),
+  );
 }
 
 Future<void> configureHostedCampaignCalculator(

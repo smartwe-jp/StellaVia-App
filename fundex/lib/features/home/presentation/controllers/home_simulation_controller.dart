@@ -6,12 +6,12 @@ class HomeSimulationController extends StateNotifier<HomeSimulationInput> {
   void setUnits(double value) =>
       state = state.copyWith(units: value.round().clamp(1, 5000));
   void setRate(double value) {
-    if (state.fundTerms != null) return;
+    if (state.fundTerms?.annualPercent != null) return;
     state = state.copyWith(annualRateTenths: value.round().clamp(30, 100));
   }
 
   void setMonths(double value) {
-    if (state.fundTerms != null) return;
+    if (state.fundTerms?.months != null) return;
     state = state.copyWith(months: value.round().clamp(1, 36));
   }
 

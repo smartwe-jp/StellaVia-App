@@ -16,28 +16,15 @@ class HomeSimulationEntry extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final id = projectId;
     if (id == null) return _calculator(null);
+    if (id.isEmpty) return _calculator(simulationTermsFor(null));
     final detail = ref.watch(fundProjectDetailProvider(id));
     final project = detail.valueOrNull;
-    final terms = project == null ? null : simulationTermsFor(project);
-    if (terms != null) return _calculator(terms);
-    final l = context.l10n;
+    if (project != null || !detail.isLoading) {
+      return _calculator(simulationTermsFor(project));
+    }
     return Scaffold(
-      appBar: AppBar(title: Text(l.simTitle)),
-      body: Center(
-        child: detail.isLoading
-            ? const AppLoadingIndicator()
-            : Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l.simFundTermsUnavailable),
-                  TextButton(
-                    onPressed: () =>
-                        ref.invalidate(fundProjectDetailProvider(id)),
-                    child: Text(l.commonRetry),
-                  ),
-                ],
-              ),
-      ),
+      appBar: AppBar(title: Text(context.l10n.simTitle)),
+      body: const Center(child: AppLoadingIndicator()),
     );
   }
 

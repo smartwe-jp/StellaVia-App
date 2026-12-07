@@ -5,6 +5,21 @@ import 'package:fundex/features/home/presentation/support/fund_simulation_terms.
 import 'package:fundex/features/investment/domain/entities/fund_project.dart';
 
 void main() {
+  test('SIT investment period 1年間 at 10% locks twelve months', () {
+    for (final period in ['1年間', '１２ヶ月間', '１年０か月間']) {
+      final project = FundProject(
+        id: '470428184982716416',
+        projectName: 'The Bunk House',
+        investmentPeriod: period,
+        expectedDistributionRatioMin: .1,
+        expectedDistributionRatioMax: .1,
+      );
+      final terms = simulationTermsFor(project);
+      expect(terms.months, 12);
+      expect(terms.annualPercent, 10);
+    }
+  });
+
   test('home opens with editable defaults, independent of a locked fund', () {
     final home = HomeSimulationController();
     expect(
@@ -47,22 +62,51 @@ void main() {
     expect(result.totalReceived, 2892500);
     expect(home.state.units, 100);
   });
+  test('annual range uses its lower bound', () {
+    const p = FundProject(
+      id: '2',
+      projectName: 'Range',
+      investmentPeriod: '約1年6か月',
+      expectedDistributionRatioMin: .015,
+      expectedDistributionRatioMax: .12,
+    );
+    expect(simulationTermsFor(p).annualPercent, 1.5);
+    expect(simulationTermsFor(p).months, 18);
+  });
   test(
-    'annual range uses its lower bound and incomplete terms stay unavailable',
+    'only missing fund fields use editable defaults, including a failed lookup',
     () {
-      const p = FundProject(
-        id: '2',
-        projectName: 'Range',
-        investmentPeriod: '約1年6か月',
-        expectedDistributionRatioMin: .015,
-        expectedDistributionRatioMax: .12,
-      );
-      expect(simulationTermsFor(p)?.annualPercent, 1.5);
-      expect(simulationTermsFor(p)?.months, 18);
-      expect(
-        simulationTermsFor(const FundProject(id: '3', projectName: 'Missing')),
-        isNull,
-      );
+      for (final rate in [null, .08]) {
+        for (final months in [null, '12ヶ月']) {
+          final project = FundProject(
+            id: '3',
+            projectName: 'Test',
+            expectedDistributionRatioMin: rate,
+            investmentPeriod: months,
+          );
+          final controller = HomeSimulationController(
+            HomeSimulationInput(
+              fundTerms: simulationTermsFor(
+                rate == null && months == null ? null : project,
+              ),
+            ),
+          );
+          expect(controller.state.effectivePercent, 8);
+          expect(controller.state.effectiveMonths, 12);
+          controller.setRate(55);
+          controller.setMonths(18);
+          expect(controller.state.effectivePercent, rate == null ? 5.5 : 8);
+          expect(controller.state.effectiveMonths, months == null ? 18 : 12);
+          expect(
+            const CalculateHomeSimulation()(controller.state, []).termDividend,
+            1000000 *
+                (rate == null ? 55 : 80) *
+                (months == null ? 18 : 12) ~/
+                12000,
+          );
+          controller.dispose();
+        }
+      }
     },
   );
 }

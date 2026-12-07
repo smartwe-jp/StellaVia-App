@@ -46,21 +46,12 @@ class HomeSimulationInputs extends StatelessWidget {
             onChanged: onUnits,
           ),
           const SizedBox(height: 16),
-          if (input.fundTerms case final terms?) ...[
+          if (input.fundTerms?.annualPercent case final percent?)
             _FixedValue(
               l.simAnnualRate,
-              '${NumberFormat("0.0#####", number.locale).format(terms.annualPercent)}%',
-            ),
-            const SizedBox(height: 16),
-            _FixedValue(l.simTerm, l.homeRankMonths(terms.months)),
-            const SizedBox(height: 16),
-            _FixedValue(
-              l.simDividendType,
-              terms.type == SimulationDividendType.capital
-                  ? l.simCapital
-                  : l.simIncome,
-            ),
-          ] else ...[
+              '${NumberFormat("0.0#####", number.locale).format(percent)}%',
+            )
+          else
             _SimulationSlider(
               onTextEdited: onTextEdited,
               id: 'rate',
@@ -75,7 +66,10 @@ class HomeSimulationInputs extends StatelessWidget {
               maximum: '10%',
               onChanged: onRate,
             ),
-            const SizedBox(height: 16),
+          const SizedBox(height: 16),
+          if (input.fundTerms?.months case final months?)
+            _FixedValue(l.simTerm, l.homeRankMonths(months))
+          else
             _SimulationSlider(
               onTextEdited: onTextEdited,
               id: 'months',
@@ -90,7 +84,15 @@ class HomeSimulationInputs extends StatelessWidget {
               maximum: l.homeRankMonths(36),
               onChanged: onMonths,
             ),
-            const SizedBox(height: 16),
+          const SizedBox(height: 16),
+          if (input.fundTerms case final terms?)
+            _FixedValue(
+              l.simDividendType,
+              terms.type == SimulationDividendType.capital
+                  ? l.simCapital
+                  : l.simIncome,
+            )
+          else ...[
             Text(
               l.simDividendType,
               style: HomeSimulationTheme.inputLabel(context),
