@@ -140,9 +140,9 @@ class _ApplicationCard extends StatelessWidget {
         if (pending)
           FundLabeledValue(
             label: l.hostManageFundDepositDue,
-            value: fundDate(
-              record.transferDeadline ?? record.paymentExpiryDate,
-            ),
+            value:
+                pendingDepositDeadline(record) ??
+                l.myPageApplyStatusPendingConfirmation,
           ),
       ],
       footer: Wrap(
