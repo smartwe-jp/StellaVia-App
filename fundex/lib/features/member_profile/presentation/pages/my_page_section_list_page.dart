@@ -593,7 +593,10 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
         investmentAmountLabel: l10n.myPageInvestmentAmountLabel,
         investmentAmountValue: formatCurrency(group.investMoney, formatter),
         investmentUnitsLabel: resolveActiveFundInvestmentUnitsLabel(l10n),
-        investmentUnitsValue: formatActiveFundInvestmentUnitsValue(group, l10n),
+        investmentUnitsValue:
+            _activeFundFilter == MyPageActiveFundFilter.operating || status == 4
+            ? group.investNum.toString()
+            : formatActiveFundInvestmentUnitsValue(group, l10n),
         accumulatedEarningsLabel: l10n.myPageAccumulatedDistributionLabel,
         accumulatedEarningsValue: formatCurrency(group.earnings, formatter),
         statusLabel: resolveMyPageActiveFundStatusLabel(
