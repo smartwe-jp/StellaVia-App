@@ -3232,6 +3232,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsContractDetailMissingProject => '契約書面情報が見つかりません。';
 
   @override
+  String settingsContractApplicationStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      's0': '申込済み',
+      's1': '購入不可',
+      's2': '承認済み・入金確認待ち',
+      's3': '入金確認済み',
+      's4': '失効',
+      's5': '申込者による取消',
+      'other': '状態不明',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get settingsContractDetailNoPdfAvailable => '閲覧できるPDFはまだありません。';
 
   @override

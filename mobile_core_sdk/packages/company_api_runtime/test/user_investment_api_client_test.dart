@@ -174,12 +174,12 @@ void main() {
       final dio=_buildDio((options) async{
         expect(options.path,'/crowdfunding/user/apply/list');
         expect(options.data,{'status':[2],'marketType':1,'startPage':2,'limit':10});
-        return _jsonOk('{"code":200,"data":{"total":15,"rows":[{"projecId":"p","projectName":"Fund","investment_period":"12","payDeadline":"2026-11-20","expectedYield":"0.052"}]}}');
+        return _jsonOk('{"code":200,"data":{"total":15,"rows":[{"projecId":"p","projectName":"Fund","investment_period":"12","payDeadline":"2026-11-19","paymentDeadlineDate":"2026-11-20","expectedYield":"0.052"}]}}');
       });
       final page=await UserInvestmentApiClient(dioForPath:(_)=>dio).fetchApplyPage(statuses:[2],marketType:1,startPage:2,limit:10);
       expect(page.total,15);
       expect(page.rows.single.period,'12');
-      expect(page.rows.single.transferDeadline,startsWith('2026-11-20'));
+      expect(page.rows.single.paymentDeadlineDate,startsWith('2026-11-20'));
       expect(page.rows.single.expectedYield,.052);
     });
 

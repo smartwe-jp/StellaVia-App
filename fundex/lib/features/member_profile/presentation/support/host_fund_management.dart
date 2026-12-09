@@ -34,28 +34,10 @@ String fundDate(String? value) {
 }
 
 String? pendingDepositDeadline(MyPageApplyRecord record) {
-  final passed = _calendarDate(record.passTime);
-  final start = _calendarDate(record.startDate);
-  if (passed == null || start == null) {
-    for (final raw in [record.transferDeadline, record.paymentExpiryDate]) {
-      final value = raw?.trim();
-      if (value != null && _calendarDate(value) != null) return fundDate(value);
-    }
-    return null;
-  }
-
-  const day = Duration(days: 1);
-  var due = passed;
-  var weekdays = 0;
-  while (weekdays < 3) {
-    due = due.add(day);
-    if (due.weekday <= DateTime.friday) weekdays++;
-  }
-  final cap = start.subtract(day);
-  return fundDate((due.isBefore(cap) ? due : cap).toIso8601String());
+  final value = record.paymentDeadlineDate?.trim();
+  return _calendarDate(value) == null ? null : fundDate(value);
 }
 
-// Use the API calendar day, independent of the device's daylight-saving rules.
 DateTime? _calendarDate(String? raw) {
   final match = RegExp(
     r'^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:$|[T ])',

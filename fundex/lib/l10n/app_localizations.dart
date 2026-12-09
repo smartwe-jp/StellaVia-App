@@ -6159,6 +6159,12 @@ abstract class AppLocalizations {
   /// **'Contract document details could not be found.'**
   String get settingsContractDetailMissingProject;
 
+  /// No description provided for @settingsContractApplicationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, s0{Application submitted} s1{Purchase declined} s2{Approved, awaiting payment confirmation} s3{Payment confirmed} s4{Expired} s5{Withdrawn by applicant} other{Unknown status}}'**
+  String settingsContractApplicationStatus(String status);
+
   /// No description provided for @settingsContractDetailNoPdfAvailable.
   ///
   /// In en, this message translates to:

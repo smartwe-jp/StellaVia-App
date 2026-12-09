@@ -47,7 +47,9 @@ Personal verification collects nationality and country of tax residence separate
 
 Nationality and tax residence use the same ordered country list and preserve legacy text values. Personal suitability requires occupation and an industry from the nine supported codes. Employer is optional, and clearing it submits an empty string. Read the industry from `suitabilityInfo.industry` and submit it in `suitabilityRequest.industry`. Read and submit the employer in `baseInfo.employer`.
 
-The pending fund application card displays the earlier of the third weekday after passTime (skip weekends only) and the calendar day before operation starts. If either date is missing or invalid, use the original transfer deadline or payment expiry date. If neither provides a usable date, display the localized pending-confirmation label.
+The pending fund application card displays only the API paymentDeadlineDate. A missing or invalid date shows the localized pending-confirmation label.
+
+Settings contract documents retain project files from list and application files from processList, grouped by processId within each project. All application statuses (0–5) remain visible, including applications without a PDF link.
 
 ### Corporate verification planning (2026-11-19)
 

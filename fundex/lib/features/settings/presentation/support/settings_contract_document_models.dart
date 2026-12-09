@@ -5,7 +5,12 @@ class SettingsContractPdfFile {
   final String? url;
   final String? createTime;
 
-  bool get hasUrl => (url?.trim().isNotEmpty ?? false);
+  bool get hasUrl {
+    final uri = Uri.tryParse(url?.trim() ?? '');
+    return uri != null &&
+        (uri.scheme == 'https' || uri.scheme == 'http') &&
+        uri.host.isNotEmpty;
+  }
 
   DateTime? get createTimeDateTime {
     final raw = createTime?.trim() ?? '';
@@ -31,16 +36,37 @@ class SettingsContractDocument {
       files.any((SettingsContractPdfFile file) => file.hasUrl);
 }
 
+class SettingsContractApplication {
+  const SettingsContractApplication({
+    required this.processId,
+    required this.status,
+    required this.documents,
+  });
+  final String? processId;
+  final int? status;
+  final List<SettingsContractDocument> documents;
+}
+
 class SettingsContractProject {
   const SettingsContractProject({
     this.projectId,
     required this.projectName,
     this.documents = const <SettingsContractDocument>[],
+    this.applications = const <SettingsContractApplication>[],
   });
 
   final String? projectId;
   final String projectName;
   final List<SettingsContractDocument> documents;
+
+  final List<SettingsContractApplication> applications;
+
+  Iterable<SettingsContractDocument> get allDocuments sync* {
+    yield* documents;
+    for (final application in applications) {
+      yield* application.documents;
+    }
+  }
 
   String get routeKey {
     final normalizedProjectId = projectId?.trim() ?? '';
@@ -50,7 +76,7 @@ class SettingsContractProject {
     return projectName.trim();
   }
 
-  int get availablePdfCount => documents.fold<int>(
+  int get availablePdfCount => allDocuments.fold<int>(
     0,
     (int total, SettingsContractDocument document) =>
         total +
@@ -59,13 +85,13 @@ class SettingsContractProject {
             .length,
   );
 
-  int get availableDocumentCount => documents
+  int get availableDocumentCount => allDocuments
       .where((SettingsContractDocument document) => document.hasAvailablePdf)
       .length;
 
   DateTime? get latestUpdatedAt {
     DateTime? latest;
-    for (final document in documents) {
+    for (final document in allDocuments) {
       for (final file in document.files) {
         final timestamp = file.createTimeDateTime;
         if (timestamp == null) {

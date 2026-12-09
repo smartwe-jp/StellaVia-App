@@ -154,7 +154,7 @@ extension MyPageApplyRecordDtoMapper on MyPageApplyRecordDto {
       actualArrivalTime: actualArrivalTime,
       settlementDate: settlementDate,
       paymentExpiryDate: paymentExpiryDate,
-      transferDeadline: transferDeadline,
+      paymentDeadlineDate: paymentDeadlineDate,
       period: period,
       startDate: startDate,
       endDate: endDate,

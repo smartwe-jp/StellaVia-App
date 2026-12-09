@@ -1445,6 +1445,7 @@
   "settingsContractDetailTitle": "合同文档",
   "settingsContractDetailRelatedFilesTitle": "相关 PDF",
   "settingsContractDetailMissingProject": "未找到该合同文档信息。",
+  "settingsContractApplicationStatus": "{status, select, s0{已提交申请} s1{购买被拒绝} s2{已通过，待财务确认到账} s3{已确认到账} s4{已失效} s5{用户已撤销} other{状态未知}}",
   "settingsContractDetailNoPdfAvailable": "暂时没有可查看的 PDF。",
   "settingsCompanyTradeNameLabel": "商号",
   "settingsCompanyLicenseNumberLabel": "许可编号",

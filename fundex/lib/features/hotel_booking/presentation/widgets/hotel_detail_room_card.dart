@@ -181,7 +181,9 @@ class HotelDetailRoomCard extends StatelessWidget {
                     ],
                   ),
                   if (extraGuests case final row?
-                      when miles && quantity > 0) ...[
+                      when miles &&
+                          quantity > 0 &&
+                          row.extraGuestPoints != 0) ...[
                     const SizedBox(height: 6),
                     Text(
                       row.extraGuestPoints == null

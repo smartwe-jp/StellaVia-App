@@ -2,7 +2,6 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/settings_content_providers.dart';
@@ -11,7 +10,7 @@ import '../support/settings_contract_default_documents.dart';
 import '../support/settings_contract_document_models.dart';
 import '../support/settings_contract_text_styles.dart';
 import '../support/settings_operating_company_content.dart';
-import '../widgets/settings_contract_file_tile.dart';
+import '../widgets/settings_contract_document_section.dart';
 
 class SettingsContractDocumentDetailPage extends ConsumerWidget {
   const SettingsContractDocumentDetailPage({
@@ -98,7 +97,7 @@ class SettingsContractDocumentDetailPage extends ConsumerWidget {
                 ).copyWith(color: colors.textPrimary),
               ),
               const SizedBox(height: 12),
-              if (project.documents.isEmpty)
+              if (project.documents.isEmpty && project.applications.isEmpty)
                 FundDetailContentCard(
                   child: Text(
                     l10n.settingsContractDetailNoPdfAvailable,
@@ -117,7 +116,7 @@ class SettingsContractDocumentDetailPage extends ConsumerWidget {
                     padding: EdgeInsets.only(
                       bottom: index == project.documents.length - 1 ? 0 : 16,
                     ),
-                    child: _DocumentSection(
+                    child: SettingsContractDocumentSection(
                       document: project.documents[index],
                       onOpenPdf: (SettingsContractPdfFile file) => _openPdf(
                         context,
@@ -126,6 +125,18 @@ class SettingsContractDocumentDetailPage extends ConsumerWidget {
                       ),
                     ),
                   ),
+              for (final application in project.applications)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: SettingsContractApplicationSection(
+                    application: application,
+                    onOpenPdf: (document, file) => _openPdf(
+                      context,
+                      title: _resolvePdfTitle(document, file),
+                      url: file.url!,
+                    ),
+                  ),
+                ),
             ],
           );
         },
@@ -194,86 +205,5 @@ class _ProjectHeaderCard extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class _DocumentSection extends StatelessWidget {
-  const _DocumentSection({required this.document, required this.onOpenPdf});
-
-  final SettingsContractDocument document;
-  final ValueChanged<SettingsContractPdfFile> onOpenPdf;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    final availableFiles = document.files
-        .where((SettingsContractPdfFile file) => file.hasUrl)
-        .toList(growable: false);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          document.description,
-          style: appText.cardTitle.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: 8),
-        if (availableFiles.isEmpty)
-          FundDetailContentCard(
-            child: Text(
-              context.l10n.settingsContractDetailNoPdfAvailable,
-              style: SettingsContractTextStyles.description(
-                context,
-              ).copyWith(color: colors.textSecondary),
-            ),
-          )
-        else
-          for (final entry in availableFiles.asMap().entries)
-            Padding(
-              padding: EdgeInsets.only(
-                bottom: entry.key == availableFiles.length - 1 ? 0 : 8,
-              ),
-              child: SettingsContractFileTile(
-                title: _resolveItemTitle(document, entry.value, entry.key),
-                subtitle: _resolveItemSubtitle(context, entry.value),
-                onTap: () => onOpenPdf(entry.value),
-              ),
-            ),
-      ],
-    );
-  }
-
-  String _resolveItemTitle(
-    SettingsContractDocument document,
-    SettingsContractPdfFile file,
-    int index,
-  ) {
-    final rawName = (file.name ?? '').trim();
-    final normalizedName = rawName.replaceAll('?', '').trim();
-    if (normalizedName.isNotEmpty) {
-      return rawName;
-    }
-    if (document.files
-            .where((SettingsContractPdfFile item) => item.hasUrl)
-            .length <=
-        1) {
-      return document.description;
-    }
-    return '${document.description} ${index + 1}';
-  }
-
-  String _resolveItemSubtitle(
-    BuildContext context,
-    SettingsContractPdfFile file,
-  ) {
-    final localeTag = Localizations.localeOf(context).toLanguageTag();
-    final timestamp = file.createTimeDateTime;
-    if (timestamp == null) {
-      return context.l10n.pdfViewerPageTitle;
-    }
-    final formatter = DateFormat('yyyy.MM.dd HH:mm', localeTag);
-    return formatter.format(timestamp);
   }
 }

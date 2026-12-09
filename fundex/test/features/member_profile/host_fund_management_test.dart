@@ -123,7 +123,7 @@ class _Applications implements MyPageRepository {
           expectedYield: .0625,
           applyNum: 40,
           applyMoney: 400000,
-          paymentExpiryDate: '2026-11-20',
+          paymentDeadlineDate: '2026-11-20',
         ),
       ],
     );

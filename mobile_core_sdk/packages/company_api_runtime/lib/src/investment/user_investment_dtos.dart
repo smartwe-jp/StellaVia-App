@@ -195,11 +195,31 @@ class UserInvestmentPdfDocumentDto {
   final List<UserInvestmentPdfUrlDto> urls;
 }
 
+class UserInvestmentProcessPdfDto {
+  const UserInvestmentProcessPdfDto({
+    this.processId,
+    this.status,
+    required this.document,
+  });
+
+  factory UserInvestmentProcessPdfDto.fromJson(Map<String, dynamic> json) =>
+      UserInvestmentProcessPdfDto(
+        processId: _stringOrNull(json['processId']),
+        status: _intOrNull(json['status']),
+        document: UserInvestmentPdfDocumentDto.fromJson(json),
+      );
+
+  final String? processId;
+  final int? status;
+  final UserInvestmentPdfDocumentDto document;
+}
+
 class UserInvestmentContractProjectPdfDto {
   const UserInvestmentContractProjectPdfDto({
     this.projectId,
     required this.projectName,
     this.documents = const <UserInvestmentPdfDocumentDto>[],
+    this.processList = const <UserInvestmentProcessPdfDto>[],
   });
 
   factory UserInvestmentContractProjectPdfDto.fromJson(
@@ -208,6 +228,10 @@ class UserInvestmentContractProjectPdfDto {
     return UserInvestmentContractProjectPdfDto(
       projectId: _stringOrNull(json['projectId']),
       projectName: _stringOrNull(json['projectName']) ?? '',
+      processList: _toList(json['processList'])
+          .whereType<Map>()
+          .map((item) => UserInvestmentProcessPdfDto.fromJson(_toJsonMap(item)))
+          .toList(growable: false),
       documents: _toList(json['list'])
           .map(
             (dynamic item) =>
@@ -220,6 +244,7 @@ class UserInvestmentContractProjectPdfDto {
   final String? projectId;
   final String projectName;
   final List<UserInvestmentPdfDocumentDto> documents;
+  final List<UserInvestmentProcessPdfDto> processList;
 }
 
 class UserInvestmentApplyRecordDto {
@@ -249,7 +274,7 @@ class UserInvestmentApplyRecordDto {
     this.actualArrivalTime,
     this.settlementDate,
     this.paymentExpiryDate,
-    this.transferDeadline,
+    this.paymentDeadlineDate,
     this.period,
     this.startDate,
     this.endDate,
@@ -303,17 +328,7 @@ class UserInvestmentApplyRecordDto {
       actualArrivalTime: _dateTimeOrNull(json['actualArrivalTime']),
       settlementDate: _dateTimeOrNull(json['settlementDate']),
       paymentExpiryDate: _dateTimeOrNull(json['paymentExpiryDate']),
-      transferDeadline: _dateTimeOrNull(
-        json['payDeadline'] ??
-            json['paymentDeadline'] ??
-            json['depositDeadline'] ??
-            json['lastPayTime'] ??
-            json['payEndTime'] ??
-            json['expireTime'] ??
-            json['dueDate'] ??
-            json['endTime'] ??
-            json['paymentExpiryDate'],
-      ),
+      paymentDeadlineDate: _dateTimeOrNull(json['paymentDeadlineDate']),
       period: _stringOrNull(
         json['investmentPeriod'] ??
             json['investment_period'] ??
@@ -366,7 +381,7 @@ class UserInvestmentApplyRecordDto {
   final String? actualArrivalTime;
   final String? settlementDate;
   final String? paymentExpiryDate;
-  final String? transferDeadline;
+  final String? paymentDeadlineDate;
   final String? period, startDate, endDate;
   final num? expectedYield;
   final int? investNum;

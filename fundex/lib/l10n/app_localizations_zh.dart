@@ -3206,6 +3206,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsContractDetailMissingProject => '未找到该合同文档信息。';
 
   @override
+  String settingsContractApplicationStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      's0': '已提交申请',
+      's1': '购买被拒绝',
+      's2': '已通过，待财务确认到账',
+      's3': '已确认到账',
+      's4': '已失效',
+      's5': '用户已撤销',
+      'other': '状态未知',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get settingsContractDetailNoPdfAvailable => '暂时没有可查看的 PDF。';
 
   @override
@@ -11669,6 +11683,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsContractDetailMissingProject => '找不到此契約書面資訊。';
+
+  @override
+  String settingsContractApplicationStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      's0': '已提交申請',
+      's1': '購買遭拒',
+      's2': '已通過，待財務確認入帳',
+      's3': '已確認入帳',
+      's4': '已失效',
+      's5': '使用者已撤銷',
+      'other': '狀態未知',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get settingsContractDetailNoPdfAvailable => '目前沒有可查看的 PDF。';

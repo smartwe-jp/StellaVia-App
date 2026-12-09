@@ -3406,6 +3406,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Contract document details could not be found.';
 
   @override
+  String settingsContractApplicationStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      's0': 'Application submitted',
+      's1': 'Purchase declined',
+      's2': 'Approved, awaiting payment confirmation',
+      's3': 'Payment confirmed',
+      's4': 'Expired',
+      's5': 'Withdrawn by applicant',
+      'other': 'Unknown status',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get settingsContractDetailNoPdfAvailable =>
       'There are no PDFs available yet.';
 

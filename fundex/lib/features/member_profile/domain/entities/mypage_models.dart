@@ -75,7 +75,7 @@ class MyPageApplyRecord {
     this.actualArrivalTime,
     this.settlementDate,
     this.paymentExpiryDate,
-    this.transferDeadline,
+    this.paymentDeadlineDate,
     this.period,
     this.startDate,
     this.endDate,
@@ -112,7 +112,7 @@ class MyPageApplyRecord {
   final String? actualArrivalTime;
   final String? settlementDate;
   final String? paymentExpiryDate;
-  final String? transferDeadline, period, startDate, endDate;
+  final String? paymentDeadlineDate, period, startDate, endDate;
   final num? expectedYield;
   final int? investNum;
   final num? investMoney;
