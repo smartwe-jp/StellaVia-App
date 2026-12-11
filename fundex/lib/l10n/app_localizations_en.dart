@@ -3406,6 +3406,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Contract document details could not be found.';
 
   @override
+  String get settingsContractProjectFilesTitle => 'Project documents';
+
+  @override
+  String get settingsContractApplicationFilesTitle => 'Application documents';
+
+  @override
   String settingsContractApplicationStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': 'Application submitted',

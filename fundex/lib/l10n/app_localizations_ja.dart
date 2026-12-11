@@ -3232,6 +3232,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsContractDetailMissingProject => '契約書面情報が見つかりません。';
 
   @override
+  String get settingsContractProjectFilesTitle => 'プロジェクト共通書面';
+
+  @override
+  String get settingsContractApplicationFilesTitle => '申込ごとの書面';
+
+  @override
   String settingsContractApplicationStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': '申込済み',

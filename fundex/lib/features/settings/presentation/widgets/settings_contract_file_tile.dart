@@ -8,12 +8,14 @@ class SettingsContractFileTile extends StatelessWidget {
     super.key,
     required this.title,
     required this.subtitle,
-    required this.onTap,
+    this.onTap,
+    this.badge,
   });
 
   final String title;
   final String subtitle;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -25,27 +27,21 @@ class SettingsContractFileTile extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: colors.primarySubtle,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              Icons.description_outlined,
-              color: colors.primary,
-              size: 18,
-            ),
-          ),
-          const SizedBox(width: UiTokens.spacing12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: SettingsContractTextStyles.fileTitle(context),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      style: SettingsContractTextStyles.fileTitle(context),
+                    ),
+                    if (badge case final chip?) chip,
+                  ],
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -57,8 +53,10 @@ class SettingsContractFileTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: UiTokens.spacing8),
-          Icon(Icons.chevron_right_rounded, color: colors.textTertiary),
+          if (onTap != null) ...[
+            const SizedBox(width: UiTokens.spacing8),
+            Icon(Icons.chevron_right_rounded, color: colors.textTertiary),
+          ],
         ],
       ),
     );

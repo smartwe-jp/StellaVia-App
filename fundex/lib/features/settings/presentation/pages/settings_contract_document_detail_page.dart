@@ -85,6 +85,36 @@ class SettingsContractDocumentDetailPage extends ConsumerWidget {
             );
           }
 
+          Widget sectionHeading(String label) => Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 8),
+            child: Text(
+              label,
+              style: appText.cardTitle.copyWith(color: colors.textPrimary),
+            ),
+          );
+
+          Widget fileSection(
+            SettingsContractDocument document, [
+            SettingsContractApplication? application,
+          ]) => Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: SettingsContractDocumentSection(
+              document: document,
+              application: application,
+              onOpenPdf: (file) => _openPdf(
+                context,
+                title: _resolvePdfTitle(document, file),
+                url: file.url!,
+              ),
+            ),
+          );
+
+          final commonDocuments = project.documents.where(
+            (doc) => !doc.isPeriodicReport,
+          );
+          final reports = project.documents.where(
+            (doc) => doc.isPeriodicReport,
+          );
           return ListView(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
             children: <Widget>[
@@ -105,38 +135,21 @@ class SettingsContractDocumentDetailPage extends ConsumerWidget {
                       context,
                     ).copyWith(color: colors.textSecondary),
                   ),
-                )
-              else
-                for (
-                  int index = 0;
-                  index < project.documents.length;
-                  index += 1
-                )
-                  Padding(
-                    padding: EdgeInsets.only(
-                      bottom: index == project.documents.length - 1 ? 0 : 16,
-                    ),
-                    child: SettingsContractDocumentSection(
-                      document: project.documents[index],
-                      onOpenPdf: (SettingsContractPdfFile file) => _openPdf(
-                        context,
-                        title: _resolvePdfTitle(project.documents[index], file),
-                        url: file.url!,
-                      ),
-                    ),
-                  ),
-              for (final application in project.applications)
-                Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: SettingsContractApplicationSection(
-                    application: application,
-                    onOpenPdf: (document, file) => _openPdf(
-                      context,
-                      title: _resolvePdfTitle(document, file),
-                      url: file.url!,
-                    ),
-                  ),
                 ),
+              if (commonDocuments.isNotEmpty) ...[
+                sectionHeading(l10n.settingsContractProjectFilesTitle),
+                for (final document in commonDocuments) fileSection(document),
+              ],
+              if (project.applications.isNotEmpty) ...[
+                sectionHeading(l10n.settingsContractApplicationFilesTitle),
+                for (final application in project.applications)
+                  for (final document in application.documents)
+                    fileSection(document, application),
+              ],
+              for (final report in reports) ...[
+                sectionHeading(report.description),
+                fileSection(report),
+              ],
             ],
           );
         },

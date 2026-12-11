@@ -1445,6 +1445,8 @@
   "settingsContractDetailTitle": "契約書面",
   "settingsContractDetailRelatedFilesTitle": "相關 PDF",
   "settingsContractDetailMissingProject": "找不到此契約書面資訊。",
+  "settingsContractProjectFilesTitle": "專案文件",
+  "settingsContractApplicationFilesTitle": "申請紀錄文件",
   "settingsContractApplicationStatus": "{status, select, s0{已提交申請} s1{購買遭拒} s2{已通過，待財務確認入帳} s3{已確認入帳} s4{已失效} s5{使用者已撤銷} other{狀態未知}}",
   "settingsContractDetailNoPdfAvailable": "目前沒有可查看的 PDF。",
   "settingsCompanyTradeNameLabel": "商號",

@@ -32,6 +32,9 @@ class SettingsContractDocument {
   final String description;
   final List<SettingsContractPdfFile> files;
 
+  // ProjectPdfResponse type 4 is a 財産管理報告書.
+  bool get isPeriodicReport => type == 4;
+
   bool get hasAvailablePdf =>
       files.any((SettingsContractPdfFile file) => file.hasUrl);
 }

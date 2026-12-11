@@ -1,9 +1,8 @@
-import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../support/settings_contract_document_models.dart';
-import '../support/settings_contract_text_styles.dart';
+import '../support/settings_contract_application_badge.dart';
 import 'settings_contract_file_tile.dart';
 
 class SettingsContractDocumentSection extends StatelessWidget {
@@ -11,16 +10,18 @@ class SettingsContractDocumentSection extends StatelessWidget {
     super.key,
     required this.document,
     required this.onOpenPdf,
+    this.application,
   });
 
   final SettingsContractDocument document;
+  final SettingsContractApplication? application;
   final ValueChanged<SettingsContractPdfFile> onOpenPdf;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
+    final badge = application == null
+        ? null
+        : contractApplicationBadge(context.l10n, application!.status);
     final availableFiles = document.files
         .where((SettingsContractPdfFile file) => file.hasUrl)
         .toList(growable: false);
@@ -28,19 +29,11 @@ class SettingsContractDocumentSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          document.description,
-          style: appText.cardTitle.copyWith(color: colors.textPrimary),
-        ),
-        const SizedBox(height: 8),
         if (availableFiles.isEmpty)
-          FundDetailContentCard(
-            child: Text(
-              context.l10n.settingsContractDetailNoPdfAvailable,
-              style: SettingsContractTextStyles.description(
-                context,
-              ).copyWith(color: colors.textSecondary),
-            ),
+          SettingsContractFileTile(
+            title: document.description,
+            subtitle: context.l10n.settingsContractDetailNoPdfAvailable,
+            badge: badge,
           )
         else
           for (final entry in availableFiles.asMap().entries)
@@ -49,6 +42,7 @@ class SettingsContractDocumentSection extends StatelessWidget {
                 bottom: entry.key == availableFiles.length - 1 ? 0 : 8,
               ),
               child: SettingsContractFileTile(
+                badge: badge,
                 title: _resolveItemTitle(document, entry.value, entry.key),
                 subtitle: _resolveItemSubtitle(context, entry.value),
                 onTap: () => onOpenPdf(entry.value),
@@ -86,41 +80,7 @@ class SettingsContractDocumentSection extends StatelessWidget {
     if (timestamp == null) {
       return context.l10n.pdfViewerPageTitle;
     }
-    final formatter = DateFormat('yyyy.MM.dd HH:mm', localeTag);
+    final formatter = DateFormat('yyyy.MM.dd HH:mm:ss', localeTag);
     return formatter.format(timestamp);
-  }
-}
-
-class SettingsContractApplicationSection extends StatelessWidget {
-  const SettingsContractApplicationSection({
-    super.key,
-    required this.application,
-    required this.onOpenPdf,
-  });
-  final SettingsContractApplication application;
-  final void Function(SettingsContractDocument, SettingsContractPdfFile)
-  onOpenPdf;
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final status = application.status;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '${l.lotteryApplyApplicationNumberLabel} ${application.processId?.isNotEmpty == true ? application.processId : '—'}',
-          style: context.appTextTheme.sectionTitle,
-        ),
-        Text(l.settingsContractApplicationStatus('s$status')),
-        for (final document in application.documents)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: SettingsContractDocumentSection(
-              document: document,
-              onOpenPdf: (file) => onOpenPdf(document, file),
-            ),
-          ),
-      ],
-    );
   }
 }

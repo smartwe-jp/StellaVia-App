@@ -3206,6 +3206,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsContractDetailMissingProject => '未找到该合同文档信息。';
 
   @override
+  String get settingsContractProjectFilesTitle => '项目文件';
+
+  @override
+  String get settingsContractApplicationFilesTitle => '申请记录文件';
+
+  @override
   String settingsContractApplicationStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': '已提交申请',
@@ -11683,6 +11689,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsContractDetailMissingProject => '找不到此契約書面資訊。';
+
+  @override
+  String get settingsContractProjectFilesTitle => '專案文件';
+
+  @override
+  String get settingsContractApplicationFilesTitle => '申請紀錄文件';
 
   @override
   String settingsContractApplicationStatus(String status) {

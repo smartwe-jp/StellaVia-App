@@ -1445,6 +1445,8 @@
   "settingsContractDetailTitle": "契約書面",
   "settingsContractDetailRelatedFilesTitle": "関連PDF",
   "settingsContractDetailMissingProject": "契約書面情報が見つかりません。",
+  "settingsContractProjectFilesTitle": "プロジェクト共通書面",
+  "settingsContractApplicationFilesTitle": "申込ごとの書面",
   "settingsContractApplicationStatus": "{status, select, s0{申込済み} s1{購入不可} s2{承認済み・入金確認待ち} s3{入金確認済み} s4{失効} s5{申込者による取消} other{状態不明}}",
   "settingsContractDetailNoPdfAvailable": "閲覧できるPDFはまだありません。",
   "settingsCompanyTradeNameLabel": "商号",

@@ -6159,6 +6159,18 @@ abstract class AppLocalizations {
   /// **'Contract document details could not be found.'**
   String get settingsContractDetailMissingProject;
 
+  /// No description provided for @settingsContractProjectFilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project documents'**
+  String get settingsContractProjectFilesTitle;
+
+  /// No description provided for @settingsContractApplicationFilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application documents'**
+  String get settingsContractApplicationFilesTitle;
+
   /// No description provided for @settingsContractApplicationStatus.
   ///
   /// In en, this message translates to:
