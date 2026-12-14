@@ -2,17 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../domain/entities/home_simulation.dart';
-import '../../../auth/presentation/providers/auth_providers.dart';
-import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../../investment/presentation/support/investment_verification_guard.dart';
-import '../../../member_profile/domain/repositories/verification_entry_repository.dart';
-import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
-import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 
 const bundledFundCampaignAsset = 'assets/banner-h5/fund.html';
 
@@ -93,15 +87,40 @@ bool isFundCampaignDocument(Uri current, Uri campaign) {
       current.path == campaign.path;
 }
 
+// Older hosted pages checked eligibility in JS. Redirect their two existing
+// buttons without changing overview refresh or calculator behavior.
+const campaignInvestmentBinding = r'''
+(() => {
+  if (!window.StellaFundCampaign || typeof requestApplicationContext !== 'function' ||
+      typeof investButtons === 'undefined' || typeof campaignProjectId !== 'string') return;
+  for (const button of investButtons) {
+    button.onclick = () => window.StellaFundCampaign.postMessage('apply/' + campaignProjectId);
+  }
+})();
+''';
+
+String? campaignApplicationProjectId(String message) =>
+    RegExp(r'^apply/([0-9]+)$').firstMatch(message)?.group(1);
+
+Future<void> bindCampaignInvestment(
+  WebViewController controller,
+  Uri current,
+  Uri campaign,
+) async {
+  if (!isFundCampaignDocument(current, campaign)) return;
+  try {
+    await controller.runJavaScript(campaignInvestmentBinding);
+  } on PlatformException {
+    // The WebView may have been dismissed during page initialization.
+  }
+}
+
 Future<void> configureFundCampaign(
   WebViewController controller,
   BuildContext context,
-  WidgetRef ref,
   Uri campaign,
 ) async {
-  String? eligibleProjectId;
   bool navigating = false;
-  int latestCheck = 0;
   Future<bool> isCampaignDocument() async {
     if (!context.mounted) return false;
     final url = Uri.tryParse(await controller.currentUrl() ?? '');
@@ -142,88 +161,20 @@ Future<void> configureFundCampaign(
   return controller.addJavaScriptChannel(
     'StellaFundCampaign',
     onMessageReceived: (message) async {
-      if (!context.mounted ||
-          ModalRoute.of(context)?.isCurrent != true ||
-          navigating) {
-        return;
-      }
-      if (!await isCampaignDocument() ||
+      if (message.message == 'simulate') return simulate();
+      final id = campaignApplicationProjectId(message.message);
+      if (id == null ||
           navigating ||
           !context.mounted ||
           ModalRoute.of(context)?.isCurrent != true) {
         return;
       }
-      final request = RegExp(
-        r'^applicationContext/(\d+)/(\d+)$',
-      ).firstMatch(message.message);
-      if (request != null) {
-        final requestId = int.tryParse(request.group(1)!);
-        if (requestId == null) return;
-        final projectId = request.group(2)!;
-        final check = ++latestCheck;
-        eligibleProjectId = null;
-        var eligible = false;
-        final data = <String, Object?>{};
-        try {
-          final signedIn = ref.read(isAuthenticatedProvider).requireValue;
-          data['signedIn'] = signedIn;
-          if (signedIn) {
-            final (entry, detail) = await (
-              ref.read(verificationEntryRepositoryProvider).load(),
-              ref.read(fetchFundProjectApplyDetailUseCaseProvider)(
-                projectId: projectId,
-              ),
-            ).wait;
-            if (check != latestCheck) return;
-            data['corporate'] = entry.kind == VerificationEntryKind.corporate;
-            data['memberStatus'] = entry.personalStatus;
-            data['corporateStatus'] = entry.status;
-            data['available'] = detail.availableApplyTotal;
-            eligible =
-                canProceedWithInvestment(
-                  entry,
-                  InvestmentAction.fundApplication,
-                ) &&
-                (detail.availableApplyTotal ?? 0) > 0;
-          }
-        } catch (_) {
-          data['failed'] = true;
-        }
-        if (await isCampaignDocument() &&
-            context.mounted &&
-            check == latestCheck) {
-          if (eligible) eligibleProjectId = projectId;
-          try {
-            await controller.runJavaScript(
-              'window.receiveApplicationContext?.($requestId, ${jsonEncode(data)})',
-            );
-          } on PlatformException {
-            // The user may have dismissed the WebView while the request completed.
-            if (check == latestCheck) eligibleProjectId = null;
-          }
-        }
-        return;
-      }
       navigating = true;
       try {
-        switch (message.message) {
-          case 'simulate':
-            await _openCampaignSimulation(controller, context);
-          case 'login':
-            await context.push('/login');
-          case 'verify':
-            await openMemberProfileEntry(context, ref);
-          case 'applicationReady':
-            final projectId = eligibleProjectId;
-            if (projectId == null) return;
-            eligibleProjectId = null;
-            await openFundApplication(
-              context,
-              ref,
-              projectId,
-              isAuthenticated:
-                  ref.read(isAuthenticatedProvider).valueOrNull == true,
-            );
+        if (await isCampaignDocument() &&
+            context.mounted &&
+            ModalRoute.of(context)?.isCurrent == true) {
+          await openFundApplication(context, id);
         }
       } finally {
         navigating = false;

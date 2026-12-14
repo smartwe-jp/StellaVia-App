@@ -21,6 +21,12 @@ class LegacyPageProfile {
   final String rowsKey;
 }
 
+/// A non-success API code with an explicit server message. Remains a
+/// StateError for existing clients that handle legacy envelope failures.
+class LegacyEnvelopeRejection extends StateError {
+  LegacyEnvelopeRejection(super.message);
+}
+
 class LegacyEnvelopeCodec {
   const LegacyEnvelopeCodec({
     this.profile = const LegacyEnvelopeProfile(successCodes: <String>{'200'}),
@@ -179,6 +185,20 @@ class LegacyEnvelopeCodec {
     Map<String, dynamic> payload, {
     required String fallbackMessage,
   }) {
+    final code = payload[profile.codeKey];
+    if (code != null &&
+        code.toString().trim().isNotEmpty &&
+        !isSuccessCode(code)) {
+      for (final key in [
+        profile.primaryMessageKey,
+        profile.secondaryMessageKey,
+      ]) {
+        final text = payload[key];
+        if (text is String && text.trim().isNotEmpty) {
+          throw LegacyEnvelopeRejection(text.trim());
+        }
+      }
+    }
     throw StateError(
       resolveErrorMessage(payload, fallbackMessage: fallbackMessage),
     );

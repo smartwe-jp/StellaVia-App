@@ -4,6 +4,7 @@ import 'package:company_api_runtime/company_api_runtime.dart';
 import 'package:core_network/core_network.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/features/investment/data/datasources/fund_project_remote_data_source.dart';
+import 'package:fundex/features/investment/presentation/support/fund_application_rejection.dart';
 
 class _FakeAdapter implements HttpClientAdapter {
   _FakeAdapter(this._handler);
@@ -56,6 +57,28 @@ CoreHttpClient _buildClient(
 
 void main() {
   group('FundProjectRemoteDataSourceImpl', () {
+    test(
+      'HTTP 200 with a rejected campaign ID retains the dialog message',
+      () async {
+        final client = _buildClient((options) async {
+          expect(options.path, FundProjectApiPaths.projectDetail);
+          expect(options.queryParameters['id'], '470699310157004800');
+          return _jsonOk('{"msg":"入力した情報を検査して下さい","code":500,"data":null}');
+        });
+        final source = FundProjectRemoteDataSourceImpl(client);
+        await expectLater(
+          source.fetchFundProjectDetail(id: '470699310157004800'),
+          throwsA(
+            isA<LegacyEnvelopeRejection>().having(
+              fundApplicationServerRejection,
+              'application alert',
+              '入力した情報を検査して下さい',
+            ),
+          ),
+        );
+      },
+    );
+
     test('fetchFundProjectList uses list endpoint and parses envelope', () async {
       final client = _buildClient((options) async {
         expect(options.method, 'GET');

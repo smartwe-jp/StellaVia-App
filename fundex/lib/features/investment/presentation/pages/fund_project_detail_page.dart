@@ -7,7 +7,6 @@ import '../support/investment_verification_guard.dart';
 import '../../../home/presentation/support/fund_simulation_terms.dart';
 import '../../../../app/config/environment_provider.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
-import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../domain/entities/fund_project.dart';
 import '../providers/fund_project_favorite_providers.dart';
 import '../providers/fund_project_providers.dart';
@@ -73,8 +72,6 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
   Widget build(BuildContext context) {
     final projectId = widget.projectId;
     final detailAsync = ref.watch(fundProjectDetailProvider(projectId));
-    final isAuthenticated =
-        ref.watch(isAuthenticatedProvider).asData?.value ?? false;
     final favoriteProjectIds = ref.watch(
       fundProjectFavoritesControllerProvider,
     );
@@ -124,14 +121,10 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
       bottomNavigationBar: project != null
           ? FundProjectDetailActionBar(
               project: project,
-              onApply: () => openFundApplication(
-                context,
-                ref,
-                projectId,
-                isAuthenticated: isAuthenticated,
-              ),
+              onApply: () => openFundApplication(context, projectId),
               onSimulate: () => context.push(
-                '/home/simulation', extra: simulationTermsFor(project),
+                '/home/simulation',
+                extra: simulationTermsFor(project),
               ),
             )
           : SafeArea(

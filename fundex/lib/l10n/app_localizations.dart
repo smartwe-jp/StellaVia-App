@@ -7455,6 +7455,12 @@ abstract class AppLocalizations {
   /// **'Corporate verification must be complete before you can apply for or purchase a fund. View your application progress in Member Information.'**
   String get corporateInvestmentVerificationRequired;
 
+  /// No description provided for @fundApplySoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'This fund has reached its application limit.'**
+  String get fundApplySoldOut;
+
   /// No description provided for @fundApplyVerificationRequiredTitle.
   ///
   /// In en, this message translates to:

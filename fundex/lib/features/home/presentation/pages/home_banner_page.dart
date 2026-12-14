@@ -92,10 +92,14 @@ class HomeBannerPage extends ConsumerWidget {
       key: ValueKey(url),
       pageUri: pageUri,
       useAppNavigation: true,
+      onPageFinished: hostedFund || bundledFund
+          ? (controller, current) =>
+                bindCampaignInvestment(controller, current, pageUri)
+          : null,
       configureController: hostedFund || bundledFund || miles
           ? (controller) async {
               if (hostedFund || bundledFund) {
-                await configureFundCampaign(controller, context, ref, pageUri);
+                await configureFundCampaign(controller, context, pageUri);
                 if (hostedFund || !context.mounted) return;
               }
               if (id == 'miles') {

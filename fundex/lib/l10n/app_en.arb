@@ -1758,6 +1758,7 @@
   "lotteryApplyStep6Body": "We have confirmed your payment. \nDistribution schedules will be sent via notifications.",
   "lotteryApplyReceiptLabel": "Receipt No:",
   "corporateInvestmentVerificationRequired": "Corporate verification must be complete before you can apply for or purchase a fund. View your application progress in Member Information.",
+  "fundApplySoldOut": "This fund has reached its application limit.",
   "fundApplyVerificationRequiredTitle": "Verification required",
   "fundApplyVerificationRequiredMessage": "Fund applications are available only to verified members. Please complete verification first.",
   "fundDetailUnknownValue": "--",

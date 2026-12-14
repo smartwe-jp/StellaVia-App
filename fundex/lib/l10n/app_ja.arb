@@ -1718,6 +1718,7 @@
   "lotteryApplyStep6Body": "入金を確認しました。\n分配スケジュールは通知でお知らせします。",
   "lotteryApplyReceiptLabel": "受付商品：",
   "corporateInvestmentVerificationRequired": "法人のお客様は法人認証が完了すると、ファンドの申込み・購入ができます。会員情報で申請状況をご確認ください。",
+  "fundApplySoldOut": "現在、本ファンドの申込枠は満了しております。",
   "fundApplyVerificationRequiredTitle": "未認証",
   "fundApplyVerificationRequiredMessage": "ファンド申込は認証済み会員のみご利用いただけます。先に認証を完了してください。",
   "fundDetailUnknownValue": "--",

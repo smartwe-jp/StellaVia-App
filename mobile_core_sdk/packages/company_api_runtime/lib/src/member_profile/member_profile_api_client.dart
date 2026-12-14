@@ -156,11 +156,9 @@ class MemberProfileApiClient {
     const codec = LegacyEnvelopeCodec();
     final payload = codec.toJsonMap(response.data);
     if (!codec.isSuccessCode(payload['code'])) {
-      throw StateError(
-        codec.resolveErrorMessage(
-          payload,
-          fallbackMessage: 'Unable to load corporate verification.',
-        ),
+      codec.throwFailure(
+        payload,
+        fallbackMessage: 'Unable to load corporate verification.',
       );
     }
     if (!payload.containsKey('data')) {

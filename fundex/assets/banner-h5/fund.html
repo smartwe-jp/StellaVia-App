@@ -297,16 +297,11 @@ document.addEventListener('visibilitychange', () => {
 const investButtons = all('.fdv2-hero-btn--invest,.fdv2-cta-btn');
 const notice = document.createElement('dialog');
 notice.className = 'campaign-apply-notice';
-notice.innerHTML = '<h3></h3><p></p><form method="dialog"><button value="close">閉じる</button><button value="verify" hidden>確認へ進む</button></form>';
+notice.innerHTML = '<h3></h3><p></p><form method="dialog"><button value="close">閉じる</button></form>';
 document.body.append(notice);
-notice.onclose = () => {
-  if (notice.returnValue === 'verify') window.StellaFundCampaign?.postMessage('verify');
-};
-function showApplyNotice(title, body, verify = false) {
+function showApplyNotice(title, body) {
   notice.querySelector('h3').textContent = title;
   notice.querySelector('p').textContent = body;
-  notice.querySelector('[value="verify"]').hidden = !verify;
-  notice.returnValue = '';
   if (!notice.open) notice.showModal();
 }
 function showRequestFailure() {
@@ -325,49 +320,16 @@ function showOpeningTime(project) {
     ? '募集開始の準備中です。しばらくしてから再度お試しください。'
     : '本ファンドの募集は '+start+' 開始予定です。開始まで今しばらくお待ちください。');
 }
-function applicationDecision(data) {
-  if (!data || data.failed) return 'error';
-  if (!data.signedIn) return 'login';
-  const verified = data.corporate ? data.corporateStatus === 'CONFIRMED' : data.memberStatus === 4;
-  const eligible = verified || (!data.corporate && data.memberStatus === 5);
-  if (eligible && data.available > 0) return 'applicationReady';
-  if (!verified) return 'verify';
-  if (data.available == null) return 'error';
-  return 'soldOut';
-}
-let checkingApplication = false;
-let resolveContext;
-let applicationRequestId = 0;
-window.receiveApplicationContext = (id, data) => {
-  if (id === applicationRequestId) resolveContext?.(data);
-};
-function requestApplicationContext() {
-  return new Promise(resolve => {
-    const timeout = setTimeout(() => resolve({failed:true}), 20000);
-    resolveContext = data => { clearTimeout(timeout); resolve(data); };
-    window.StellaFundCampaign.postMessage('applicationContext/' + (++applicationRequestId) + '/' + campaignProjectId);
-  });
-}
 async function invest() {
-  if (checkingApplication) return;
-  checkingApplication = true;
-  try {
-    const project = await refreshOverview();
-    if (!project) return showRequestFailure();
-    if (numeric(project.projectStatus) !== 1) return showOpeningTime(project);
-    if (!window.StellaFundCampaign) return location.assign(applyUrl);
-    const decision = applicationDecision(await requestApplicationContext());
-    switch (decision) {
-      case 'login':
-      case 'applicationReady': window.StellaFundCampaign.postMessage(decision); break;
-      case 'verify': showApplyNotice('本人確認が必要です','会員情報ページより本人確認手続きを完了のうえ、再度お申し込みください。',true); break;
-      case 'soldOut': showApplyNotice('申込枠満了のお知らせ','現在、本ファンドの申込枠は満了しております。'); break;
-      default: showRequestFailure();
-    }
-  } finally {
-    resolveContext = null;
-    checkingApplication = false;
+  if (window.StellaFundCampaign) {
+    window.StellaFundCampaign.postMessage('apply/' + campaignProjectId);
+    return;
   }
+  // Standalone browser only.
+  const project = await refreshOverview();
+  if (!project) return showRequestFailure();
+  if (numeric(project.projectStatus) !== 1) return showOpeningTime(project);
+  location.assign(applyUrl);
 }
 for (const button of investButtons) button.onclick = invest;
 const demo=one('.fdv2-demo-mask'), units=demo.querySelector('input');

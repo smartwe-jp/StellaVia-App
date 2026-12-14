@@ -25,8 +25,9 @@ bool canProceedWithInvestment(
 Future<VerificationEntry?> checkInvestmentAccess(
   BuildContext context,
   WidgetRef ref,
-  InvestmentAction action,
-) async {
+  InvestmentAction action, {
+  Future<void> Function(VerificationEntry entry)? onDenied,
+}) async {
   final VerificationEntry entry;
   try {
     entry = await ref.read(verificationEntryRepositoryProvider).load();
@@ -40,6 +41,10 @@ Future<VerificationEntry?> checkInvestmentAccess(
     return null;
   }
   if (canProceedWithInvestment(entry, action)) return entry;
+  if (onDenied != null) {
+    await onDenied(entry);
+    return null;
+  }
   final l = context.l10n;
   final corporate = entry.kind == VerificationEntryKind.corporate;
   final viewProfile = await AppDialogs.showAdaptiveAlert<bool>(
@@ -67,21 +72,5 @@ Future<VerificationEntry?> checkInvestmentAccess(
   return null;
 }
 
-Future<void> openFundApplication(
-  BuildContext context,
-  WidgetRef ref,
-  String projectId, {
-  required bool isAuthenticated,
-}) async {
-  if (!isAuthenticated) {
-    context.push('/login');
-    return;
-  }
-  final entry = await checkInvestmentAccess(
-    context,
-    ref,
-    InvestmentAction.fundApplication,
-  );
-  if (!context.mounted || entry == null) return;
-  context.push('/funds/$projectId/lottery-apply');
-}
+Future<void> openFundApplication(BuildContext context, String projectId) =>
+    context.push<void>('/funds/$projectId/lottery-apply');

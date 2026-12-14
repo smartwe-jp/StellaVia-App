@@ -3932,6 +3932,9 @@ class AppLocalizationsJa extends AppLocalizations {
       '法人のお客様は法人認証が完了すると、ファンドの申込み・購入ができます。会員情報で申請状況をご確認ください。';
 
   @override
+  String get fundApplySoldOut => '現在、本ファンドの申込枠は満了しております。';
+
+  @override
   String get fundApplyVerificationRequiredTitle => '未認証';
 
   @override

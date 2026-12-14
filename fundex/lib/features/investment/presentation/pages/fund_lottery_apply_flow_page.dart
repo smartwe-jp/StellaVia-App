@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,10 +6,13 @@ import 'package:intl/intl.dart';
 
 import '../../../member_profile/domain/repositories/verification_entry_repository.dart';
 import '../support/investment_verification_guard.dart';
+import '../../../../app/config/environment_provider.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../domain/entities/fund_project.dart';
 import '../providers/fund_project_providers.dart';
+import '../providers/fund_application_start_provider.dart';
+import '../support/fund_application_rejection.dart';
 import '../support/fund_lottery_apply_models.dart';
 import '../support/fund_lottery_apply_step.dart';
 import 'fund_lottery_apply/fund_lottery_apply_amount_step.dart';
@@ -63,11 +65,11 @@ class _FundLotteryApplyFlowPageState
   int _selectedUnits = _minimumUnits;
   int _currentMaximumUnits = _defaultMaxMultiplier;
   bool _isSyncingUnitsController = false;
-  bool _accessGranted = false;
   final Set<int> _checkedDocuments = <int>{};
   final Set<int> _openedDocuments = <int>{};
   bool _agreedToApply = false;
   bool _isApplying = false;
+  bool _showingRejection = false;
   bool _isReportingDeposit = false;
   bool _isPurchasingWithStandbyBalance = false;
   bool _hasReportedDepositCompleted = false;
@@ -80,11 +82,6 @@ class _FundLotteryApplyFlowPageState
     _selectedUnits = _resolveInitialUnits();
     _unitsController = TextEditingController(text: _selectedUnits.toString());
     _unitsController.addListener(_handleUnitsChanged);
-    if (_requiresVerifiedApplicationAccess) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(_ensureVerifiedApplicationAccess());
-      });
-    }
   }
 
   int _resolveInitialUnits() {
@@ -209,14 +206,42 @@ class _FundLotteryApplyFlowPageState
   void _goPreviousOrPop() {
     final previous = _currentStep.previous;
     if (previous == null || previous.index < widget.initialStep.index) {
-      if (context.canPop()) {
-        context.pop();
-      } else {
-        context.go('/funds/${widget.projectId}');
-      }
+      _leaveApplication();
       return;
     }
     _goToStep(previous);
+  }
+
+  void _leaveApplication() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/funds/${widget.projectId}');
+    }
+  }
+
+  Future<void> _rejectApplication(String message) async {
+    if (_showingRejection || !mounted) return;
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isCurrent) return;
+    _showingRejection = true;
+    final l10n = context.l10n;
+    try {
+      await AppDialogs.showAdaptiveAlert<void>(
+        context: context,
+        title: l10n.lotteryApplyFlowTitle,
+        message: message,
+        barrierDismissible: false,
+        actions: [
+          AppDialogAction(label: l10n.commonConfirm, isDefaultAction: true),
+        ],
+      );
+      if (mounted && route.isCurrent) {
+        _leaveApplication();
+      }
+    } finally {
+      _showingRejection = false;
+    }
   }
 
   void _goHome() {
@@ -250,35 +275,6 @@ class _FundLotteryApplyFlowPageState
   bool get _shouldLockSubmittedBackNavigation =>
       _currentStep == FundLotteryApplyStep.submitted &&
       _blocksBackOnSubmittedStep;
-
-  Future<void> _ensureVerifiedApplicationAccess() async {
-    if (!mounted) return;
-    final isAuthenticated = ref.read(isAuthenticatedProvider).asData?.value;
-    if (isAuthenticated != true) {
-      if (!mounted) {
-        return;
-      }
-      context.go('/login');
-      return;
-    }
-
-    final entry = await checkInvestmentAccess(
-      context,
-      ref,
-      InvestmentAction.fundApplication,
-    );
-    if (!mounted) return;
-    if (entry != null) {
-      setState(() => _accessGranted = true);
-      return;
-    }
-    if (ModalRoute.of(context)?.isCurrent != true) return;
-    if (context.canPop()) {
-      context.pop();
-      return;
-    }
-    context.go('/funds/${widget.projectId}');
-  }
 
   bool _canProceedStep2(int requiredCount) =>
       _checkedDocuments.length == requiredCount;
@@ -453,7 +449,7 @@ class _FundLotteryApplyFlowPageState
     return message;
   }
 
-  bool _shouldBypassIdentityVerificationError(Object error) {
+  bool _isIdentityVerificationError(Object error) {
     final message = _extractApplyErrorMessage(error);
     if (message == null) {
       return false;
@@ -494,6 +490,11 @@ class _FundLotteryApplyFlowPageState
         context,
         ref,
         InvestmentAction.fundApplication,
+        onDenied: (entry) => _rejectApplication(
+          entry.kind == VerificationEntryKind.corporate
+              ? context.l10n.corporateInvestmentVerificationRequired
+              : context.l10n.fundApplyVerificationRequiredMessage,
+        ),
       );
       if (!mounted || verified == null) return;
       await ref
@@ -508,11 +509,15 @@ class _FundLotteryApplyFlowPageState
       if (!mounted) {
         return;
       }
-      if (verified?.kind == VerificationEntryKind.personal &&
-          _shouldBypassIdentityVerificationError(error)) {
-        _showToast(_identityVerificationBypassNotice);
-        _blocksBackOnSubmittedStep = true;
-        _goNextStep();
+      if (_isIdentityVerificationError(error)) {
+        if (verified?.kind == VerificationEntryKind.personal &&
+            ref.read(appEnvironmentProvider).allowsTestFundIdentityError) {
+          _showToast(_identityVerificationBypassNotice);
+          _blocksBackOnSubmittedStep = true;
+          _goNextStep();
+        } else {
+          await _rejectApplication(_resolveApplyErrorMessage(context, error));
+        }
         return;
       }
       _showToast(_resolveApplyErrorMessage(context, error));
@@ -682,22 +687,62 @@ class _FundLotteryApplyFlowPageState
 
   @override
   Widget build(BuildContext context) {
-    if (_requiresVerifiedApplicationAccess && !_accessGranted) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
     final l10n = context.l10n;
     final colors = context.appColors;
-    final detailAsync = ref.watch(fundProjectDetailProvider(widget.projectId));
-    final applyDetailAsync = ref.watch(
-      fundProjectApplyDetailProvider(widget.projectId),
+    final loading = _FlowLoadingScaffold(
+      title: l10n.lotteryApplyFlowTitle,
+      onBack: _goPreviousOrPop,
     );
+    FundApplicationStart? data;
+    if (_requiresVerifiedApplicationAccess) {
+      final provider = fundApplicationStartProvider(widget.projectId);
+      final start = ref.watch(provider);
+      if (start.isLoading) return loading;
+      final result = start.asData?.value;
+      final rejection = fundApplicationServerRejection(start.error);
+      if (result == null && rejection == null) {
+        return _FlowErrorScaffold(
+          title: l10n.lotteryApplyFlowTitle,
+          body: l10n.uiErrorRequestFailed,
+          retryLabel: l10n.commonRetry,
+          onRetry: () => ref.invalidate(provider),
+          onBack: _goPreviousOrPop,
+        );
+      }
+      if (result == null || result.status != FundApplicationStatus.ready) {
+        if (!_showingRejection && ModalRoute.isCurrentOf(context) == true) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted || ModalRoute.isCurrentOf(context) != true) return;
+            final current = ref.read(provider);
+            if (!identical(current, start)) return;
+            if (result?.status == FundApplicationStatus.login) {
+              context.pushReplacement('/login');
+            } else {
+              _rejectApplication(
+                rejection ?? fundApplicationRejectionMessage(context, result!),
+              );
+            }
+          });
+        }
+        return loading;
+      }
+      data = result;
+    }
+    final detailAsync = data == null
+        ? ref.watch(fundProjectDetailProvider(widget.projectId))
+        : AsyncData(data.project);
+    final applyDetailAsync = data == null
+        ? ref.watch(fundProjectApplyDetailProvider(widget.projectId))
+        : AsyncData(data.detail!);
     final accountStatisticAsync = ref.watch(myPageAccountStatisticProvider);
+    if (data != null &&
+        accountStatisticAsync.isLoading &&
+        !accountStatisticAsync.hasValue) {
+      return loading;
+    }
 
     return detailAsync.when(
-      loading: () => _FlowLoadingScaffold(
-        title: l10n.lotteryApplyFlowTitle,
-        onBack: _goPreviousOrPop,
-      ),
+      loading: () => loading,
       error: (Object _, StackTrace __) => _FlowErrorScaffold(
         title: l10n.lotteryApplyFlowTitle,
         body: l10n.fundListLoadError,
@@ -710,10 +755,7 @@ class _FundLotteryApplyFlowPageState
       ),
       data: (FundProject project) {
         if (applyDetailAsync.isLoading) {
-          return _FlowLoadingScaffold(
-            title: l10n.lotteryApplyFlowTitle,
-            onBack: _goPreviousOrPop,
-          );
+          return loading;
         }
         if (applyDetailAsync.hasError || !applyDetailAsync.hasValue) {
           return _FlowErrorScaffold(
@@ -814,7 +856,7 @@ class _FundLotteryApplyFlowPageState
                   : SizedBox.square(
                       dimension: 32,
                       child: Material(
-                        color: Colors.transparent,
+                        type: MaterialType.transparency,
                         child: InkWell(
                           borderRadius: BorderRadius.circular(8),
                           onTap: _goPreviousOrPop,
@@ -1117,7 +1159,7 @@ class _FlowLoadingScaffold extends StatelessWidget {
           foregroundColor: colors.textPrimary,
         ),
       ),
-      body: const Center(child: CircularProgressIndicator.adaptive()),
+      body: const Center(child: AppLoadingIndicator()),
     );
   }
 }

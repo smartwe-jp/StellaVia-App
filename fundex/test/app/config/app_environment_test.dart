@@ -4,6 +4,26 @@ import 'package:fundex/app/config/app_flavor.dart';
 
 void main() {
   group('EnvironmentFactory', () {
+    test('fund identity error exception stays on the test OA server', () {
+      for (final flavor in AppFlavor.values) {
+        final env = EnvironmentFactory.fromFlavor(flavor);
+        expect(env.allowsTestFundIdentityError, flavor != AppFlavor.prod);
+        expect(
+          env
+              .copyWith(oaApiBaseUrl: 'https://stellavia.co.jp/api')
+              .allowsTestFundIdentityError,
+          isFalse,
+        );
+      }
+      expect(
+        EnvironmentFactory.fromFlavor(
+          AppFlavor.prod,
+          oaApiBaseUrlOverride: 'https://testoa.gutingjun.com/api',
+        ).allowsTestFundIdentityError,
+        isFalse,
+      );
+    });
+
     test('builds dev defaults', () {
       final env = EnvironmentFactory.fromFlavor(AppFlavor.dev);
 

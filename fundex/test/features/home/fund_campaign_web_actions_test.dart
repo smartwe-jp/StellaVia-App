@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/features/home/presentation/support/fund_campaign_web_actions.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -18,8 +17,6 @@ class _Controller extends Fake implements WebViewController {
 
 class _Context extends Fake implements BuildContext {}
 
-class _Ref extends Fake implements WidgetRef {}
-
 void main() {
   final manifest = Uri.parse(
     'https://stellavia.co.jp/c-assets/home_banners.json',
@@ -29,12 +26,30 @@ void main() {
   final bundled = Uri.parse(bundledFundCampaignAsset);
   final file = Uri.parse('file:///flutter_assets/$bundledFundCampaignAsset');
 
+  test('only accepts navigation with a numeric project ID', () {
+    expect(
+      campaignApplicationProjectId('apply/470699310157004800'),
+      '470699310157004800',
+    );
+    for (final message in [
+      'apply/',
+      'apply/42?step=submitted',
+      'apply/../1',
+      'applicationReady',
+      'applicationContext/1/42',
+      'login',
+      'verify',
+    ]) {
+      expect(campaignApplicationProjectId(message), isNull);
+    }
+  });
+
   test(
     'hosted and bundled campaigns register the native application bridge',
     () async {
       for (final page in [hosted, legacy, bundled]) {
         final controller = _Controller();
-        await configureFundCampaign(controller, _Context(), _Ref(), page);
+        await configureFundCampaign(controller, _Context(), page);
         expect(
           controller.channels,
           unorderedEquals([

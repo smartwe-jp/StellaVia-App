@@ -64,6 +64,7 @@ class AppWebViewerPage<T> extends StatefulWidget {
     this.assetKey,
     this.fallbackAssetKey,
     this.configureController,
+    this.onPageFinished,
     this.useAppNavigation = false,
     this.onInterceptNavigation,
     required this.title,
@@ -79,6 +80,7 @@ class AppWebViewerPage<T> extends StatefulWidget {
   final String? fallbackAssetKey;
   final bool useAppNavigation;
   final Future<void> Function(WebViewController)? configureController;
+  final Future<void> Function(WebViewController, Uri)? onPageFinished;
   final bool Function(Uri uri)? onInterceptNavigation;
   final String title;
   final AppWebViewerTexts texts;
@@ -147,14 +149,17 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
             return;
           }
           final matcher = widget.onPageFinishedResult;
+          final uri = Uri.tryParse(url);
           if (matcher != null) {
-            final uri = Uri.tryParse(url);
             final result = uri == null ? null : matcher(uri);
             if (result != null) {
               _allowRoutePop = true;
               Navigator.of(context).pop<T>(result);
               return;
             }
+          }
+          if (uri != null) {
+            unawaited(widget.onPageFinished?.call(_controller, uri));
           }
           setState(() {
             _hasMainFrameError = false;

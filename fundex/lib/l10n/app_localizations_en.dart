@@ -4141,6 +4141,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Corporate verification must be complete before you can apply for or purchase a fund. View your application progress in Member Information.';
 
   @override
+  String get fundApplySoldOut => 'This fund has reached its application limit.';
+
+  @override
   String get fundApplyVerificationRequiredTitle => 'Verification required';
 
   @override

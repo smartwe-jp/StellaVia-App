@@ -23,6 +23,10 @@ class AppEnvironment {
 
   bool get isProduction => flavor == AppFlavor.prod;
 
+  bool get allowsTestFundIdentityError =>
+      !isProduction &&
+      Uri.tryParse(oaApiBaseUrl)?.host == 'testoa.gutingjun.com';
+
   bool get allowsTestSelfieUploadFailure =>
       !isProduction &&
       Uri.tryParse(memberApiBaseUrl)?.host == 'testoa.gutingjun.com';

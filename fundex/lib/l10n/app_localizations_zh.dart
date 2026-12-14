@@ -3898,6 +3898,9 @@ class AppLocalizationsZh extends AppLocalizations {
       '完成法人认证后才能申购或购买基金。请前往会员资料查看认证进度。';
 
   @override
+  String get fundApplySoldOut => '该基金的申请名额已满。';
+
+  @override
   String get fundApplyVerificationRequiredTitle => '未认证';
 
   @override
@@ -12382,6 +12385,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get corporateInvestmentVerificationRequired =>
       '完成法人認證後才能申購或購買基金。請前往會員資料查看認證進度。';
+
+  @override
+  String get fundApplySoldOut => '該基金的申請名額已滿。';
 
   @override
   String get fundApplyVerificationRequiredTitle => '未認證';
