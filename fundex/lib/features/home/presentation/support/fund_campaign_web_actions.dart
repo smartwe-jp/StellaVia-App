@@ -80,77 +80,65 @@ Future<void> _openCampaignSimulation(
   await context.push('/home/simulation', extra: terms);
 }
 
-Future<void> configureHostedCampaignCalculator(
-  WebViewController controller,
-  BuildContext context,
-  Uri campaign,
-) async {
-  bool opening = false;
-  Future<void> open([String? payload]) async {
-    if (opening) return;
-    opening = true;
-    try {
-      final current = Uri.tryParse(await controller.currentUrl() ?? '');
-      if (current != null &&
-          isHostedFundCampaign(current, campaign) &&
-          current.path == campaign.path &&
-          context.mounted &&
-          ModalRoute.of(context)?.isCurrent == true) {
-        await _openCampaignSimulation(controller, context, payload);
-      }
-    } finally {
-      opening = false;
-    }
+// The controller survives navigation. Only the original campaign may use
+// the bridge, even when another fund page is hosted on the same origin.
+bool isFundCampaignDocument(Uri current, Uri campaign) {
+  if (campaign.toString() == bundledFundCampaignAsset) {
+    return current.toString() == 'about:blank' ||
+        (current.isScheme('file') &&
+            current.path.endsWith('/$bundledFundCampaignAsset'));
   }
-
-  await controller.addJavaScriptChannel(
-    'StellaSimulationTerms',
-    onMessageReceived: (m) => open(m.message),
-  );
-  await controller.addJavaScriptChannel(
-    'StellaCampaignCalculator',
-    onMessageReceived: (m) async {
-      if (m.message == 'simulate') await open();
-    },
-  );
+  return campaign.isScheme('https') &&
+      isHostedFundCampaign(current, campaign) &&
+      current.path == campaign.path;
 }
 
 Future<void> configureFundCampaign(
   WebViewController controller,
   BuildContext context,
   WidgetRef ref,
+  Uri campaign,
 ) async {
   String? eligibleProjectId;
   bool navigating = false;
   int latestCheck = 0;
   Future<bool> isCampaignDocument() async {
+    if (!context.mounted) return false;
     final url = Uri.tryParse(await controller.currentUrl() ?? '');
-    return url != null &&
-        (url.toString() == 'about:blank' ||
-            (url.isScheme('file') &&
-                url.path.endsWith('/$bundledFundCampaignAsset')));
+    return url != null && isFundCampaignDocument(url, campaign);
+  }
+
+  Future<void> simulate([String? payload]) async {
+    if (navigating ||
+        !context.mounted ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    navigating = true;
+    try {
+      if (await isCampaignDocument() &&
+          context.mounted &&
+          ModalRoute.of(context)?.isCurrent == true) {
+        await _openCampaignSimulation(controller, context, payload);
+      }
+    } finally {
+      navigating = false;
+    }
   }
 
   await controller.addJavaScriptChannel(
     'StellaSimulationTerms',
-    onMessageReceived: (message) async {
-      if (navigating ||
-          !context.mounted ||
-          ModalRoute.of(context)?.isCurrent != true) {
-        return;
-      }
-      navigating = true;
-      try {
-        if (await isCampaignDocument() &&
-            context.mounted &&
-            ModalRoute.of(context)?.isCurrent == true) {
-          await _openCampaignSimulation(controller, context, message.message);
-        }
-      } finally {
-        navigating = false;
-      }
-    },
+    onMessageReceived: (message) => simulate(message.message),
   );
+  if (campaign.isScheme('https')) {
+    // Older hosted pages send a bare action without the simulation terms.
+    await controller.addJavaScriptChannel(
+      'StellaCampaignCalculator',
+      onMessageReceived: (message) async {
+        if (message.message == 'simulate') await simulate();
+      },
+    );
+  }
   return controller.addJavaScriptChannel(
     'StellaFundCampaign',
     onMessageReceived: (message) async {
@@ -160,6 +148,7 @@ Future<void> configureFundCampaign(
         return;
       }
       if (!await isCampaignDocument() ||
+          navigating ||
           !context.mounted ||
           ModalRoute.of(context)?.isCurrent != true) {
         return;
@@ -173,6 +162,7 @@ Future<void> configureFundCampaign(
         final projectId = request.group(2)!;
         final check = ++latestCheck;
         eligibleProjectId = null;
+        var eligible = false;
         final data = <String, Object?>{};
         try {
           final signedIn = ref.read(isAuthenticatedProvider).requireValue;
@@ -189,26 +179,27 @@ Future<void> configureFundCampaign(
             data['memberStatus'] = entry.personalStatus;
             data['corporateStatus'] = entry.status;
             data['available'] = detail.availableApplyTotal;
-            if (canProceedWithInvestment(
+            eligible =
+                canProceedWithInvestment(
                   entry,
                   InvestmentAction.fundApplication,
                 ) &&
-                (detail.availableApplyTotal ?? 0) > 0) {
-              eligibleProjectId = projectId;
-            }
+                (detail.availableApplyTotal ?? 0) > 0;
           }
         } catch (_) {
           data['failed'] = true;
         }
-        if (context.mounted &&
-            check == latestCheck &&
-            await isCampaignDocument()) {
+        if (await isCampaignDocument() &&
+            context.mounted &&
+            check == latestCheck) {
+          if (eligible) eligibleProjectId = projectId;
           try {
             await controller.runJavaScript(
               'window.receiveApplicationContext?.($requestId, ${jsonEncode(data)})',
             );
           } on PlatformException {
             // The user may have dismissed the WebView while the request completed.
+            if (check == latestCheck) eligibleProjectId = null;
           }
         }
         return;

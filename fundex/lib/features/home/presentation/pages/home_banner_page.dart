@@ -83,21 +83,20 @@ class HomeBannerPage extends ConsumerWidget {
     }
     final pageUri = Uri.parse(url);
     final bundledFund = url == bundledFundCampaignAsset;
+    final hostedFund = isHostedFundCampaign(pageUri, manifest);
+    final miles =
+        id == 'miles' &&
+        (url == 'assets/banner-h5/miles.html' ||
+            _isStellaviaLink(pageUri, manifest));
     return AppWebViewerPage<void>(
       key: ValueKey(url),
       pageUri: pageUri,
       useAppNavigation: true,
-      configureController: isHostedFundCampaign(pageUri, manifest)
-          ? (controller) =>
-                configureHostedCampaignCalculator(controller, context, pageUri)
-          : (id == 'miles' &&
-                    (url == 'assets/banner-h5/miles.html' ||
-                        _isStellaviaLink(pageUri, manifest))) ||
-                bundledFund
+      configureController: hostedFund || bundledFund || miles
           ? (controller) async {
-              if (bundledFund) {
-                await configureFundCampaign(controller, context, ref);
-                if (!context.mounted) return;
+              if (hostedFund || bundledFund) {
+                await configureFundCampaign(controller, context, ref, pageUri);
+                if (hostedFund || !context.mounted) return;
               }
               if (id == 'miles') {
                 await configureMilesRankValidity(
