@@ -10,6 +10,16 @@ import '../../../investment/presentation/support/fund_lottery_apply_models.dart'
 import '../../../investment/presentation/support/fund_lottery_apply_step.dart';
 import '../../domain/entities/mypage_models.dart';
 
+const hostFundManagementLocation = '/profile/host-funds';
+
+void popMyPageSection(BuildContext context) {
+  if (context.canPop()) {
+    context.pop();
+  } else {
+    context.go('/profile');
+  }
+}
+
 enum MyPageSectionType {
   pendingApplications('pending'),
   coolingOff('cooling-off'),

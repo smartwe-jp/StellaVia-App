@@ -325,7 +325,7 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
           foregroundColor: colors.textPrimary,
           leading: AppNavigationIconButton(
             icon: Icons.arrow_back_rounded,
-            onTap: () => context.pop(),
+            onTap: () => popMyPageSection(context),
             backgroundColor: colors.surface.withValues(alpha: 0),
             foregroundColor: colors.textPrimary,
           ),

@@ -134,6 +134,7 @@ My Page 的サマリー入口打开 `/profile/summary`。サマリー使用 Figm
 ### 宿主ファンド管理（SP）
 
 My Page 快捷入口打开 `/profile/host-funds`。以 [Figma SP](https://www.figma.com/design/xul33CFNblfWc9zdEQo4yF/?node-id=12400-41435) 的内容区块为基准，使用 AppFilterBar、FundMyPageProjectCard 和已有持仓环形图。
+- 抽选申请完成后，点击「抽選結果を確認する」进入 My Page 下的 `/profile/host-funds`，刷新「応募中」第一页。返回时回到 My Page，已完成的申请表单退出导航栈。旧版独立列表没有上一页时也返回 My Page。
 - 「応募中」「入金前」分别按 `status:[0]`、`status:[2]` 查询 /crowdfunding/user/apply/list，`marketType:1`，每页 10 条。保留后台总数；支持基金详情和有 processId 的申请撤回，沿用现有确认流程。
 - 收款账户按 /member/bank-account/info 的 accountPool 优先，再回退项目详情 liveJapanBank。仅在项目收款账户场景提示会员编号与片假名的汇款备注。
 - 「運用前」「運用中」分别以 status: [1, 7, 3]、[4] 请求 POST /crowdfunding/user/invest/chart，显示各自持仓分布。「運用前」列出响应中的持仓。「運用中」下方复用 My Page 的運用中投资记录列表与卡片，按 projectStatus=4 分页；点击携带所选投资记录进入運用中详情。

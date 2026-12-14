@@ -21,6 +21,7 @@ import 'fund_lottery_apply/fund_lottery_apply_confirm_step.dart';
 import 'fund_lottery_apply/fund_lottery_apply_documents_step.dart';
 import 'fund_lottery_apply/fund_lottery_apply_selected_step.dart';
 import 'fund_lottery_apply/fund_lottery_apply_submitted_step.dart';
+import '../../../member_profile/presentation/providers/host_fund_management_providers.dart';
 import '../../../member_profile/presentation/providers/mypage_providers.dart';
 import '../../../member_profile/presentation/support/mypage_section_support.dart';
 import '../../../wallet/presentation/providers/wallet_providers.dart';
@@ -256,10 +257,10 @@ class _FundLotteryApplyFlowPageState
     }
   }
 
-  void _goToMyPageApplyingList() {
-    context.go(
-      '/profile/my/section-list?type=${MyPageSectionType.pendingApplications.queryValue}&filter=${MyPageApplyHistoryFilter.applying.queryValue}',
-    );
+  void _goToHostFundApplications() {
+    ref.invalidate(hostFundApplicationsProvider((status: 0, page: 1)));
+    // Keep My Page under the application list and discard the completed form.
+    context.go(hostFundManagementLocation);
   }
 
   void _showToast(String message) {
@@ -1047,7 +1048,7 @@ class _FundLotteryApplyFlowPageState
                                 l10n.lotteryApplyDemoCheckResultAction,
                             onDemoCheckResult:
                                 widget.allowSubmittedResultAdvance
-                                ? _goToMyPageApplyingList
+                                ? _goToHostFundApplications
                                 : _back,
                           ),
                         FundLotteryApplyStep.selected =>

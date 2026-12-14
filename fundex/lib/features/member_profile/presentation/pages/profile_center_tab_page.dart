@@ -11,6 +11,7 @@ import '../../../notifications/presentation/providers/notifications_providers.da
 import '../providers/member_profile_providers.dart';
 import '../providers/verification_entry_provider.dart';
 import '../support/member_profile_entry_navigation.dart';
+import '../support/mypage_section_support.dart';
 import '../widgets/my_page_identity_header.dart';
 import '../widgets/my_page_shortcuts.dart';
 import '../widgets/my_page_chart_refresh_scope.dart';
@@ -80,7 +81,7 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
                 const MyPageChartRefreshScope(child: MyPageMembershipSection()),
                 MyPageShortcuts(
                   onSummary: () => context.push('/profile/summary'),
-                  onFunds: () => context.push('/profile/host-funds'),
+                  onFunds: () => context.push(hostFundManagementLocation),
                   onTrades: () => context.push('/profile/my/secondary-market'),
                   onMiles: () => context.push('/profile/miles'),
                   onSettings: openSettings,

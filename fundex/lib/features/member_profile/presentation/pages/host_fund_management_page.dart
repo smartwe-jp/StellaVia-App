@@ -1,11 +1,11 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/host_fund_management_providers.dart';
 import '../providers/mypage_membership_providers.dart';
 import '../support/host_fund_management.dart';
+import '../support/mypage_section_support.dart';
 import '../widgets/host_fund_applications.dart';
 import '../widgets/host_fund_holdings.dart';
 import '../widgets/host_fund_returns.dart';
@@ -23,7 +23,7 @@ class HostFundManagementPage extends ConsumerWidget {
         icon: Icons.arrow_back_rounded,
         backgroundColor: context.appColors.surface,
         foregroundColor: context.appColors.textPrimary,
-        onTap: () => context.pop(),
+        onTap: () => popMyPageSection(context),
       ),
     ),
     body: SafeArea(
