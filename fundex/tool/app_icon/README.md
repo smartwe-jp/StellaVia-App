@@ -1,6 +1,6 @@
 # App icons
 
-The launcher artwork is the supplied STELLAVIA purple symbol, stored in `source.svg`.
+Use `pearl.png` (1254 × 1254) directly as the approved master. Scale the full image without cropping, compositing or changing the shadows. The relief files are references only.
 
 Regenerate on macOS from `fundex/`:
 
@@ -8,9 +8,10 @@ Regenerate on macOS from `fundex/`:
 rtk proxy swift tool/app_icon/generate.swift
 ```
 
-- iOS: regenerate every filename in the existing AppIcon Contents.json. White RGB background without alpha; includes the 1024 px marketing icon.
-- Android: replace mdpi–xxxhdpi launcher PNGs (48–192 px). API 26+ resolves the same `@mipmap/ic_launcher` name to an adaptive icon with a white background and transparent foregrounds (108–432 px).
-- Preserve the logo proportions. The SVG is centered with its original padding on iOS and legacy Android. Adaptive foregrounds use 75% of the canvas height, leaving the visible symbol at 50% for launcher masking and motion.
-- Do not pre-round iOS corners; the operating system applies the mask.
+- iOS uses opaque RGB icons for every catalog size including 1024 px.
+- Android legacy icons use the full image at 48–192 px.
+- Android adaptive icons center the full image in the 72 dp viewport of a
+  108 dp layer (108–432 px). Only the outer padding is transparent.
+  The launcher applies its own mask.
 
-Validation: checked every catalog entry's pixel dimensions, RGB/no-alpha iOS output, and all Android PNG dimensions/alpha channels. Device launcher appearance requires rebuilding/reinstalling the app; hot reload does not replace launcher icons.
+Rebuild and reinstall to see launcher changes. Hot reload does not update icons.

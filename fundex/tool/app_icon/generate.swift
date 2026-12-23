@@ -8,8 +8,12 @@ import UniformTypeIdentifiers
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     .deletingLastPathComponent().deletingLastPathComponent()
 let fm = FileManager.default
-let sourceURL = root.appendingPathComponent("tool/app_icon/source.svg")
-guard let source = NSImage(contentsOf: sourceURL) else { fatalError("Missing source.svg") }
+let sourceURL = root.appendingPathComponent("tool/app_icon/pearl.png")
+guard let input = CGImageSourceCreateWithURL(sourceURL as CFURL, nil),
+      let source = CGImageSourceCreateImageAtIndex(input, 0, nil),
+      source.width == source.height, source.width >= 1024 else {
+    fatalError("Expected a full-bleed square icon of at least 1024 px")
+}
 
 func render(_ size: Int, fraction: CGFloat, transparent: Bool, to url: URL) throws {
     let context = CGContext(data: nil, width: size, height: size,
@@ -17,19 +21,9 @@ func render(_ size: Int, fraction: CGFloat, transparent: Bool, to url: URL) thro
         space: CGColorSpace(name: CGColorSpace.sRGB)!,
         bitmapInfo: (transparent ? CGImageAlphaInfo.premultipliedLast : CGImageAlphaInfo.noneSkipLast).rawValue)!
     context.interpolationQuality = .high
-    if !transparent {
-        context.setFillColor(CGColor(gray: 1, alpha: 1))
-        context.fill(CGRect(x: 0, y: 0, width: size, height: size))
-    }
-    let scale = CGFloat(size) * fraction / max(source.size.width, source.size.height)
-    let width = source.size.width * scale
-    let height = source.size.height * scale
-    let rect = CGRect(x: (CGFloat(size) - width) / 2, y: (CGFloat(size) - height) / 2,
-                      width: width, height: height)
-    NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
-    source.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1)
-    NSGraphicsContext.restoreGraphicsState()
+    let side = CGFloat(size) * fraction
+    let inset = (CGFloat(size) - side) / 2
+    context.draw(source, in: CGRect(x: inset, y: inset, width: side, height: side))
     try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     let destination = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
     CGImageDestinationAddImage(destination, context.makeImage()!, nil)
@@ -56,8 +50,8 @@ let densities: [(String, Int, Int)] = [
 for (density, legacy, adaptive) in densities {
     let folder = res.appendingPathComponent("mipmap-\(density)")
     try render(legacy, fraction: 1, transparent: false, to: folder.appendingPathComponent("ic_launcher.png"))
-    // The SVG includes padding; its visible symbol fills half of the adaptive canvas.
-    try render(adaptive, fraction: 0.75, transparent: true, to: folder.appendingPathComponent("ic_launcher_foreground.png"))
+    // Place the intact tile in the 72 dp viewport of the 108 dp adaptive layer.
+    try render(adaptive, fraction: 72.0 / 108.0, transparent: true, to: folder.appendingPathComponent("ic_launcher_foreground.png"))
 }
 let adaptiveFolder = res.appendingPathComponent("mipmap-anydpi-v26")
 try fm.createDirectory(at: adaptiveFolder, withIntermediateDirectories: true)
