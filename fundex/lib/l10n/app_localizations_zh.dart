@@ -27,6 +27,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginSendCode => '发送验证码';
 
   @override
+  String get loginEmailInstructions =>
+      '输入注册时使用的邮箱地址，点击「发送验证码」，我们将向该邮箱发送 4 位验证码。';
+
+  @override
+  String get loginEmailExample => 'stellavia@example.com';
+
+  @override
+  String get loginRequestCode => '发送验证码';
+
+  @override
+  String loginCodeInstructions(String email) {
+    return '请输入发送至 $email 的 4 位验证码。';
+  }
+
+  @override
+  String get loginCodeMissing => '没有收到验证码？';
+
+  @override
+  String get loginResend => '重新发送';
+
+  @override
+  String loginResendCountdown(int seconds) {
+    return '重新发送（$seconds秒）';
+  }
+
+  @override
   String get loginSendCodeSuccess => '验证码已发送。';
 
   @override
@@ -221,6 +247,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get registerSubtitle => '开通安全账号，统一管理投资、订房与会员权益。';
+
+  @override
+  String get signupIntroStepOne => '每份1万日元起，成为宿主';
+
+  @override
+  String get signupIntroStepTwo => '投资回报与宿主里程';
+
+  @override
+  String get signupIntroStepThree => '使用宿主里程预订酒店';
+
+  @override
+  String get signupBeforeStart => 'BEFORE YOU START';
+
+  @override
+  String get signupPrepare => '注册前请准备';
+
+  @override
+  String get signupPersonalSummary => '可在线完成身份认证。';
+
+  @override
+  String get signupPersonalBank => '本人名下的银行账户';
+
+  @override
+  String get signupPersonalId => '身份证明文件（如驾驶证、个人编号卡）';
+
+  @override
+  String get signupPersonalPhone => '带摄像头的智能手机（无需读取 IC 芯片）';
+
+  @override
+  String get signupCorporateSummary => '提交法人信息和所需文件后，将通过邮寄方式进行确认。';
+
+  @override
+  String get signupCorporateInfo => '填写法人信息和交易目的';
+
+  @override
+  String get signupCorporateCertificate => '上传登记事项证明书';
+
+  @override
+  String get signupCorporateId => '提交法定代表人或交易负责人的身份证明文件';
+
+  @override
+  String get signupCorporateMail => '邮寄所需文件，由我司核实并审核';
+
+  @override
+  String get signupPrivacy => '我同意《个人信息处理事项》';
+
+  @override
+  String get signupStartEmail => '使用邮箱注册';
+
+  @override
+  String get corpGuideTitle => '法人认证流程';
+
+  @override
+  String get corpGuideIntro => '提交法人信息及所需文件后，将通过邮寄方式确认。完成确认可能需要数日。';
+
+  @override
+  String get corpGuideDetails => '填写法人信息';
+
+  @override
+  String get corpGuideUpload => '上传所需文件';
+
+  @override
+  String get corpGuideMail => '邮寄确认';
+
+  @override
+  String get corpGuideDone => '完成正式注册';
+
+  @override
+  String get corpGuideStart => '开始法人认证';
 
   @override
   String get registerQuickTitle => '创建账号';
@@ -601,7 +696,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get registerPolicyDescription => '此处示例展示复用的底部弹框。后续可接入正式法务内容与版本记录。';
 
   @override
-  String get registerSubmit => '创建账号';
+  String get registerSubmit => '注册';
 
   @override
   String get registerBackToLogin => '已有账号？去登录';
@@ -971,6 +1066,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String homeAccountName(String name) {
     return '$name';
   }
+
+  @override
+  String homeRegistrationStep(int step) {
+    return '第 $step / 4 步';
+  }
+
+  @override
+  String get homeRegistrationTitle => '完成正式注册，开始投资';
+
+  @override
+  String get homeRegistrationHint => '约需 5 分钟，请准备好身份证件';
+
+  @override
+  String get homeReviewTitle => '正在审核正式注册申请';
+
+  @override
+  String get homeReviewHint => '审核结果将通过推送通知和邮件发送。';
+
+  @override
+  String get homeSummaryLabel => '账户概览';
+
+  @override
+  String get homeSummaryRate => '宿主里程获取率';
+
+  @override
+  String get homeSummaryMiles => '持有宿主里程';
 
   @override
   String get homeReminderProfileTitle => '请完成认证';
@@ -5546,6 +5667,284 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonOther => '其他';
 
   @override
+  String get verificationPreviewTitle => '个人认证预览';
+
+  @override
+  String get verificationPreviewHint => '使用模拟资料，照片和申请不会提交到后台。请勿使用真实证件。';
+
+  @override
+  String get verificationPreviewFailOnce => '模拟首次提交失败';
+
+  @override
+  String get documentCameraTitle => '拍摄身份证件';
+
+  @override
+  String get documentCameraFront => '正面';
+
+  @override
+  String get documentCameraBack => '背面';
+
+  @override
+  String get documentCameraTilt => '斜面';
+
+  @override
+  String get documentCameraFace => '人脸';
+
+  @override
+  String get documentCameraAlign => '请将证件完整放入取景框内。';
+
+  @override
+  String get documentCameraHint => '请避开反光和阴影，确保文字清晰后按下快门。';
+
+  @override
+  String get documentCameraReview => '请确认整张证件都在画面内，且文字清晰可读。';
+
+  @override
+  String get documentCameraRetake => '重新拍摄';
+
+  @override
+  String get documentCameraUse => '使用照片';
+
+  @override
+  String get documentCameraFallback => '打开系统相机';
+
+  @override
+  String get personalBankEyebrow => 'BANK ACCOUNT';
+
+  @override
+  String get personalBankTitle => '登记提现账户';
+
+  @override
+  String get personalBankBody => '请登记本人名下的账户，用于接收分红、赎回款及出售所得。';
+
+  @override
+  String get personalReviewNext => '确认填写内容';
+
+  @override
+  String get personalReviewTitle => '确认填写内容';
+
+  @override
+  String get personalReviewEdit => '修改';
+
+  @override
+  String get personalReviewName => '姓名';
+
+  @override
+  String get personalReviewDocument => '证件';
+
+  @override
+  String get personalReviewPhotos => '拍摄';
+
+  @override
+  String get personalReviewExperience => '投资经验';
+
+  @override
+  String get personalReviewAccount => '账户';
+
+  @override
+  String get personalReviewSkipped => '未登记';
+
+  @override
+  String get personalReviewSubmit => '提交认证申请';
+
+  @override
+  String get personalAuditPendingTitle => '正在审核中';
+
+  @override
+  String get personalAuditPendingBody => '已收到您的认证申请。审核结果将通过推送和邮件通知您。';
+
+  @override
+  String get personalAuditRegistered => '会员注册';
+
+  @override
+  String get personalAuditApplied => '提交认证申请';
+
+  @override
+  String get personalAuditReviewing => '审核';
+
+  @override
+  String get personalAuditApproved => '认证完成，开始投资';
+
+  @override
+  String get personalAuditWaiting => '等待审核期间';
+
+  @override
+  String get personalAuditFunds => '查看宿主基金';
+
+  @override
+  String get personalAuditSimulation => '模拟分红和宿主里程';
+
+  @override
+  String get personalAuditHotels => '查看可用宿主里程入住的酒店';
+
+  @override
+  String get personalAuditRetryTitle => '请重新提交认证申请';
+
+  @override
+  String get personalAuditRetryBody => '我们未能确认您提交的资料。请核对以下信息后重新申请。';
+
+  @override
+  String get personalAuditReasons => '未能确认的原因';
+
+  @override
+  String get personalAuditReasonNotice => '请查看审核结果通知。如需了解详情，请联系我们。';
+
+  @override
+  String get personalAuditRetryNote => '请核对已保存的内容，修改相关信息后重新申请。';
+
+  @override
+  String get personalAuditRetryAction => '修改并重新申请';
+
+  @override
+  String get personalAuditSamplePhoto => '证件照片不清晰';
+
+  @override
+  String get personalAuditSampleAddress => '填写的地址与证件地址不一致';
+
+  @override
+  String get personalApprovedTitle => '正式认证已完成';
+
+  @override
+  String get personalApprovedBody => '现在可以投资宿主基金了。';
+
+  @override
+  String get personalApprovedReward => '认证奖励';
+
+  @override
+  String get personalApprovedCredited => '已计入宿主里程余额';
+
+  @override
+  String get personalApprovedNote => '宿主里程并非现金分配，使用价值会变动，1 里程不等于 1 日元。';
+
+  @override
+  String get personalApprovedFunds => '查看宿主基金';
+
+  @override
+  String get personalApprovedSampleCampaign =>
+      '首次投资基金最高可获 40,000 宿主里程（活动期间 2026.12.14–12.21）';
+
+  @override
+  String get personalReceivedTitle => '已收到您的认证申请';
+
+  @override
+  String get personalReceivedBody => '审核结果将通过推送和邮件通知您。审核期间仍可浏览基金和酒店。';
+
+  @override
+  String get personalReceivedStatus => '当前会员状态';
+
+  @override
+  String get personalReceivedPending => '认证申请（待审核）';
+
+  @override
+  String get personalReceivedCheck => '查看审核状态';
+
+  @override
+  String get personalReceivedHome => '返回首页';
+
+  @override
+  String get personalIdentityEyebrow => 'IDENTITY';
+
+  @override
+  String get personalDocumentSelect => '请选择身份证件';
+
+  @override
+  String get personalDocumentFrame => '将证件正面对准框内拍摄';
+
+  @override
+  String get personalDocumentLighting =>
+      '请在光线充足的地方拍摄，避免反光。上传证件照片后，将进行人脸拍摄（自拍）。';
+
+  @override
+  String get personalDocumentStart => '开始拍摄';
+
+  @override
+  String get personalSuitabilityEyebrow => 'SUITABILITY';
+
+  @override
+  String get personalExperienceHint => '请选择投资经验';
+
+  @override
+  String get personalContactEyebrow => 'CONTACT INFO';
+
+  @override
+  String get personalContactTitle => '联系方式和地址';
+
+  @override
+  String get personalMobileLabel => '手机号码';
+
+  @override
+  String get personalSmsAction => '短信认证';
+
+  @override
+  String get personalSmsVerified => '已完成短信认证';
+
+  @override
+  String get personalBuildingLabel => '楼名及房间号';
+
+  @override
+  String get personalBasicEyebrow => 'PROFILE';
+
+  @override
+  String get personalStageBasic => '基本信息';
+
+  @override
+  String get personalStageSuitability => '适当性评估';
+
+  @override
+  String get personalStageIdentity => '身份认证';
+
+  @override
+  String get personalStageBank => '提现账户';
+
+  @override
+  String get personalFamilyKana => '姓（片假名）';
+
+  @override
+  String get personalGivenKana => '名（片假名）';
+
+  @override
+  String get personalGuideNav => '正式注册指南';
+
+  @override
+  String get personalGuideEyebrow => 'REGISTRATION';
+
+  @override
+  String get personalGuideTitle => '完成正式注册，开始投资';
+
+  @override
+  String get personalGuideBody => '投资宿主基金前，需要依法完成身份认证。填写申请约需 5 分钟。';
+
+  @override
+  String get personalGuideBasicDetail => '姓名、出生日期及地址';
+
+  @override
+  String get personalGuideExperience => '职业与投资经验';
+
+  @override
+  String get personalGuideSuitability => '投资者适当性评估';
+
+  @override
+  String get personalGuidePhotos => '拍摄证件及面部照片';
+
+  @override
+  String get personalGuideBank => '提现账户';
+
+  @override
+  String get personalGuideBankDetail => '用于收取分红和本金的账户';
+
+  @override
+  String get personalGuideMinute => '约 1 分钟';
+
+  @override
+  String get personalGuideTwoMinutes => '约 2 分钟';
+
+  @override
+  String get personalGuideCamera => '带摄像头的智能手机';
+
+  @override
+  String get personalGuideSave => '可暂存已填写的内容，稍后继续申请。';
+
+  @override
   String get memberProfileFlowTitle => '本人信息输入';
 
   @override
@@ -8392,10 +8791,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fundListNoMatchBody => '请调整筛选条件，或稍后再试。';
 
   @override
-  String get guestWelcomeReading => '';
+  String get guestWelcomeTitle => '未来的安心，\n当下的乐趣。';
 
   @override
-  String get guestWelcomeDisclaimer => '※ 不保证未来的投资表现。';
+  String get guestWelcomeSubtitle => '每份1万日元起，享受宿主优待';
+
+  @override
+  String get guestWelcomeOfferIntro => '现在完成正式注册';
+
+  @override
+  String get guestWelcomeOfferReward => '获赠 3,000 宿主里程';
 
   @override
   String get guestGuideLearn => '了解宿主优待机制';
@@ -8419,7 +8824,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guestGuideEmailIntro => '使用邮箱验证码注册，身份认证可在注册后完成。';
 
   @override
-  String get guestAccountEyebrow => 'ACCOUNT';
+  String get signupProgressDone => '完成';
+
+  @override
+  String get signupEmailTitle => '请输入邮箱地址';
+
+  @override
+  String get signupEmailDescription => '我们会向该邮箱发送 4 位验证码。此邮箱也将用于登录。';
+
+  @override
+  String get signupVerificationEyebrow => 'VERIFICATION';
+
+  @override
+  String get signupOfferNote => '活动时间和条件请查看活动详情。';
+
+  @override
+  String get signupPersonalNext => '目前已完成初步注册。请在线完成个人身份认证，办理正式注册。';
+
+  @override
+  String get signupCorporateNext => '目前已完成初步注册。法人正式注册需提交法人信息和所需文件，并通过邮寄确认。';
+
+  @override
+  String get signupPersonalTimeline => '个人认证流程';
+
+  @override
+  String get signupPersonalIdentity => '拍摄身份证件并完成人脸认证';
+
+  @override
+  String get signupPersonalApply => '登记银行账户并提交正式注册申请';
+
+  @override
+  String get signupPersonalContinue => '前往个人认证';
+
+  @override
+  String get signupCorporateContinue => '前往法人认证';
+
+  @override
+  String get signupTimelineTitle => '开始投资的步骤';
+
+  @override
+  String get signupProvisional => '宿主注册（初步注册）';
+
+  @override
+  String get signupApply => '申请正式注册';
+
+  @override
+  String get signupDuration => '约 5 分钟';
+
+  @override
+  String get signupReview => '审核并完成正式注册';
+
+  @override
+  String get signupInvest => '投资宿主基金';
+
+  @override
+  String get signupMinimum => '每份 1 万日元起';
+
+  @override
+  String get guestAccountEyebrow => 'SIGN UP';
 
   @override
   String get guestCreatedEyebrow => 'ACCOUNT CREATED';
@@ -8428,7 +8890,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guestSendCode => '发送验证码';
 
   @override
-  String get guestSpamHint => '若未收到，请查看垃圾邮件文件夹。';
+  String get guestSpamHint => '请同时检查垃圾邮件文件夹。如需修改邮箱，请返回上一步。';
 
   @override
   String get guestExistingLogin => '已有账户？登录';
@@ -8465,28 +8927,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guestSubmitHint => '输入验证码并同意以上所有事项后即可注册。';
 
   @override
-  String get guestNextSteps => '可以继续进行身份认证，也可以返回基金列表浏览。';
+  String get guestNextSteps => '目前已完成初步注册。投资宿主基金前，还需要完成包含身份认证在内的正式注册。';
 
   @override
   String get guestVerifyRequired => '申请投资需完成身份认证。';
 
   @override
-  String get guestGuideCheckEmail => '请查看邮箱';
+  String get guestGuideCheckEmail => '输入验证码';
 
   @override
   String get guestGuideChangeEmail => '更换邮箱';
 
   @override
-  String get guestGuideCreated => '注册已完成';
+  String get guestGuideCreated => '宿主注册已完成';
 
   @override
-  String get guestGuideVerify => '前往身份认证';
+  String get guestGuideVerify => '前往正式注册';
 
   @override
-  String get guestGuideLater => '稍后认证，返回基金列表';
+  String get guestGuideLater => '稍后再说（前往基金列表）';
 
   @override
   String get guestGuideVerifyIntro => '下一步可选择个人或法人认证。';
+
+  @override
+  String get tutorialSkip => '跳过';
+
+  @override
+  String get tutorialStart => '开始体验';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -8510,6 +8978,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get loginSendCode => '發送驗證碼';
+
+  @override
+  String get loginEmailInstructions =>
+      '輸入註冊時使用的電子郵件地址，點選「發送驗證碼」，我們會寄出 4 位數驗證碼。';
+
+  @override
+  String get loginEmailExample => 'stellavia@example.com';
+
+  @override
+  String get loginRequestCode => '發送驗證碼';
+
+  @override
+  String loginCodeInstructions(String email) {
+    return '請輸入寄至 $email 的 4 位數驗證碼。';
+  }
+
+  @override
+  String get loginCodeMissing => '未收到驗證碼？';
+
+  @override
+  String get loginResend => '重新發送';
+
+  @override
+  String loginResendCountdown(int seconds) {
+    return '重新發送（$seconds秒）';
+  }
 
   @override
   String get loginSendCodeSuccess => '驗證碼已發送。';
@@ -8706,6 +9200,75 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get registerSubtitle => '開通安全帳號，統一管理投資、訂房與會員權益。';
+
+  @override
+  String get signupIntroStepOne => '每份1萬日圓起，成為宿主';
+
+  @override
+  String get signupIntroStepTwo => '投資回報與宿主里程';
+
+  @override
+  String get signupIntroStepThree => '使用宿主里程預訂飯店';
+
+  @override
+  String get signupBeforeStart => 'BEFORE YOU START';
+
+  @override
+  String get signupPrepare => '註冊前請準備';
+
+  @override
+  String get signupPersonalSummary => '可線上完成身分驗證。';
+
+  @override
+  String get signupPersonalBank => '本人名下的銀行帳戶';
+
+  @override
+  String get signupPersonalId => '身分證明文件（如駕照、個人編號卡）';
+
+  @override
+  String get signupPersonalPhone => '具備相機的智慧型手機（無需讀取 IC 晶片）';
+
+  @override
+  String get signupCorporateSummary => '提交法人資料與所需文件後，將透過郵寄方式確認。';
+
+  @override
+  String get signupCorporateInfo => '填寫法人資料與交易目的';
+
+  @override
+  String get signupCorporateCertificate => '上傳登記事項證明書';
+
+  @override
+  String get signupCorporateId => '提交法人代表或交易負責人的身分證明文件';
+
+  @override
+  String get signupCorporateMail => '郵寄所需文件，由本公司確認並審核';
+
+  @override
+  String get signupPrivacy => '我同意《個人資料處理事項》';
+
+  @override
+  String get signupStartEmail => '使用電子郵件註冊';
+
+  @override
+  String get corpGuideTitle => '法人認證流程';
+
+  @override
+  String get corpGuideIntro => '提交法人資料與所需文件後，將透過郵寄方式確認。確認可能需要數日。';
+
+  @override
+  String get corpGuideDetails => '填寫法人資料';
+
+  @override
+  String get corpGuideUpload => '上傳所需文件';
+
+  @override
+  String get corpGuideMail => '郵寄確認';
+
+  @override
+  String get corpGuideDone => '完成正式註冊';
+
+  @override
+  String get corpGuideStart => '開始法人認證';
 
   @override
   String get registerQuickTitle => '建立帳號';
@@ -9086,7 +9649,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get registerPolicyDescription => '此處示例展示複用的底部彈框。後續可接入正式法務內容與版本紀錄。';
 
   @override
-  String get registerSubmit => '建立帳號';
+  String get registerSubmit => '註冊';
 
   @override
   String get registerBackToLogin => '已有帳號？去登入';
@@ -9457,6 +10020,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String homeAccountName(String name) {
     return '$name';
   }
+
+  @override
+  String homeRegistrationStep(int step) {
+    return '第 $step / 4 步';
+  }
+
+  @override
+  String get homeRegistrationTitle => '完成正式註冊，開始投資';
+
+  @override
+  String get homeRegistrationHint => '約需 5 分鐘，請準備好身分證件';
+
+  @override
+  String get homeReviewTitle => '正在審核正式註冊申請';
+
+  @override
+  String get homeReviewHint => '審核結果將透過推播通知和電子郵件發送。';
+
+  @override
+  String get homeSummaryLabel => '帳戶概覽';
+
+  @override
+  String get homeSummaryRate => '宿主里程獲取率';
+
+  @override
+  String get homeSummaryMiles => '持有宿主里程';
 
   @override
   String get homeReminderProfileTitle => '請完成認證';
@@ -14035,6 +14624,284 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get commonOther => '其他';
 
   @override
+  String get verificationPreviewTitle => '個人認證預覽';
+
+  @override
+  String get verificationPreviewHint => '使用模擬資料，相片和申請不會提交至後台。請勿使用真實證件。';
+
+  @override
+  String get verificationPreviewFailOnce => '模擬首次提交失敗';
+
+  @override
+  String get documentCameraTitle => '拍攝身分證件';
+
+  @override
+  String get documentCameraFront => '正面';
+
+  @override
+  String get documentCameraBack => '背面';
+
+  @override
+  String get documentCameraTilt => '斜面';
+
+  @override
+  String get documentCameraFace => '臉部';
+
+  @override
+  String get documentCameraAlign => '請將證件完整放入取景框內。';
+
+  @override
+  String get documentCameraHint => '請避開反光和陰影，確認文字清晰後按下快門。';
+
+  @override
+  String get documentCameraReview => '請確認整張證件都在畫面內，且文字清晰可讀。';
+
+  @override
+  String get documentCameraRetake => '重新拍攝';
+
+  @override
+  String get documentCameraUse => '使用照片';
+
+  @override
+  String get documentCameraFallback => '開啟系統相機';
+
+  @override
+  String get personalBankEyebrow => 'BANK ACCOUNT';
+
+  @override
+  String get personalBankTitle => '登記提領帳戶';
+
+  @override
+  String get personalBankBody => '請登記本人名下的帳戶，用於收取分紅、贖回款及出售所得。';
+
+  @override
+  String get personalReviewNext => '確認填寫內容';
+
+  @override
+  String get personalReviewTitle => '確認填寫內容';
+
+  @override
+  String get personalReviewEdit => '修改';
+
+  @override
+  String get personalReviewName => '姓名';
+
+  @override
+  String get personalReviewDocument => '證件';
+
+  @override
+  String get personalReviewPhotos => '拍攝';
+
+  @override
+  String get personalReviewExperience => '投資經驗';
+
+  @override
+  String get personalReviewAccount => '帳戶';
+
+  @override
+  String get personalReviewSkipped => '未登記';
+
+  @override
+  String get personalReviewSubmit => '提交認證申請';
+
+  @override
+  String get personalAuditPendingTitle => '審核中';
+
+  @override
+  String get personalAuditPendingBody => '已收到您的認證申請。審核結果將透過推播與電子郵件通知您。';
+
+  @override
+  String get personalAuditRegistered => '會員註冊';
+
+  @override
+  String get personalAuditApplied => '提交認證申請';
+
+  @override
+  String get personalAuditReviewing => '審核';
+
+  @override
+  String get personalAuditApproved => '認證完成，開始投資';
+
+  @override
+  String get personalAuditWaiting => '等待審核期間';
+
+  @override
+  String get personalAuditFunds => '查看宿主基金';
+
+  @override
+  String get personalAuditSimulation => '模擬分紅與宿主里程';
+
+  @override
+  String get personalAuditHotels => '查看可用宿主里程入住的飯店';
+
+  @override
+  String get personalAuditRetryTitle => '請重新提交認證申請';
+
+  @override
+  String get personalAuditRetryBody => '我們未能確認您提交的資料。請核對以下資訊後重新申請。';
+
+  @override
+  String get personalAuditReasons => '未能確認的原因';
+
+  @override
+  String get personalAuditReasonNotice => '請查看審核結果通知。如需了解詳情，請聯絡我們。';
+
+  @override
+  String get personalAuditRetryNote => '請核對已儲存的內容，修改相關資訊後重新申請。';
+
+  @override
+  String get personalAuditRetryAction => '修改並重新申請';
+
+  @override
+  String get personalAuditSamplePhoto => '證件相片不清晰';
+
+  @override
+  String get personalAuditSampleAddress => '填寫的地址與證件地址不一致';
+
+  @override
+  String get personalApprovedTitle => '正式認證已完成';
+
+  @override
+  String get personalApprovedBody => '現在可以投資宿主基金了。';
+
+  @override
+  String get personalApprovedReward => '認證獎勵';
+
+  @override
+  String get personalApprovedCredited => '已計入宿主里程餘額';
+
+  @override
+  String get personalApprovedNote => '宿主里程並非現金分配，使用價值會變動，1 里程不等於 1 日圓。';
+
+  @override
+  String get personalApprovedFunds => '查看宿主基金';
+
+  @override
+  String get personalApprovedSampleCampaign =>
+      '首次投資基金最高可獲 40,000 宿主里程（活動期間 2026.12.14–12.21）';
+
+  @override
+  String get personalReceivedTitle => '已收到您的認證申請';
+
+  @override
+  String get personalReceivedBody => '審核結果將透過推播與電子郵件通知您。審核期間仍可瀏覽基金與飯店。';
+
+  @override
+  String get personalReceivedStatus => '目前會員狀態';
+
+  @override
+  String get personalReceivedPending => '認證申請（待審核）';
+
+  @override
+  String get personalReceivedCheck => '查看審核狀態';
+
+  @override
+  String get personalReceivedHome => '返回首頁';
+
+  @override
+  String get personalIdentityEyebrow => 'IDENTITY';
+
+  @override
+  String get personalDocumentSelect => '請選擇身分證件';
+
+  @override
+  String get personalDocumentFrame => '將證件正面對準框內拍攝';
+
+  @override
+  String get personalDocumentLighting =>
+      '請在光線充足的地方拍攝，避免反光。上傳證件照片後，將進行臉部拍攝（自拍）。';
+
+  @override
+  String get personalDocumentStart => '開始拍攝';
+
+  @override
+  String get personalSuitabilityEyebrow => 'SUITABILITY';
+
+  @override
+  String get personalExperienceHint => '請選擇投資經驗';
+
+  @override
+  String get personalContactEyebrow => 'CONTACT INFO';
+
+  @override
+  String get personalContactTitle => '聯絡方式與地址';
+
+  @override
+  String get personalMobileLabel => '手機號碼';
+
+  @override
+  String get personalSmsAction => '簡訊驗證';
+
+  @override
+  String get personalSmsVerified => '已完成簡訊驗證';
+
+  @override
+  String get personalBuildingLabel => '大樓名稱及房號';
+
+  @override
+  String get personalBasicEyebrow => 'PROFILE';
+
+  @override
+  String get personalStageBasic => '基本資訊';
+
+  @override
+  String get personalStageSuitability => '適合度評估';
+
+  @override
+  String get personalStageIdentity => '身分驗證';
+
+  @override
+  String get personalStageBank => '提領帳戶';
+
+  @override
+  String get personalFamilyKana => '姓（片假名）';
+
+  @override
+  String get personalGivenKana => '名（片假名）';
+
+  @override
+  String get personalGuideNav => '正式註冊指南';
+
+  @override
+  String get personalGuideEyebrow => 'REGISTRATION';
+
+  @override
+  String get personalGuideTitle => '完成正式註冊，開始投資';
+
+  @override
+  String get personalGuideBody => '投資宿主基金前，需依法完成身分驗證。填寫申請約需 5 分鐘。';
+
+  @override
+  String get personalGuideBasicDetail => '姓名、出生日期及地址';
+
+  @override
+  String get personalGuideExperience => '職業與投資經驗';
+
+  @override
+  String get personalGuideSuitability => '投資人適合度評估';
+
+  @override
+  String get personalGuidePhotos => '拍攝證件及臉部照片';
+
+  @override
+  String get personalGuideBank => '提領帳戶';
+
+  @override
+  String get personalGuideBankDetail => '用於收取分配款與償還金的帳戶';
+
+  @override
+  String get personalGuideMinute => '約 1 分鐘';
+
+  @override
+  String get personalGuideTwoMinutes => '約 2 分鐘';
+
+  @override
+  String get personalGuideCamera => '具備相機的智慧型手機';
+
+  @override
+  String get personalGuideSave => '可暫存已填寫的內容，稍後繼續申請。';
+
+  @override
   String get memberProfileFlowTitle => '個人資料填寫';
 
   @override
@@ -16881,10 +17748,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fundListNoMatchBody => '請調整篩選條件，或稍後再試。';
 
   @override
-  String get guestWelcomeReading => '';
+  String get guestWelcomeTitle => '未來的安心，\n當下的樂趣。';
 
   @override
-  String get guestWelcomeDisclaimer => '※ 不保證未來的投資表現。';
+  String get guestWelcomeSubtitle => '每份1萬日圓起，享受宿主優待';
+
+  @override
+  String get guestWelcomeOfferIntro => '現在完成正式註冊';
+
+  @override
+  String get guestWelcomeOfferReward => '獲贈 3,000 宿主里程';
 
   @override
   String get guestGuideLearn => '瞭解宿主優待機制';
@@ -16908,16 +17781,73 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get guestGuideEmailIntro => '使用電子郵件驗證碼註冊，身分驗證可於註冊後完成。';
 
   @override
-  String get guestAccountEyebrow => 'ACCOUNT';
+  String get signupProgressDone => '完成';
+
+  @override
+  String get signupEmailTitle => '請輸入電子郵件地址';
+
+  @override
+  String get signupEmailDescription => '我們會寄送 4 位數驗證碼至此信箱。此電子郵件地址也將用於登入。';
+
+  @override
+  String get signupVerificationEyebrow => 'VERIFICATION';
+
+  @override
+  String get signupOfferNote => '活動期間和條件請參閱活動詳情。';
+
+  @override
+  String get signupPersonalNext => '目前已完成初步註冊。請在線上完成個人身分驗證，辦理正式註冊。';
+
+  @override
+  String get signupCorporateNext => '目前已完成初步註冊。法人正式註冊需提交法人資料與所需文件，並透過郵寄確認。';
+
+  @override
+  String get signupPersonalTimeline => '個人驗證流程';
+
+  @override
+  String get signupPersonalIdentity => '拍攝身分證件並完成人臉驗證';
+
+  @override
+  String get signupPersonalApply => '登記銀行帳戶並提交正式註冊申請';
+
+  @override
+  String get signupPersonalContinue => '前往個人驗證';
+
+  @override
+  String get signupCorporateContinue => '前往法人驗證';
+
+  @override
+  String get signupTimelineTitle => '開始投資的步驟';
+
+  @override
+  String get signupProvisional => '宿主註冊（初步註冊）';
+
+  @override
+  String get signupApply => '申請正式註冊';
+
+  @override
+  String get signupDuration => '約 5 分鐘';
+
+  @override
+  String get signupReview => '審核並完成正式註冊';
+
+  @override
+  String get signupInvest => '投資宿主基金';
+
+  @override
+  String get signupMinimum => '每份 1 萬日圓起';
+
+  @override
+  String get guestAccountEyebrow => 'SIGN UP';
 
   @override
   String get guestCreatedEyebrow => 'ACCOUNT CREATED';
 
   @override
-  String get guestSendCode => '傳送驗證碼';
+  String get guestSendCode => '發送驗證碼';
 
   @override
-  String get guestSpamHint => '若未收到，請查看垃圾郵件資料夾。';
+  String get guestSpamHint => '也請查看垃圾郵件匣。如需變更電子郵件地址，請返回上一步。';
 
   @override
   String get guestExistingLogin => '已有帳戶？登入';
@@ -16954,26 +17884,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get guestSubmitHint => '輸入驗證碼並同意以上所有事項後即可註冊。';
 
   @override
-  String get guestNextSteps => '可以繼續進行身分驗證，也可以返回基金列表瀏覽。';
+  String get guestNextSteps => '目前已完成初步註冊。投資宿主基金前，還需完成包含身分驗證在內的正式註冊。';
 
   @override
   String get guestVerifyRequired => '申請投資須完成身分驗證。';
 
   @override
-  String get guestGuideCheckEmail => '請查看電子郵件';
+  String get guestGuideCheckEmail => '輸入驗證碼';
 
   @override
   String get guestGuideChangeEmail => '變更電子郵件';
 
   @override
-  String get guestGuideCreated => '註冊已完成';
+  String get guestGuideCreated => '宿主註冊已完成';
 
   @override
-  String get guestGuideVerify => '前往身分驗證';
+  String get guestGuideVerify => '前往正式註冊';
 
   @override
-  String get guestGuideLater => '稍後驗證，返回基金列表';
+  String get guestGuideLater => '稍後再說（前往基金列表）';
 
   @override
   String get guestGuideVerifyIntro => '下一步可選擇個人或法人驗證。';
+
+  @override
+  String get tutorialSkip => '跳過';
+
+  @override
+  String get tutorialStart => '開始體驗';
 }

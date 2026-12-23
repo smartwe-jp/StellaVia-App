@@ -137,6 +137,48 @@ abstract class AppLocalizations {
   /// **'Send code'**
   String get loginSendCode;
 
+  /// No description provided for @loginEmailInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your registered email address and tap “Send verification code” to receive a 4-digit code.'**
+  String get loginEmailInstructions;
+
+  /// No description provided for @loginEmailExample.
+  ///
+  /// In en, this message translates to:
+  /// **'stellavia@example.com'**
+  String get loginEmailExample;
+
+  /// No description provided for @loginRequestCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification code'**
+  String get loginRequestCode;
+
+  /// No description provided for @loginCodeInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 4-digit code we sent to {email}.'**
+  String loginCodeInstructions(String email);
+
+  /// No description provided for @loginCodeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn’t receive a code?'**
+  String get loginCodeMissing;
+
+  /// No description provided for @loginResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend'**
+  String get loginResend;
+
+  /// No description provided for @loginResendCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend ({seconds}s)'**
+  String loginResendCountdown(int seconds);
+
   /// No description provided for @loginSendCodeSuccess.
   ///
   /// In en, this message translates to:
@@ -526,6 +568,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set up secure access for investment, stays, and member privileges.'**
   String get registerSubtitle;
+
+  /// No description provided for @signupIntroStepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a Host from ¥10,000 per unit'**
+  String get signupIntroStepOne;
+
+  /// No description provided for @signupIntroStepTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment returns and Host Miles'**
+  String get signupIntroStepTwo;
+
+  /// No description provided for @signupIntroStepThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Book hotels with Host Miles'**
+  String get signupIntroStepThree;
+
+  /// No description provided for @signupBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'BEFORE YOU START'**
+  String get signupBeforeStart;
+
+  /// No description provided for @signupPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'What you’ll need to register'**
+  String get signupPrepare;
+
+  /// No description provided for @signupPersonalSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'You can verify your identity online.'**
+  String get signupPersonalSummary;
+
+  /// No description provided for @signupPersonalBank.
+  ///
+  /// In en, this message translates to:
+  /// **'A bank account in your name'**
+  String get signupPersonalBank;
+
+  /// No description provided for @signupPersonalId.
+  ///
+  /// In en, this message translates to:
+  /// **'An identity document such as a driver’s license or My Number Card'**
+  String get signupPersonalId;
+
+  /// No description provided for @signupPersonalPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'A smartphone with a camera. No IC chip scan is needed.'**
+  String get signupPersonalPhone;
+
+  /// No description provided for @signupCorporateSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'After you submit the company details and documents, verification continues by mail.'**
+  String get signupCorporateSummary;
+
+  /// No description provided for @signupCorporateInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the company details and purpose of the transaction.'**
+  String get signupCorporateInfo;
+
+  /// No description provided for @signupCorporateCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the certificate of registered matters.'**
+  String get signupCorporateCertificate;
+
+  /// No description provided for @signupCorporateId.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit identification for the representative or the person handling transactions.'**
+  String get signupCorporateId;
+
+  /// No description provided for @signupCorporateMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Mail the required documents to us for review.'**
+  String get signupCorporateMail;
+
+  /// No description provided for @signupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the handling of my personal information'**
+  String get signupPrivacy;
+
+  /// No description provided for @signupStartEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Register with email'**
+  String get signupStartEmail;
+
+  /// No description provided for @corpGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How company verification works'**
+  String get corpGuideTitle;
+
+  /// No description provided for @corpGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'After you submit your company details and documents, we verify them by post. This may take several days.'**
+  String get corpGuideIntro;
+
+  /// No description provided for @corpGuideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter company details'**
+  String get corpGuideDetails;
+
+  /// No description provided for @corpGuideUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload the required documents'**
+  String get corpGuideUpload;
+
+  /// No description provided for @corpGuideMail.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete verification by post'**
+  String get corpGuideMail;
+
+  /// No description provided for @corpGuideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete full registration'**
+  String get corpGuideDone;
+
+  /// No description provided for @corpGuideStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start company verification'**
+  String get corpGuideStart;
 
   /// No description provided for @registerQuickTitle.
   ///
@@ -1274,7 +1454,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerSubmit.
   ///
   /// In en, this message translates to:
-  /// **'Create Account'**
+  /// **'Register'**
   String get registerSubmit;
 
   /// No description provided for @registerBackToLogin.
@@ -1984,6 +2164,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}'**
   String homeAccountName(String name);
+
+  /// No description provided for @homeRegistrationStep.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP {step} / 4'**
+  String homeRegistrationStep(int step);
+
+  /// No description provided for @homeRegistrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete registration to start investing'**
+  String get homeRegistrationTitle;
+
+  /// No description provided for @homeRegistrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow about 5 minutes and have your ID ready.'**
+  String get homeRegistrationHint;
+
+  /// No description provided for @homeReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration under review'**
+  String get homeReviewTitle;
+
+  /// No description provided for @homeReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll send the result by push notification and email.'**
+  String get homeReviewHint;
+
+  /// No description provided for @homeSummaryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SUMMARY'**
+  String get homeSummaryLabel;
+
+  /// No description provided for @homeSummaryRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Host Miles earning rate'**
+  String get homeSummaryRate;
+
+  /// No description provided for @homeSummaryMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Host Miles balance'**
+  String get homeSummaryMiles;
 
   /// No description provided for @homeReminderProfileTitle.
   ///
@@ -10611,6 +10839,558 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get commonOther;
 
+  /// No description provided for @verificationPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal verification preview'**
+  String get verificationPreviewTitle;
+
+  /// No description provided for @verificationPreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses sample data. Photos and applications are not sent. Do not use real identity documents.'**
+  String get verificationPreviewHint;
+
+  /// No description provided for @verificationPreviewFailOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Fail the first submission'**
+  String get verificationPreviewFailOnce;
+
+  /// No description provided for @documentCameraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph your ID'**
+  String get documentCameraTitle;
+
+  /// No description provided for @documentCameraFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get documentCameraFront;
+
+  /// No description provided for @documentCameraBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get documentCameraBack;
+
+  /// No description provided for @documentCameraTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge'**
+  String get documentCameraTilt;
+
+  /// No description provided for @documentCameraFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face'**
+  String get documentCameraFace;
+
+  /// No description provided for @documentCameraAlign.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the entire document inside the frame.'**
+  String get documentCameraAlign;
+
+  /// No description provided for @documentCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid glare and shadows. Tap the shutter when the text is clear.'**
+  String get documentCameraHint;
+
+  /// No description provided for @documentCameraReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the whole document is visible and the text is legible.'**
+  String get documentCameraReview;
+
+  /// No description provided for @documentCameraRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get documentCameraRetake;
+
+  /// No description provided for @documentCameraUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get documentCameraUse;
+
+  /// No description provided for @documentCameraFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system camera'**
+  String get documentCameraFallback;
+
+  /// No description provided for @personalBankEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'BANK ACCOUNT'**
+  String get personalBankEyebrow;
+
+  /// No description provided for @personalBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a withdrawal account'**
+  String get personalBankTitle;
+
+  /// No description provided for @personalBankBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an account in your own name to receive distributions, repayments and sale proceeds.'**
+  String get personalBankBody;
+
+  /// No description provided for @personalReviewNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Review details'**
+  String get personalReviewNext;
+
+  /// No description provided for @personalReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your details'**
+  String get personalReviewTitle;
+
+  /// No description provided for @personalReviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get personalReviewEdit;
+
+  /// No description provided for @personalReviewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get personalReviewName;
+
+  /// No description provided for @personalReviewDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get personalReviewDocument;
+
+  /// No description provided for @personalReviewPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get personalReviewPhotos;
+
+  /// No description provided for @personalReviewExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get personalReviewExperience;
+
+  /// No description provided for @personalReviewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get personalReviewAccount;
+
+  /// No description provided for @personalReviewSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered'**
+  String get personalReviewSkipped;
+
+  /// No description provided for @personalReviewSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit application'**
+  String get personalReviewSubmit;
+
+  /// No description provided for @personalAuditPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application is under review'**
+  String get personalAuditPendingTitle;
+
+  /// No description provided for @personalAuditPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your application. We’ll send the result by push notification and email.'**
+  String get personalAuditPendingBody;
+
+  /// No description provided for @personalAuditRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get personalAuditRegistered;
+
+  /// No description provided for @personalAuditApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Application submitted'**
+  String get personalAuditApplied;
+
+  /// No description provided for @personalAuditReviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get personalAuditReviewing;
+
+  /// No description provided for @personalAuditApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification complete · Start investing'**
+  String get personalAuditApproved;
+
+  /// No description provided for @personalAuditWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'While you wait'**
+  String get personalAuditWaiting;
+
+  /// No description provided for @personalAuditFunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse host funds'**
+  String get personalAuditFunds;
+
+  /// No description provided for @personalAuditSimulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate distributions and host miles'**
+  String get personalAuditSimulation;
+
+  /// No description provided for @personalAuditHotels.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore hotels available with host miles'**
+  String get personalAuditHotels;
+
+  /// No description provided for @personalAuditRetryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please reapply for verification'**
+  String get personalAuditRetryTitle;
+
+  /// No description provided for @personalAuditRetryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t verify your submission. Please check the information below and reapply.'**
+  String get personalAuditRetryBody;
+
+  /// No description provided for @personalAuditReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Why we couldn’t verify your details'**
+  String get personalAuditReasons;
+
+  /// No description provided for @personalAuditReasonNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your review notification for details or contact us for assistance.'**
+  String get personalAuditReasonNotice;
+
+  /// No description provided for @personalAuditRetryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your saved details, correct the affected items and resubmit.'**
+  String get personalAuditRetryNote;
+
+  /// No description provided for @personalAuditRetryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit and reapply'**
+  String get personalAuditRetryAction;
+
+  /// No description provided for @personalAuditSamplePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'The document photo was unclear.'**
+  String get personalAuditSamplePhoto;
+
+  /// No description provided for @personalAuditSampleAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'The address entered did not match the document.'**
+  String get personalAuditSampleAddress;
+
+  /// No description provided for @personalApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration complete'**
+  String get personalApprovedTitle;
+
+  /// No description provided for @personalApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now invest in host funds.'**
+  String get personalApprovedBody;
+
+  /// No description provided for @personalApprovedReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration bonus'**
+  String get personalApprovedReward;
+
+  /// No description provided for @personalApprovedCredited.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your Host Miles balance'**
+  String get personalApprovedCredited;
+
+  /// No description provided for @personalApprovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Host Miles are not cash distributions. Their value varies. One mile does not equal one yen.'**
+  String get personalApprovedNote;
+
+  /// No description provided for @personalApprovedFunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore host funds'**
+  String get personalApprovedFunds;
+
+  /// No description provided for @personalApprovedSampleCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn up to 40,000 Host Miles on your first fund investment (Dec 14–21, 2026).'**
+  String get personalApprovedSampleCampaign;
+
+  /// No description provided for @personalReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get personalReceivedTitle;
+
+  /// No description provided for @personalReceivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll send your review result by push notification and email. You can browse funds and hotels while you wait.'**
+  String get personalReceivedBody;
+
+  /// No description provided for @personalReceivedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership status'**
+  String get personalReceivedStatus;
+
+  /// No description provided for @personalReceivedPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get personalReceivedPending;
+
+  /// No description provided for @personalReceivedCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'View review status'**
+  String get personalReceivedCheck;
+
+  /// No description provided for @personalReceivedHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get personalReceivedHome;
+
+  /// No description provided for @personalIdentityEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'IDENTITY'**
+  String get personalIdentityEyebrow;
+
+  /// No description provided for @personalDocumentSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an identity document'**
+  String get personalDocumentSelect;
+
+  /// No description provided for @personalDocumentFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the front of your document inside the frame.'**
+  String get personalDocumentFrame;
+
+  /// No description provided for @personalDocumentLighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the photos in good light and avoid glare. After uploading your document photos, you’ll take a selfie.'**
+  String get personalDocumentLighting;
+
+  /// No description provided for @personalDocumentStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start taking photos'**
+  String get personalDocumentStart;
+
+  /// No description provided for @personalSuitabilityEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'SUITABILITY'**
+  String get personalSuitabilityEyebrow;
+
+  /// No description provided for @personalExperienceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your investment experience'**
+  String get personalExperienceHint;
+
+  /// No description provided for @personalContactEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTACT INFO'**
+  String get personalContactEyebrow;
+
+  /// No description provided for @personalContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact and address'**
+  String get personalContactTitle;
+
+  /// No description provided for @personalMobileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get personalMobileLabel;
+
+  /// No description provided for @personalSmsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify by SMS'**
+  String get personalSmsAction;
+
+  /// No description provided for @personalSmsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone verified by SMS'**
+  String get personalSmsVerified;
+
+  /// No description provided for @personalBuildingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Building and unit number'**
+  String get personalBuildingLabel;
+
+  /// No description provided for @personalBasicEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'PROFILE'**
+  String get personalBasicEyebrow;
+
+  /// No description provided for @personalStageBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get personalStageBasic;
+
+  /// No description provided for @personalStageSuitability.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitability'**
+  String get personalStageSuitability;
+
+  /// No description provided for @personalStageIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get personalStageIdentity;
+
+  /// No description provided for @personalStageBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get personalStageBank;
+
+  /// No description provided for @personalFamilyKana.
+  ///
+  /// In en, this message translates to:
+  /// **'Family name (Kana)'**
+  String get personalFamilyKana;
+
+  /// No description provided for @personalGivenKana.
+  ///
+  /// In en, this message translates to:
+  /// **'Given name (Kana)'**
+  String get personalGivenKana;
+
+  /// No description provided for @personalGuideNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration guide'**
+  String get personalGuideNav;
+
+  /// No description provided for @personalGuideEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'REGISTRATION'**
+  String get personalGuideEyebrow;
+
+  /// No description provided for @personalGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete registration to start investing'**
+  String get personalGuideTitle;
+
+  /// No description provided for @personalGuideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verification is required to invest in Host Funds. The application takes about 5 minutes.'**
+  String get personalGuideBody;
+
+  /// No description provided for @personalGuideBasicDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, date of birth and address'**
+  String get personalGuideBasicDetail;
+
+  /// No description provided for @personalGuideExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation and investment experience'**
+  String get personalGuideExperience;
+
+  /// No description provided for @personalGuideSuitability.
+  ///
+  /// In en, this message translates to:
+  /// **'Investor suitability check'**
+  String get personalGuideSuitability;
+
+  /// No description provided for @personalGuidePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph your ID and face'**
+  String get personalGuidePhotos;
+
+  /// No description provided for @personalGuideBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal account'**
+  String get personalGuideBank;
+
+  /// No description provided for @personalGuideBankDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Account for distributions and repayments'**
+  String get personalGuideBankDetail;
+
+  /// No description provided for @personalGuideMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'~1 min'**
+  String get personalGuideMinute;
+
+  /// No description provided for @personalGuideTwoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'~2 min'**
+  String get personalGuideTwoMinutes;
+
+  /// No description provided for @personalGuideCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'A smartphone with a camera'**
+  String get personalGuideCamera;
+
+  /// No description provided for @personalGuideSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “Save draft” to save your progress and resume later.'**
+  String get personalGuideSave;
+
   /// No description provided for @memberProfileFlowTitle.
   ///
   /// In en, this message translates to:
@@ -16047,17 +16827,29 @@ abstract class AppLocalizations {
   /// **'Try changing your filters or check back later.'**
   String get fundListNoMatchBody;
 
-  /// No description provided for @guestWelcomeReading.
+  /// No description provided for @guestWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **''**
-  String get guestWelcomeReading;
+  /// **'Peace of mind for tomorrow.\nJoy for today.'**
+  String get guestWelcomeTitle;
 
-  /// No description provided for @guestWelcomeDisclaimer.
+  /// No description provided for @guestWelcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Future investment performance is not guaranteed.'**
-  String get guestWelcomeDisclaimer;
+  /// **'Host Benefits start at ¥10,000 per unit'**
+  String get guestWelcomeSubtitle;
+
+  /// No description provided for @guestWelcomeOfferIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your registration now'**
+  String get guestWelcomeOfferIntro;
+
+  /// No description provided for @guestWelcomeOfferReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Get 3,000 Host Miles'**
+  String get guestWelcomeOfferReward;
 
   /// No description provided for @guestGuideLearn.
   ///
@@ -16101,10 +16893,124 @@ abstract class AppLocalizations {
   /// **'Register with a code sent to your email. You can verify your identity later.'**
   String get guestGuideEmailIntro;
 
+  /// No description provided for @signupProgressDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get signupProgressDone;
+
+  /// No description provided for @signupEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get signupEmailTitle;
+
+  /// No description provided for @signupEmailDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll send a 4-digit code to this email address. You’ll also use it to sign in.'**
+  String get signupEmailDescription;
+
+  /// No description provided for @signupVerificationEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'VERIFICATION'**
+  String get signupVerificationEyebrow;
+
+  /// No description provided for @signupOfferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'See the campaign details for dates and conditions.'**
+  String get signupOfferNote;
+
+  /// No description provided for @signupPersonalNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Your registration is provisional. Verify your identity online to complete registration.'**
+  String get signupPersonalNext;
+
+  /// No description provided for @signupCorporateNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Your registration is provisional. To complete company registration, submit the company details and documents, then complete verification by mail.'**
+  String get signupCorporateNext;
+
+  /// No description provided for @signupPersonalTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'How identity verification works'**
+  String get signupPersonalTimeline;
+
+  /// No description provided for @signupPersonalIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph your ID and verify your face'**
+  String get signupPersonalIdentity;
+
+  /// No description provided for @signupPersonalApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your bank account and apply'**
+  String get signupPersonalApply;
+
+  /// No description provided for @signupPersonalContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify my identity'**
+  String get signupPersonalContinue;
+
+  /// No description provided for @signupCorporateContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to company verification'**
+  String get signupCorporateContinue;
+
+  /// No description provided for @signupTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps to start investing'**
+  String get signupTimelineTitle;
+
+  /// No description provided for @signupProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Host sign-up (provisional)'**
+  String get signupProvisional;
+
+  /// No description provided for @signupApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for full registration'**
+  String get signupApply;
+
+  /// No description provided for @signupDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'About 5 min'**
+  String get signupDuration;
+
+  /// No description provided for @signupReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and approval'**
+  String get signupReview;
+
+  /// No description provided for @signupInvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Invest in Host Funds'**
+  String get signupInvest;
+
+  /// No description provided for @signupMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'From ¥10,000 per unit'**
+  String get signupMinimum;
+
   /// No description provided for @guestAccountEyebrow.
   ///
   /// In en, this message translates to:
-  /// **'ACCOUNT'**
+  /// **'SIGN UP'**
   String get guestAccountEyebrow;
 
   /// No description provided for @guestCreatedEyebrow.
@@ -16122,7 +17028,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestSpamHint.
   ///
   /// In en, this message translates to:
-  /// **'If the email hasn’t arrived, check your spam folder.'**
+  /// **'Check your spam folder too. To change your email address, go back one step.'**
   String get guestSpamHint;
 
   /// No description provided for @guestExistingLogin.
@@ -16188,7 +17094,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestNextSteps.
   ///
   /// In en, this message translates to:
-  /// **'Continue with identity verification or browse the funds.'**
+  /// **'Your registration is provisional. To invest in Host Funds, complete full registration, including identity verification.'**
   String get guestNextSteps;
 
   /// No description provided for @guestVerifyRequired.
@@ -16200,7 +17106,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestGuideCheckEmail.
   ///
   /// In en, this message translates to:
-  /// **'Check your email'**
+  /// **'Enter the verification code'**
   String get guestGuideCheckEmail;
 
   /// No description provided for @guestGuideChangeEmail.
@@ -16212,19 +17118,19 @@ abstract class AppLocalizations {
   /// No description provided for @guestGuideCreated.
   ///
   /// In en, this message translates to:
-  /// **'Registration complete'**
+  /// **'Your Host account is ready'**
   String get guestGuideCreated;
 
   /// No description provided for @guestGuideVerify.
   ///
   /// In en, this message translates to:
-  /// **'Verify identity'**
+  /// **'Continue to full registration'**
   String get guestGuideVerify;
 
   /// No description provided for @guestGuideLater.
   ///
   /// In en, this message translates to:
-  /// **'Verify later and browse funds'**
+  /// **'Later (browse funds)'**
   String get guestGuideLater;
 
   /// No description provided for @guestGuideVerifyIntro.
@@ -16232,6 +17138,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose individual or corporate verification on the next screen.'**
   String get guestGuideVerifyIntro;
+
+  /// No description provided for @tutorialSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tutorialSkip;
+
+  /// No description provided for @tutorialStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get tutorialStart;
 }
 
 class _AppLocalizationsDelegate

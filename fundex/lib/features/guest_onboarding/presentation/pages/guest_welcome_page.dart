@@ -4,8 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../widgets/guest_welcome_hero.dart';
 import '../widgets/guest_welcome_header.dart';
-import '../widgets/guest_welcome_arrow.dart';
-import '../../../../app/localization/app_localizations_ext.dart';
 import '../widgets/guest_guide_video_background.dart';
 
 class GuestWelcomePage extends StatefulWidget {
@@ -44,9 +42,7 @@ class _GuestWelcomePageState extends State<GuestWelcomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final colors = context.appColors;
-    final white = colors.onDark;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
@@ -67,18 +63,18 @@ class _GuestWelcomePageState extends State<GuestWelcomePage> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: const [0, .32, .58, 1],
+                  stops: const [0, .22, .56, 1],
                   colors: [
-                    AppColorTokens.brandNavy.withValues(alpha: .08),
-                    AppColorTokens.brandNavy.withValues(alpha: .03),
-                    AppColorTokens.brandNavy.withValues(alpha: .265),
-                    AppColorTokens.brandNavy.withValues(alpha: .425),
+                    AppColorTokens.brandNavy.withValues(alpha: .28),
+                    AppColorTokens.brandNavy.withValues(alpha: .042),
+                    AppColorTokens.brandNavy.withValues(alpha: .70),
+                    AppColorTokens.brandNavy.withValues(alpha: .70),
                   ],
                 ),
               ),
             ),
             SafeArea(
-              minimum: const EdgeInsets.fromLTRB(20, 16, 20, 22),
+              minimum: const EdgeInsets.fromLTRB(24, 16, 24, 40),
               child: Listener(
                 onPointerDown: (event) {
                   _start = event;
@@ -91,32 +87,16 @@ class _GuestWelcomePageState extends State<GuestWelcomePage> {
                   physics: const BouncingScrollPhysics(
                     parent: AlwaysScrollableScrollPhysics(),
                   ),
-                  slivers: [
+                  slivers: const [
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const GuestWelcomeHeader(),
-                          const Spacer(flex: 2),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 12),
-                            child: GuestWelcomeHero(),
-                          ),
-                          const Spacer(),
-                          Text(
-                            l.guestGuideTagline,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(
-                                  color: white,
-                                  fontFamily: 'Jost',
-                                  fontSize: 15,
-                                  letterSpacing: 1.5,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          ),
-                          const SizedBox(height: 16),
-                          GuestWelcomeArrow(onPressed: _openGuestHome),
+                          GuestWelcomeHeader(),
+                          SizedBox(height: 32),
+                          Spacer(),
+                          GuestWelcomeHero(),
                         ],
                       ),
                     ),

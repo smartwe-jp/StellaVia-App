@@ -1,7 +1,6 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_locale_providers.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/widgets/stellavia_wordmark.dart';
@@ -28,22 +27,6 @@ class GuestWelcomeHeader extends ConsumerWidget {
             ),
           ),
         ),
-        OutlinedButton(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: white,
-            backgroundColor: white.withValues(alpha: 0),
-            side: BorderSide(color: white),
-            minimumSize: const Size(67, 30),
-            textStyle: Theme.of(
-              context,
-            ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            shape: const StadiumBorder(),
-          ),
-          onPressed: () => context.push('/login'),
-          child: Text(l.loginSubmit),
-        ),
-        const SizedBox(width: 16),
         PopupMenuButton<AppLanguage>(
           tooltip: l.menuItemLanguage,
           onSelected: (value) =>

@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/corporate_draft_providers.dart';
 import 'corporate_flow_scaffold.dart';
+import 'corporate_verification_guide.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/corporate_form_draft.dart';
+import '../../domain/entities/investor_intent.dart';
 import '../pages/corporate_form_page.dart';
 import '../pages/corporate_detail_page.dart';
 import 'corporate_application_summary.dart';
@@ -15,16 +17,20 @@ import '../../domain/repositories/verification_entry_repository.dart';
 class InvestorChoice extends StatefulWidget {
   const InvestorChoice({
     super.key,
+    this.initialIntent,
     required this.onPersonal,
     required this.onCorporate,
   });
+  final InvestorIntent? initialIntent;
   final VoidCallback onPersonal, onCorporate;
   @override
   State<InvestorChoice> createState() => _InvestorChoiceState();
 }
 
 class _InvestorChoiceState extends State<InvestorChoice> {
-  bool? corporate;
+  late bool? corporate = widget.initialIntent == null
+      ? null
+      : widget.initialIntent == InvestorIntent.corporate;
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -108,17 +114,11 @@ class _CorporateEntryContentState extends ConsumerState<CorporateEntryContent> {
     try {
       var draft = draftForm!;
       if (!draft.isCorrection) {
-        final store = ref.read(corporateDraftStoreProvider);
-        final account = await ref.read(corporateDraftAccountProvider.future);
-        if (!mounted) return;
-        if (draft.localAccountKey != account) {
-          draft =
-              await store.read(account) ??
-              _initialDraft()!.copyForEditing(
-                correction: false,
-                accountKey: account,
-              );
-        }
+        draft = await restoreCorporateDraft(
+          ref,
+          current: draft,
+          initial: () => _initialDraft()!,
+        );
         if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
       }
       draftForm = draft;
@@ -140,6 +140,11 @@ class _CorporateEntryContentState extends ConsumerState<CorporateEntryContent> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    if (widget.seed?.kind == VerificationEntryKind.choice) {
+      return CorporateVerificationGuide(
+        onStart: draftForm == null || opening ? null : openForm,
+      );
+    }
     final entry = widget.entry;
     final status = entry?.status;
     final draft = status == null || status.isEmpty || status == 'DRAFT';

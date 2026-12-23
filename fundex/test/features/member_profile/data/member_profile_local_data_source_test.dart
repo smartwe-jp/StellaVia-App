@@ -132,6 +132,11 @@ void main() {
       expect(restored?.employer, 'ACME');
       expect(restored?.industry, 'IT');
       expect(restored?.occupationCode, 'employee');
+      expect(restored?.annualIncomeCode, '5_10m');
+      expect(restored?.financialAssetsCode, '5_10m');
+      expect(restored?.investmentPurposeCode, 'growth');
+      expect(restored?.fundSourceCode, 'ok');
+      expect(restored?.riskToleranceCode, 'accept_loss');
       expect(restored?.investmentExperienceCodes, const <String>[
         'stocks',
         'bonds',

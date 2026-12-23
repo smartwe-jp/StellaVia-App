@@ -194,9 +194,9 @@ void main() {
     await tester.pump();
     await tester.tap(find.text(l.profileNextStep));
     await tester.pumpAndSettle();
-    expect(find.text(l.corporatePrepareTitle), findsOneWidget);
-    await tester.ensureVisible(find.text(l.corpFormStart));
-    await tester.tap(find.text(l.corpFormStart));
+    expect(find.text(l.corpGuideTitle), findsOneWidget);
+    await tester.ensureVisible(find.text(l.corpGuideStart));
+    await tester.tap(find.text(l.corpGuideStart));
     await tester.pumpAndSettle();
     expect(find.text(l.corpFormBusinessName), findsOneWidget);
     final rail = find.byType(AppStepProgressBar);
@@ -215,7 +215,7 @@ void main() {
     expect(tester.getRect(rail), rect);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip(l.commonClose));
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pumpAndSettle();
     expect(find.text(l.corpExitTitle), findsNothing);
     expect(find.byType(VerificationEntryPage), findsOneWidget);

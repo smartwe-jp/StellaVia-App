@@ -302,7 +302,7 @@ class VerificationCodeField extends StatelessWidget {
                 textInputAction: TextInputAction.done,
                 autofillHints: autofillHints,
                 inputFormatters: <TextInputFormatter>[
-                  const _VerificationCodeInputFormatter(),
+                  const VerificationCodeInputFormatter(),
                 ],
                 leadingIcon: Icons.sms_outlined,
                 onChanged: onChanged,
@@ -326,8 +326,8 @@ class VerificationCodeField extends StatelessWidget {
   }
 }
 
-class _VerificationCodeInputFormatter extends TextInputFormatter {
-  const _VerificationCodeInputFormatter();
+class VerificationCodeInputFormatter extends TextInputFormatter {
+  const VerificationCodeInputFormatter();
 
   @override
   TextEditingValue formatEditUpdate(

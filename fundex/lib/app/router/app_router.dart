@@ -1,3 +1,5 @@
+import '../../features/guest_onboarding/presentation/pages/launch_tutorial_page.dart';
+import '../../features/guest_onboarding/presentation/providers/launch_tutorial_provider.dart';
 import '../../features/home/presentation/pages/home_banner_page.dart';
 import '../../features/guest_onboarding/presentation/pages/guest_welcome_page.dart';
 import '../../features/guest_onboarding/presentation/pages/guest_discovery_page.dart';
@@ -64,6 +66,7 @@ import '../../features/investment/presentation/support/fund_lottery_apply_step.d
 import '../../features/main_shell/presentation/pages/main_shell_page.dart';
 import '../../features/member_profile/presentation/pages/member_avatar_page.dart';
 import '../../features/member_profile/presentation/pages/member_profile_edit_flow_page.dart';
+import '../../features/member_profile/domain/entities/investor_intent.dart';
 import '../../features/member_profile/presentation/pages/verification_entry_page.dart';
 import '../../features/member_profile/presentation/pages/my_page_active_fund_detail_page.dart';
 import '../../features/member_profile/presentation/pages/my_page_secondary_market_sell_confirm_page.dart';
@@ -148,6 +151,7 @@ String? resolveAuthRedirect({
   required AsyncValue<bool> authState,
   required String location,
 }) {
+  if (location == '/tutorial' || location == '/tutorial/splash') return null;
   final isHotelMemberProfile = location == '/hotel-booking/member-profile';
   final isHotelProtectedChildRoute =
       isHotelMemberProfile ||
@@ -237,7 +241,11 @@ CustomTransitionPage<void> _startupCurtain(
       builder: (context, ref, _) {
         final auth = ref.watch(isAuthenticatedProvider);
         return SplashPage(
-          destination: auth.isLoading ? null : _launchDestination(auth),
+          destination: auth.isLoading
+              ? null
+              : state.matchedLocation == '/tutorial/splash'
+              ? '/tutorial'
+              : _launchDestination(auth),
         );
       },
     ),
@@ -266,8 +274,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: <RouteBase>[
       GoRoute(
         path: '/splash',
-        redirect: (_, _) =>
-            '${_launchDestination(ref.read(isAuthenticatedProvider))}/splash',
+        redirect: (_, _) async {
+          if (await ref.read(launchTutorialProvider).shouldShow()) {
+            return '/tutorial/splash';
+          }
+          return '${_launchDestination(ref.read(isAuthenticatedProvider))}/splash';
+        },
+      ),
+      GoRoute(
+        path: '/tutorial',
+        builder: (context, _) => LaunchTutorialPage(
+          onFinish: () =>
+              context.go(_launchDestination(ref.read(isAuthenticatedProvider))),
+        ),
+        routes: [GoRoute(path: 'splash', pageBuilder: _startupCurtain)],
       ),
 
       GoRoute(
@@ -299,7 +319,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/guest-registration-complete',
-        builder: (_, _) => const GuestRegistrationCompletePage(),
+        builder: (_, state) => GuestRegistrationCompletePage(
+          intent: state.extra is InvestorIntent ? state.extra as InvestorIntent : null,
+        ),
       ),
       GoRoute(
         path: '/login',
@@ -399,7 +421,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     pageBuilder: (context, state) => MaterialPage<void>(
                       key: state.pageKey,
                       fullscreenDialog: true,
-                      child: const VerificationEntryPage(),
+                      child: VerificationEntryPage(
+                        initialIntent: state.extra is InvestorIntent
+                            ? state.extra as InvestorIntent
+                            : null,
+                      ),
                     ),
                   ),
                   GoRoute(

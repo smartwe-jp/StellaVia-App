@@ -9,6 +9,40 @@ Flutter business template repository for membership investment + hotel booking s
 - UI and business logic both testable
 - Core capabilities imported from `mobile_core_sdk`
 
+## 个人认证专项预览
+
+在 VS Code 打开 `fundex/`，选择 **FUNDEX Preview - 个人认证** 进入目录，或选择 **FUNDEX Preview - 个人认证指定页面** 后选起始页面。也可以在 `fundex/` 运行以下命令。
+
+```bash
+# 打开目录
+rtk fvm flutter run --flavor dev -t lib/main_verification_preview.dart
+
+# 直接进入证件拍摄
+rtk fvm flutter run --flavor dev -t lib/main_verification_preview.dart --dart-define=VERIFY_PAGE=03-06
+
+# 直接进入协议页，首次提交失败，再次提交成功
+rtk fvm flutter run --flavor dev -t lib/main_verification_preview.dart --dart-define=VERIFY_PAGE=03-09 --dart-define=VERIFY_FAIL_ONCE=true
+```
+
+| VERIFY_PAGE | 入口 |
+| --- | --- |
+| menu | 预览目录（默认） |
+| 03-01 | 认证介绍 |
+| 03-02 | 基本信息 |
+| 03-03 | 联系方式与地址 |
+| 03-04 | 投资者适合性 |
+| 03-05 | 证件选择 |
+| 03-06 | 正面拍摄，需设备支持相机并授权 |
+| face | 自拍与人脸认证，预置自拍上传成功，可重新选择照片 |
+| 03-08 或 bank | 出金账户，预填模拟账户，也可跳过 |
+| 03-09 或 consent | 核对资料、修改并勾选三项协议 |
+| 03-10 或 received | 直接预览申请已受理，无需提交 |
+| 03-11 或 pending | 审核中弹窗，使用示例时间，业务链接仅提示目标 |
+| 03-12 或 rejected | 重新申请弹窗，使用示例原因，修改进入模拟基本信息页 |
+| 03-13 或 approved | 个人认证完成，示例奖励和历史活动仅供预览，基金按钮仅提示目标 |
+
+预览只允许 Debug 启动，默认日语。每次从目录进入都会创建一份模拟资料，退出该流程后丢弃草稿。预设手机号已验证，邮编查询支持 `1000005`。相机和相册使用真实设备，测试请使用普通物品，不要使用真实证件。上传、活体结果和提交均在本地模拟，协议 PDF 未接入。人脸结果可选成功或失败，提交成功显示受理页，可查看模拟审核状态或返回目录。修改 UI 可热重载，切换启动文件或启动参数需重新运行。
+
 ## Logging & Error Infrastructure
 
 - Uses `core_tool_kit` `FileAppLogger` (`logging` package based) as unified log entry.

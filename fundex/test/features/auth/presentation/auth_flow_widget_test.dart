@@ -244,20 +244,23 @@ void main() {
       await tester.pumpAndSettle();
       await _pumpUntilVisible(tester, find.byType(TextField));
       expect(find.byKey(const Key('login_page')), findsOneWidget);
-      await tester.ensureVisible(
-        find.byKey(const Key('login_mode_email_button')),
+      expect(find.byKey(const Key('login_code_input')), findsNothing);
+      await tester.enterText(
+        find.byKey(const Key('login_account_input')),
+        'user@example.com',
       );
-      await tester.tap(find.byKey(const Key('login_mode_email_button')));
-      await tester.pumpAndSettle();
-      expect(find.byType(TextField), findsNWidgets(2));
-      await tester.enterText(find.byType(TextField).at(0), 'user@example.com');
-      await tester.enterText(find.byType(TextField).at(1), '123456');
-
-      await tester.ensureVisible(
-        find.byKey(const Key('login_send_code_button')),
-      );
-      await tester.tap(find.byKey(const Key('login_send_code_button')));
       await tester.pump();
+      final send = find.byKey(const Key('login_send_code_button'));
+      await tester.ensureVisible(send);
+      await tester.tap(send);
+      final code = find.byKey(const Key('login_code_input'));
+      await _pumpUntilVisible(tester, code);
+      expect(find.byKey(const Key('login_close_button')), findsNothing);
+      expect(find.byKey(const Key('login_account_input')), findsNothing);
+      expect(find.byKey(const Key('login_resend_code_button')), findsOneWidget);
+      await tester.enterText(code, '123456');
+      await tester.pump();
+      expect(repository.loginCalled, isFalse);
       await tester.ensureVisible(find.byKey(const Key('login_submit_button')));
       await tester.tap(find.byKey(const Key('login_submit_button')));
       await tester.pump();

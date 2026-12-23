@@ -47,9 +47,11 @@ class _SelfiePicker implements ProfileDocumentImagePicker {
   Future<ProfileDocumentImagePickResult> pick(
     ProfileDocumentImageSource source, {
     bool frontCamera = false,
+    DocumentCameraCapture? documentCamera,
   }) async {
     sources.add(source);
     expect(frontCamera, isTrue);
+    expect(documentCamera, isNull);
     return source == ProfileDocumentImageSource.camera
         ? const ProfileDocumentImagePickResult.canceled()
         : const ProfileDocumentImagePickResult.success('/test/selfie.jpg');
@@ -227,6 +229,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        final next = find.byKey(const Key('personal_guide_next'));
+        expect(next, findsOneWidget);
+        expect(find.byType(MemberProfileBasicInfoStepPage), findsNothing);
+        await tester.ensureVisible(next);
+        await tester.tap(next);
+        await tester.pumpAndSettle();
         final form = tester.widget<MemberProfileBasicInfoStepPage>(
           find.byType(MemberProfileBasicInfoStepPage),
         );
@@ -238,12 +246,12 @@ void main() {
           form.taxCountryController.text,
           taxcountry.isEmpty ? '日本' : taxcountry,
         );
-        final selectors = tester.widgetList<MemberProfileSelectField<String>>(
-          find.byType(MemberProfileSelectField<String>),
+        final selectors = tester.widgetList<DropdownButton<String>>(
+          find.byType(DropdownButton<String>),
         );
         expect(selectors, hasLength(2));
         for (final selector in selectors) {
-          expect(selector.items.take(7).map((item) => item.value), [
+          expect(selector.items!.take(7).map((item) => item.value), [
             '日本',
             'アメリカ',
             'カナダ',
@@ -253,7 +261,7 @@ void main() {
             '香港',
           ]);
           expect(
-            selector.items.any((item) => item.value == selector.value),
+            selector.items!.any((item) => item.value == selector.value),
             isTrue,
           );
         }

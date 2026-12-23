@@ -1,63 +1,84 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../member_profile/domain/entities/investor_intent.dart';
+import '../../../auth/presentation/widgets/auth_entry_app_bar.dart';
+import '../support/registration_completion.dart';
 import '../widgets/guest_account_layout.dart';
+import '../widgets/guest_welcome_campaign.dart';
+import '../widgets/registration_timeline.dart';
 
 class GuestRegistrationCompletePage extends StatelessWidget {
-  const GuestRegistrationCompletePage({super.key});
+  const GuestRegistrationCompletePage({super.key, this.intent});
+  final InvestorIntent? intent;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final text = Theme.of(context).textTheme;
+    final type = Theme.of(context).textTheme;
+    final completion = registrationCompletion(l, intent);
     final colors = context.appColors;
+    void browseFunds() => context.go('/funds');
+
     return GuestAccountLayout(
-      title: l.registerSuccessTitle,
+      appBar: AuthEntryAppBar(
+        closeKey: const Key('registration_complete_close'),
+        onClose: browseFunds,
+      ),
       children: [
-        const Spacer(),
-        const SizedBox(height: 24),
-        Text(
-          l.guestCreatedEyebrow,
-          style: text.labelMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colors.primary,
+        Center(
+          child: CircleAvatar(
+            radius: 36,
+            backgroundColor: colors.primary.withValues(alpha: .09),
+            child: Icon(Icons.check_rounded, color: colors.primary, size: 42),
           ),
-        ),
-        const SizedBox(height: 18),
-        Text(
-          l.guestGuideCreated,
-          style: text.headlineSmall?.copyWith(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 18),
-        Text(
-          l.guestNextSteps,
-          style: text.bodyLarge?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: 16),
-        GuestAccountPanel(
-          children: [
-            Text(
-              l.guestVerifyRequired,
-              style: text.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l.guestGuideVerifyIntro,
-              style: text.bodyMedium?.copyWith(color: colors.textSecondary),
-            ),
-          ],
+        Text(
+          l.guestAccountEyebrow,
+          textAlign: TextAlign.center,
+          style: type.labelMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: colors.primary,
+            letterSpacing: 1.6,
+          ),
         ),
-        const Spacer(),
+        const SizedBox(height: 10),
+        Text(
+          l.guestGuideCreated,
+          textAlign: TextAlign.center,
+          style: type.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          completion.description,
+          textAlign: TextAlign.center,
+          style: type.bodyMedium?.copyWith(
+            color: colors.textSecondary,
+            height: 1.7,
+          ),
+        ),
+        const GuestWelcomeCampaign(registrationComplete: true),
+        const SizedBox(height: 16),
+        RegistrationTimeline(title: completion.title, steps: completion.steps),
         const SizedBox(height: 24),
-        GuestAccountButton(
-          l.guestGuideVerify,
-          onTap: () => context.go('/home/verification'),
+        const Spacer(),
+        AppButton(
+          label: completion.action,
+          minHeight: 54,
+          style: FilledButton.styleFrom(shape: const StadiumBorder()),
+          onPressed: () => context.go('/home/verification', extra: intent),
         ),
-        const SizedBox(height: 8),
-        GuestAccountLink(l.guestGuideLater, onTap: () => context.go('/funds')),
+        const SizedBox(height: 12),
+        AppButton(
+          label: l.guestGuideLater,
+          minHeight: 54,
+          variant: AppButtonVariant.secondary,
+          style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
+          onPressed: browseFunds,
+        ),
       ],
     );
   }

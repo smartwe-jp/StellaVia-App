@@ -71,3 +71,18 @@ class MyPageMilesHistory {
   final groups = <String, List<HostMilesTransaction>>{};
   late final int pages;
 }
+
+// Approval and crediting can happen at different times. Only report an actual
+// registration credit, even when the server returns unfiltered history.
+num? registrationBonusAmount(Iterable<HostMilesTransaction> rows) {
+  for (final row in rows) {
+    final amount = row.amount;
+    if (MilesHistoryKind.of(row) == MilesHistoryKind.firstIdentifyEarn &&
+        amount != null &&
+        amount.isFinite &&
+        amount > 0) {
+      return amount;
+    }
+  }
+  return null;
+}

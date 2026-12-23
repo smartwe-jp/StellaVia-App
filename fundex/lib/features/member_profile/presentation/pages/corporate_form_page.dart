@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/corporate_form_draft.dart';
 import '../support/corporate_form_fields.dart';
+import '../support/corporate_flow_navigation.dart';
 import '../support/corporate_bank_validation.dart';
 import '../widgets/corporate_flow_scaffold.dart';
 import '../widgets/corporate_form_inputs.dart';
@@ -18,18 +19,20 @@ class CorporateFormPage extends StatefulWidget {
     required this.section,
     this.reviewEdit = false,
   });
-  static Future<void> start(BuildContext context, CorporateFormDraft draft) =>
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          settings: RouteSettings(
-            name: corporateStepRoute(CorporateSection.company),
-          ),
-          builder: (_) => CorporateFormPage(
-            draft: draft,
-            section: CorporateSection.company,
-          ),
-        ),
-      );
+  static Future<void> start(
+    BuildContext context,
+    CorporateFormDraft draft, {
+    bool fromRegistration = false,
+  }) => Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      fullscreenDialog: fromRegistration,
+      settings: fromRegistration
+          ? registrationFormSettings
+          : RouteSettings(name: corporateStepRoute(CorporateSection.company)),
+      builder: (_) =>
+          CorporateFormPage(draft: draft, section: CorporateSection.company),
+    ),
+  );
 
   final bool reviewEdit;
   final CorporateFormDraft draft;

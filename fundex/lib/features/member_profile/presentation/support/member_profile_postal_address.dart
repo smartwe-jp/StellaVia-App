@@ -20,3 +20,19 @@ import '../../domain/entities/member_profile_region.dart';
 
   return (prefecture: resolvedPrefecture, cityAddress: resolvedCityAddress);
 }
+
+// Keep the optional second line in the local draft only. The API receives
+// the existing single-line address. Never guess a split from ordinary spaces.
+String personalAddressDraft(String street, String building) =>
+    building.trim().isEmpty
+    ? street.trim()
+    : [street.trim(), building.trim()].join('\n');
+
+({String street, String building})? splitPersonalAddressDraft(String value) {
+  final boundary = value.lastIndexOf('\n');
+  if (boundary < 0) return null;
+  return (
+    street: value.substring(0, boundary).trim(),
+    building: value.substring(boundary + 1).trim(),
+  );
+}

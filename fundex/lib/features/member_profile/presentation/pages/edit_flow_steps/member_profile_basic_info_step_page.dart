@@ -1,9 +1,12 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../../../app/localization/app_localizations_ext.dart';
 import '../../widgets/member_profile_country_field.dart';
+import '../../widgets/personal_basic_info_fields.dart';
+import '../../widgets/personal_profile_step_widgets.dart';
+import '../../support/member_profile_edit_step_presenter.dart';
+import '../../support/member_profile_edit_step.dart';
 
 class MemberProfileBasicInfoStepPage extends StatelessWidget {
   const MemberProfileBasicInfoStepPage({
@@ -58,102 +61,144 @@ class MemberProfileBasicInfoStepPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    return MemberProfileEditStepScaffold(
-      title: titleOverride ?? l10n.memberProfileStep1Title,
-      description: descriptionOverride ?? l10n.memberProfileStep1Description,
-      secondaryButtonLabel: secondaryButtonLabelOverride,
-      onSecondaryPressed: onSecondaryPressed,
-      primaryButtonLabel: primaryButtonLabelOverride ?? l10n.commonNext,
-      onPrimaryPressed: onNext,
-      primaryButtonEnabled: primaryButtonEnabled,
-      showSkip: false,
-      skipLabel: l10n.commonSkipChevron,
-      onSkip: onSkip,
-      child: Column(
-        children: <Widget>[
-          MemberProfileDualTextFieldRow(
-            startLabel: l10n.memberProfileFamilyNameLabel,
-            startController: familyNameController,
-            startHintText: l10n.memberProfileFamilyNameHint,
-            startRequired: true,
-            endLabel: l10n.memberProfileGivenNameLabel,
-            endController: givenNameController,
-            endHintText: l10n.memberProfileGivenNameHint,
-            endRequired: true,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileDualTextFieldRow(
-            startLabel: l10n.memberProfileFamilyNameKanaLabel,
-            startController: familyNameKanaController,
-            startHintText: l10n.memberProfileFamilyNameKanaHint,
-            startInputFormatters: <TextInputFormatter>[
-              MemberProfileInputFormatters.katakanaOnly,
+    final colors = context.appColors;
+    final type = Theme.of(context).textTheme;
+    final requiredLabel = l10n.corpFormRequired;
+    final kana = [MemberProfileInputFormatters.katakanaOnly];
+    final roman = [MemberProfileInputFormatters.romanNameOnly];
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (titleOverride == null)
+              PersonalProfileHeader(eyebrow: l10n.personalBasicEyebrow),
+            Text(
+              titleOverride ??
+                  memberProfileEditStepTitle(
+                    l10n,
+                    MemberProfileEditStep.basicInfo,
+                    plain: true,
+                  ),
+              style: type.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            if (descriptionOverride != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                descriptionOverride!,
+                style: type.bodyMedium?.copyWith(color: colors.textSecondary),
+              ),
             ],
-            endLabel: l10n.memberProfileGivenNameKanaLabel,
-            endController: givenNameKanaController,
-            endHintText: l10n.memberProfileGivenNameKanaHint,
-            endInputFormatters: <TextInputFormatter>[
-              MemberProfileInputFormatters.katakanaOnly,
+            const SizedBox(height: 16),
+            PersonalFieldPair(
+              first: AppTextField(
+                label: l10n.memberProfileFamilyNameLabel,
+                requiredLabel: requiredLabel,
+                controller: familyNameController,
+                hintText: l10n.memberProfileFamilyNameHint,
+              ),
+              second: AppTextField(
+                label: l10n.memberProfileGivenNameLabel,
+                requiredLabel: requiredLabel,
+                controller: givenNameController,
+                hintText: l10n.memberProfileGivenNameHint,
+              ),
+            ),
+            const SizedBox(height: 14),
+            PersonalFieldPair(
+              first: AppTextField(
+                label: l10n.personalFamilyKana,
+                controller: familyNameKanaController,
+                hintText: l10n.memberProfileFamilyNameKanaHint,
+                inputFormatters: kana,
+              ),
+              second: AppTextField(
+                label: l10n.personalGivenKana,
+                controller: givenNameKanaController,
+                hintText: l10n.memberProfileGivenNameKanaHint,
+                inputFormatters: kana,
+              ),
+            ),
+            const SizedBox(height: 14),
+            AppFieldLabel(label: l10n.memberProfileFullNameRomanLabel),
+            const SizedBox(height: 8),
+            PersonalFieldPair(
+              first: Semantics(
+                label: l10n.memberProfileFamilyNameRomanLabel,
+                child: AppTextField(
+                  controller: familyNameRomanController,
+                  hintText: l10n.memberProfileFamilyNameRomanHint,
+                  keyboardType: TextInputType.name,
+                  inputFormatters: roman,
+                ),
+              ),
+              second: Semantics(
+                label: l10n.memberProfileGivenNameRomanLabel,
+                child: AppTextField(
+                  controller: givenNameRomanController,
+                  hintText: l10n.memberProfileGivenNameRomanHint,
+                  keyboardType: TextInputType.name,
+                  inputFormatters: roman,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            AppFieldLabel(
+              label: l10n.memberProfileBirthdayLabel,
+              requiredLabel: requiredLabel,
+            ),
+            const SizedBox(height: 8),
+            Semantics(
+              label: l10n.memberProfileBirthdayLabel,
+              child: TextField(
+                controller: birthdayController,
+                readOnly: true,
+                onTap: onBirthdayTap,
+                style: context.appTextTheme.inputText,
+                decoration: InputDecoration(
+                  hintText: l10n.memberProfileBirthdayHint,
+                  suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            PersonalSexOptions(
+              value: sexValue,
+              items: sexItems,
+              onChanged: onSexChanged,
+            ),
+            const SizedBox(height: 14),
+            PersonalFieldPair(
+              first: MemberProfileCountryField(
+                label: l10n.memberProfileNationalityLabel,
+                controller: nationalityController,
+              ),
+              second: MemberProfileCountryField(
+                label: l10n.memberProfileTaxCountryLabel,
+                controller: taxCountryController,
+              ),
+            ),
+            if (showAgeWarning) ...[
+              const SizedBox(height: 12),
+              MemberProfileNoticeCard(
+                title: l10n.memberProfileUnderageTitle,
+                body: l10n.memberProfileUnderageBody,
+                backgroundColor: colors.dangerSoft,
+                borderColor: colors.dangerBorder,
+                foregroundColor: colors.dangerForeground,
+              ),
             ],
-          ),
-          const SizedBox(height: 14),
-          MemberProfileDualTextFieldRow(
-            startLabel: l10n.memberProfileFamilyNameRomanLabel,
-            startController: familyNameRomanController,
-            startHintText: l10n.memberProfileFamilyNameRomanHint,
-            startKeyboardType: TextInputType.name,
-            startInputFormatters: <TextInputFormatter>[
-              MemberProfileInputFormatters.romanNameOnly,
-            ],
-            endLabel: l10n.memberProfileGivenNameRomanLabel,
-            endController: givenNameRomanController,
-            endHintText: l10n.memberProfileGivenNameRomanHint,
-            endKeyboardType: TextInputType.name,
-            endInputFormatters: <TextInputFormatter>[
-              MemberProfileInputFormatters.romanNameOnly,
-            ],
-          ),
-          const SizedBox(height: 14),
-          MemberProfileTextField(
-            label: l10n.memberProfileBirthdayLabel,
-            controller: birthdayController,
-            hintText: l10n.memberProfileBirthdayHint,
-            readOnly: true,
-            onTap: onBirthdayTap,
-            suffixIcon: const Icon(Icons.calendar_month_rounded),
-            isRequired: true,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileSelectField<int>(
-            label: l10n.memberProfileSexLabel,
-            value: sexValue,
-            items: sexItems,
-            onChanged: onSexChanged,
-            isRequired: true,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileCountryField(
-            label: l10n.memberProfileNationalityLabel,
-            controller: nationalityController,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileCountryField(
-            label: l10n.memberProfileTaxCountryLabel,
-            controller: taxCountryController,
-          ),
-          if (showAgeWarning) ...<Widget>[
-            const SizedBox(height: 12),
-            MemberProfileNoticeCard(
-              title: l10n.memberProfileUnderageTitle,
-              body: l10n.memberProfileUnderageBody,
-              backgroundColor: colors.dangerSoft,
-              borderColor: colors.dangerBorder,
-              foregroundColor: colors.dangerForeground,
+            PersonalProfileActions(
+              primaryLabel: primaryButtonLabelOverride ?? l10n.commonNext,
+              onPrimaryPressed: primaryButtonEnabled ? onNext : null,
+              secondaryLabel: secondaryButtonLabelOverride,
+              onSecondaryPressed: onSecondaryPressed,
             ),
           ],
-        ],
+        ),
       ),
     );
   }

@@ -1,3 +1,6 @@
+import 'package:core_storage/core_storage.dart';
+import 'package:fundex/app/storage/app_storage_providers.dart';
+import 'package:fundex/features/guest_onboarding/presentation/providers/welcome_campaign_provider.dart';
 import 'package:fundex/features/auth/presentation/pages/register_page.dart';
 import 'package:fundex/features/guest_onboarding/presentation/pages/guest_welcome_page.dart';
 import 'package:fundex/features/home/presentation/controllers/home_simulation_controller.dart';
@@ -30,7 +33,9 @@ import 'package:fundex/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fundex/features/auth/presentation/providers/auth_providers.dart';
 import 'package:fundex/features/member_profile/domain/repositories/verification_entry_repository.dart';
 import 'package:fundex/features/member_profile/presentation/providers/verification_entry_provider.dart';
-import 'package:fundex/features/member_profile/presentation/widgets/verification_entry_content.dart';
+import 'package:fundex/features/member_profile/presentation/widgets/corporate_verification_guide.dart';
+import 'package:fundex/features/member_profile/presentation/pages/corporate_form_page.dart';
+import 'package:fundex/features/member_profile/presentation/providers/corporate_draft_providers.dart';
 import 'package:fundex/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -202,10 +207,17 @@ class _FakeAuthRepository implements AuthRepository {
 
 Future<void> _pumpApp(WidgetTester tester, {bool member = false}) async {
   final environment = EnvironmentFactory.fromFlavor(AppFlavor.dev);
+  final storage = InMemoryKeyValueStorage();
+  await storage.write('launch_tutorial_seen', '1');
 
   await tester.pumpWidget(
     ProviderScope(
       overrides: <Override>[
+        sharedPrefsStorageProvider.overrideWithValue(storage),
+        secureKeyValueStorageProvider.overrideWithValue(
+          InMemoryKeyValueStorage(),
+        ),
+        welcomeCampaignProvider.overrideWith((_) async => null),
         fundProjectFavoritesLocalDataSourceProvider.overrideWithValue(
           _Favorites(),
         ),
@@ -229,10 +241,13 @@ Future<void> _pumpApp(WidgetTester tester, {bool member = false}) async {
           _InMemoryAuthLocalDataSource(),
         ),
         authRepositoryProvider.overrideWithValue(_FakeAuthRepository()),
+        corporateDraftAccountProvider.overrideWith((_) async => 'uid_1'),
         verificationEntryProvider.overrideWith(
           (_) async => const VerificationEntry(
             VerificationEntryKind.choice,
             personalStatus: 1,
+            intentEmail: "new@example.com",
+            intentAccountKey: "uid_1",
           ),
         ),
       ],
@@ -259,22 +274,20 @@ Future<void> _openRoute(
 
 void main() {
   group('Auth login navigation', () {
-    testWidgets('navigates from login to register flow and back', (
-      tester,
-    ) async {
+    testWidgets('email login keeps the guest browsing entry', (tester) async {
       await _pumpApp(tester);
       await _openLoginPage(tester);
-      expect(find.byKey(const Key('login_page')), findsOneWidget);
-
-      await tester.ensureVisible(find.byKey(const Key('to_register_button')));
-      await tester.tap(find.byKey(const Key('to_register_button')));
-      await tester.pumpAndSettle();
-      final page = find.byType(RegisterPage);
-      final l = AppLocalizations.of(tester.element(page));
-      expect(find.text(l.guestSendCode), findsOneWidget);
-      await tester.tap(find.byTooltip(l.commonBack));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('login_page')), findsOneWidget);
+      expect(find.byKey(const Key('login_account_input')), findsOneWidget);
+      expect(find.byKey(const Key('login_mode_mobile_button')), findsNothing);
+      expect(find.byKey(const Key('login_code_input')), findsNothing);
+      final guest = find.byKey(const Key('continue_as_guest_button'));
+      await tester.ensureVisible(guest);
+      await tester.tap(guest);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(HomeOverviewTabPage), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 3));
     });
 
     testWidgets(
@@ -331,7 +344,16 @@ void main() {
         final welcome = find.byType(GuestWelcomePage);
         expect(welcome, findsOneWidget);
         final l = AppLocalizations.of(tester.element(welcome));
-        await tester.tap(find.byIcon(Icons.arrow_downward_rounded));
+        await finishNavigation();
+        expect(find.text(l.guestWelcomeTitle), findsOneWidget);
+        expect(find.text(l.loginSubmit), findsOneWidget);
+        expect(find.byTooltip(l.menuItemLanguage), findsOneWidget);
+        await tester.tap(find.text(l.homeServiceStep1Title));
+        await finishNavigation();
+        expect(find.byType(RegisterPage), findsOneWidget);
+        await tester.tap(find.byKey(const Key('register_close_button')));
+        await finishNavigation();
+        await tester.dragFrom(const Offset(160, 390), const Offset(0, -120));
         await finishNavigation();
         expect(find.byType(HomeOverviewTabPage), findsOneWidget);
         expect(find.byType(AppBottomTabBar), findsNothing);
@@ -359,7 +381,7 @@ void main() {
         await tester.dragFrom(const Offset(1, 120), const Offset(400, 0));
         await finishNavigation();
         expect(welcome, findsOneWidget);
-        final tagline = find.text(l.guestGuideTagline);
+        final tagline = find.text(l.guestWelcomeTitle);
         final restingY = tester.getCenter(tagline).dy;
         final drag = await tester.startGesture(const Offset(160, 390));
         await drag.moveBy(const Offset(0, -40));
@@ -403,6 +425,16 @@ void main() {
         await tester.ensureVisible(find.text(l.simRegister));
         await tester.tap(find.text(l.simRegister));
         await finishNavigation();
+        expect(find.text(l.signupPersonalBank), findsOneWidget);
+        expect(find.text(l.signupCorporateCertificate), findsNothing);
+        await tester.ensureVisible(find.text(l.corporateInvestor));
+        await tester.tap(find.text(l.corporateInvestor));
+        await tester.pumpAndSettle();
+        expect(find.text(l.signupPersonalBank), findsNothing);
+        expect(find.text(l.signupCorporateCertificate), findsOneWidget);
+        await tester.ensureVisible(find.text(l.signupStartEmail));
+        await tester.tap(find.text(l.signupStartEmail));
+        await finishNavigation();
         await tester.enterText(find.byType(TextField).first, 'new@example.com');
         await tester.pump();
         await tester.tap(find.text(l.guestSendCode));
@@ -426,9 +458,22 @@ void main() {
         await tester.tap(find.byKey(const Key('guest_register_submit')));
         await finishNavigation();
         expect(find.text(l.guestGuideCreated), findsOneWidget);
-        await tester.tap(find.text(l.guestGuideVerify));
+        expect(find.text(l.corpGuideTitle), findsOneWidget);
+        expect(
+          find.byKey(const Key('registration_complete_close')),
+          findsOneWidget,
+        );
+        await tester.ensureVisible(find.text(l.signupCorporateContinue));
+        await tester.tap(find.text(l.signupCorporateContinue));
         await finishNavigation();
-        expect(find.byType(InvestorChoice), findsOneWidget);
+        expect(
+          find.byType(CorporateVerificationGuide, skipOffstage: false),
+          findsNothing,
+        );
+        final form = tester.widget<CorporateFormPage>(
+          find.byType(CorporateFormPage),
+        );
+        expect(form.draft.localAccountKey, 'uid_1');
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(const Duration(seconds: 3));
       },
@@ -445,11 +490,30 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await _openRoute(tester, '/guest-guide/register');
       final l = AppLocalizations.of(tester.element(find.byType(RegisterPage)));
+      expect(find.text(l.corporateInvestor), findsOneWidget);
+      expect(find.text(l.personalInvestor), findsOneWidget);
+      expect(find.text(l.corpGuideStart), findsNothing);
+      await tester.ensureVisible(find.text(l.signupStartEmail));
+      await tester.tap(find.text(l.signupStartEmail));
+      await tester.pumpAndSettle();
+      expect(find.text(l.signupEmailTitle), findsOneWidget);
       await tester.enterText(find.byType(TextField).first, 'new@example.com');
       await tester.pump();
       await tester.tap(find.text(l.guestSendCode));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).first, '123456');
+      expect(find.text(l.signupVerificationEyebrow), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('register_code_input')),
+        '123456',
+      );
+      await tester.tap(find.text(l.guestInviteToggle));
+      await tester.pump();
+      await tester.enterText(find.byType(TextField).last, 'INVITE123');
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.text(l.guestInviteToggle));
+        await tester.pump();
+      }
+      expect(find.text('INVITE123'), findsOneWidget);
       Future<void> toggle(String label) async {
         final box = find.bySemanticsLabel(label).first;
         await tester.ensureVisible(box);
@@ -494,7 +558,7 @@ void main() {
         expect(GoRouter.of(context).state.uri.path, '/guest-guide/register');
         expect(tester.widget<RegisterPage>(page).initialInviteCode, 'demo');
         expect(
-          find.text(AppLocalizations.of(context).guestSendCode),
+          find.text(AppLocalizations.of(context).signupStartEmail),
           findsOneWidget,
         );
       });

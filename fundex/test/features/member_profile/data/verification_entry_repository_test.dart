@@ -39,6 +39,21 @@ void main() {
   }
 
   test(
+    'eligible entry binds preferences to the fresh signed-in identity',
+    () async {
+      final entry = await repository({
+        'applicantType': 'personal',
+        'status': 1,
+        'userId': 73,
+        'email': 'first@example.com',
+      }).load();
+      expect(entry.kind, VerificationEntryKind.choice);
+      expect(entry.intentEmail, 'first@example.com');
+      expect(entry.intentAccountKey, 'uid_73');
+    },
+  );
+
+  test(
     'after submission reads fresh corporate detail even if index still has personal type',
     () async {
       final entry = await repository(
@@ -105,6 +120,23 @@ void main() {
       },
     );
   }
+  test(
+    'pending review keeps both registration and application timestamps',
+    () async {
+      final entry = await repository({
+        'baseInfo': {
+          'applicantType': 'personal',
+          'status': 2,
+          'registerTime': '2026-12-12 10:05',
+          'baseinfoTime': '2026-12-12 14:20',
+        },
+      }).load();
+      expect(entry.personalStatus, 2);
+      expect(entry.registerTime, '2026-12-12 10:05');
+      expect(entry.baseinfoTime, '2026-12-12 14:20');
+      expect(paths, [AuthApiPaths.crowdfundingUserIndex]);
+    },
+  );
   test('submitted personal entry retains overview', () async {
     expect(
       (await repository({

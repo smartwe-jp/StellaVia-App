@@ -114,7 +114,9 @@ Information-page validation: 24 targeted tests passed (auth redirects plus navig
 
 ## 2026-11-25 独立访客引导
 
-App 启动时等待会话恢复，未登录直接揭幕到 `/guest-guide` 视频欢迎页，已登录揭幕到会员首页。访客可在视频欢迎页选择注册，或点击「了解机制」、底部箭头或向上滑动进入访客首页。视频取当前 OA 站点的同款素材，无法播放时显示内置封面。发现页提供服务详情、基金与宿主里程酒店的列表及详情入口，预览使用现有数据源。引导试算复用完整试算页，并以独立状态从 100 万日元开始。进入页面时预取酒店的参数为 100000 里程。引导注册复用现有发码、协议、注册与换取会话流程，按邮箱和验证码分步展示，成功后可认证或进入基金列表。所有 App 内注册入口统一打开此流程，旧注册路径兼容重定向。
+首次启动先展示 00-02 至 00-04 教程。教程结束或后续启动时，未登录用户进入 `/guest-guide` 视频欢迎页，已登录用户进入会员首页。00-05 欢迎页保留右上角语言选择。底部注册和登录分别打开 `/guest-guide/register` 和 `/login`，上滑仍可进入访客首页。视频取当前 OA 站点的同款素材，无法播放时显示内置封面。发现页提供服务详情、基金与宿主里程酒店的列表及详情入口，预览使用现有数据源。引导试算复用完整试算页，并以独立状态从 100 万日元开始。进入页面时预取酒店的参数为 100000 里程。引导注册在 02-01 选择个人或法人。两张卡片保留认证方式摘要，仅展开选中项的个人准备清单或法人申请流程。随后共用邮箱发码、协议、注册与换取会话流程。02-04 可继续认证或进入基金列表。后台仍允许选择类型时，02-04 按注册意向直接进入个人认证或法人认证表单。稍后从首页或会员信息进入首次法人认证时保留准备页 02-05。没有意向记录时保留类型选择页。所有 App 内注册入口统一打开此流程，旧注册路径兼容重定向。
+
+欢迎页活动条从当前 OA 站点的 `/c-assets/welcome_campaign.json` 读取。上传文件为 [welcome_campaign.json](../exports/home-banners/welcome_campaign.json)。设 `enabled` 为 false 可隐藏活动条。四种语言分别配置 intro 和 reward，未加载成功或缺少当前语言时使用 App 内置文案。该配置只控制展示，不发放里程。
 
 访客发现页直接复用原首页的访客视图，位于主 Tab 路由之外。页头、服务介绍、试算卡、基金与酒店区块以及底部注册按钮均随原首页更新。引导试算保留独立路由，注册使用全 App 共用流程。
 未登录时，基金和酒店的「一覧を見る」分别 push 到独立基金列表和宿主里程酒店列表，返回保留首页位置。底部 TabBar 仅在已登录时显示。
@@ -151,3 +153,9 @@ The native application route shows its own loading view and fetches the current 
 Figma 02-2 and 02-3 share the signed-in home header, banner proportions, member name, live rank badge, My Page link and four quick actions. The verification reminder appears above the name when action is required. Neither frame uses the large rank and miles balance card.
 
 Hotel links in the banner H5 pages navigate directly to native host-mile booking. The hotel list opens the miles segment at `/hotel-booking?mode=miles`. Individual hotels open their native detail in hostMiles mode with the same segment underneath. Both replace the H5 navigation stack. The home hotel shortcut selects regular booking, while the featured hotel list action selects miles booking.
+
+### Signed-in home update · Figma 10-01 through 10-03
+
+The card above the member name now follows verification status. Registration and corrections use step 2, pending review uses step 3, and corporate mail actions retain their specific instructions. The personal review offer appears only for an enabled campaign with localized copy. Existing verification navigation still refreshes status on tap.
+
+Personal status 4 or corporate CONFIRMED replaces the reminder and inline badge with the summary. It uses currentTier, currentAum, pointRate × 100 and pointsBalance from the member tier response. Missing values display a dash. The signed-in overview skips featured hotel display and refresh. Guest hotel discovery, shortcuts, banners and funds are unchanged.

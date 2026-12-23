@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'corporate_form_fields.dart';
+
+// Direct registration has no guide below the form. Close at this route,
+// but keep the step prefix so submission still removes the entire form.
+const registrationFormSettings = RouteSettings(
+  name: '${corporateRoutePrefix}registration',
+);
 
 const _corporateModalSettings = RouteSettings(name: '/corporate-verification');
 
@@ -11,6 +18,7 @@ MaterialPageRoute<void> corporateVerificationModalRoute(
 );
 
 bool _atCorporateEntry(Route<dynamic> route) =>
+    route.settings == registrationFormSettings ||
     route.settings.name == _corporateModalSettings.name ||
     route.settings is Page ||
     route.isFirst;

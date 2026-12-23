@@ -126,7 +126,13 @@ void main() {
         expect(find.text(l.homeReminderProfileTitle), findsNothing);
         return;
       }
-      await t.tap(find.text(l.homeReminderProfileTitle));
+      await t.tap(
+        find.text(
+          action == 'directPersonal'
+              ? l.personalAuditRetryTitle.replaceAll('\n', ' ')
+              : l.homeReminderProfileTitle,
+        ),
+      );
       await t.pumpAndSettle();
       Future<void> expectExitToHome() async {
         await t.tap(find.byTooltip(l.commonClose));
@@ -141,6 +147,7 @@ void main() {
       if (action == 'existing') {
         expect(router.state.matchedLocation, '/member-profile/edit');
         expect(find.text(l.corporatePrepareTitle), findsNothing);
+        expect(find.text(l.corpGuideStart), findsNothing);
         await t.scrollUntilVisible(find.text(l.corpDetailCorrect), 300);
         expect(find.text(l.corpDetailView), findsOneWidget);
         await t.ensureVisible(find.text(l.corpDetailCorrect));
@@ -161,11 +168,18 @@ void main() {
       }
       if (action == 'directPersonal') {
         expect(find.byType(CupertinoAlertDialog), findsNothing);
+        expect(router.state.uri.toString(), '/member-profile/edit');
+        expect(find.byType(AppBar), findsNothing);
+        await t.ensureVisible(find.text(l.personalAuditRetryAction));
+        await t.tap(find.text(l.personalAuditRetryAction));
+        await t.pumpAndSettle();
         expect(
           router.state.uri.toString(),
           '/member-profile/onboarding?start=first',
         );
         router.pop();
+        await t.pumpAndSettle();
+        await t.tap(find.byTooltip(l.commonClose));
         await t.pumpAndSettle();
         expect(router.state.matchedLocation, '/home');
         return;
@@ -196,7 +210,7 @@ void main() {
       expect(
         find.text(switch (action) {
           'cancel' => l.homeReminderProfileTitle,
-          'corporate' => l.corporatePrepareTitle,
+          'corporate' => l.corpGuideTitle,
           'changed' => l.corpProgressHeading,
           _ => '/member-profile/onboarding',
         }),
@@ -204,11 +218,10 @@ void main() {
       );
       if (action == 'corporate') {
         final route =
-            ModalRoute.of(t.element(find.text(l.corporatePrepareTitle)))
-                as PageRoute;
+            ModalRoute.of(t.element(find.text(l.corpGuideTitle))) as PageRoute;
         expect(route.fullscreenDialog, isTrue);
-        await t.ensureVisible(find.text(l.corpFormStart));
-        await t.tap(find.text(l.corpFormStart));
+        await t.ensureVisible(find.text(l.corpGuideStart));
+        await t.tap(find.text(l.corpGuideStart));
         await t.pumpAndSettle();
         final name = find
             .byKey(const ValueKey(CorporateField.businessName))
@@ -216,14 +229,20 @@ void main() {
         await t.ensureVisible(name);
         await t.enterText(name, '保存株式会社');
         await expectExitToHome();
-        await t.tap(find.text(l.homeReminderProfileTitle));
+        await t.tap(
+          find.text(
+            action == 'directPersonal'
+                ? l.personalAuditRetryTitle.replaceAll('\n', ' ')
+                : l.homeReminderProfileTitle,
+          ),
+        );
         await t.pumpAndSettle();
         await t.tap(find.text(l.corporateInvestor));
         await t.pumpAndSettle();
         await t.tap(find.text(l.profileNextStep));
         await t.pumpAndSettle();
-        await t.ensureVisible(find.text(l.corpFormStart));
-        await t.tap(find.text(l.corpFormStart));
+        await t.ensureVisible(find.text(l.corpGuideStart));
+        await t.tap(find.text(l.corpGuideStart));
         await t.pumpAndSettle();
         expect(find.text('保存株式会社'), findsOneWidget);
         await expectExitToHome();

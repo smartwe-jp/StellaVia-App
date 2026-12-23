@@ -1,6 +1,44 @@
 {
   "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "verificationPage",
+      "type": "pickString",
+      "description": "个人认证预览起始页面",
+      "options": [
+        { "label": "03-01 认证介绍", "value": "03-01" },
+        { "label": "03-02 基本信息", "value": "03-02" },
+        { "label": "03-03 联系方式和地址", "value": "03-03" },
+        { "label": "03-04 投资者适合性", "value": "03-04" },
+        { "label": "03-05 证件选择", "value": "03-05" },
+        { "label": "03-06 证件拍摄", "value": "03-06" },
+        { "label": "人脸认证", "value": "face" },
+        { "label": "03-08 出金账户", "value": "03-08" },
+        { "label": "03-09 资料与协议确认", "value": "03-09" },
+        { "label": "03-10 申请已受理", "value": "03-10" },
+        { "label": "03-11 审核中", "value": "03-11" },
+        { "label": "03-12 重新申请", "value": "03-12" },
+        { "label": "03-13 认证完成与奖励", "value": "03-13" }
+      ]
+    }
+  ],
   "configurations": [
+    {
+      "name": "FUNDEX Preview - 个人认证",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_verification_preview.dart",
+      "flutterMode": "debug",
+      "args": ["--flavor", "dev"]
+    },
+    {
+      "name": "FUNDEX Preview - 个人认证指定页面",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_verification_preview.dart",
+      "flutterMode": "debug",
+      "args": ["--flavor", "dev", "--dart-define=VERIFY_PAGE=${input:verificationPage}"]
+    },
     {
       "name": "FUNDEX Dev (Aliyun Push)",
       "request": "launch",

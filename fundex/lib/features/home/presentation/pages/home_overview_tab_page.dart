@@ -70,7 +70,10 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
             ),
           )
         : 0;
-    final featuredHotels = ref.watch(homeFeaturedHotelsProvider);
+    final showHotels = authState.asData?.value == false;
+    final featuredHotels = showHotels
+        ? ref.watch(homeFeaturedHotelsProvider)
+        : null;
     final asyncProjects = ref.watch(fundProjectListProvider);
     final projects = asyncProjects.valueOrNull ?? const <FundProject>[];
     final featuredProjects = projects.take(4).toList(growable: false);
@@ -121,7 +124,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
               child: _withTabRefresh(
                 RefreshIndicator(
                   onRefresh: () =>
-                      _refreshHomeOverviewTab(ref, refreshHotels: true),
+                      _refreshHomeOverviewTab(ref, refreshHotels: showHotels),
                   child: ListView(
                     key: const Key('home_tab_content'),
                     controller: _scrollController,
@@ -196,10 +199,11 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           ),
                         ),
                       ),
-                      HomeMilesHotelsSection(
-                        state: featuredHotels,
-                        onViewAll: () => context.go(hotelMilesTabLocation),
-                      ),
+                      if (featuredHotels != null)
+                        HomeMilesHotelsSection(
+                          state: featuredHotels,
+                          onViewAll: () => context.go(hotelMilesTabLocation),
+                        ),
                       const SizedBox(height: 20),
                     ],
                   ),

@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 
 import '../../../../../app/localization/app_localizations_ext.dart';
 
+import '../../widgets/personal_contact_phone.dart';
+import '../../widgets/personal_profile_step_widgets.dart';
+
 class MemberProfileAddressInfoStepPage extends StatelessWidget {
   const MemberProfileAddressInfoStepPage({
     super.key,
     required this.postalCodeController,
     required this.prefectureController,
     required this.cityAddressController,
+    required this.buildingController,
     this.primaryButtonEnabled = true,
     this.titleOverride,
     this.descriptionOverride,
@@ -25,6 +29,7 @@ class MemberProfileAddressInfoStepPage extends StatelessWidget {
   final TextEditingController postalCodeController;
   final TextEditingController prefectureController;
   final TextEditingController cityAddressController;
+  final TextEditingController buildingController;
   final bool primaryButtonEnabled;
   final String? titleOverride;
   final String? descriptionOverride;
@@ -40,53 +45,79 @@ class MemberProfileAddressInfoStepPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return MemberProfileEditStepScaffold(
-      title: titleOverride ?? l10n.memberProfileStep2Title,
-      description: descriptionOverride ?? l10n.memberProfileStep2Description,
-      secondaryButtonLabel: secondaryButtonLabelOverride,
-      onSecondaryPressed: onSecondaryPressed,
-      primaryButtonLabel: primaryButtonLabelOverride ?? l10n.commonNext,
-      onPrimaryPressed: onNext,
-      primaryButtonEnabled: primaryButtonEnabled,
-      skipLabel: l10n.commonSkipChevron,
-      onSkip: onSkip,
-      child: Column(
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              Expanded(
-                child: AppTextField(
-                  focusNode: postalFocus,
-                  label: l10n.memberProfilePostalCodeLabel,
-                  controller: postalCodeController,
-                  hintText: l10n.memberProfilePostalCodeHint,
-                  keyboardType: TextInputType.number,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: AppButton(
-                  isLoading: isAddressSearching,
-                  onPressed: onAddressSearch,
-                  label: l10n.memberProfileAddressSearch,
+    final type = Theme.of(context).textTheme;
+    final requiredLabel = l10n.corpFormRequired;
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (titleOverride == null)
+              PersonalProfileHeader(eyebrow: l10n.personalContactEyebrow),
+            Text(
+              titleOverride ?? l10n.personalContactTitle,
+              style: type.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            if (descriptionOverride != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                descriptionOverride!,
+                style: type.bodyMedium?.copyWith(
+                  color: context.appColors.textSecondary,
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 14),
-          MemberProfileTextField(
-            label: l10n.memberProfilePrefectureLabel,
-            controller: prefectureController,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileTextField(
-            label: l10n.memberProfileCityAddressLabel,
-            controller: cityAddressController,
-            hintText: l10n.memberProfileCityAddressHint,
-            maxLines: 2,
-          ),
-        ],
+            const SizedBox(height: 16),
+            if (titleOverride == null) ...[
+              const PersonalContactPhone(),
+              const SizedBox(height: 16),
+            ],
+            AppTextField(
+              focusNode: postalFocus,
+              label: l10n.memberProfilePostalCodeLabel,
+              requiredLabel: requiredLabel,
+              controller: postalCodeController,
+              hintText: l10n.memberProfilePostalCodeHint,
+              keyboardType: TextInputType.number,
+              suffixIcon: Padding(
+                padding: const EdgeInsets.fromLTRB(4, 6, 10, 6),
+                child: ContactFieldAction(
+                  label: l10n.memberProfileAddressSearch,
+                  loading: isAddressSearching,
+                  onPressed: onAddressSearch,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            AppTextField(
+              label: l10n.memberProfilePrefectureLabel,
+              controller: prefectureController,
+              requiredLabel: requiredLabel,
+            ),
+            const SizedBox(height: 14),
+            AppTextField(
+              label: l10n.memberProfileCityAddressLabel,
+              controller: cityAddressController,
+              hintText: l10n.memberProfileCityAddressHint,
+              requiredLabel: requiredLabel,
+              maxLines: 2,
+            ),
+            const SizedBox(height: 14),
+            AppTextField(
+              label: l10n.personalBuildingLabel,
+              controller: buildingController,
+            ),
+            PersonalProfileActions(
+              primaryLabel: primaryButtonLabelOverride ?? l10n.commonNext,
+              onPrimaryPressed: primaryButtonEnabled ? onNext : null,
+              secondaryLabel: secondaryButtonLabelOverride,
+              onSecondaryPressed: onSecondaryPressed,
+            ),
+          ],
+        ),
       ),
     );
   }

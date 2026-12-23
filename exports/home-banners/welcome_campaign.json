@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "ja": {
+    "intro": "今なら本登録完了で",
+    "reward": "3,000 宿主マイル プレゼント"
+  },
+  "en": {
+    "intro": "Complete your registration now",
+    "reward": "Get 3,000 Host Miles"
+  },
+  "zh-Hans": {
+    "intro": "现在完成正式注册",
+    "reward": "获赠 3,000 宿主里程"
+  },
+  "zh-Hant": {
+    "intro": "現在完成正式註冊",
+    "reward": "獲贈 3,000 宿主里程"
+  }
+}

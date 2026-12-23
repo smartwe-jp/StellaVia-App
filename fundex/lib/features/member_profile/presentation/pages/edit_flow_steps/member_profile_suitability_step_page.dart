@@ -3,6 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../../app/localization/app_localizations_ext.dart';
 import '../../support/member_profile_option_item.dart';
+import '../../support/member_profile_edit_step.dart';
+import '../../support/member_profile_edit_step_presenter.dart';
+import '../../widgets/personal_basic_info_fields.dart';
+import '../../widgets/personal_profile_step_widgets.dart';
+import '../../widgets/personal_suitability_fields.dart';
 import '../../support/member_industry_label.dart';
 import '../../../domain/entities/member_profile_details.dart';
 
@@ -83,109 +88,123 @@ class MemberProfileSuitabilityStepPage extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    return MemberProfileEditStepScaffold(
-      title: titleOverride ?? l10n.memberProfileStep3Title,
-      description: descriptionOverride ?? l10n.memberProfileStep3Description,
-      secondaryButtonLabel: secondaryButtonLabelOverride,
-      onSecondaryPressed: onSecondaryPressed,
-      primaryButtonLabel: primaryButtonLabelOverride ?? l10n.commonNext,
-      onPrimaryPressed: onNext,
-      primaryButtonEnabled: primaryButtonEnabled,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          MemberProfileSelectField<String>(
-            label: l10n.memberProfileOccupationLabel,
-            isRequired: true,
-            value: occupation,
-            items: occupationItems,
-            onChanged: onOccupationChanged,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileSelectField<String>(
-            label: l10n.memberIndustryLabel,
-            isRequired: true,
-            value: industry,
-            items: [
-              for (final code in memberIndustryCodes)
-                DropdownMenuItem(
-                  value: code,
-                  child: Text(memberIndustryLabel(l10n, code)),
-                ),
-            ],
-            onChanged: onIndustryChanged,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileTextField(
-            label: l10n.memberEmployerLabel,
-            controller: employerController,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileSelectField<String>(
-            label: l10n.memberProfileAnnualIncomeLabel,
-            value: annualIncome,
-            items: annualIncomeItems,
-            onChanged: onAnnualIncomeChanged,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileSelectField<String>(
-            label: l10n.memberProfileFinancialAssetsLabel,
-            value: financialAssets,
-            items: financialAssetItems,
-            onChanged: onFinancialAssetsChanged,
-          ),
-          const SizedBox(height: 14),
-          Text(
-            l10n.memberProfileInvestmentExperienceLabel,
-            style: appText.inputLabel.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: investmentExperienceOptions
-                .map((MemberProfileOptionItem option) {
-                  return MemberProfileChoiceChip(
-                    label: option.label,
-                    selected: selectedExperiences.contains(option.value),
-                    onTap: () => onToggleExperience?.call(option.value),
-                  );
-                })
-                .toList(growable: false),
-          ),
-          const SizedBox(height: 14),
-          MemberProfileSelectField<String>(
-            label: l10n.memberProfileInvestmentPurposeLabel,
-            value: investmentPurpose,
-            items: investmentPurposeItems,
-            onChanged: onInvestmentPurposeChanged,
-          ),
-          const SizedBox(height: 14),
-          MemberProfileSelectField<String>(
-            label: l10n.memberProfileFundSourceLabel,
-            value: fundSource,
-            items: fundSourceItems,
-            onChanged: onFundSourceChanged,
-          ),
-          if (showFundSourceWarning) ...<Widget>[
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (titleOverride == null)
+              PersonalProfileHeader(
+                eyebrow: l10n.personalSuitabilityEyebrow,
+                currentStage: 1,
+              ),
+            Text(
+              titleOverride ??
+                  memberProfileEditStepTitle(
+                    l10n,
+                    MemberProfileEditStep.suitability,
+                    plain: true,
+                  ),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 12),
-            MemberProfileNoticeCard(
-              title: l10n.memberProfileFundSourceWarningTitle,
-              body: fundSourceWarningBody,
-              backgroundColor: colors.dangerSoft,
-              borderColor: colors.dangerBorder,
-              foregroundColor: colors.dangerForeground,
+            Text(
+              descriptionOverride ?? l10n.memberProfileStep3Description,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.textSecondary,
+                height: 1.6,
+              ),
+            ),
+            const SizedBox(height: 16),
+            SuitabilityDropdown(
+              label: l10n.memberProfileOccupationLabel,
+              value: occupation,
+              items: occupationItems,
+              onChanged: onOccupationChanged,
+            ),
+            const SizedBox(height: 14),
+            SuitabilityDropdown(
+              label: l10n.memberIndustryLabel,
+              value: industry,
+              items: [
+                for (final code in memberIndustryCodes)
+                  DropdownMenuItem(
+                    value: code,
+                    child: Text(memberIndustryLabel(l10n, code)),
+                  ),
+              ],
+              onChanged: onIndustryChanged,
+            ),
+            const SizedBox(height: 14),
+            AppTextField(
+              label: l10n.memberEmployerLabel,
+              controller: employerController,
+            ),
+            const SizedBox(height: 14),
+            PersonalFieldPair(
+              first: SuitabilityDropdown(
+                label: l10n.memberProfileAnnualIncomeLabel,
+                value: annualIncome,
+                items: annualIncomeItems,
+                onChanged: onAnnualIncomeChanged,
+              ),
+              second: SuitabilityDropdown(
+                label: l10n.memberProfileFinancialAssetsLabel,
+                value: financialAssets,
+                items: financialAssetItems,
+                onChanged: onFinancialAssetsChanged,
+              ),
+            ),
+            const SizedBox(height: 14),
+            InvestmentExperienceField(
+              options: investmentExperienceOptions,
+              selected: selectedExperiences,
+              onToggle: onToggleExperience,
+            ),
+            const SizedBox(height: 16),
+            SuitabilityChoices(
+              label: l10n.memberProfileInvestmentPurposeLabel,
+              value: investmentPurpose,
+              items: investmentPurposeItems,
+              onChanged: onInvestmentPurposeChanged,
+            ),
+            const SizedBox(height: 14),
+            SuitabilityChoices(
+              label: l10n.memberProfileFundSourceLabel,
+              value: fundSource,
+              items: fundSourceItems,
+              onChanged: onFundSourceChanged,
+            ),
+            if (showFundSourceWarning) ...[
+              const SizedBox(height: 12),
+              MemberProfileNoticeCard(
+                title: l10n.memberProfileFundSourceWarningTitle,
+                body: fundSourceWarningBody,
+                backgroundColor: colors.dangerSoft,
+                borderColor: colors.dangerBorder,
+                foregroundColor: colors.dangerForeground,
+              ),
+            ],
+            const SizedBox(height: 14),
+            SuitabilityChoices(
+              label: l10n.memberProfileRiskToleranceLabel,
+              value: riskTolerance,
+              items: riskToleranceItems,
+              onChanged: onRiskToleranceChanged,
+            ),
+            PersonalProfileActions(
+              primaryLabel: primaryButtonLabelOverride ?? l10n.commonNext,
+              onPrimaryPressed: primaryButtonEnabled ? onNext : null,
+              secondaryLabel: secondaryButtonLabelOverride,
+              onSecondaryPressed: onSecondaryPressed,
             ),
           ],
-          const SizedBox(height: 14),
-          MemberProfileSelectField<String>(
-            label: l10n.memberProfileRiskToleranceLabel,
-            value: riskTolerance,
-            items: riskToleranceItems,
-            onChanged: onRiskToleranceChanged,
-          ),
-        ],
+        ),
       ),
     );
   }

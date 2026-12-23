@@ -2,6 +2,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/localization/app_localizations_ext.dart';
+import '../../widgets/personal_profile_step_widgets.dart';
 
 class MemberProfileConsentStepPage extends StatelessWidget {
   const MemberProfileConsentStepPage({
@@ -12,6 +13,7 @@ class MemberProfileConsentStepPage extends StatelessWidget {
     this.electronicDeliveryUrl,
     this.antiSocialRuleUrl,
     this.personalInformationUrl,
+    this.review,
     this.titleOverride,
     this.descriptionOverride,
     this.secondaryButtonLabelOverride,
@@ -29,6 +31,7 @@ class MemberProfileConsentStepPage extends StatelessWidget {
   final String? electronicDeliveryUrl;
   final String? antiSocialRuleUrl;
   final String? personalInformationUrl;
+  final Widget? review;
   final String? titleOverride;
   final String? descriptionOverride;
   final String? secondaryButtonLabelOverride;
@@ -45,100 +48,130 @@ class MemberProfileConsentStepPage extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.appColors;
     final appText = theme.appTextTheme;
-    return MemberProfileEditStepScaffold(
-      title: titleOverride ?? l10n.memberProfileStep6Title,
-      description: descriptionOverride ?? l10n.memberProfileStep6Description,
-      secondaryButtonLabel: secondaryButtonLabelOverride,
-      onSecondaryPressed: onSecondaryPressed,
-      primaryButtonLabel:
-          primaryButtonLabelOverride ?? l10n.memberProfileAgreeAndComplete,
-      primaryButtonEnabled:
-          electronicConsent && antiSocialConsent && privacyConsent,
-      onPrimaryPressed: onComplete,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          MemberProfileInfoCard(
-            title: l10n.memberProfileElectronicDeliveryTitle,
-            backgroundColor: colors.infoSoft,
-            borderColor: colors.infoBorder,
-            body: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  l10n.memberProfileElectronicDeliveryBody,
-                  style: appText.helper.copyWith(height: 1.7, fontSize: 14),
-                ),
-                const SizedBox(height: 10),
-                ...<String>[
-                  l10n.memberProfileElectronicDeliveryItem1,
-                  l10n.memberProfileElectronicDeliveryItem2,
-                  l10n.memberProfileElectronicDeliveryItem3,
-                  l10n.memberProfileElectronicDeliveryItem4,
-                ].map<Widget>(
-                  (String item) => Padding(
-                    padding: const EdgeInsets.only(left: 8, bottom: 4),
-                    child: Text(
-                      '• $item',
-                      style: appText.helper.copyWith(height: 1.7, fontSize: 14),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.memberProfileElectronicDeliveryFootnote,
-                  style: appText.micro.copyWith(
-                    color: colors.textSecondary.withValues(alpha: 0.86),
-                    height: 1.6,
-                    fontSize: 12,
+    final enabled = electronicConsent && antiSocialConsent && privacyConsent;
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            if (review != null) ...[review!, const SizedBox(height: 18)],
+            if (titleOverride != null)
+              Text(titleOverride!, style: theme.textTheme.titleLarge),
+            Text(
+              descriptionOverride ?? l10n.memberProfileStep6Description,
+              style: theme.textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 10),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(
+                l10n.memberProfileElectronicDeliveryTitle,
+                style: theme.textTheme.titleSmall,
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.memberProfileElectronicDeliveryBody,
+                        style: appText.helper.copyWith(
+                          height: 1.7,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      ...<String>[
+                        l10n.memberProfileElectronicDeliveryItem1,
+                        l10n.memberProfileElectronicDeliveryItem2,
+                        l10n.memberProfileElectronicDeliveryItem3,
+                        l10n.memberProfileElectronicDeliveryItem4,
+                      ].map<Widget>(
+                        (String item) => Padding(
+                          padding: const EdgeInsets.only(left: 8, bottom: 4),
+                          child: Text(
+                            '• $item',
+                            style: appText.helper.copyWith(
+                              height: 1.7,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.memberProfileElectronicDeliveryFootnote,
+                        style: appText.micro.copyWith(
+                          color: colors.textSecondary.withValues(alpha: 0.86),
+                          height: 1.6,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 10),
-          _ConsentLinkTile(
-            label: l10n.memberProfileElectronicDeliveryConsent,
-            value: electronicConsent,
-            onChanged: onElectronicConsentChanged,
-            onOpenLink: () => _openConsentPdf(
-              context,
-              title: l10n.memberProfileElectronicDeliveryConsent,
-              url: electronicDeliveryUrl,
+            _ConsentLinkTile(
+              label: l10n.memberProfileElectronicDeliveryConsent,
+              value: electronicConsent,
+              onChanged: onElectronicConsentChanged,
+              onOpenLink: () => _openConsentPdf(
+                context,
+                title: l10n.memberProfileElectronicDeliveryConsent,
+                url: electronicDeliveryUrl,
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          MemberProfileInfoCard(
-            title: l10n.memberProfileAntiSocialTitle,
-            titleColor: colors.textPrimary,
-            body: Text(
-              l10n.memberProfileAntiSocialBody,
-              style: appText.helper.copyWith(height: 1.7, fontSize: 13),
+            const SizedBox(height: 14),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(
+                l10n.memberProfileAntiSocialTitle,
+                style: theme.textTheme.titleSmall,
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    l10n.memberProfileAntiSocialBody,
+                    style: appText.helper.copyWith(height: 1.7, fontSize: 13),
+                  ),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 10),
-          _ConsentLinkTile(
-            label: l10n.memberProfileAntiSocialConsent,
-            value: antiSocialConsent,
-            onChanged: onAntiSocialConsentChanged,
-            onOpenLink: () => _openConsentPdf(
-              context,
-              title: l10n.memberProfileAntiSocialConsent,
-              url: antiSocialRuleUrl,
+            _ConsentLinkTile(
+              label: l10n.memberProfileAntiSocialConsent,
+              value: antiSocialConsent,
+              onChanged: onAntiSocialConsentChanged,
+              onOpenLink: () => _openConsentPdf(
+                context,
+                title: l10n.memberProfileAntiSocialConsent,
+                url: antiSocialRuleUrl,
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          _ConsentLinkTile(
-            label: l10n.memberProfilePrivacyConsent,
-            value: privacyConsent,
-            onChanged: onPrivacyConsentChanged,
-            onOpenLink: () => _openConsentPdf(
-              context,
-              title: l10n.memberProfilePrivacyConsent,
-              url: personalInformationUrl,
+            const SizedBox(height: 14),
+            _ConsentLinkTile(
+              label: l10n.memberProfilePrivacyConsent,
+              value: privacyConsent,
+              onChanged: onPrivacyConsentChanged,
+              onOpenLink: () => _openConsentPdf(
+                context,
+                title: l10n.memberProfilePrivacyConsent,
+                url: personalInformationUrl,
+              ),
             ),
-          ),
-        ],
+            PersonalProfileActions(
+              primaryLabel:
+                  primaryButtonLabelOverride ?? l10n.personalReviewSubmit,
+              onPrimaryPressed: enabled ? onComplete : null,
+              secondaryLabel: secondaryButtonLabelOverride,
+              onSecondaryPressed: onSecondaryPressed,
+            ),
+          ],
+        ),
       ),
     );
   }

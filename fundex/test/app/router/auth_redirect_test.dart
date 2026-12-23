@@ -4,6 +4,21 @@ import 'package:fundex/app/router/app_router.dart';
 
 void main() {
   group('resolveAuthRedirect', () {
+    test('session restoration keeps the first-launch tutorial in place', () {
+      for (final state in const <AsyncValue<bool>>[
+        AsyncLoading(),
+        AsyncData(false),
+        AsyncData(true),
+      ]) {
+        for (final path in ['/tutorial/splash', '/tutorial']) {
+          expect(
+            resolveAuthRedirect(authState: state, location: path),
+            isNull,
+          );
+        }
+      }
+    });
+
     test('new bookings tab and details require authentication', () {
       for (final path in [
         '/bookings',

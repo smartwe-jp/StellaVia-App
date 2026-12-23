@@ -1,10 +1,16 @@
 import 'dart:typed_data';
+import '../../../../app/storage/app_storage_providers.dart';
+import '../../data/datasources/investor_intent_store.dart';
 import 'package:company_api_runtime/company_api_runtime.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/network/app_network_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../data/repositories/verification_entry_repository_impl.dart';
 import '../../domain/repositories/verification_entry_repository.dart';
+
+final investorIntentStoreProvider = Provider(
+  (ref) => InvestorIntentStore(ref.watch(secureKeyValueStorageProvider)),
+);
 
 final verificationEntryRepositoryProvider =
     Provider<VerificationEntryRepository>((ref) {

@@ -14,6 +14,10 @@ import '../../../settings/presentation/providers/settings_two_factor_providers.d
 import '../../domain/entities/member_profile_details.dart';
 import '../../domain/constants/member_profile_upload_markers.dart';
 import 'edit_flow_steps/member_profile_real_person_auth_step_page.dart';
+import 'personal_document_camera_page.dart';
+import 'personal_application_received_page.dart';
+import '../support/personal_application_review.dart';
+import '../widgets/personal_review_cards.dart';
 import '../../domain/entities/member_profile_region.dart';
 import '../pages/edit_flow_steps/member_profile_address_info_step_page.dart';
 import '../pages/edit_flow_steps/member_profile_bank_account_step_page.dart';
@@ -23,33 +27,36 @@ import '../pages/edit_flow_steps/member_profile_ekyc_step_page.dart';
 import '../pages/edit_flow_steps/member_profile_suitability_step_page.dart';
 import '../providers/member_profile_providers.dart';
 import '../support/member_profile_postal_address.dart';
+import '../widgets/personal_verification_guide.dart';
 import '../widgets/postal_lookup_dialog.dart';
 import '../support/member_profile_bank_account_owner_matcher.dart';
 import '../support/member_profile_edit_step.dart';
 import '../support/member_profile_edit_step_presenter.dart';
 import '../support/member_profile_option_item.dart';
 import '../support/profile_document_image_picker.dart';
+import '../support/document_capture_plan.dart';
 
 enum _MemberProfileEditFlowMode { flow, section }
 
-enum _ProfilePhotoTarget {
-  documentFront,
-  documentOblique,
-  documentBack,
-  selfie,
-}
-
 class MemberProfileEditFlowPage extends ConsumerStatefulWidget {
-  const MemberProfileEditFlowPage({super.key, this.initialStep})
-    : _mode = _MemberProfileEditFlowMode.flow;
+  const MemberProfileEditFlowPage({
+    super.key,
+    this.initialStep,
+    this.showIntro = true,
+    this.startWithCamera = false,
+  }) : _mode = _MemberProfileEditFlowMode.flow;
 
   const MemberProfileEditFlowPage.section({
     super.key,
     required this.initialStep,
-  }) : _mode = _MemberProfileEditFlowMode.section;
+  }) : showIntro = false,
+       startWithCamera = false,
+       _mode = _MemberProfileEditFlowMode.section;
 
   final _MemberProfileEditFlowMode _mode;
   final MemberProfileEditStep? initialStep;
+  final bool showIntro;
+  final bool startWithCamera;
 
   bool get isSingleSectionMode => _mode == _MemberProfileEditFlowMode.section;
 
@@ -60,13 +67,6 @@ class MemberProfileEditFlowPage extends ConsumerStatefulWidget {
 
 class _MemberProfileEditFlowPageState
     extends ConsumerState<MemberProfileEditFlowPage> {
-  static const _ProfilePhotoTarget _documentFrontPhotoTarget =
-      _ProfilePhotoTarget.documentFront;
-  static const _ProfilePhotoTarget _documentObliquePhotoTarget =
-      _ProfilePhotoTarget.documentOblique;
-  static const _ProfilePhotoTarget _documentBackPhotoTarget =
-      _ProfilePhotoTarget.documentBack;
-
   late final TextEditingController _familyNameController;
   late final TextEditingController _givenNameController;
   late final TextEditingController _familyNameKanaController;
@@ -119,10 +119,13 @@ class _MemberProfileEditFlowPageState
   bool _antiSocialConsent = false;
   bool _privacyConsent = false;
   bool _isLoading = true;
+  bool _showGuide = false;
+  bool _applicationReceived = false;
   bool _isSubmitting = false;
   bool _isUploadingPhoto = false;
   bool _isAddressSearching = false;
   final _postalFocus = FocusNode();
+  final _buildingController = TextEditingController();
 
   bool get _selfieUploaded =>
       isUploadedSelfie(_selfiePhotoPath) ||
@@ -175,6 +178,7 @@ class _MemberProfileEditFlowPageState
     _nationalityController.dispose();
     _taxCountryController.dispose();
     _postalFocus.dispose();
+    _buildingController.dispose();
     _postalCodeController.dispose();
     _prefectureController.dispose();
     _employerController.dispose();
@@ -219,6 +223,7 @@ class _MemberProfileEditFlowPageState
         _prefectureController,
         _employerController,
         _cityAddressController,
+        _buildingController,
         _bankNameController,
         _branchNameController,
         _branchNumberController,
@@ -370,6 +375,15 @@ class _MemberProfileEditFlowPageState
           savedProfile?.address ?? '',
           authUser?.address ?? '',
         ]);
+        if (shouldImportDraft &&
+            onboardingDraft != null &&
+            !onboardingDraft.address.endsWith(onboardingDraft.cityAddress)) {
+          final lines = splitPersonalAddressDraft(onboardingDraft.cityAddress);
+          if (lines != null) {
+            _cityAddressController.text = lines.street;
+            _buildingController.text = lines.building;
+          }
+        }
         _birthday = _tryParseBirthday(
           savedProfile?.birthday ?? authUser?.birthday,
         );
@@ -511,8 +525,20 @@ class _MemberProfileEditFlowPageState
             !_isBankAccountStepReady) {
           _currentStep = MemberProfileEditStep.bankAccount;
         }
+        _showGuide =
+            widget.showIntro &&
+            !_isSingleSectionMode &&
+            _currentStep.isFirst &&
+            !shouldImportDraft;
         _isLoading = false;
       });
+      if (widget.startWithCamera &&
+          _currentStep == MemberProfileEditStep.ekyc) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+          _openDocumentCamera();
+        });
+      }
     } catch (_) {
       if (!mounted) {
         return;
@@ -540,11 +566,58 @@ class _MemberProfileEditFlowPageState
     });
   }
 
-  Future<void> _pickAndSaveImage({required _ProfilePhotoTarget target}) async {
-    if (_isUploadingPhoto || _isSubmitting) {
+  Future<void> _openDocumentCamera() async {
+    if (_isUploadingPhoto ||
+        _isSubmitting ||
+        !_isFilled(_documentType) ||
+        ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
+    final option = _documentTypeOptions(
+      context,
+    ).where((item) => item.value == _documentType).firstOrNull;
+    if (option == null) return;
+    final completed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => PersonalDocumentCameraPage(
+          documentName: option.label,
+          sides: documentSides(_documentType),
+          photos: {
+            if (_isRemoteImageUrl(_documentPhotoPath))
+              DocumentSide.front: _documentPhotoPath!,
+            if (_isRemoteImageUrl(_documentObliquePhotoPath))
+              DocumentSide.oblique: _documentObliquePhotoPath!,
+            if (_isRemoteImageUrl(_documentBackPhotoPath))
+              DocumentSide.back: _documentBackPhotoPath!,
+          },
+          nextLabel: _isSingleSectionMode
+              ? _primaryActionLabel
+              : context.l10n.commonNext,
+          onPick: (side, source, path) => _pickAndSaveImage(
+            side: side,
+            initialSource: source,
+            capturePath: path,
+          ),
+        ),
+      ),
+    );
+    if (!mounted || completed != true || !_isEkycStepReady) return;
+    if (_isSingleSectionMode) {
+      await _saveCurrentSection();
+    } else {
+      await _goNextStep();
+    }
+  }
+
+  Future<String?> _pickAndSaveImage({
+    DocumentSide? side,
+    ProfileDocumentImageSource? initialSource,
+    String? capturePath,
+  }) async {
+    if (_isUploadingPhoto || _isSubmitting) return null;
     final ProfileDocumentImageSource? source =
+        initialSource ??
         await showModalBottomSheet<ProfileDocumentImageSource>(
           context: context,
           builder: (BuildContext sheetContext) {
@@ -576,23 +649,31 @@ class _MemberProfileEditFlowPageState
           },
         );
     if (!mounted || source == null) {
-      return;
+      return null;
     }
     setState(() {
       _isUploadingPhoto = true;
     });
+    String? temporaryCapture;
     try {
       final result = await ref
           .read(profileDocumentImagePickerProvider)
-          .pick(source, frontCamera: target == _ProfilePhotoTarget.selfie);
+          .pick(
+            source,
+            frontCamera: side == null,
+            documentCamera: capturePath == null
+                ? null
+                : () async => (path: capturePath, useSystemCamera: false),
+          );
+      if (result.temporaryCapture) temporaryCapture = result.path;
       if (!mounted) {
-        return;
+        return null;
       }
       final String? path = await _resolvePickedImagePath(result, source);
       if (!mounted || path == null || path.trim().isEmpty) {
-        return;
+        return null;
       }
-      final isSelfie = target == _ProfilePhotoTarget.selfie;
+      final isSelfie = side == null;
       final uploadedUrl = await ref
           .read(uploadMemberProfilePhotoUseCaseProvider)
           .call(
@@ -603,33 +684,39 @@ class _MemberProfileEditFlowPageState
                 ref.read(appEnvironmentProvider).allowsTestSelfieUploadFailure,
           );
       if (!mounted) {
-        return;
+        return null;
+      }
+      if (!isSelfie && !_isRemoteImageUrl(uploadedUrl)) {
+        throw StateError('Failed to upload profile photo.');
       }
       setState(() {
-        if (target == _ProfilePhotoTarget.selfie) {
+        if (isSelfie) {
           _selfiePhotoPath = uploadedUrl.trim();
           _facePassed = false;
-        } else if (target == _documentFrontPhotoTarget) {
+        } else if (side == DocumentSide.front) {
           _documentPhotoPath = uploadedUrl.trim();
-        } else if (target == _documentObliquePhotoTarget) {
+        } else if (side == DocumentSide.oblique) {
           _documentObliquePhotoPath = uploadedUrl.trim();
-        } else if (target == _documentBackPhotoTarget) {
+        } else if (side == DocumentSide.back) {
           _documentBackPhotoPath = uploadedUrl.trim();
         }
       });
       await _persistOnboardingDraft();
       if (!mounted) {
-        return;
+        return null;
       }
-      AppNotice.show(
-        context,
-        message: uploadedUrl == testSelfieUploadFallbackMarker
-            ? context.l10n.memberProfileSelfieUploadBypassedNotice
-            : context.l10n.memberProfilePhotoUploadSuccess,
-      );
+      if (isSelfie) {
+        AppNotice.show(
+          context,
+          message: uploadedUrl == testSelfieUploadFallbackMarker
+              ? context.l10n.memberProfileSelfieUploadBypassedNotice
+              : context.l10n.memberProfilePhotoUploadSuccess,
+        );
+      }
+      return uploadedUrl.trim();
     } catch (error) {
       if (!mounted) {
-        return;
+        return null;
       }
       AppNotice.show(
         context,
@@ -638,7 +725,11 @@ class _MemberProfileEditFlowPageState
           context.l10n.uiErrorRequestFailed,
         ),
       );
+      return null;
     } finally {
+      if (temporaryCapture != null) {
+        await discardDocumentCapture(temporaryCapture);
+      }
       if (mounted) {
         setState(() {
           _isUploadingPhoto = false;
@@ -867,8 +958,7 @@ class _MemberProfileEditFlowPageState
     if (!mounted) {
       return;
     }
-    AppNotice.show(context, message: l10n.memberProfileCompletedToast);
-    context.pop();
+    setState(() => _applicationReceived = true);
   }
 
   Future<void> _saveCurrentSection() async {
@@ -1130,7 +1220,16 @@ class _MemberProfileEditFlowPageState
     try {
       await ref
           .read(memberProfileRepositoryProvider)
-          .saveOnboardingDraft(profile);
+          .saveOnboardingDraft(
+            _buildingController.text.trim().isEmpty
+                ? profile
+                : profile.copyWith(
+                    cityAddress: personalAddressDraft(
+                      _cityAddressController.text,
+                      _buildingController.text,
+                    ),
+                  ),
+          );
     } catch (_) {
       if (requireSave) rethrow;
     }
@@ -1218,7 +1317,10 @@ class _MemberProfileEditFlowPageState
       familyNameKana,
       givenNameKana,
     ]);
-    final String cityAddress = _cityAddressController.text.trim();
+    final String cityAddress = _joinNonEmpty([
+      _cityAddressController.text,
+      _buildingController.text,
+    ]);
     final String prefecture = _prefectureController.text.trim();
     final String composedAddress = _composeAddress(
       prefecture: prefecture,
@@ -1311,8 +1413,8 @@ class _MemberProfileEditFlowPageState
   List<DropdownMenuItem<int>> _sexItems(BuildContext context) {
     final l10n = context.l10n;
     return <DropdownMenuItem<int>>[
-      DropdownMenuItem<int>(value: 0, child: Text(l10n.memberProfileSexFemale)),
       DropdownMenuItem<int>(value: 1, child: Text(l10n.memberProfileSexMale)),
+      DropdownMenuItem<int>(value: 0, child: Text(l10n.memberProfileSexFemale)),
       DropdownMenuItem<int>(value: 2, child: Text(l10n.memberProfileSexOther)),
     ];
   }
@@ -1482,7 +1584,7 @@ class _MemberProfileEditFlowPageState
   }
 
   bool _documentTypeRequiresBack(String? documentType) {
-    return documentType != 'my_number';
+    return documentSides(documentType).contains(DocumentSide.back);
   }
 
   List<MemberProfileOptionItem> _accountTypeOptions(BuildContext context) {
@@ -1515,10 +1617,18 @@ class _MemberProfileEditFlowPageState
 
   @override
   Widget build(BuildContext context) {
+    if (_applicationReceived) return const PersonalApplicationReceivedPage();
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.appColors;
     const flowSteps = MemberProfileEditStep.values;
+    final hasGroupedProgress =
+        _currentStep.isFirst ||
+        _currentStep == MemberProfileEditStep.addressInfo ||
+        _currentStep == MemberProfileEditStep.suitability ||
+        _currentStep == MemberProfileEditStep.ekyc ||
+        _currentStep == MemberProfileEditStep.bankAccount ||
+        _currentStep == MemberProfileEditStep.consent;
     final currentStepIndex = flowSteps.contains(_currentStep)
         ? flowSteps.indexOf(_currentStep)
         : 0;
@@ -1535,10 +1645,16 @@ class _MemberProfileEditFlowPageState
         }
       },
       child: Scaffold(
-        backgroundColor: colors.background,
+        backgroundColor: _showGuide || hasGroupedProgress
+            ? colors.surface
+            : colors.background,
         appBar: AppNavigationBar(
-          title: _isSingleSectionMode
+          title: _showGuide
+              ? l10n.personalGuideNav
+              : _isSingleSectionMode
               ? l10n.menuItemEditProfile
+              : _currentStep == MemberProfileEditStep.consent
+              ? l10n.personalReviewTitle
               : l10n.memberProfileFlowTitle,
           backgroundColor: colors.surface,
           foregroundColor: colors.textPrimary,
@@ -1549,6 +1665,8 @@ class _MemberProfileEditFlowPageState
                   icon: const Icon(Icons.close),
                   onPressed: _isLoading || _isSubmitting || _isUploadingPhoto
                       ? null
+                      : _showGuide
+                      ? () => context.pop()
                       : _confirmExit,
                 ),
           leading: SizedBox.square(
@@ -1559,7 +1677,7 @@ class _MemberProfileEditFlowPageState
                 borderRadius: BorderRadius.circular(8),
                 onTap: (_isSubmitting || _isUploadingPhoto)
                     ? null
-                    : _isSingleSectionMode
+                    : _isSingleSectionMode || _showGuide
                     ? () => context.pop()
                     : _goPreviousStep,
                 child: Icon(
@@ -1571,40 +1689,46 @@ class _MemberProfileEditFlowPageState
             ),
           ),
         ),
-        body: Column(
-          children: <Widget>[
-            if (!_isSingleSectionMode)
-              AppStepProgressBar(
-                stepCount: flowSteps.length,
-                currentStep: currentStepIndex,
-                pendingColor: colors.borderSoft,
-              ),
-            Expanded(
-              child: _isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      layoutBuilder:
-                          (
-                            Widget? currentChild,
-                            List<Widget> previousChildren,
-                          ) => Stack(
-                            alignment: Alignment.topCenter,
-                            children: <Widget>[
-                              ...previousChildren,
-                              if (currentChild != null) currentChild,
-                            ],
-                          ),
-                      child: KeyedSubtree(
-                        key: ValueKey<MemberProfileEditStep>(_currentStep),
-                        child: _buildStep(context),
-                      ),
+        body: _showGuide
+            ? PersonalVerificationGuide(
+                onNext: () => setState(() => _showGuide = false),
+              )
+            : Column(
+                children: <Widget>[
+                  if (!_isSingleSectionMode && !hasGroupedProgress)
+                    AppStepProgressBar(
+                      stepCount: flowSteps.length,
+                      currentStep: currentStepIndex,
+                      pendingColor: colors.borderSoft,
                     ),
-            ),
-          ],
-        ),
+                  Expanded(
+                    child: _isLoading
+                        ? const Center(child: CircularProgressIndicator())
+                        : AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 220),
+                            switchInCurve: Curves.easeOutCubic,
+                            switchOutCurve: Curves.easeInCubic,
+                            layoutBuilder:
+                                (
+                                  Widget? currentChild,
+                                  List<Widget> previousChildren,
+                                ) => Stack(
+                                  alignment: Alignment.topCenter,
+                                  children: <Widget>[
+                                    ...previousChildren,
+                                    if (currentChild != null) currentChild,
+                                  ],
+                                ),
+                            child: KeyedSubtree(
+                              key: ValueKey<MemberProfileEditStep>(
+                                _currentStep,
+                              ),
+                              child: _buildStep(context),
+                            ),
+                          ),
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -1617,7 +1741,7 @@ class _MemberProfileEditFlowPageState
     final VoidCallback? onSecondaryPressed = _isSingleSectionMode
         ? null
         : _saveOnboardingDraftTemporarily;
-    final String editActionLabel = l10n.commonEditText;
+
     switch (_currentStep) {
       case MemberProfileEditStep.basicInfo:
         final bool isActionEnabled = _canProceedFromCurrentStep;
@@ -1661,6 +1785,7 @@ class _MemberProfileEditFlowPageState
           postalCodeController: _postalCodeController,
           prefectureController: _prefectureController,
           cityAddressController: _cityAddressController,
+          buildingController: _buildingController,
           primaryButtonEnabled: isActionEnabled,
           titleOverride: _isSingleSectionMode ? _stepTitle : null,
           descriptionOverride: _isSingleSectionMode ? _stepDescription : null,
@@ -1751,53 +1876,25 @@ class _MemberProfileEditFlowPageState
           onNext: _isSingleSectionMode ? _saveCurrentSection : _goNextStep,
         );
       case MemberProfileEditStep.ekyc:
+        final busy = _isSubmitting || _isUploadingPhoto;
         return MemberProfileEkycStepPage(
           documentType: _documentType,
           documentTypeItems: _simpleItems(_documentTypeOptions(context)),
-          documentFrontUploaded: _isRemoteImageUrl(_documentPhotoPath),
-          documentObliqueUploaded: _isRemoteImageUrl(_documentObliquePhotoPath),
-          documentBackUploaded: _isRemoteImageUrl(_documentBackPhotoPath),
-          showDocumentBack: _documentTypeRequiresBack(_documentType),
-          documentFrontPreviewUrl: _isRemoteImageUrl(_documentPhotoPath)
-              ? _documentPhotoPath
-              : null,
-          documentObliquePreviewUrl:
-              _isRemoteImageUrl(_documentObliquePhotoPath)
-              ? _documentObliquePhotoPath
-              : null,
-          documentBackPreviewUrl: _isRemoteImageUrl(_documentBackPhotoPath)
-              ? _documentBackPhotoPath
-              : null,
-          previewActionLabel: editActionLabel,
-          primaryButtonEnabled:
-              _canProceedFromCurrentStep &&
-              !_isUploadingPhoto &&
-              !_isSubmitting,
           titleOverride: _isSingleSectionMode ? _stepTitle : null,
-          descriptionOverride: _isSingleSectionMode ? _stepDescription : null,
-          secondaryButtonLabelOverride: secondaryButtonLabel,
-          onSecondaryPressed: onSecondaryPressed,
-          primaryButtonLabelOverride: _isSingleSectionMode
-              ? _primaryActionLabel
-              : null,
-          onDocumentTypeChanged: (String? value) {
-            _applyUserChange(() {
-              _documentType = value;
-              if (!_documentTypeRequiresBack(value)) {
-                _documentBackPhotoPath = null;
-              }
-            });
-          },
-          onUploadDocumentFront: (_isSubmitting || _isUploadingPhoto)
+          onDocumentTypeChanged: busy
               ? null
-              : () => _pickAndSaveImage(target: _documentFrontPhotoTarget),
-          onUploadDocumentOblique: (_isSubmitting || _isUploadingPhoto)
+              : (value) {
+                  if (value == null || value == _documentType) return;
+                  _applyUserChange(() {
+                    _documentType = value;
+                    _documentPhotoPath = null;
+                    _documentObliquePhotoPath = null;
+                    _documentBackPhotoPath = null;
+                  });
+                },
+          onStart: busy || !_isFilled(_documentType)
               ? null
-              : () => _pickAndSaveImage(target: _documentObliquePhotoTarget),
-          onUploadDocumentBack: (_isSubmitting || _isUploadingPhoto)
-              ? null
-              : () => _pickAndSaveImage(target: _documentBackPhotoTarget),
-          onNext: _isSingleSectionMode ? _saveCurrentSection : _goNextStep,
+              : _openDocumentCamera,
         );
       case MemberProfileEditStep.realPersonAuth:
         final busy = _isSubmitting || _isUploadingPhoto;
@@ -1815,9 +1912,7 @@ class _MemberProfileEditFlowPageState
               : null,
           previewActionLabel: l10n.memberProfilePhotoPreviewAction,
           primaryButtonEnabled: _selfieUploaded && !busy,
-          onUploadSelfie: busy
-              ? null
-              : () => _pickAndSaveImage(target: _ProfilePhotoTarget.selfie),
+          onUploadSelfie: busy ? null : () => _pickAndSaveImage(),
           onStartVerification: _verifyFaceAndContinue,
         );
       case MemberProfileEditStep.consent:
@@ -1827,6 +1922,30 @@ class _MemberProfileEditFlowPageState
             .asData
             ?.value;
         return MemberProfileConsentStepPage(
+          review: _isSingleSectionMode
+              ? null
+              : PersonalReviewCards(
+                  sections: personalApplicationReview(
+                    l10n,
+                    _buildDraft(editingStep: _currentStep.index),
+                    verifiedPhone: ref
+                        .watch(settingsRemoteVerificationStatusProvider)
+                        .asData
+                        ?.value
+                        ?.phone,
+                    occupations: _occupationOptions(context),
+                    experiences: _experienceOptions(context),
+                    risks: _riskToleranceOptions(context),
+                    documents: _documentTypeOptions(context),
+                    accounts: _accountTypeOptions(context),
+                  ),
+                  onEdit: _isSubmitting
+                      ? null
+                      : (step) {
+                          setState(() => _currentStep = step);
+                          _persistOnboardingDraft();
+                        },
+                ),
           electronicConsent: _electronicConsent,
           antiSocialConsent: _antiSocialConsent,
           privacyConsent: _privacyConsent,

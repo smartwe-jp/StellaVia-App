@@ -27,6 +27,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String get loginSendCode => 'コード送信';
 
   @override
+  String get loginEmailInstructions =>
+      '登録済みのメールアドレスを入力し、「認証コードを送信」を押すと、4桁の認証コードをお送りします。';
+
+  @override
+  String get loginEmailExample => 'stellavia@example.com';
+
+  @override
+  String get loginRequestCode => '認証コードを送信';
+
+  @override
+  String loginCodeInstructions(String email) {
+    return '$email に送信した4桁の認証コードを入力してください。';
+  }
+
+  @override
+  String get loginCodeMissing => 'コードが届かない場合';
+
+  @override
+  String get loginResend => '再送信';
+
+  @override
+  String loginResendCountdown(int seconds) {
+    return '再送信（$seconds秒）';
+  }
+
+  @override
   String get loginSendCodeSuccess => '認証コードを送信しました。';
 
   @override
@@ -223,6 +249,76 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get registerSubtitle => '投資・予約・会員特典に使う安全なアカウントを設定します。';
+
+  @override
+  String get signupIntroStepOne => '1口1万円から宿主に';
+
+  @override
+  String get signupIntroStepTwo => '運用リターン＋宿主マイル';
+
+  @override
+  String get signupIntroStepThree => '宿主マイルでホテルを予約';
+
+  @override
+  String get signupBeforeStart => 'BEFORE YOU START';
+
+  @override
+  String get signupPrepare => '登録時にご用意いただくもの';
+
+  @override
+  String get signupPersonalSummary => '本人確認はオンラインで完了できます。';
+
+  @override
+  String get signupPersonalBank => 'ご本人名義の銀行口座';
+
+  @override
+  String get signupPersonalId => '本人確認書類（運転免許証、マイナンバーカードなど）';
+
+  @override
+  String get signupPersonalPhone => 'カメラ付きスマートフォン（ICチップの読み取りは不要です）';
+
+  @override
+  String get signupCorporateSummary => '法人情報と必要書類の提出後、郵送で確認を行います。';
+
+  @override
+  String get signupCorporateInfo => '法人情報とお取引の目的を入力';
+
+  @override
+  String get signupCorporateCertificate => '登記事項証明書をアップロード';
+
+  @override
+  String get signupCorporateId => '代表者または取引担当者の本人確認書類を提出';
+
+  @override
+  String get signupCorporateMail => '必要書類を郵送し、当社の確認・審査を受ける';
+
+  @override
+  String get signupPrivacy => '「個人情報の取り扱いに関する事項」に同意します';
+
+  @override
+  String get signupStartEmail => 'メールアドレスで新規登録';
+
+  @override
+  String get corpGuideTitle => '法人認証の流れ';
+
+  @override
+  String get corpGuideIntro =>
+      '法人情報・必要書類をご提出いただいた後、郵送による確認を行います。確認完了まで数日かかる場合があります。';
+
+  @override
+  String get corpGuideDetails => '法人情報の入力';
+
+  @override
+  String get corpGuideUpload => '必要書類のアップロード';
+
+  @override
+  String get corpGuideMail => '郵送による確認';
+
+  @override
+  String get corpGuideDone => '本登録完了';
+
+  @override
+  String get corpGuideStart => '法人認証をはじめる';
 
   @override
   String get registerQuickTitle => 'アカウントを作成';
@@ -609,7 +705,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'この画面は共通のボトムシートUIを利用したサンプルです。正式な法務コンテンツ連携に置き換えてください。';
 
   @override
-  String get registerSubmit => 'アカウントを作成';
+  String get registerSubmit => '登録する';
 
   @override
   String get registerBackToLogin => '既にアカウントをお持ちですか？ ログインへ';
@@ -980,6 +1076,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String homeAccountName(String name) {
     return '$name さま';
   }
+
+  @override
+  String homeRegistrationStep(int step) {
+    return 'STEP $step / 4';
+  }
+
+  @override
+  String get homeRegistrationTitle => '本登録で、投資をはじめましょう';
+
+  @override
+  String get homeRegistrationHint => '所要時間 約5分｜本人確認書類をご用意ください';
+
+  @override
+  String get homeReviewTitle => '本登録を審査中です';
+
+  @override
+  String get homeReviewHint => '結果はプッシュ通知とメールでお知らせします。';
+
+  @override
+  String get homeSummaryLabel => 'SUMMARY';
+
+  @override
+  String get homeSummaryRate => '宿主マイル獲得率';
+
+  @override
+  String get homeSummaryMiles => '保有宿主マイル';
 
   @override
   String get homeReminderProfileTitle => '本人確認を完了してください';
@@ -5598,6 +5720,289 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonOther => 'その他';
 
   @override
+  String get verificationPreviewTitle => '個人認証プレビュー';
+
+  @override
+  String get verificationPreviewHint =>
+      'テスト用の情報を使用します。写真や申請内容は送信されません。実際の本人確認書類は使用しないでください。';
+
+  @override
+  String get verificationPreviewFailOnce => '初回の申請を失敗させる';
+
+  @override
+  String get documentCameraTitle => '本人確認書類の撮影';
+
+  @override
+  String get documentCameraFront => '表面';
+
+  @override
+  String get documentCameraBack => '裏面';
+
+  @override
+  String get documentCameraTilt => '厚み';
+
+  @override
+  String get documentCameraFace => '顔';
+
+  @override
+  String get documentCameraAlign => '書類全体が枠に入るように合わせてください。';
+
+  @override
+  String get documentCameraHint => '光の反射や影を避け、文字がはっきり見える状態でシャッターを押してください。';
+
+  @override
+  String get documentCameraReview => '書類全体が写り、文字が読み取れることをご確認ください。';
+
+  @override
+  String get documentCameraRetake => '撮り直す';
+
+  @override
+  String get documentCameraUse => 'この写真を使う';
+
+  @override
+  String get documentCameraFallback => '標準カメラを開く';
+
+  @override
+  String get personalBankEyebrow => 'BANK ACCOUNT';
+
+  @override
+  String get personalBankTitle => '出金口座の登録';
+
+  @override
+  String get personalBankBody => '配当金・償還金・売却代金のお受取口座です。ご本人名義の口座をご登録ください。';
+
+  @override
+  String get personalReviewNext => '入力内容の確認へ';
+
+  @override
+  String get personalReviewTitle => '入力内容の確認';
+
+  @override
+  String get personalReviewEdit => '修正する';
+
+  @override
+  String get personalReviewName => '氏名';
+
+  @override
+  String get personalReviewDocument => '書類';
+
+  @override
+  String get personalReviewPhotos => '撮影';
+
+  @override
+  String get personalReviewExperience => '投資経験';
+
+  @override
+  String get personalReviewAccount => '口座';
+
+  @override
+  String get personalReviewSkipped => '未登録';
+
+  @override
+  String get personalReviewSubmit => '本登録を申請する';
+
+  @override
+  String get personalAuditPendingTitle => 'ただいま審査中です';
+
+  @override
+  String get personalAuditPendingBody =>
+      '本登録申請を受け付けました。審査結果はプッシュ通知とメールでお知らせします。';
+
+  @override
+  String get personalAuditRegistered => '宿主登録';
+
+  @override
+  String get personalAuditApplied => '本登録申請';
+
+  @override
+  String get personalAuditReviewing => '審査';
+
+  @override
+  String get personalAuditApproved => '本登録完了・投資スタート';
+
+  @override
+  String get personalAuditWaiting => '審査を待つあいだに';
+
+  @override
+  String get personalAuditFunds => '募集予定の宿主ファンドを見る';
+
+  @override
+  String get personalAuditSimulation => '配当と宿主マイルをシミュレーション';
+
+  @override
+  String get personalAuditHotels => '宿主マイルで泊まれるホテルを見る';
+
+  @override
+  String get personalAuditRetryTitle => '本登録の再申請を\nお願いします';
+
+  @override
+  String get personalAuditRetryBody =>
+      'ご提出いただいた内容を確認できませんでした。お手数ですが、以下をご確認のうえ再申請してください。';
+
+  @override
+  String get personalAuditReasons => '確認できなかった理由';
+
+  @override
+  String get personalAuditReasonNotice => '審査結果の通知をご確認ください。詳細についてはお問い合わせください。';
+
+  @override
+  String get personalAuditRetryNote => '保存済みの入力内容をご確認のうえ、該当箇所を修正して再申請してください。';
+
+  @override
+  String get personalAuditRetryAction => '修正して再申請する';
+
+  @override
+  String get personalAuditSamplePhoto => '本人確認書類の画像が不鮮明でした';
+
+  @override
+  String get personalAuditSampleAddress => '入力された住所と書類の住所が一致しません';
+
+  @override
+  String get personalApprovedTitle => '本登録が完了しました';
+
+  @override
+  String get personalApprovedBody => '宿主ファンドへの投資ができるようになりました。';
+
+  @override
+  String get personalApprovedReward => '本登録特典';
+
+  @override
+  String get personalApprovedCredited => '宿主マイル残高に付与しました';
+
+  @override
+  String get personalApprovedNote =>
+      '※宿主マイルは金銭の分配ではありません。利用価値は変動し、1マイル＝1円ではありません。';
+
+  @override
+  String get personalApprovedFunds => '宿主ファンドを見る';
+
+  @override
+  String get personalApprovedSampleCampaign =>
+      '初回ファンドへの投資で最大40,000宿主マイル（キャンペーン期間：2026.12.14〜12.21）';
+
+  @override
+  String get personalReceivedTitle => '本登録の申請を\n受け付けました';
+
+  @override
+  String get personalReceivedBody =>
+      '審査結果はプッシュ通知とメールでお知らせします。審査中もファンドやホテルをご覧いただけます。';
+
+  @override
+  String get personalReceivedStatus => '現在の会員ステータス';
+
+  @override
+  String get personalReceivedPending => '本登録申請（審査待ち）';
+
+  @override
+  String get personalReceivedCheck => '審査状況を見る';
+
+  @override
+  String get personalReceivedHome => 'ホームへ';
+
+  @override
+  String get personalIdentityEyebrow => 'IDENTITY';
+
+  @override
+  String get personalDocumentSelect => '本人確認書類を\n選んでください';
+
+  @override
+  String get personalDocumentFrame => '書類の表面を枠内に合わせて撮影';
+
+  @override
+  String get personalDocumentLighting =>
+      '明るい場所で、光が反射しないように撮影してください。書類の撮影後、お顔の撮影（自撮り）に進みます。';
+
+  @override
+  String get personalDocumentStart => '撮影をはじめる';
+
+  @override
+  String get personalSuitabilityEyebrow => 'SUITABILITY';
+
+  @override
+  String get personalExperienceHint => '投資経験を選択してください';
+
+  @override
+  String get personalContactEyebrow => 'CONTACT INFO';
+
+  @override
+  String get personalContactTitle => 'ご連絡先・住所';
+
+  @override
+  String get personalMobileLabel => '電話番号（携帯）';
+
+  @override
+  String get personalSmsAction => 'SMS認証';
+
+  @override
+  String get personalSmsVerified => 'SMS認証済みです';
+
+  @override
+  String get personalBuildingLabel => '建物名・部屋番号';
+
+  @override
+  String get personalBasicEyebrow => 'PROFILE';
+
+  @override
+  String get personalStageBasic => '基本情報';
+
+  @override
+  String get personalStageSuitability => '適合性確認';
+
+  @override
+  String get personalStageIdentity => '本人確認';
+
+  @override
+  String get personalStageBank => '出金口座';
+
+  @override
+  String get personalFamilyKana => 'セイ';
+
+  @override
+  String get personalGivenKana => 'メイ';
+
+  @override
+  String get personalGuideNav => '本登録のご案内';
+
+  @override
+  String get personalGuideEyebrow => 'REGISTRATION';
+
+  @override
+  String get personalGuideTitle => '本登録で、\n投資をはじめましょう';
+
+  @override
+  String get personalGuideBody => '宿主ファンドへの投資には、法令に基づく本人確認が必要です。所要時間は約5分です。';
+
+  @override
+  String get personalGuideBasicDetail => '氏名・生年月日・住所';
+
+  @override
+  String get personalGuideExperience => '職業・投資経験';
+
+  @override
+  String get personalGuideSuitability => '適合性の確認';
+
+  @override
+  String get personalGuidePhotos => '書類と顔の撮影';
+
+  @override
+  String get personalGuideBank => '出金口座';
+
+  @override
+  String get personalGuideBankDetail => '配当・償還金の受取口座';
+
+  @override
+  String get personalGuideMinute => '約1分';
+
+  @override
+  String get personalGuideTwoMinutes => '約2分';
+
+  @override
+  String get personalGuideCamera => '撮影用のカメラ付きスマートフォン';
+
+  @override
+  String get personalGuideSave => '「一時保存」で入力内容を保存し、あとから再開できます。';
+
+  @override
   String get memberProfileFlowTitle => '本人情報の入力';
 
   @override
@@ -8470,10 +8875,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fundListNoMatchBody => '条件を変えるか、しばらくしてから再度お試しください。';
 
   @override
-  String get guestWelcomeReading => 'やどぬし';
+  String get guestWelcomeTitle => '未来のゆとりも、\n今の楽しみも。';
 
   @override
-  String get guestWelcomeDisclaimer => '※将来の運用成果を保証するものではありません。';
+  String get guestWelcomeSubtitle => '1口1万円から始める宿主優待';
+
+  @override
+  String get guestWelcomeOfferIntro => '今なら本登録完了で';
+
+  @override
+  String get guestWelcomeOfferReward => '3,000 宿主マイル プレゼント';
 
   @override
   String get guestGuideLearn => '宿主優待のしくみを見る';
@@ -8497,16 +8908,75 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guestGuideEmailIntro => 'メールで届く認証コードを使います。\n本人確認は登録後に行えます。';
 
   @override
-  String get guestAccountEyebrow => 'ACCOUNT';
+  String get signupProgressDone => '完了';
+
+  @override
+  String get signupEmailTitle => 'メールアドレスを\n入力してください';
+
+  @override
+  String get signupEmailDescription =>
+      '入力したメールアドレスに、4桁の認証コードをお送りします。ログインにもこのメールアドレスを使います。';
+
+  @override
+  String get signupVerificationEyebrow => 'VERIFICATION';
+
+  @override
+  String get signupOfferNote => '※キャンペーンの期間・条件はキャンペーン概要をご確認ください。';
+
+  @override
+  String get signupPersonalNext => '現在は仮登録の状態です。オンラインで本人確認を行い、本登録を完了してください。';
+
+  @override
+  String get signupCorporateNext =>
+      '現在は仮登録の状態です。法人の本登録には、法人情報と必要書類の提出、郵送による確認が必要です。';
+
+  @override
+  String get signupPersonalTimeline => '本人確認の流れ';
+
+  @override
+  String get signupPersonalIdentity => '本人確認書類の撮影・顔認証';
+
+  @override
+  String get signupPersonalApply => '銀行口座の登録・本登録申請';
+
+  @override
+  String get signupPersonalContinue => '本人確認に進む';
+
+  @override
+  String get signupCorporateContinue => '法人認証に進む';
+
+  @override
+  String get signupTimelineTitle => '投資スタートまでの流れ';
+
+  @override
+  String get signupProvisional => '宿主登録（仮登録）';
+
+  @override
+  String get signupApply => '本登録申請';
+
+  @override
+  String get signupDuration => '約5分';
+
+  @override
+  String get signupReview => '審査・本登録完了';
+
+  @override
+  String get signupInvest => '宿主ファンドへ投資';
+
+  @override
+  String get signupMinimum => '1口1万円から';
+
+  @override
+  String get guestAccountEyebrow => 'SIGN UP';
 
   @override
   String get guestCreatedEyebrow => 'ACCOUNT CREATED';
 
   @override
-  String get guestSendCode => '認証コードを送る';
+  String get guestSendCode => '認証コードを送信';
 
   @override
-  String get guestSpamHint => '届かない場合は、迷惑メールフォルダもご確認ください。';
+  String get guestSpamHint => '迷惑メールフォルダもご確認ください。メールアドレスの変更は「戻る」から行えます。';
 
   @override
   String get guestExistingLogin => 'すでに会員の方はログイン';
@@ -8543,26 +9013,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guestSubmitHint => 'コード入力と全項目への同意で登録できます。';
 
   @override
-  String get guestNextSteps => '続けて本人確認を始めるか、\nファンド一覧に戻って閲覧できます。';
+  String get guestNextSteps => '現在は「仮登録」の状態です。宿主ファンドへの投資には、本人確認を含む「本登録」が必要です。';
 
   @override
   String get guestVerifyRequired => '投資のお申し込みには本人確認が必要です。';
 
   @override
-  String get guestGuideCheckEmail => 'メールを確認してください';
+  String get guestGuideCheckEmail => '認証コードを入力';
 
   @override
   String get guestGuideChangeEmail => 'メールアドレスを変更';
 
   @override
-  String get guestGuideCreated => 'ご登録が完了しました。';
+  String get guestGuideCreated => '宿主登録が完了しました';
 
   @override
-  String get guestGuideVerify => '本人確認に進む';
+  String get guestGuideVerify => '本登録に進む';
 
   @override
-  String get guestGuideLater => 'あとで確認する・ファンドに戻る';
+  String get guestGuideLater => 'あとで（ファンド一覧へ）';
 
   @override
   String get guestGuideVerifyIntro => '次の画面で個人・法人を選択できます。';
+
+  @override
+  String get tutorialSkip => 'スキップ';
+
+  @override
+  String get tutorialStart => 'はじめる';
 }

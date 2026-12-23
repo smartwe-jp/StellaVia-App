@@ -5,11 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../member_profile/domain/entities/investor_intent.dart';
+import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
 import '../../../settings/presentation/providers/settings_content_providers.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../providers/auth_providers.dart';
 import '../support/code_send_cooldown.dart';
 import '../widgets/guest_registration_form.dart';
+import '../widgets/register_policy_row.dart';
 
 class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key, this.initialInviteCode});
@@ -23,6 +26,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   late final TextEditingController _accountController;
   late final TextEditingController _codeController;
   late final TextEditingController _inviteCodeController;
+  InvestorIntent _intent = InvestorIntent.personal;
   bool _acceptPolicy = false;
   bool _acceptMileageTerms = false;
   bool _acceptElectronicDelivery = false;
@@ -161,6 +165,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       _isSubmitting = true;
     });
 
+    final intents = ref.read(investorIntentStoreProvider);
+    final email = _accountValue;
     try {
       await ref
           .read(registerAccountUseCaseProvider)
@@ -171,6 +177,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             inviteCode: _inviteCodeController.text.trim(),
           );
     } on RegistrationSignInRequired catch (error) {
+      await intents.registered(email, _intent);
       if (!mounted) return;
       AppNotice.show(
         context,
@@ -200,9 +207,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       return;
     }
 
+    await intents.registered(email, _intent);
+    if (!mounted) return;
     final router = GoRouter.of(context);
     ref.read(authSessionProvider.notifier).markAuthenticated();
-    router.go('/guest-registration-complete');
+    router.go('/guest-registration-complete', extra: _intent);
   }
 
   @override
@@ -213,8 +222,19 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         .watch(settingsOperatingCompanyContentProvider(localeTag))
         .asData
         ?.value;
+    RegisterPolicyRow privacyRow(String label) => RegisterPolicyRow(
+      checked: _acceptPersonalInformation,
+      label: label,
+      onTap: () => setState(
+        () => _acceptPersonalInformation = !_acceptPersonalInformation,
+      ),
+      onActionTap: () => _showPolicySheet(
+        title: l10n.registerPersonalInformationDocumentTitle,
+        url: operatingCompanyContent?.personalInformationUrl,
+      ),
+    );
     final policyRows = <Widget>[
-      _RegisterPolicyRow(
+      RegisterPolicyRow(
         checked: _acceptPolicy,
         label: l10n.settingsCompanyLinkTerms,
         onTap: () => setState(() => _acceptPolicy = !_acceptPolicy),
@@ -223,7 +243,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           url: operatingCompanyContent?.termsConditionsUrl,
         ),
       ),
-      _RegisterPolicyRow(
+      RegisterPolicyRow(
         checked: _acceptElectronicDelivery,
         label: l10n.guestElectronic,
         onTap: () => setState(
@@ -234,7 +254,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           url: operatingCompanyContent?.electronicInformationUrl,
         ),
       ),
-      _RegisterPolicyRow(
+      RegisterPolicyRow(
         checked: _acceptAntiSocial,
         label: l10n.guestAntiSocial,
         onTap: () => setState(() => _acceptAntiSocial = !_acceptAntiSocial),
@@ -243,18 +263,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           url: operatingCompanyContent?.antiSocialRuleUrl,
         ),
       ),
-      _RegisterPolicyRow(
-        checked: _acceptPersonalInformation,
-        label: l10n.guestPersonal,
-        onTap: () => setState(
-          () => _acceptPersonalInformation = !_acceptPersonalInformation,
-        ),
-        onActionTap: () => _showPolicySheet(
-          title: l10n.registerPersonalInformationDocumentTitle,
-          url: operatingCompanyContent?.personalInformationUrl,
-        ),
-      ),
-      _RegisterPolicyRow(
+      privacyRow(l10n.guestPersonal),
+      RegisterPolicyRow(
         checked: _acceptMileageTerms,
         label: l10n.settingsCompanyLinkMileageTerms,
         onTap: () => setState(() => _acceptMileageTerms = !_acceptMileageTerms),
@@ -265,11 +275,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       ),
     ];
     return GuestRegistrationForm(
+      intent: _intent,
+      onIntentChanged: (value) => setState(() => _intent = value),
       email: _accountController,
       code: _codeController,
       invite: _inviteCodeController,
       codeSent: _codeSent,
       busy: _isSendingCode || _isSubmitting,
+      privacyRow: privacyRow(l10n.signupPrivacy),
       policyRows: policyRows,
       remainingSeconds: _sendCodeCooldown.remainingSeconds,
       onSend: _canSendCode && !_isSubmitting ? _sendCode : null,
@@ -279,68 +292,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         _codeSent = false;
         _codeController.clear();
       }),
-    );
-  }
-}
-
-class _RegisterPolicyRow extends StatelessWidget {
-  const _RegisterPolicyRow({
-    required this.label,
-    required this.checked,
-    required this.onTap,
-    required this.onActionTap,
-  });
-
-  final String label;
-  final bool checked;
-  final VoidCallback onTap;
-  final VoidCallback onActionTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        Semantics(
-          checked: checked,
-          label: label,
-          child: InkWell(
-            onTap: onTap,
-            child: SizedBox(
-              width: 32,
-              height: 36,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Icon(
-                  checked ? Icons.check_box : Icons.check_box_outline_blank,
-                  size: 18,
-                  color: checked
-                      ? context.appColors.primary
-                      : context.appColors.textSecondary,
-                ),
-              ),
-            ),
-          ),
-        ),
-        Flexible(
-          child: InkWell(
-            onTap: onActionTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(label, style: theme.textTheme.bodyMedium),
-                  ),
-                  const SizedBox(width: 12),
-                  const Icon(Icons.chevron_right, size: 14),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

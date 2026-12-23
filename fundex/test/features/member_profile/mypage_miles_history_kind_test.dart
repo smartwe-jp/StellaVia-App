@@ -5,6 +5,30 @@ import 'package:fundex/features/member_profile/presentation/support/mypage_miles
 import 'package:fundex/l10n/app_localizations.dart';
 
 void main() {
+  test(
+    'registration receipt ignores unrelated credits and shows the ledger amount',
+    () {
+      expect(
+        registrationBonusAmount(const [
+          HostMilesTransaction(bizType: 'EARN_FIRST_INVEST', amount: 40000),
+          HostMilesTransaction(bizType: 'EARN', amount: 3000),
+          HostMilesTransaction(bizType: 'EARN_FIRST_IDENTIFY', amount: 1250),
+        ]),
+        1250,
+      );
+    },
+  );
+  test('missing or invalid registration credits never produce a bonus', () {
+    expect(registrationBonusAmount(const []), isNull);
+    for (final amount in [null, 0, -50, double.nan, double.infinity]) {
+      expect(
+        registrationBonusAmount([
+          HostMilesTransaction(bizType: 'EARN_FIRST_IDENTIFY', amount: amount),
+        ]),
+        isNull,
+      );
+    }
+  });
   const cases = {
     'EARN': (MilesHistoryKind.earned, true),
     'ISSUE': (MilesHistoryKind.earned, true),

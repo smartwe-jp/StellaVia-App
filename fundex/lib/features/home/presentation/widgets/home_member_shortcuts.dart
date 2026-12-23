@@ -10,6 +10,7 @@ import '../../../member_profile/presentation/providers/mypage_membership_provide
 import '../../../member_profile/presentation/support/my_page_identity_display.dart';
 import '../support/home_member_profile_reminder_support.dart';
 import 'home_verification_reminder.dart';
+import 'home_rank_summary.dart';
 
 class HomeMemberShortcuts extends ConsumerWidget {
   const HomeMemberShortcuts({super.key});
@@ -24,9 +25,11 @@ class HomeMemberShortcuts extends ConsumerWidget {
         .map((s) => s.trim())
         .where((s) => s.isNotEmpty)
         .join(' ');
-    final rank = ref.watch(myPageTierProvider).valueOrNull?.currentTier?.trim();
+    final tier = ref.watch(myPageTierProvider).valueOrNull;
+    final rank = tier?.currentTier?.trim();
     final rankTheme = HostMilesRankTheme.of(rank ?? '');
     final entry = ref.watch(homeVerificationReminderProvider).valueOrNull;
+    final card = homeMemberCard(entry);
     final colors = context.appColors;
     final actions = [
       ('funds', l.homeFindFunds, () => context.go('/funds')),
@@ -45,7 +48,10 @@ class HomeMemberShortcuts extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (entry != null && shouldShowHomeMemberProfileReminder(entry)) ...[
+        if (card == HomeMemberCard.summary) ...[
+          HomeRankSummary(tier: tier),
+          const SizedBox(height: 12),
+        ] else if (card != null) ...[
           const HomeVerificationReminder(compact: true),
           const SizedBox(height: 12),
         ],
@@ -71,7 +77,9 @@ class HomeMemberShortcuts extends ConsumerWidget {
                           fontSize: 15,
                         ),
                       ),
-                      if (rank != null && rank.isNotEmpty)
+                      if (card != HomeMemberCard.summary &&
+                          rank != null &&
+                          rank.isNotEmpty)
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,

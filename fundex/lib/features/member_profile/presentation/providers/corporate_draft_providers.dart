@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/storage/app_storage_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../data/datasources/corporate_draft_store.dart';
+import '../../domain/entities/corporate_form_draft.dart';
 
 final corporateDraftStoreProvider = Provider(
   (ref) => CorporateDraftStore(ref.watch(secureKeyValueStorageProvider)),
@@ -27,3 +28,17 @@ final corporateDraftAccountProvider = FutureProvider.autoDispose<String>((
   }
   throw StateError('Missing signed-in account');
 });
+
+/// Keep an open draft only for its owner. Otherwise restore that account's saved
+/// application or seed a clean draft from the current verification entry.
+Future<CorporateFormDraft> restoreCorporateDraft(
+  WidgetRef ref, {
+  CorporateFormDraft? current,
+  required CorporateFormDraft Function() initial,
+}) async {
+  final store = ref.read(corporateDraftStoreProvider);
+  final account = await ref.read(corporateDraftAccountProvider.future);
+  if (current != null && current.localAccountKey == account) return current;
+  return await store.read(account) ??
+      initial().copyForEditing(correction: false, accountKey: account);
+}

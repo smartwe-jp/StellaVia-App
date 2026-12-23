@@ -28,6 +28,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSendCode => 'Send code';
 
   @override
+  String get loginEmailInstructions =>
+      'Enter your registered email address and tap “Send verification code” to receive a 4-digit code.';
+
+  @override
+  String get loginEmailExample => 'stellavia@example.com';
+
+  @override
+  String get loginRequestCode => 'Send verification code';
+
+  @override
+  String loginCodeInstructions(String email) {
+    return 'Enter the 4-digit code we sent to $email.';
+  }
+
+  @override
+  String get loginCodeMissing => 'Didn’t receive a code?';
+
+  @override
+  String get loginResend => 'Resend';
+
+  @override
+  String loginResendCountdown(int seconds) {
+    return 'Resend (${seconds}s)';
+  }
+
+  @override
   String get loginSendCodeSuccess => 'Verification code sent.';
 
   @override
@@ -236,6 +262,84 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get registerSubtitle =>
       'Set up secure access for investment, stays, and member privileges.';
+
+  @override
+  String get signupIntroStepOne => 'Become a Host from ¥10,000 per unit';
+
+  @override
+  String get signupIntroStepTwo => 'Investment returns and Host Miles';
+
+  @override
+  String get signupIntroStepThree => 'Book hotels with Host Miles';
+
+  @override
+  String get signupBeforeStart => 'BEFORE YOU START';
+
+  @override
+  String get signupPrepare => 'What you’ll need to register';
+
+  @override
+  String get signupPersonalSummary => 'You can verify your identity online.';
+
+  @override
+  String get signupPersonalBank => 'A bank account in your name';
+
+  @override
+  String get signupPersonalId =>
+      'An identity document such as a driver’s license or My Number Card';
+
+  @override
+  String get signupPersonalPhone =>
+      'A smartphone with a camera. No IC chip scan is needed.';
+
+  @override
+  String get signupCorporateSummary =>
+      'After you submit the company details and documents, verification continues by mail.';
+
+  @override
+  String get signupCorporateInfo =>
+      'Enter the company details and purpose of the transaction.';
+
+  @override
+  String get signupCorporateCertificate =>
+      'Upload the certificate of registered matters.';
+
+  @override
+  String get signupCorporateId =>
+      'Submit identification for the representative or the person handling transactions.';
+
+  @override
+  String get signupCorporateMail =>
+      'Mail the required documents to us for review.';
+
+  @override
+  String get signupPrivacy =>
+      'I agree to the handling of my personal information';
+
+  @override
+  String get signupStartEmail => 'Register with email';
+
+  @override
+  String get corpGuideTitle => 'How company verification works';
+
+  @override
+  String get corpGuideIntro =>
+      'After you submit your company details and documents, we verify them by post. This may take several days.';
+
+  @override
+  String get corpGuideDetails => 'Enter company details';
+
+  @override
+  String get corpGuideUpload => 'Upload the required documents';
+
+  @override
+  String get corpGuideMail => 'Complete verification by post';
+
+  @override
+  String get corpGuideDone => 'Complete full registration';
+
+  @override
+  String get corpGuideStart => 'Start company verification';
 
   @override
   String get registerQuickTitle => 'Create your account';
@@ -647,7 +751,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This screen demonstrates reusable policy presentation in a shared bottom sheet. Connect your legal policy content service here.';
 
   @override
-  String get registerSubmit => 'Create Account';
+  String get registerSubmit => 'Register';
 
   @override
   String get registerBackToLogin => 'Already have an account? Sign in';
@@ -1045,6 +1149,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeAccountName(String name) {
     return '$name';
   }
+
+  @override
+  String homeRegistrationStep(int step) {
+    return 'STEP $step / 4';
+  }
+
+  @override
+  String get homeRegistrationTitle =>
+      'Complete registration to start investing';
+
+  @override
+  String get homeRegistrationHint =>
+      'Allow about 5 minutes and have your ID ready.';
+
+  @override
+  String get homeReviewTitle => 'Registration under review';
+
+  @override
+  String get homeReviewHint =>
+      'We’ll send the result by push notification and email.';
+
+  @override
+  String get homeSummaryLabel => 'SUMMARY';
+
+  @override
+  String get homeSummaryRate => 'Host Miles earning rate';
+
+  @override
+  String get homeSummaryMiles => 'Host Miles balance';
 
   @override
   String get homeReminderProfileTitle => 'Complete your verification';
@@ -5899,6 +6032,299 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonOther => 'Other';
 
   @override
+  String get verificationPreviewTitle => 'Personal verification preview';
+
+  @override
+  String get verificationPreviewHint =>
+      'Uses sample data. Photos and applications are not sent. Do not use real identity documents.';
+
+  @override
+  String get verificationPreviewFailOnce => 'Fail the first submission';
+
+  @override
+  String get documentCameraTitle => 'Photograph your ID';
+
+  @override
+  String get documentCameraFront => 'Front';
+
+  @override
+  String get documentCameraBack => 'Back';
+
+  @override
+  String get documentCameraTilt => 'Edge';
+
+  @override
+  String get documentCameraFace => 'Face';
+
+  @override
+  String get documentCameraAlign => 'Fit the entire document inside the frame.';
+
+  @override
+  String get documentCameraHint =>
+      'Avoid glare and shadows. Tap the shutter when the text is clear.';
+
+  @override
+  String get documentCameraReview =>
+      'Check that the whole document is visible and the text is legible.';
+
+  @override
+  String get documentCameraRetake => 'Retake';
+
+  @override
+  String get documentCameraUse => 'Use photo';
+
+  @override
+  String get documentCameraFallback => 'Open system camera';
+
+  @override
+  String get personalBankEyebrow => 'BANK ACCOUNT';
+
+  @override
+  String get personalBankTitle => 'Register a withdrawal account';
+
+  @override
+  String get personalBankBody =>
+      'Register an account in your own name to receive distributions, repayments and sale proceeds.';
+
+  @override
+  String get personalReviewNext => 'Review details';
+
+  @override
+  String get personalReviewTitle => 'Review your details';
+
+  @override
+  String get personalReviewEdit => 'Edit';
+
+  @override
+  String get personalReviewName => 'Name';
+
+  @override
+  String get personalReviewDocument => 'Document';
+
+  @override
+  String get personalReviewPhotos => 'Photos';
+
+  @override
+  String get personalReviewExperience => 'Experience';
+
+  @override
+  String get personalReviewAccount => 'Account';
+
+  @override
+  String get personalReviewSkipped => 'Not registered';
+
+  @override
+  String get personalReviewSubmit => 'Submit application';
+
+  @override
+  String get personalAuditPendingTitle => 'Your application is under review';
+
+  @override
+  String get personalAuditPendingBody =>
+      'We received your application. We’ll send the result by push notification and email.';
+
+  @override
+  String get personalAuditRegistered => 'Account created';
+
+  @override
+  String get personalAuditApplied => 'Application submitted';
+
+  @override
+  String get personalAuditReviewing => 'In review';
+
+  @override
+  String get personalAuditApproved => 'Verification complete · Start investing';
+
+  @override
+  String get personalAuditWaiting => 'While you wait';
+
+  @override
+  String get personalAuditFunds => 'Browse host funds';
+
+  @override
+  String get personalAuditSimulation => 'Simulate distributions and host miles';
+
+  @override
+  String get personalAuditHotels => 'Explore hotels available with host miles';
+
+  @override
+  String get personalAuditRetryTitle => 'Please reapply for verification';
+
+  @override
+  String get personalAuditRetryBody =>
+      'We couldn’t verify your submission. Please check the information below and reapply.';
+
+  @override
+  String get personalAuditReasons => 'Why we couldn’t verify your details';
+
+  @override
+  String get personalAuditReasonNotice =>
+      'Check your review notification for details or contact us for assistance.';
+
+  @override
+  String get personalAuditRetryNote =>
+      'Review your saved details, correct the affected items and resubmit.';
+
+  @override
+  String get personalAuditRetryAction => 'Edit and reapply';
+
+  @override
+  String get personalAuditSamplePhoto => 'The document photo was unclear.';
+
+  @override
+  String get personalAuditSampleAddress =>
+      'The address entered did not match the document.';
+
+  @override
+  String get personalApprovedTitle => 'Registration complete';
+
+  @override
+  String get personalApprovedBody => 'You can now invest in host funds.';
+
+  @override
+  String get personalApprovedReward => 'Registration bonus';
+
+  @override
+  String get personalApprovedCredited => 'Added to your Host Miles balance';
+
+  @override
+  String get personalApprovedNote =>
+      'Host Miles are not cash distributions. Their value varies. One mile does not equal one yen.';
+
+  @override
+  String get personalApprovedFunds => 'Explore host funds';
+
+  @override
+  String get personalApprovedSampleCampaign =>
+      'Earn up to 40,000 Host Miles on your first fund investment (Dec 14–21, 2026).';
+
+  @override
+  String get personalReceivedTitle => 'Application received';
+
+  @override
+  String get personalReceivedBody =>
+      'We’ll send your review result by push notification and email. You can browse funds and hotels while you wait.';
+
+  @override
+  String get personalReceivedStatus => 'Membership status';
+
+  @override
+  String get personalReceivedPending => 'Pending review';
+
+  @override
+  String get personalReceivedCheck => 'View review status';
+
+  @override
+  String get personalReceivedHome => 'Home';
+
+  @override
+  String get personalIdentityEyebrow => 'IDENTITY';
+
+  @override
+  String get personalDocumentSelect => 'Choose an identity document';
+
+  @override
+  String get personalDocumentFrame =>
+      'Fit the front of your document inside the frame.';
+
+  @override
+  String get personalDocumentLighting =>
+      'Take the photos in good light and avoid glare. After uploading your document photos, you’ll take a selfie.';
+
+  @override
+  String get personalDocumentStart => 'Start taking photos';
+
+  @override
+  String get personalSuitabilityEyebrow => 'SUITABILITY';
+
+  @override
+  String get personalExperienceHint => 'Select your investment experience';
+
+  @override
+  String get personalContactEyebrow => 'CONTACT INFO';
+
+  @override
+  String get personalContactTitle => 'Contact and address';
+
+  @override
+  String get personalMobileLabel => 'Mobile number';
+
+  @override
+  String get personalSmsAction => 'Verify by SMS';
+
+  @override
+  String get personalSmsVerified => 'Phone verified by SMS';
+
+  @override
+  String get personalBuildingLabel => 'Building and unit number';
+
+  @override
+  String get personalBasicEyebrow => 'PROFILE';
+
+  @override
+  String get personalStageBasic => 'Profile';
+
+  @override
+  String get personalStageSuitability => 'Suitability';
+
+  @override
+  String get personalStageIdentity => 'Identity';
+
+  @override
+  String get personalStageBank => 'Bank account';
+
+  @override
+  String get personalFamilyKana => 'Family name (Kana)';
+
+  @override
+  String get personalGivenKana => 'Given name (Kana)';
+
+  @override
+  String get personalGuideNav => 'Registration guide';
+
+  @override
+  String get personalGuideEyebrow => 'REGISTRATION';
+
+  @override
+  String get personalGuideTitle => 'Complete registration to start investing';
+
+  @override
+  String get personalGuideBody =>
+      'Identity verification is required to invest in Host Funds. The application takes about 5 minutes.';
+
+  @override
+  String get personalGuideBasicDetail => 'Name, date of birth and address';
+
+  @override
+  String get personalGuideExperience => 'Occupation and investment experience';
+
+  @override
+  String get personalGuideSuitability => 'Investor suitability check';
+
+  @override
+  String get personalGuidePhotos => 'Photograph your ID and face';
+
+  @override
+  String get personalGuideBank => 'Withdrawal account';
+
+  @override
+  String get personalGuideBankDetail =>
+      'Account for distributions and repayments';
+
+  @override
+  String get personalGuideMinute => '~1 min';
+
+  @override
+  String get personalGuideTwoMinutes => '~2 min';
+
+  @override
+  String get personalGuideCamera => 'A smartphone with a camera';
+
+  @override
+  String get personalGuideSave =>
+      'Use “Save draft” to save your progress and resume later.';
+
+  @override
   String get memberProfileFlowTitle => 'Profile Information';
 
   @override
@@ -8936,11 +9362,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try changing your filters or check back later.';
 
   @override
-  String get guestWelcomeReading => '';
+  String get guestWelcomeTitle => 'Peace of mind for tomorrow.\nJoy for today.';
 
   @override
-  String get guestWelcomeDisclaimer =>
-      'Future investment performance is not guaranteed.';
+  String get guestWelcomeSubtitle => 'Host Benefits start at ¥10,000 per unit';
+
+  @override
+  String get guestWelcomeOfferIntro => 'Complete your registration now';
+
+  @override
+  String get guestWelcomeOfferReward => 'Get 3,000 Host Miles';
 
   @override
   String get guestGuideLearn => 'How host benefits work';
@@ -8966,7 +9397,69 @@ class AppLocalizationsEn extends AppLocalizations {
       'Register with a code sent to your email. You can verify your identity later.';
 
   @override
-  String get guestAccountEyebrow => 'ACCOUNT';
+  String get signupProgressDone => 'Done';
+
+  @override
+  String get signupEmailTitle => 'Enter your email address';
+
+  @override
+  String get signupEmailDescription =>
+      'We’ll send a 4-digit code to this email address. You’ll also use it to sign in.';
+
+  @override
+  String get signupVerificationEyebrow => 'VERIFICATION';
+
+  @override
+  String get signupOfferNote =>
+      'See the campaign details for dates and conditions.';
+
+  @override
+  String get signupPersonalNext =>
+      'Your registration is provisional. Verify your identity online to complete registration.';
+
+  @override
+  String get signupCorporateNext =>
+      'Your registration is provisional. To complete company registration, submit the company details and documents, then complete verification by mail.';
+
+  @override
+  String get signupPersonalTimeline => 'How identity verification works';
+
+  @override
+  String get signupPersonalIdentity =>
+      'Photograph your ID and verify your face';
+
+  @override
+  String get signupPersonalApply => 'Register your bank account and apply';
+
+  @override
+  String get signupPersonalContinue => 'Verify my identity';
+
+  @override
+  String get signupCorporateContinue => 'Continue to company verification';
+
+  @override
+  String get signupTimelineTitle => 'Steps to start investing';
+
+  @override
+  String get signupProvisional => 'Host sign-up (provisional)';
+
+  @override
+  String get signupApply => 'Apply for full registration';
+
+  @override
+  String get signupDuration => 'About 5 min';
+
+  @override
+  String get signupReview => 'Review and approval';
+
+  @override
+  String get signupInvest => 'Invest in Host Funds';
+
+  @override
+  String get signupMinimum => 'From ¥10,000 per unit';
+
+  @override
+  String get guestAccountEyebrow => 'SIGN UP';
 
   @override
   String get guestCreatedEyebrow => 'ACCOUNT CREATED';
@@ -8976,7 +9469,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestSpamHint =>
-      'If the email hasn’t arrived, check your spam folder.';
+      'Check your spam folder too. To change your email address, go back one step.';
 
   @override
   String get guestExistingLogin => 'Already a member? Log in';
@@ -9015,28 +9508,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestNextSteps =>
-      'Continue with identity verification or browse the funds.';
+      'Your registration is provisional. To invest in Host Funds, complete full registration, including identity verification.';
 
   @override
   String get guestVerifyRequired =>
       'Identity verification is required to invest.';
 
   @override
-  String get guestGuideCheckEmail => 'Check your email';
+  String get guestGuideCheckEmail => 'Enter the verification code';
 
   @override
   String get guestGuideChangeEmail => 'Change email address';
 
   @override
-  String get guestGuideCreated => 'Registration complete';
+  String get guestGuideCreated => 'Your Host account is ready';
 
   @override
-  String get guestGuideVerify => 'Verify identity';
+  String get guestGuideVerify => 'Continue to full registration';
 
   @override
-  String get guestGuideLater => 'Verify later and browse funds';
+  String get guestGuideLater => 'Later (browse funds)';
 
   @override
   String get guestGuideVerifyIntro =>
       'Choose individual or corporate verification on the next screen.';
+
+  @override
+  String get tutorialSkip => 'Skip';
+
+  @override
+  String get tutorialStart => 'Get started';
 }
