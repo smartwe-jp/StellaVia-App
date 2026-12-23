@@ -87,7 +87,7 @@ Settings contract documents retain project files from list and application files
 
 ### App Infrastructure
 
-- The startup entry `/splash` opens the brand animation over the restored session’s destination: guest video welcome or member Home. The 3.6-second Figma 01-1/01-2 sequence reveals the wordmark from the center, sweeps purple upward, then fades in the slogan and company name. After the sequence the splash lifts upward for 900 ms, revealing the stationary destination. Reduced-motion settings skip the curtain transition.
+- The startup entry `/splash` opens the brand animation over the restored session’s destination: guest video welcome or member Home. The 3.6-second Figma 01-1/01-2 sequence reveals the wordmark from the center, sweeps purple upward, then fades in the localized host benefits title and “Invest More, Travel More” tagline from Figma 00-01. After the sequence the splash lifts upward for 900 ms, revealing the stationary destination. Reduced-motion settings skip the curtain transition.
 
 - Flavor/config/router/bootstrap structure exists in `fundex/lib/app`.
 - Routing uses `go_router` with `StatefulShellRoute.indexedStack` for root tabs.

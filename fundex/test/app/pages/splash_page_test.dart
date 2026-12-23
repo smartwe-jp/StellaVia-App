@@ -30,6 +30,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       MaterialApp.router(
+        locale: const Locale('ja'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: AppThemeFactory.light(locale: const Locale('ja')),
@@ -48,7 +49,8 @@ void main() {
       tester.getCenter(find.bySemanticsLabel('STELLAVIA')),
       wordmarkPosition,
     );
-    expect(find.text('STELLA ASSET CO., LTD.'), findsOneWidget);
+    expect(find.text('宿主優待'), findsOneWidget);
+    expect(find.text('Invest More, Travel More'), findsOneWidget);
     expect(tester.getTopLeft(splash), Offset.zero);
     await tester.pump(const Duration(milliseconds: 401));
     await tester.pump();

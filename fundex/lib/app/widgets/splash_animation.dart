@@ -21,7 +21,7 @@ class SplashAnimation extends StatelessWidget {
     const purple = AppColorTokens.brandPurple;
     final wipe = _progress(1300, 2300);
     final slogan = _progress(2300, 2900);
-    final company = _progress(2550, 3150);
+    final tagline = _progress(2550, 3150);
     final name = context.l10n.splashBrandName.toUpperCase();
     final spacing = 4.08 * (1 + .22 * (1 - _progress(200, 1200)));
     final viewPadding = MediaQuery.viewPaddingOf(context);
@@ -60,8 +60,8 @@ class SplashAnimation extends StatelessWidget {
                     semanticsLabel: name,
                     style: TextStyle(
                       fontFamily: 'Jost',
-                      fontSize: 25.5,
-                      height: 37 / 25.5,
+                      fontSize: 40,
+                      height: 60 / 40,
                       fontWeight: FontWeight.w700,
                       letterSpacing: spacing,
                     ),
@@ -72,12 +72,12 @@ class SplashAnimation extends StatelessWidget {
                     child: Opacity(
                       opacity: covered ? slogan : 0,
                       child: Text(
-                        context.l10n.homeGuestBenefitsBody,
+                        context.l10n.homeGuestBenefitsTitle,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: white,
-                          fontSize: 13,
-                          height: 20 / 13,
+                          fontSize: 14,
+                          height: 21 / 14,
                           fontWeight: FontWeight.w500,
                           letterSpacing: 1.04,
                         ),
@@ -89,14 +89,14 @@ class SplashAnimation extends StatelessWidget {
             ),
           ),
           Opacity(
-            opacity: covered ? company * .6 : 0,
+            opacity: covered ? tagline * .6 : 0,
             child: Text(
-              context.l10n.splashCompanyName,
+              context.l10n.guestGuideTagline,
               style: const TextStyle(
                 color: white,
                 fontFamily: 'Jost',
-                fontSize: 10,
-                height: 1.4,
+                fontSize: 13,
+                height: 20 / 13,
                 fontWeight: FontWeight.w500,
                 letterSpacing: 1.8,
               ),
