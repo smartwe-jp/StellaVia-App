@@ -627,6 +627,38 @@
   "hotelGuestAdultAge": "13岁及以上",
   "hotelGuestChildAge": "12岁及以下",
   "hotelGuestRooms": "入住房间数",
+  "hotelNoRoomsCount": "搜索结果（有空房的酒店）　0家",
+  "hotelNoRoomsTitle": "没有符合条件的空房",
+  "hotelNoRoomsHint": "请调整日期、人数或房间数后重新搜索。",
+  "hotelChangeCriteria": "修改搜索条件",
+  "hotelQuotaTitle": "超出同时可预约房间数",
+  "hotelQuotaBody": "本次搜索超出同时预约上限，无法预订。请前往宿主里程管理页面查看。",
+  "hotelQuotaCriteria": "搜索条件",
+  "hotelQuotaRequest": "{nights} × {rooms}（共 {total} 间夜）",
+  "@hotelQuotaRequest": {
+    "placeholders": {
+      "nights": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelQuotaMaximum": "最多 {count} 间",
+  "@hotelQuotaMaximum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelQuotaBooked": "已预约",
+  "hotelQuotaNote": "退房后将恢复同时可预约的房间额度。请修改入住日期、晚数或房间数后重新搜索。",
+  "hotelQuotaManagement": "前往宿主里程管理",
   "hotelGuestRoomQuota": "还可同时预订 {count} 间",
   "@hotelGuestRoomQuota": {
     "placeholders": {

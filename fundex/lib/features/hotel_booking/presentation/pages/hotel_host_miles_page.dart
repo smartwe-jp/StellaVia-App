@@ -108,15 +108,15 @@ class _HotelHostMilesPageState extends ConsumerState<HotelHostMilesPage>
                       .refresh();
                 }
               },
-              onRetry: controller.refreshMembership,
+              onRetry: state.searchSubmitted
+                  ? controller.refresh
+                  : controller.refreshMembership,
               onApply: controller.applyCriteria,
             ),
             if (hotels.error != null)
               HotelInlineErrorNotice(onRetry: controller.refreshHotels),
             if (hotels.isLoading)
-              const Center(child: CircularProgressIndicator())
-            else if (hotels.hotels.isEmpty && hotels.error == null)
-              const HotelEmptyList(),
+              const Center(child: CircularProgressIndicator()),
             for (final hotel in hotels.hotels)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),

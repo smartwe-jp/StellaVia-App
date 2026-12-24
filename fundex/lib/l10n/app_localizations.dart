@@ -3345,6 +3345,78 @@ abstract class AppLocalizations {
   /// **'Rooms'**
   String get hotelGuestRooms;
 
+  /// No description provided for @hotelNoRoomsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results · 0 available hotels'**
+  String get hotelNoRoomsCount;
+
+  /// No description provided for @hotelNoRoomsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No rooms match your search'**
+  String get hotelNoRoomsTitle;
+
+  /// No description provided for @hotelNoRoomsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try different dates, guest numbers or room counts.'**
+  String get hotelNoRoomsHint;
+
+  /// No description provided for @hotelChangeCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Change search'**
+  String get hotelChangeCriteria;
+
+  /// No description provided for @hotelQuotaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Room booking limit exceeded'**
+  String get hotelQuotaTitle;
+
+  /// No description provided for @hotelQuotaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your search exceeds your room limit. Review your active bookings in Host Miles management.'**
+  String get hotelQuotaBody;
+
+  /// No description provided for @hotelQuotaCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'Your search'**
+  String get hotelQuotaCriteria;
+
+  /// No description provided for @hotelQuotaRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'{nights} × {rooms} ({total} room-nights)'**
+  String hotelQuotaRequest(String nights, String rooms, int total);
+
+  /// No description provided for @hotelQuotaMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} rooms'**
+  String hotelQuotaMaximum(int count);
+
+  /// No description provided for @hotelQuotaBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Already booked'**
+  String get hotelQuotaBooked;
+
+  /// No description provided for @hotelQuotaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms become available to book again after checkout. Adjust your dates, nights or room count and search again.'**
+  String get hotelQuotaNote;
+
+  /// No description provided for @hotelQuotaManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Host Miles'**
+  String get hotelQuotaManagement;
+
   /// No description provided for @hotelGuestRoomQuota.
   ///
   /// In en, this message translates to:

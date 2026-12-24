@@ -4,6 +4,10 @@ Last updated: 2026-08-14
 
 This document defines the working plan for the upcoming hotel booking feature. It should be read before opening task threads related to hotel list, hotel detail, room selection, booking, payment, or hotel orders.
 
+## Debug preview
+
+Use [the standalone hotel preview](../fundex/README.md#酒店首页与搜索专项预览) for home, search sheet, Kyoto results, empty results, over-quota searches, retry and detail. The Debug entry `fundex/lib/main_hotel_preview.dart` uses isolated local providers and bundled images. Sample quotes are for UI testing only. The preview blocks booking before confirmation and leaves regular app startup and production data sources unchanged.
+
 ## Current Status
 
 Existing code:
@@ -557,6 +561,7 @@ Run broader `flutter analyze` / `flutter test` only when the change affects shar
 
 酒店预订列表顶部不再显示等级、里程余额和剩余可订间数的汇总卡。保留游客登录入口、会员提前预订月份和可订间数限制。
 
-里程列表新搜索默认 2 位成人、0 位儿童、1 间房，传入的搜索条件优先。人数选择器标注成人 13 岁以上、儿童 12 岁及以下。房间提示显示会员实际剩余同时可订间数，未知时隐藏。搜索上限为 10 间并受会员剩余额度限制，额度为零时仍允许以 1 间浏览，预订校验不变。
+里程列表新搜索默认 2 位成人、0 位儿童、1 间房，传入的搜索条件优先。人数选择器标注成人 13 岁以上、儿童 12 岁及以下。房间提示显示会员实际剩余同时可订间数，未知时隐藏。选择器允许 1 至 10 间，点击搜索后以所选房间数对比会员剩余同时可订间数，不按晚数重复扣减。未提交搜索的首页保留浏览，游客或额度未知时允许查询，预订校验不变。
+超出已知额度时不请求酒店列表，显示查询条件、等级上限、已订间数、宿主里程管理（`/profile/miles`）和修改条件。查询成功但无空房时显示 0 件、空房提示与修改条件，接口失败仍显示重试。两种状态都保留上次条件。Debug 预览分别使用 `HOTEL_PAGE=quota` 与 `HOTEL_PAGE=empty`，管理入口只展示本地示例等级卡。
 
 住宿管理顶部仅保留订单列表和入住人信息。原未支付订单区域直接显示今日入住列表，复用 Check-in 卡片、详情和办理流程。无可入住记录时保留查找酒店按钮。移除管理页单独的 Check-in 与 Coupon 快捷入口，订单历史和原有详情路由保留。

@@ -1708,6 +1708,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hotelGuestRooms => '宿泊室数';
 
   @override
+  String get hotelNoRoomsCount => '検索結果（空室のあるホテル）　0件';
+
+  @override
+  String get hotelNoRoomsTitle => '条件に合う空室が見つかりませんでした';
+
+  @override
+  String get hotelNoRoomsHint => '日付や人数・部屋数を変更して、\nもう一度検索してください。';
+
+  @override
+  String get hotelChangeCriteria => '条件を変更する';
+
+  @override
+  String get hotelQuotaTitle => '同時に予約できる室数が足りません。';
+
+  @override
+  String get hotelQuotaBody =>
+      'ご検索の条件では、同時予約保有数を超えてしまうため予約できません。\n宿主マイル管理ページをご覧ください。';
+
+  @override
+  String get hotelQuotaCriteria => 'ご検索の条件';
+
+  @override
+  String hotelQuotaRequest(String nights, String rooms, int total) {
+    return '$nights × $rooms（$total室分）';
+  }
+
+  @override
+  String hotelQuotaMaximum(int count) {
+    return '$count室まで';
+  }
+
+  @override
+  String get hotelQuotaBooked => '予約中';
+
+  @override
+  String get hotelQuotaNote =>
+      '※同時予約保有数は、予約の取りすぎを防ぐための上限です。チェックアウト後、予約できる室数が戻ります。\n宿泊日・泊数・部屋数を変更して再度検索ください。';
+
+  @override
+  String get hotelQuotaManagement => '宿主マイル管理ページへ';
+
+  @override
   String hotelGuestRoomQuota(int count) {
     return '同時予約可能数：あと$count室';
   }

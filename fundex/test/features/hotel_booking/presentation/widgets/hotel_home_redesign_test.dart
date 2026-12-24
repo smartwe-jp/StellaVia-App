@@ -84,14 +84,14 @@ void main() {
       expect(
         find.descendant(
           of: trigger,
-          matching: find.text(l.hotelSummaryAdults(1)),
+          matching: find.text(l.hotelSummaryAdults(2)),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
           of: trigger,
-          matching: find.textContaining(l.hotelGuestDetailedSummary(1, 0, 1)),
+          matching: find.textContaining(l.hotelGuestDetailedSummary(2, 0, 1)),
         ),
         findsNothing,
       );

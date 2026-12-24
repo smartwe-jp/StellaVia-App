@@ -26,14 +26,36 @@ class HotelHomeSearch extends ConsumerWidget {
   final HotelSearchCriteria criteria;
   final Future<void> Function(HotelSearchCriteria) onApply;
 
+  Future<void> open(BuildContext context, WidgetRef ref) {
+    final filters =
+        ref.read(hotelBuildingFiltersProvider).valueOrNull ??
+        const <HotelBuildingFilter>[];
+    final presenter = HotelBookingPresenter(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    return showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      builder: (_) => HotelSearchConditionsSheet(
+        allowMultiNightBenefits: allowMultiNightBenefits,
+        leadTimeMonths: leadTimeMonths,
+        remainingBookingRooms: remainingBookingRooms,
+        hints: hints,
+        criteria: criteria,
+        presenter: presenter,
+        buildingFilters: filters,
+        onApply: onApply,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final presenter = HotelBookingPresenter(
       Localizations.localeOf(context).toLanguageTag(),
     );
-    final filters =
-        ref.watch(hotelBuildingFiltersProvider).asData?.value ??
-        const <HotelBuildingFilter>[];
+    ref.watch(hotelBuildingFiltersProvider);
     final l = context.l10n;
     final guests = [
       if (criteria.occupancy > 0) l.hotelSummaryAdults(criteria.occupancy),
@@ -51,21 +73,7 @@ class HotelHomeSearch extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         key: const Key('hotel_home_search'),
-        onTap: () => showModalBottomSheet<void>(
-          context: context,
-          useRootNavigator: true,
-          isScrollControlled: true,
-          builder: (_) => HotelSearchConditionsSheet(
-            allowMultiNightBenefits: allowMultiNightBenefits,
-            leadTimeMonths: leadTimeMonths,
-            remainingBookingRooms: remainingBookingRooms,
-            hints: hints,
-            criteria: criteria,
-            presenter: presenter,
-            buildingFilters: filters,
-            onApply: onApply,
-          ),
-        ),
+        onTap: () => open(context, ref),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
           child: Row(

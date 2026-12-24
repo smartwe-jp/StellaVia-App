@@ -69,7 +69,7 @@ Future<HotelSearchCriteria?> editHotelGuests({
 }) async {
   var adults = criteria.occupancy;
   var children = criteria.kids;
-  final roomLimit = hotelSearchRoomLimit(remainingBookingRooms);
+  const roomLimit = hotelSearchRoomLimit;
   var rooms = criteria.roomCount.clamp(1, roomLimit);
   final result = await showModalBottomSheet<(int, int, int)>(
     context: context,

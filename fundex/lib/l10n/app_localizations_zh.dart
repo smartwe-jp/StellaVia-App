@@ -1692,6 +1692,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hotelGuestRooms => '入住房间数';
 
   @override
+  String get hotelNoRoomsCount => '搜索结果（有空房的酒店）　0家';
+
+  @override
+  String get hotelNoRoomsTitle => '没有符合条件的空房';
+
+  @override
+  String get hotelNoRoomsHint => '请调整日期、人数或房间数后重新搜索。';
+
+  @override
+  String get hotelChangeCriteria => '修改搜索条件';
+
+  @override
+  String get hotelQuotaTitle => '超出同时可预约房间数';
+
+  @override
+  String get hotelQuotaBody => '本次搜索超出同时预约上限，无法预订。请前往宿主里程管理页面查看。';
+
+  @override
+  String get hotelQuotaCriteria => '搜索条件';
+
+  @override
+  String hotelQuotaRequest(String nights, String rooms, int total) {
+    return '$nights × $rooms（共 $total 间夜）';
+  }
+
+  @override
+  String hotelQuotaMaximum(int count) {
+    return '最多 $count 间';
+  }
+
+  @override
+  String get hotelQuotaBooked => '已预约';
+
+  @override
+  String get hotelQuotaNote => '退房后将恢复同时可预约的房间额度。请修改入住日期、晚数或房间数后重新搜索。';
+
+  @override
+  String get hotelQuotaManagement => '前往宿主里程管理';
+
+  @override
   String hotelGuestRoomQuota(int count) {
     return '还可同时预订 $count 间';
   }
@@ -10742,6 +10782,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hotelGuestRooms => '入住房間數';
+
+  @override
+  String get hotelNoRoomsCount => '搜尋結果（有空房的飯店）　0家';
+
+  @override
+  String get hotelNoRoomsTitle => '沒有符合條件的空房';
+
+  @override
+  String get hotelNoRoomsHint => '請調整日期、人數或房間數後重新搜尋。';
+
+  @override
+  String get hotelChangeCriteria => '修改搜尋條件';
+
+  @override
+  String get hotelQuotaTitle => '超出同時可預約房間數';
+
+  @override
+  String get hotelQuotaBody => '本次搜尋超出同時預約上限，無法預訂。請前往宿主里程管理頁面查看。';
+
+  @override
+  String get hotelQuotaCriteria => '搜尋條件';
+
+  @override
+  String hotelQuotaRequest(String nights, String rooms, int total) {
+    return '$nights × $rooms（共 $total 間夜）';
+  }
+
+  @override
+  String hotelQuotaMaximum(int count) {
+    return '最多 $count 間';
+  }
+
+  @override
+  String get hotelQuotaBooked => '已預約';
+
+  @override
+  String get hotelQuotaNote => '退房後將恢復同時可預約的房間額度。請修改入住日期、晚數或房間數後重新搜尋。';
+
+  @override
+  String get hotelQuotaManagement => '前往宿主里程管理';
 
   @override
   String hotelGuestRoomQuota(int count) {

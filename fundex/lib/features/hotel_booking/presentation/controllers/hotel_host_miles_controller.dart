@@ -10,18 +10,30 @@ import 'hotel_booking_controller.dart';
 class HotelHostMilesState {
   const HotelHostMilesState({
     required this.hotels,
+    this.searchSubmitted = false,
     this.account = const AsyncData(null),
     this.tier = const AsyncData(null),
   });
   final HotelBookingState hotels;
+  final bool searchSubmitted;
+
+  bool get exceedsRoomQuota {
+    final remaining = tier.valueOrNull?.remainingBookingRooms;
+    return searchSubmitted &&
+        remaining != null &&
+        hotels.criteria.roomCount > remaining;
+  }
+
   final AsyncValue<HostMilesAccount?> account;
   final AsyncValue<HostMilesTier?> tier;
   HotelHostMilesState copyWith({
     HotelBookingState? hotels,
+    bool? searchSubmitted,
     AsyncValue<HostMilesAccount?>? account,
     AsyncValue<HostMilesTier?>? tier,
   }) => HotelHostMilesState(
     hotels: hotels ?? this.hotels,
+    searchSubmitted: searchSubmitted ?? this.searchSubmitted,
     account: account ?? this.account,
     tier: tier ?? this.tier,
   );
@@ -68,7 +80,14 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
   }
 
   Future<void> refresh() async {
-    await Future.wait([refreshMembership(), refreshHotels()]);
+    if (!canLoadMembership) return refreshHotels();
+    if (!state.searchSubmitted) {
+      await Future.wait([refreshMembership(), refreshHotels()]);
+      return;
+    }
+    final generation = ++_generation;
+    await refreshMembership();
+    if (mounted && generation == _generation) await refreshHotels();
   }
 
   Future<void> refreshMembership() => _summaryPending ??= _loadMembership()
@@ -113,20 +132,24 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
     }
   }
 
-  Future<void> applyCriteria(HotelSearchCriteria criteria) {
+  Future<void> applyCriteria(HotelSearchCriteria criteria) async {
+    final pending = _summaryPending;
+    if (canLoadMembership && pending != null) {
+      final generation = ++_generation;
+      await pending;
+      if (!mounted || generation != _generation) return;
+    }
     final bounded = HotelMilesBookingWindow(
       _now ?? DateTime.now(),
       state.tier.valueOrNull?.leadTimeMonths ?? 0,
     ).constrain(criteria);
     state = state.copyWith(
+      searchSubmitted: true,
       hotels: HotelBookingState(
         criteria: bounded.copyWith(
           occupancy: criteria.occupancy.clamp(1, hotelSearchGuestLimit),
           kids: criteria.kids.clamp(0, hotelSearchGuestLimit),
-          roomCount: criteria.roomCount.clamp(
-            1,
-            hotelSearchRoomLimit(state.tier.valueOrNull?.remainingBookingRooms),
-          ),
+          roomCount: criteria.roomCount.clamp(1, hotelSearchRoomLimit),
           stayBenefit: true,
         ),
       ),
@@ -139,6 +162,10 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
     final generation = ++_generation;
     final current = state.hotels;
     final criteria = current.criteria;
+    if (state.exceedsRoomQuota) {
+      state = state.copyWith(hotels: HotelBookingState(criteria: criteria));
+      return;
+    }
     state = state.copyWith(
       hotels: current.copyWith(
         isLoading: !current.hasContent,
@@ -179,7 +206,8 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
 
   Future<void> loadMore() async {
     final current = state.hotels;
-    if (current.isLoading ||
+    if (state.exceedsRoomQuota ||
+        current.isLoading ||
         current.isRefreshing ||
         current.isLoadingMore ||
         !current.hasMore) {

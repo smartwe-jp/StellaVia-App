@@ -673,6 +673,38 @@
   "hotelGuestAdultAge": "Ages 13 and up",
   "hotelGuestChildAge": "Ages 12 and under",
   "hotelGuestRooms": "Rooms",
+  "hotelNoRoomsCount": "Search results · 0 available hotels",
+  "hotelNoRoomsTitle": "No rooms match your search",
+  "hotelNoRoomsHint": "Try different dates, guest numbers or room counts.",
+  "hotelChangeCriteria": "Change search",
+  "hotelQuotaTitle": "Room booking limit exceeded",
+  "hotelQuotaBody": "Your search exceeds your room limit. Review your active bookings in Host Miles management.",
+  "hotelQuotaCriteria": "Your search",
+  "hotelQuotaRequest": "{nights} × {rooms} ({total} room-nights)",
+  "@hotelQuotaRequest": {
+    "placeholders": {
+      "nights": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelQuotaMaximum": "Up to {count} rooms",
+  "@hotelQuotaMaximum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelQuotaBooked": "Already booked",
+  "hotelQuotaNote": "Rooms become available to book again after checkout. Adjust your dates, nights or room count and search again.",
+  "hotelQuotaManagement": "Manage Host Miles",
   "hotelGuestRoomQuota": "{count, plural, =1{1 room left to book} other{{count} rooms left to book}}",
   "@hotelGuestRoomQuota": {
     "placeholders": {

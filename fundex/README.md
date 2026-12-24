@@ -9,6 +9,26 @@ Flutter business template repository for membership investment + hotel booking s
 - UI and business logic both testable
 - Core capabilities imported from `mobile_core_sdk`
 
+## 酒店首页与搜索专项预览
+
+用 VS Code 打开 `fundex/`，选择 **FUNDEX Preview - 酒店首页与搜索结果**，启动时选择场景。也可以在 `fundex/` 运行以下命令。
+
+```bash
+rtk fvm flutter run --flavor dev -t lib/main_hotel_preview.dart --dart-define=HOTEL_PAGE=home
+```
+
+| HOTEL_PAGE | 启动内容 |
+| --- | --- |
+| home | 酒店首页，默认展示四家样例酒店 |
+| search | 自动打开搜索条件弹窗，可修改目的地、住宿类型、日期和人数 |
+| results | 京都搜索结果，两家酒店，可按里程排序 |
+| empty | 白马与公寓组合无结果，修改筛选条件可恢复列表 |
+| quota | 预约额度不足，BRONZE 上限 3 间，已订 1 间，搜索 3 间。修改为 2 间可恢复，管理入口展示本地等级卡 |
+| error | 首次加载失败，重试恢复 |
+| detail | 酒店详情和房型，返回进入列表 |
+
+仅支持 Debug。复用 App 里程预订界面，使用日语、本地图片、模拟会员和模拟库存。里程报价仅供查看，预订按钮会提示预览限制，不进入下单和支付。更换启动场景需重新运行。
+
 ## 个人认证专项预览
 
 在 VS Code 打开 `fundex/`，选择 **FUNDEX Preview - 个人认证** 进入目录，或选择 **FUNDEX Preview - 个人认证指定页面** 后选起始页面。也可以在 `fundex/` 运行以下命令。

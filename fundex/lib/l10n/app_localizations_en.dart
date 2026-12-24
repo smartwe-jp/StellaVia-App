@@ -1798,6 +1798,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hotelGuestRooms => 'Rooms';
 
   @override
+  String get hotelNoRoomsCount => 'Search results · 0 available hotels';
+
+  @override
+  String get hotelNoRoomsTitle => 'No rooms match your search';
+
+  @override
+  String get hotelNoRoomsHint =>
+      'Try different dates, guest numbers or room counts.';
+
+  @override
+  String get hotelChangeCriteria => 'Change search';
+
+  @override
+  String get hotelQuotaTitle => 'Room booking limit exceeded';
+
+  @override
+  String get hotelQuotaBody =>
+      'Your search exceeds your room limit. Review your active bookings in Host Miles management.';
+
+  @override
+  String get hotelQuotaCriteria => 'Your search';
+
+  @override
+  String hotelQuotaRequest(String nights, String rooms, int total) {
+    return '$nights × $rooms ($total room-nights)';
+  }
+
+  @override
+  String hotelQuotaMaximum(int count) {
+    return 'Up to $count rooms';
+  }
+
+  @override
+  String get hotelQuotaBooked => 'Already booked';
+
+  @override
+  String get hotelQuotaNote =>
+      'Rooms become available to book again after checkout. Adjust your dates, nights or room count and search again.';
+
+  @override
+  String get hotelQuotaManagement => 'Manage Host Miles';
+
+  @override
   String hotelGuestRoomQuota(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

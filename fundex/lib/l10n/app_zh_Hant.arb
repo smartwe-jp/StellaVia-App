@@ -627,6 +627,38 @@
   "hotelGuestAdultAge": "13歲以上",
   "hotelGuestChildAge": "12歲以下",
   "hotelGuestRooms": "入住房間數",
+  "hotelNoRoomsCount": "搜尋結果（有空房的飯店）　0家",
+  "hotelNoRoomsTitle": "沒有符合條件的空房",
+  "hotelNoRoomsHint": "請調整日期、人數或房間數後重新搜尋。",
+  "hotelChangeCriteria": "修改搜尋條件",
+  "hotelQuotaTitle": "超出同時可預約房間數",
+  "hotelQuotaBody": "本次搜尋超出同時預約上限，無法預訂。請前往宿主里程管理頁面查看。",
+  "hotelQuotaCriteria": "搜尋條件",
+  "hotelQuotaRequest": "{nights} × {rooms}（共 {total} 間夜）",
+  "@hotelQuotaRequest": {
+    "placeholders": {
+      "nights": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelQuotaMaximum": "最多 {count} 間",
+  "@hotelQuotaMaximum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelQuotaBooked": "已預約",
+  "hotelQuotaNote": "退房後將恢復同時可預約的房間額度。請修改入住日期、晚數或房間數後重新搜尋。",
+  "hotelQuotaManagement": "前往宿主里程管理",
   "hotelGuestRoomQuota": "還可同時預訂 {count} 間",
   "@hotelGuestRoomQuota": {
     "placeholders": {

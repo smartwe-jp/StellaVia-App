@@ -2,6 +2,20 @@
   "version": "0.2.0",
   "inputs": [
     {
+      "id": "hotelPage",
+      "type": "pickString",
+      "description": "酒店专项预览起始页面",
+      "options": [
+        { "label": "酒店首页", "value": "home" },
+        { "label": "搜索条件", "value": "search" },
+        { "label": "搜索结果 · 京都", "value": "results" },
+        { "label": "搜索结果 · 无空房", "value": "empty" },
+        { "label": "搜索结果 · 超出预约额度", "value": "quota" },
+        { "label": "搜索结果 · 加载失败", "value": "error" },
+        { "label": "酒店详情与房型", "value": "detail" }
+      ]
+    },
+    {
       "id": "verificationPage",
       "type": "pickString",
       "description": "个人认证预览起始页面",
@@ -23,6 +37,14 @@
     }
   ],
   "configurations": [
+    {
+      "name": "FUNDEX Preview - 酒店首页与搜索结果",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_hotel_preview.dart",
+      "flutterMode": "debug",
+      "args": ["--flavor", "dev", "--dart-define=HOTEL_PAGE=${input:hotelPage}"]
+    },
     {
       "name": "FUNDEX Preview - 个人认证",
       "request": "launch",

@@ -24,15 +24,26 @@ void main() {
       final initial = hotels.criteria.single;
       expect([initial.occupancy, initial.kids, initial.roomCount], [2, 0, 1]);
       await controller.applyCriteria(initial.copyWith(roomCount: 9));
+      expect(hotels.criteria, hasLength(1));
+      expect(controller.state.exceedsRoomQuota, isTrue);
+      expect(controller.state.hotels.criteria.roomCount, 9);
+      expect(controller.state.hotels.hotels, isEmpty);
+      await controller.loadMore();
+      await controller.refresh();
+      expect(hotels.criteria, hasLength(1));
+      await controller.applyCriteria(initial.copyWith(roomCount: 3));
+      expect(controller.state.exceedsRoomQuota, isFalse);
       expect(hotels.criteria.last.roomCount, 3);
     },
   );
 
-  test('search allows browsing without exceeding the room search cap', () {
-    expect(hotelSearchRoomLimit(0), 1);
-    expect(hotelSearchRoomLimit(2), 2);
-    expect(hotelSearchRoomLimit(null), 10);
-    expect(hotelSearchRoomLimit(15), 10);
+  test('guest can search up to the general room limit', () async {
+    final h = HotelsFake();
+    final c = milesController(h, MilesFake(), member: false);
+    addTearDown(c.dispose);
+    await c.applyCriteria(c.state.hotels.criteria.copyWith(roomCount: 15));
+    expect(h.criteria.single.roomCount, hotelSearchRoomLimit);
+    expect(c.state.exceedsRoomQuota, isFalse);
   });
 
   test(
