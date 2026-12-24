@@ -15,8 +15,8 @@ void main() {
     fund('open B', 1),
   ]);
 
-  test('signed-in home filters and prioritizes before limiting to four', () {
-    expect(homeFeaturedProjects(projects, signedIn: true).map((p) => p.id), [
+  test('home filters and prioritizes before limiting to four', () {
+    expect(homeFeaturedProjects(projects).map((p) => p.id), [
       'open A',
       'open B',
       'upcoming A',
@@ -28,10 +28,17 @@ void main() {
     final others = [
       for (final status in [2, 3, 4, 5, 7, 99, null]) fund('other', status),
     ];
-    expect(homeFeaturedProjects(others, signedIn: true), isEmpty);
+    expect(homeFeaturedProjects(others), isEmpty);
   });
 
-  test('guest home retains the first four projects in API order', () {
-    expect(homeFeaturedProjects(projects, signedIn: false), projects.take(4));
+  test('a short list only includes matching projects', () {
+    expect(
+      homeFeaturedProjects([
+        fund('closed', 3),
+        fund('upcoming', 0),
+        fund('open', 1),
+      ]).map((p) => p.id),
+      ['open', 'upcoming'],
+    );
   });
 }

@@ -222,7 +222,9 @@ Future<void> _pumpApp(WidgetTester tester, {bool member = false}) async {
           _Favorites(),
         ),
         fundProjectListProvider.overrideWith(
-          (_) async => const [FundProject(id: '1', projectName: 'Guest fund')],
+          (_) async => const [
+            FundProject(id: '1', projectName: 'Guest fund', projectStatus: 1),
+          ],
         ),
         appEnvironmentProvider.overrideWithValue(environment),
         appLoggerProvider.overrideWithValue(_NoopAppLogger()),

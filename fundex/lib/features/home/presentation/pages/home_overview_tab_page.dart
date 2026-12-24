@@ -67,10 +67,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
     final isAuthenticated = authState.asData?.value ?? false;
     final asyncProjects = ref.watch(fundProjectListProvider);
     final projects = asyncProjects.valueOrNull ?? const <FundProject>[];
-    final featuredProjects = homeFeaturedProjects(
-      projects,
-      signedIn: isAuthenticated,
-    );
+    final featuredProjects = homeFeaturedProjects(projects);
     final featuredFundCards = featuredProjects
         .map((project) => HomeMemberFundCard(project: project))
         .toList(growable: false);

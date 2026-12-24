@@ -59,7 +59,7 @@ void main() {
           ),
           fundProjectListProvider.overrideWith(
             (ref) async => const [
-              FundProject(id: '1', projectName: 'Guest fund'),
+              FundProject(id: '1', projectName: 'Guest fund', projectStatus: 1),
             ],
           ),
           homeFeaturedHotelsProvider.overrideWith((ref) async {
