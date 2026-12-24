@@ -3,6 +3,7 @@ import '../../../host_miles/domain/entities/host_miles_models.dart';
 import '../../../host_miles/domain/usecases/load_host_miles_home_usecase.dart';
 import '../../domain/entities/hotel_models.dart';
 import '../../domain/utils/hotel_miles_booking_window.dart';
+import '../../domain/utils/hotel_search_limits.dart';
 import '../../domain/usecases/search_hotels_usecase.dart';
 import 'hotel_booking_controller.dart';
 
@@ -41,7 +42,9 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
            hotels: HotelBookingState(
              criteria:
                  (initialCriteria ??
-                         HotelSearchCriteria.initial(now ?? DateTime.now()))
+                         HotelSearchCriteria.initial(
+                           now ?? DateTime.now(),
+                         ).copyWith(occupancy: 2))
                      .copyWith(stayBenefit: true),
              isLoading: true,
            ),
@@ -118,11 +121,11 @@ class HotelHostMilesController extends StateNotifier<HotelHostMilesState> {
     state = state.copyWith(
       hotels: HotelBookingState(
         criteria: bounded.copyWith(
-          occupancy: criteria.occupancy.clamp(1, 20),
-          kids: criteria.kids.clamp(0, 20),
+          occupancy: criteria.occupancy.clamp(1, hotelSearchGuestLimit),
+          kids: criteria.kids.clamp(0, hotelSearchGuestLimit),
           roomCount: criteria.roomCount.clamp(
             1,
-            (state.tier.valueOrNull?.remainingBookingRooms ?? 10).clamp(1, 10),
+            hotelSearchRoomLimit(state.tier.valueOrNull?.remainingBookingRooms),
           ),
           stayBenefit: true,
         ),

@@ -27,6 +27,7 @@ class HotelPropertyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final text = Theme.of(context).textTheme;
+    final nameStyle = HotelHomeTextStyles.hotelName(context);
     return AppCard(
       backgroundColor: colors.surface,
       borderColor: colors.borderSoft,
@@ -42,7 +43,22 @@ class HotelPropertyCard extends StatelessWidget {
             aspectRatio: bookingList ? 2 : 334 / 164,
           ),
           const SizedBox(height: 8),
-          if (!bookingList && location.isNotEmpty)
+          if (bookingList && location.isNotEmpty)
+            GestureDetector(
+              // An address without a map target must not open hotel details.
+              excludeFromSemantics: onMapTap == null,
+              onTap: onMapTap ?? () {},
+              child: Text(
+                location,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: text.titleSmall?.copyWith(
+                  color: AppColorTokens.brandViolet,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            )
+          else if (location.isNotEmpty)
             InkWell(
               onTap: onMapTap,
               child: Text(
@@ -53,29 +69,12 @@ class HotelPropertyCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             name.isEmpty ? context.l10n.hotelUnnamedProperty : name,
-            style: HotelHomeTextStyles.hotelName(context),
+            style: bookingList
+                ? nameStyle.copyWith(fontSize: 18, fontWeight: FontWeight.w800)
+                : nameStyle,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
-          if (bookingList && location.isNotEmpty)
-            if (onMapTap != null)
-              InkWell(
-                onTap: onMapTap,
-                child: Text(
-                  location,
-                  style: text.labelSmall?.copyWith(color: colors.primary),
-                ),
-              )
-            else
-              GestureDetector(
-                // Keep taps on a plain address from opening the enclosing card.
-                excludeFromSemantics: true,
-                onTap: () {},
-                child: Text(
-                  location,
-                  style: text.labelSmall?.copyWith(color: colors.textSecondary),
-                ),
-              ),
           ...details,
           const SizedBox(height: 8),
         ],

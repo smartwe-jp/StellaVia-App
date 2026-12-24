@@ -9,9 +9,9 @@ import '../support/hotel_booking_presenter.dart';
 import 'hotel_ordinary_card.dart';
 import 'hotel_property_card.dart';
 import 'hotel_remaining_rooms_label.dart';
-import '../support/hotel_home_text_styles.dart';
+import 'hotel_miles_card_footer.dart';
 
-/// Home-only composition; legacy detail/map/stay-benefit cards remain intact.
+/// Hotel list and home preview card.
 class HotelHomeCard extends StatelessWidget {
   const HotelHomeCard({
     super.key,
@@ -57,13 +57,15 @@ class HotelHomeCard extends StatelessWidget {
     final stock = hotel.isBookable ? hotel.remainingRooms : 0;
     final count = milesBookableRoomCount(stock, memberRoomLimit);
     final radius = BorderRadius.circular(20);
+    final select = disabled ? null : onTap;
+    final region = hotelListRegion(context.l10n, hotel.area, hotel.address);
     final card = HotelPropertyCard(
       name: hotel.name,
-      location: hotelListRegion(context.l10n, hotel.area, hotel.address),
+      location: region.isEmpty ? hotel.address.trim() : region,
       bookingList: true,
       imageUrl: hotel.imageUrl,
       previewImageAsset: previewImageAsset,
-      onTap: disabled ? null : onTap,
+      onTap: select,
       details: [
         if (disabled) ...[
           const SizedBox(height: 10),
@@ -76,48 +78,19 @@ class HotelHomeCard extends StatelessWidget {
             ),
           ),
         ],
-        const Divider(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12,
-          children: [
-            if (count != null && count >= 0 && count <= 3)
-              HotelRemainingRoomsLabel(
-                count: count,
-                textColor: colors.warningForeground,
-                showFullBadge: stock == 0,
-                unit: hotelRemainingUnitForHotelSummary(
-                  buildingCode: hotel.buildingCode,
-                ),
-              ),
-            Expanded(
-              child: showNightlyMiles && miles != null
-                  ? AppNumericText(
-                      context.l10n.hotelMilesPerNight(miles),
-                      numberStyle: context.appTextTheme.numericBody.copyWith(
-                        fontSize: 18,
-                        color: colors.textPrimary,
-                      ),
-                      unitStyle: context.appTextTheme.micro.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: colors.textPrimary,
-                      ),
-                      textAlign: TextAlign.end,
-                    )
-                  : Text(
-                      miles == null
-                          ? context.l10n.hotelMilesRequiredUnknown
-                          : hotelReferenceMilesLabel(
-                              context,
-                              miles,
-                              starting: true,
-                            ),
-                      textAlign: TextAlign.end,
-                      style: HotelHomeTextStyles.sectionTitle(context),
-                    ),
-            ),
-          ],
+        const SizedBox(height: 14),
+        HotelMilesCardFooter(
+          count: count,
+          soldOut: stock == 0,
+          unit: hotelRemainingUnitForHotelSummary(
+            buildingCode: hotel.buildingCode,
+          ),
+          price: miles == null
+              ? context.l10n.hotelMilesRequiredUnknown
+              : showNightlyMiles
+              ? context.l10n.hotelMilesPerNight(miles)
+              : hotelReferenceMilesLabel(context, miles, starting: true),
+          onSelect: select,
         ),
       ],
     );

@@ -267,6 +267,7 @@
   "commonBackToLogin": "返回登入",
   "homeTitle": "首頁",
   "mainTabHome": "首頁",
+  "mainTabAssets": "我的資產",
   "mainTabHotel": "酒店預訂",
   "mainTabDiscussion": "討論板",
   "mainTabInvestment": "基金",
@@ -611,6 +612,9 @@
   "hotelSortRecommended": "精選推薦",
   "hotelSortPriceLow": "價格排序",
   "hotelSortPriceHigh": "價格排序",
+  "hotelSortMiles": "里程",
+  "hotelSortMilesAscending": "里程從少到多",
+  "hotelSortMilesDescending": "里程從多到少",
   "hotelSortPriceAscending": "價格從低到高",
   "hotelSortPriceDescending": "價格從高到低",
   "hotelToolbarSort": "排序",
@@ -620,7 +624,17 @@
   "hotelMapNearbyButton": "附近",
   "hotelGuestAdults": "成人",
   "hotelGuestChildren": "兒童",
-  "hotelGuestRooms": "房間",
+  "hotelGuestAdultAge": "13歲以上",
+  "hotelGuestChildAge": "12歲以下",
+  "hotelGuestRooms": "入住房間數",
+  "hotelGuestRoomQuota": "還可同時預訂 {count} 間",
+  "@hotelGuestRoomQuota": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hotelGuestSummary": "{guests}位成人 · {rooms}間",
   "@hotelGuestSummary": {
     "placeholders": {
@@ -2999,7 +3013,8 @@
       }
     }
   },
-  "hotelMilesPerNight": "{count}里程起 / 晚",
+  "hotelMilesSelectHotel": "選擇這間飯店",
+  "hotelMilesPerNight": "{count} 里程/晚",
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {

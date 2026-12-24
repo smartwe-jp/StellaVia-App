@@ -43,6 +43,7 @@ class HotelDetailRoomCard extends StatelessWidget {
       Localizations.localeOf(c).toLanguageTag(),
     );
     final minimum = room.minimumStayNights;
+    final factColor = HotelDetailStyles.roomFactColor(c);
     final left = remaining ?? room.remainingRooms;
     final noRoomsLeft = left == 0 || (miles && allowanceExhausted);
     final showFullBadge =
@@ -89,15 +90,13 @@ class HotelDetailRoomCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
                       for (final fact in hotelDetailRoomFacts(c, room))
                         DecoratedBox(
                           decoration: BoxDecoration(
-                            border: Border.all(
-                              color: HotelDetailStyles.chipBorder(c),
-                            ),
+                            border: Border.all(color: factColor),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Padding(
@@ -110,16 +109,22 @@ class HotelDetailRoomCard extends StatelessWidget {
                               children: [
                                 SvgPicture.asset(
                                   'assets/images/hotel-detail-${fact.$1}.svg',
-                                  width: 12,
-                                  height: 12,
+                                  width: 13,
+                                  height: 13,
+                                  colorFilter: ColorFilter.mode(
+                                    factColor,
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
                                 const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
                                     fact.$2,
-                                    style: HotelDetailStyles.caption(
-                                      c,
-                                    ).copyWith(fontWeight: FontWeight.w500),
+                                    style: HotelDetailStyles.caption(c)
+                                        .copyWith(
+                                          color: factColor,
+                                          fontWeight: FontWeight.w400,
+                                        ),
                                   ),
                                 ),
                               ],

@@ -18,11 +18,10 @@ import 'package:fundex/features/home/presentation/pages/home_overview_tab_page.d
 import 'package:fundex/features/home/presentation/providers/home_featured_hotels_provider.dart';
 import 'package:fundex/features/investment/presentation/providers/fund_project_providers.dart';
 import 'package:fundex/features/hotel_booking/domain/entities/hotel_models.dart';
-import 'package:fundex/features/hotel_booking/domain/usecases/search_hotels_usecase.dart';
-import 'package:fundex/features/hotel_booking/presentation/controllers/hotel_booking_controller.dart';
 import 'package:fundex/features/hotel_booking/presentation/pages/hotel_booking_tab_page.dart';
-import 'package:fundex/features/hotel_booking/presentation/pages/hotel_management_page.dart';
 import 'package:fundex/features/hotel_booking/presentation/providers/hotel_booking_providers.dart';
+import 'package:fundex/features/hotel_booking/presentation/providers/hotel_host_miles_provider.dart';
+import 'package:fundex/features/hotel_booking/presentation/pages/hotel_host_miles_page.dart';
 import 'package:fundex/features/hotel_booking/presentation/providers/hotel_management_providers.dart';
 import 'package:fundex/features/main_shell/presentation/providers/main_shell_providers.dart';
 import '../../hotel_booking/hotel_host_miles_fakes.dart';
@@ -32,7 +31,6 @@ void main() {
   for (final entry in <(String, Widget, double)>[
     ('home', const HomeOverviewTabPage(), 56),
     ('hotel', const HotelBookingTabPage(), 57),
-    ('management', const HotelManagementPage(), 65),
   ]) {
     testWidgets('${entry.$1} observes shell reveal without shrinking navigation', (
       tester,
@@ -67,11 +65,8 @@ void main() {
           }),
           hotelManagementIdentityProvider.overrideWith((ref) => null),
           hotelBuildingFiltersProvider.overrideWith((ref) async => []),
-          hotelBookingControllerProvider.overrideWith(
-            (ref) => HotelBookingController(
-              searchHotels: SearchHotelsUseCase(HotelsFake()),
-              languageCode: 'JP',
-            ),
+          hotelHostMilesProvider.overrideWith(
+            (ref, criteria) => milesController(HotelsFake(), MilesFake()),
           ),
         ],
       );
@@ -132,6 +127,10 @@ void main() {
         );
         expect(tester.getSize(bar).height, closeTo(47 + entry.$3 * value, .01));
         expect(tester.takeException(), isNull);
+      }
+      if (entry.$1 == 'hotel') {
+        expect(find.byType(HotelHostMilesPage), findsOneWidget);
+        expect(find.byType(AppDualSegmentedControl<bool>), findsNothing);
       }
       if (entry.$1 == 'home') {
         final banner = find.byType(AppNetworkStatusBar);

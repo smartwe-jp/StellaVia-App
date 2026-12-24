@@ -567,7 +567,7 @@ class AppThemeFactory {
     final shellNavigationTheme = AppShellNavigationTheme(
       bottomTabInactiveColor: isDark
           ? onSurface.withValues(alpha: 0.84)
-          : const Color(0xFF999CAB),
+          : const Color(0xFF8A8D9A),
     );
 
     final colorScheme = ColorScheme(

@@ -84,6 +84,7 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
                   onFunds: () => context.push(hostFundManagementLocation),
                   onTrades: () => context.push('/profile/my/secondary-market'),
                   onMiles: () => context.push('/profile/miles'),
+                  onBookings: () => context.push('/bookings'),
                   onSettings: openSettings,
                   onFaq: () => context.push('/profile/settings/faq'),
                   onMember: _openMemberProfile,

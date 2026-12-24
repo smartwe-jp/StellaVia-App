@@ -24,7 +24,6 @@ import '../widgets/hotel_booking_extra_sections.dart';
 import '../widgets/hotel_booking_guest_form_section.dart';
 import '../widgets/hotel_booking_order_summary_card.dart';
 import '../widgets/hotel_booking_miles_review.dart';
-import '../widgets/hotel_regular_booking_button.dart';
 import '../support/hotel_detail_display.dart';
 import '../widgets/hotel_booking_payment_section.dart';
 import '../widgets/hotel_booking_service_footer.dart';
@@ -254,17 +253,12 @@ class _HotelBookingConfirmPageState
                       ),
                     if (tooManyRooms)
                       Text(context.l10n.hotelDetailRoomsInsufficient),
-                    if (insufficient) ...[
+                    if (insufficient)
                       Text(
                         context.l10n.hotelDetailMilesShortfall(
                           presenter.amount(_requiredMiles! - balance),
                         ),
                       ),
-                      HotelRegularBookingButton(
-                        hotelId: widget.seed.detail.id,
-                        criteria: widget.seed.criteria,
-                      ),
-                    ],
                     HotelBookingOrderSummaryCard(
                       seed: widget.seed,
                       presenter: presenter,

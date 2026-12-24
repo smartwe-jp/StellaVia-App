@@ -15,8 +15,8 @@ class MainShellBottomBar extends StatelessWidget {
   static const tabs = [
     MainShellTab.home,
     MainShellTab.investment,
+    MainShellTab.assets,
     MainShellTab.hotel,
-    MainShellTab.bookings,
     MainShellTab.profile,
   ];
   @override
@@ -25,11 +25,17 @@ class MainShellBottomBar extends StatelessWidget {
     final labels = [
       l.mainTabHome,
       l.mainTabInvestment,
+      l.mainTabAssets,
       l.mainTabHotel,
-      l.mainTabBookings,
       l.mainTabProfile,
     ];
-    const assets = ['home', 'funds', 'hotel', 'bookings', 'profile'];
+    const icons = [
+      'tab-home',
+      'tab-funds',
+      'tab-assets',
+      'tab-hotel',
+      'tab-profile',
+    ];
     final selected = tabs.indexWhere((tab) => tab.index == currentTabIndex);
     return AppBottomTabBar(
       key: const Key('main_tab_bar'),
@@ -40,7 +46,7 @@ class MainShellBottomBar extends StatelessWidget {
           AppBottomTabItem(
             label: labels[i],
             iconBuilder: (color) => SvgPicture.asset(
-              'assets/images/tab-${assets[i]}.svg',
+              'assets/images/${icons[i]}.svg',
               width: 24,
               height: 24,
               colorFilter: ColorFilter.mode(color, BlendMode.srcIn),

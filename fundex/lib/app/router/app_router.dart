@@ -541,12 +541,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
+                path: MyPageSummaryPage.assetsLocation,
+                builder: (_, __) => const MyPageSummaryPage.assetsTab(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
                 path: '/hotel-booking',
-                builder: (BuildContext context, GoRouterState state) {
-                  return HotelBookingTabPage(
-                    miles: state.uri.queryParameters['mode'] == 'miles',
-                  );
-                },
+                builder: (_, __) => const HotelBookingTabPage(),
                 routes: <RouteBase>[
                   GoRoute(
                     path: 'map',
@@ -659,9 +663,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       final extra = state.extra;
                       final mode = extra is HotelDetailRouteArgs
                           ? extra.mode
-                          : state.uri.queryParameters['mode'] == 'miles'
-                          ? HotelBookingMode.hostMiles
-                          : HotelBookingMode.regular;
+                          : HotelBookingMode.hostMiles;
                       final criteria = extra is HotelDetailRouteArgs
                           ? extra.criteria
                           : extra is HotelSearchCriteria
@@ -700,28 +702,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       }
                       return HotelBookingResultPage(args: extra);
                     },
-                  ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: <RouteBase>[
-              GoRoute(
-                path: '/bookings',
-                builder: (context, state) => const HotelManagementPage(),
-                routes: [
-                  GoRoute(
-                    path: 'history',
-                    parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => const HotelOrderListPage(),
-                  ),
-                  GoRoute(
-                    path: ':orderId',
-                    parentNavigatorKey: _rootNavigatorKey,
-                    builder: (context, state) => HotelOrderDetailPage(
-                      orderId: state.pathParameters['orderId'] ?? '',
-                    ),
                   ),
                 ],
               ),
@@ -821,6 +801,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
             ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/bookings',
+        builder: (context, state) => const HotelManagementPage(),
+        routes: [
+          GoRoute(
+            path: 'history',
+            builder: (context, state) => const HotelOrderListPage(),
+          ),
+          GoRoute(
+            path: ':orderId',
+            builder: (context, state) => HotelOrderDetailPage(
+              orderId: state.pathParameters['orderId'] ?? '',
+            ),
           ),
         ],
       ),

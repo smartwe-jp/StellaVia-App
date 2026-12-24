@@ -325,6 +325,7 @@ void main() {
             builder: (context, _) => Scaffold(
               body: MyPageShortcuts(
                 onSummary: () {},
+                onBookings: () {},
                 onFunds: () => context.push('/profile/host-funds'),
                 onTrades: () {},
                 onSettings: () {},

@@ -31,7 +31,7 @@ class AppBottomTabBar extends StatelessWidget {
       height: 1.4,
     );
     final scaledLabel = MediaQuery.textScalerOf(context).scale(10);
-    final height = 40 + scaledLabel * 1.4 * (scaledLabel > 10 ? 2 : 1);
+    final height = 36 + scaledLabel * 1.4 * (scaledLabel > 10 ? 2 : 1);
     return Material(
       color: colors.surface,
       child: DecoratedBox(
@@ -40,6 +40,7 @@ class AppBottomTabBar extends StatelessWidget {
         ),
         child: SafeArea(
           top: false,
+          minimum: const EdgeInsets.symmetric(horizontal: 8),
           child: SizedBox(
             height: height,
             child: Row(
@@ -61,7 +62,7 @@ class AppBottomTabBar extends StatelessWidget {
                         radius: height / 2,
                         onTap: () => onSelected(i),
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(2, 10, 2, 2),
+                          padding: const EdgeInsets.fromLTRB(2, 8, 2, 0),
                           child: Column(
                             children: [
                               ExcludeSemantics(
@@ -82,6 +83,9 @@ class AppBottomTabBar extends StatelessWidget {
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: labelStyle.copyWith(
+                                    fontWeight: i == selectedIndex
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
                                     color: i == selectedIndex
                                         ? colors.primary
                                         : inactive,

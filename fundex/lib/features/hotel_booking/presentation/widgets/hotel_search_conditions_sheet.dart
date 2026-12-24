@@ -5,6 +5,7 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/hotel_models.dart';
 import '../../domain/utils/hotel_miles_booking_window.dart';
 import '../support/hotel_booking_presenter.dart';
+import '../support/hotel_home_theme.dart';
 import 'hotel_search_condition_pickers.dart';
 
 class HotelAreaOption {
@@ -42,6 +43,7 @@ class HotelSearchConditionsSheet extends StatefulWidget {
     required this.onApply,
     this.allowMultiNightBenefits = false,
     this.leadTimeMonths,
+    this.remainingBookingRooms,
     this.hints = const [],
     this.stayBenefitPeriods = const <HotelStayBenefitPeriod>[],
   });
@@ -49,6 +51,7 @@ class HotelSearchConditionsSheet extends StatefulWidget {
   final List<String> hints;
   final bool allowMultiNightBenefits;
   final int? leadTimeMonths;
+  final int? remainingBookingRooms;
   final HotelSearchCriteria criteria;
   final HotelBookingPresenter presenter;
   final List<HotelBuildingFilter> buildingFilters;
@@ -201,6 +204,7 @@ class _HotelSearchConditionsSheetState
 
   Future<void> _editGuests() async {
     final nextCriteria = await editHotelGuests(
+      remainingBookingRooms: widget.remainingBookingRooms,
       context: context,
       criteria: _criteria,
     );
@@ -357,7 +361,7 @@ class HotelSearchConditionRow extends StatelessWidget {
     final colors = Theme.of(context).appColors;
     final borderRadius = BorderRadius.circular(12);
     return Material(
-      color: colors.surfaceAlt,
+      color: HotelHomeTheme.searchRowSurface(context),
       borderRadius: borderRadius,
       child: InkWell(
         borderRadius: borderRadius,
@@ -367,7 +371,7 @@ class HotelSearchConditionRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             borderRadius: borderRadius,
-            border: Border.all(color: colors.borderSoft),
+            border: Border.all(color: HotelHomeTheme.searchRowBorder(context)),
           ),
           child: Row(
             children: <Widget>[

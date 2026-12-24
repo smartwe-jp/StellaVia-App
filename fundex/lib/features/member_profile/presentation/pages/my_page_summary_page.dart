@@ -12,23 +12,31 @@ import '../providers/mypage_providers.dart';
 import '../widgets/my_page_summary_section.dart';
 
 class MyPageSummaryPage extends ConsumerWidget {
-  const MyPageSummaryPage({super.key});
+  const MyPageSummaryPage({super.key}) : _isTab = false;
+  const MyPageSummaryPage.assetsTab({super.key}) : _isTab = true;
+
+  static const assetsLocation = '/assets';
+  final bool _isTab;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     appBar: AppNavigationBar(
-      title: context.l10n.myPageShortcutSummary,
+      title: _isTab
+          ? context.l10n.mainTabAssets
+          : context.l10n.myPageShortcutSummary,
       backgroundColor: context.appColors.surface,
       foregroundColor: context.appColors.textPrimary,
       statusBarIconBrightness: Theme.of(context).brightness == Brightness.light
           ? Brightness.dark
           : Brightness.light,
-      leading: AppNavigationIconButton(
-        icon: Icons.arrow_back_rounded,
-        backgroundColor: context.appColors.surface,
-        foregroundColor: context.appColors.textPrimary,
-        onTap: () => context.pop(),
-      ),
+      leading: _isTab
+          ? null
+          : AppNavigationIconButton(
+              icon: Icons.arrow_back_rounded,
+              backgroundColor: context.appColors.surface,
+              foregroundColor: context.appColors.textPrimary,
+              onTap: () => context.pop(),
+            ),
     ),
     body: RefreshIndicator(
       onRefresh: () async {
@@ -44,10 +52,12 @@ class MyPageSummaryPage extends ConsumerWidget {
             ref.read(myPageChartProvider(kind).notifier).refresh(),
         ]);
       },
-      child: const SingleChildScrollView(
-        physics: AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.only(bottom: 24),
-        child: MyPageSummarySection(),
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.only(bottom: 24),
+        child: MyPageSummarySection(
+          path: _isTab ? assetsLocation : '/profile/summary',
+        ),
       ),
     ),
   );

@@ -801,6 +801,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mainTabHome => 'ホーム';
 
   @override
+  String get mainTabAssets => 'サマリー';
+
+  @override
   String get mainTabHotel => 'ホテル';
 
   @override
@@ -1660,6 +1663,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hotelSortPriceHigh => '価格順';
 
   @override
+  String get hotelSortMiles => 'マイル';
+
+  @override
+  String get hotelSortMilesAscending => 'マイルの少ない順';
+
+  @override
+  String get hotelSortMilesDescending => 'マイルの多い順';
+
+  @override
   String get hotelSortPriceAscending => '価格の低い順';
 
   @override
@@ -1687,7 +1699,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hotelGuestChildren => '子ども';
 
   @override
-  String get hotelGuestRooms => '部屋数';
+  String get hotelGuestAdultAge => '13歳以上';
+
+  @override
+  String get hotelGuestChildAge => '12歳以下';
+
+  @override
+  String get hotelGuestRooms => '宿泊室数';
+
+  @override
+  String hotelGuestRoomQuota(int count) {
+    return '同時予約可能数：あと$count室';
+  }
 
   @override
   String hotelGuestSummary(int guests, int rooms) {
@@ -7318,12 +7341,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get hotelMilesSelectHotel => 'このホテルを選ぶ';
+
+  @override
   String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countStringマイル〜 / 泊';
+    return '$countString マイル/泊';
   }
 
   @override

@@ -58,7 +58,7 @@ class HotelHomeNavigationBar extends StatelessWidget
               children: [
                 if (onBack != null) BackButton(onPressed: onBack),
                 Text(
-                  context.l10n.hotelHomeTitle,
+                  context.l10n.homeFeaturedHotelsTitle,
                   style: HotelHomeTextStyles.pageTitle(context),
                 ),
               ],

@@ -100,6 +100,7 @@ void main() {
             builder: (context, _) => Scaffold(
               body: MyPageShortcuts(
                 onSummary: () {},
+                onBookings: () {},
                 onFunds: () {},
                 onTrades: () => context.push('/profile/my/secondary-market'),
                 onSettings: () {},

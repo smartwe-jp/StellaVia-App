@@ -316,6 +316,10 @@ My Page资产区已替换为运用残高、累计配当、累计宿主マイル�
 
 My Page新增真实等级/可用里程/月获得率/升级差额/室数/过期摘要，复用现有等级说明页并提供过期明细弹层。最高等级采用接口MAX标记。过期汇总未确认一个月口径，文案暂为“即将失效”。字段、进度与验证见StellaVia数据接入文档最新章节。
 
+### 当前底部导航
+
+首页、基金、我的资产、酒店预订、My Page。第三项映射到登录保护分支 `/assets`，复用 My Page 资产概览。第四项恢复原酒店预订页，住宿管理从 My Page 的酒店分组进入 `/bookings`。路由索引与可见顺序由 MainShellBottomBar 映射。
+
 ### 2026-10-29 TabBar 设计与入口调整
 
 用户确认同时调整外观及Tab内容。可见顺序为首页、基金、酒店、住宿管理、My Page；图标使用Figma 01 ホーム（サマリー）的原SVG。SDK通用AppBottomTabBar负责外观与SafeArea，App负责映射。住宿管理使用/bookings复用现有酒店订单列表，旧/hotel-booking/orders及详情路径重定向兼容。KIZUNARK保留第6个不可见分支及原/discussion-board路由，以保留旧功能/深链接，不出现在可见Tab中。原先“Tab不动”的范围限制由本次明确授权更新。

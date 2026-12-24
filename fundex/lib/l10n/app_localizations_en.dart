@@ -857,6 +857,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mainTabHome => 'Home';
 
   @override
+  String get mainTabAssets => 'My Assets';
+
+  @override
   String get mainTabHotel => 'Hotels';
 
   @override
@@ -1750,6 +1753,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hotelSortPriceHigh => 'Price sort';
 
   @override
+  String get hotelSortMiles => 'Miles';
+
+  @override
+  String get hotelSortMilesAscending => 'Miles low to high';
+
+  @override
+  String get hotelSortMilesDescending => 'Miles high to low';
+
+  @override
   String get hotelSortPriceAscending => 'Price low to high';
 
   @override
@@ -1777,7 +1789,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hotelGuestChildren => 'Children';
 
   @override
+  String get hotelGuestAdultAge => 'Ages 13 and up';
+
+  @override
+  String get hotelGuestChildAge => 'Ages 12 and under';
+
+  @override
   String get hotelGuestRooms => 'Rooms';
+
+  @override
+  String hotelGuestRoomQuota(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rooms left to book',
+      one: '1 room left to book',
+    );
+    return '$_temp0';
+  }
 
   @override
   String hotelGuestSummary(int guests, int rooms) {
@@ -7711,12 +7740,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hotelMilesSelectHotel => 'Select this hotel';
+
+  @override
   String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'From $countString miles / night';
+    return '$countString miles/night';
   }
 
   @override

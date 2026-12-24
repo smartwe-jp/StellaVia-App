@@ -267,6 +267,7 @@
   "commonBackToLogin": "ログインへ戻る",
   "homeTitle": "ホーム",
   "mainTabHome": "ホーム",
+  "mainTabAssets": "サマリー",
   "mainTabHotel": "ホテル",
   "mainTabDiscussion": "掲示板",
   "mainTabInvestment": "ファンド",
@@ -611,6 +612,9 @@
   "hotelSortRecommended": "厳選おすすめ",
   "hotelSortPriceLow": "価格順",
   "hotelSortPriceHigh": "価格順",
+  "hotelSortMiles": "マイル",
+  "hotelSortMilesAscending": "マイルの少ない順",
+  "hotelSortMilesDescending": "マイルの多い順",
   "hotelSortPriceAscending": "価格の低い順",
   "hotelSortPriceDescending": "価格の高い順",
   "hotelToolbarSort": "並び替え",
@@ -620,7 +624,17 @@
   "hotelMapNearbyButton": "周辺",
   "hotelGuestAdults": "大人",
   "hotelGuestChildren": "子ども",
-  "hotelGuestRooms": "部屋数",
+  "hotelGuestAdultAge": "13歳以上",
+  "hotelGuestChildAge": "12歳以下",
+  "hotelGuestRooms": "宿泊室数",
+  "hotelGuestRoomQuota": "同時予約可能数：あと{count}室",
+  "@hotelGuestRoomQuota": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hotelGuestSummary": "大人{guests}名・{rooms}室",
   "@hotelGuestSummary": {
     "placeholders": {
@@ -2999,7 +3013,8 @@
       }
     }
   },
-  "hotelMilesPerNight": "{count}マイル〜 / 泊",
+  "hotelMilesSelectHotel": "このホテルを選ぶ",
+  "hotelMilesPerNight": "{count} マイル/泊",
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {

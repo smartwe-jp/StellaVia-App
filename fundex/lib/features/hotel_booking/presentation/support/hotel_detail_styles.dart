@@ -50,8 +50,8 @@ abstract final class HotelDetailStyles {
       Theme.of(c).brightness == Brightness.light
       ? const Color(0xFFFAF7FF)
       : c.appColors.primarySubtle;
-  static Color chipBorder(BuildContext c) =>
+  static Color roomFactColor(BuildContext c) =>
       Theme.of(c).brightness == Brightness.light
-      ? const Color(0xFFE8D9F5)
-      : c.appColors.border;
+      ? AppColorTokens.brandViolet
+      : AppColorTokens.brandLilac;
 }

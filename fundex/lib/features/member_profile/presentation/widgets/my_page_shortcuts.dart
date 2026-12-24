@@ -13,6 +13,7 @@ class MyPageShortcuts extends StatelessWidget {
     required this.onMember,
     required this.onDocuments,
     required this.onMiles,
+    required this.onBookings,
     required this.onSettings,
     required this.onFaq,
   });
@@ -22,6 +23,7 @@ class MyPageShortcuts extends StatelessWidget {
       onMember,
       onDocuments,
       onMiles,
+      onBookings,
       onSettings,
       onFaq;
 
@@ -41,6 +43,7 @@ class MyPageShortcuts extends StatelessWidget {
             ('documents', l.myPageShortcutDocuments, onDocuments),
             ('miles', l.myPageShortcutMiles, onMiles),
           ]),
+          _Group(l.mainTabHotel, [('bookings', l.mainTabBookings, onBookings)]),
           _Group(l.myPageSupportMenu, [
             ('member', l.menuItemEditProfile, onMember),
             ('security', l.myPageAccountSettings, onSettings),
@@ -106,10 +109,15 @@ class _Group extends StatelessWidget {
                               child: row.$1 == 'security'
                                   ? const AppSettingsIcon()
                                   : SvgPicture.asset(
-                                      row.$1 == 'miles'
-                                          ? 'assets/images/mypage-shortcut-miles.svg'
-                                          : 'assets/images/mypage-menu-${row.$1}.svg',
-                                      width: row.$1 == 'miles' ? 22 : null,
+                                      switch (row.$1) {
+                                        'miles' =>
+                                          'assets/images/mypage-shortcut-miles.svg',
+                                        'bookings' =>
+                                          'assets/images/tab-bookings.svg',
+                                        _ =>
+                                          'assets/images/mypage-menu-${row.$1}.svg',
+                                      },
+                                      width: 22,
                                       colorFilter: ColorFilter.mode(
                                         colors.textPrimary,
                                         BlendMode.srcIn,

@@ -5,43 +5,35 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/hotel_booking_providers.dart';
-import '../../../main_shell/presentation/providers/main_shell_providers.dart';
-import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
 import '../widgets/hotel_order_list_widgets.dart';
-import '../widgets/hotel_bookings_refresh_scope.dart';
 import '../widgets/hotel_reservation_order_card.dart';
 import '../widgets/hotel_state_views.dart';
 
 class HotelOrderListPage extends ConsumerWidget {
-  const HotelOrderListPage({super.key, this.isRootTab = false});
-  final bool isRootTab;
+  const HotelOrderListPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).appColors;
     final state = ref.watch(hotelOrderListControllerProvider);
     final controller = ref.read(hotelOrderListControllerProvider.notifier);
-    final page = Scaffold(
+    return Scaffold(
       appBar: AppNavigationBar(
-        title: isRootTab
-            ? context.l10n.mainTabBookings
-            : context.l10n.hotelOrdersTitle,
+        title: context.l10n.hotelOrdersTitle,
         backgroundColor: colors.surface,
         foregroundColor: colors.textPrimary,
-        leading: isRootTab
-            ? null
-            : AppNavigationIconButton(
-                icon: Icons.arrow_back_rounded,
-                onTap: () {
-                  if (context.canPop()) {
-                    context.pop();
-                    return;
-                  }
-                  context.go('/bookings');
-                },
-                backgroundColor: colors.surface.withValues(alpha: 0),
-                foregroundColor: colors.textPrimary,
-              ),
+        leading: AppNavigationIconButton(
+          icon: Icons.arrow_back_rounded,
+          onTap: () {
+            if (context.canPop()) {
+              context.pop();
+              return;
+            }
+            context.go('/bookings');
+          },
+          backgroundColor: colors.surface.withValues(alpha: 0),
+          foregroundColor: colors.textPrimary,
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: controller.refresh,
@@ -124,15 +116,5 @@ class HotelOrderListPage extends ConsumerWidget {
         ),
       ),
     );
-    return isRootTab
-        ? MainShellTabRefreshScope(
-            tabIndex: MainShellTab.bookings.index,
-            onRefresh: (_) => controller.refresh(),
-            child: HotelBookingsRefreshScope(
-              onRefresh: controller.refresh,
-              child: page,
-            ),
-          )
-        : page;
   }
 }

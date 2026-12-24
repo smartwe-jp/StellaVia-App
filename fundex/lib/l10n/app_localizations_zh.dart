@@ -792,6 +792,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mainTabHome => '首页';
 
   @override
+  String get mainTabAssets => '我的资产';
+
+  @override
   String get mainTabHotel => '酒店预订';
 
   @override
@@ -1644,6 +1647,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hotelSortPriceHigh => '价格排序';
 
   @override
+  String get hotelSortMiles => '里程';
+
+  @override
+  String get hotelSortMilesAscending => '里程从少到多';
+
+  @override
+  String get hotelSortMilesDescending => '里程从多到少';
+
+  @override
   String get hotelSortPriceAscending => '价格从低到高';
 
   @override
@@ -1671,7 +1683,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hotelGuestChildren => '儿童';
 
   @override
-  String get hotelGuestRooms => '房间';
+  String get hotelGuestAdultAge => '13岁及以上';
+
+  @override
+  String get hotelGuestChildAge => '12岁及以下';
+
+  @override
+  String get hotelGuestRooms => '入住房间数';
+
+  @override
+  String hotelGuestRoomQuota(int count) {
+    return '还可同时预订 $count 间';
+  }
 
   @override
   String hotelGuestSummary(int guests, int rooms) {
@@ -7241,12 +7264,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get hotelMilesSelectHotel => '选择这家酒店';
+
+  @override
   String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString里程起 / 晚';
+    return '$countString 里程/晚';
   }
 
   @override
@@ -9775,6 +9801,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mainTabHome => '首頁';
 
   @override
+  String get mainTabAssets => '我的資產';
+
+  @override
   String get mainTabHotel => '酒店預訂';
 
   @override
@@ -10628,6 +10657,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hotelSortPriceHigh => '價格排序';
 
   @override
+  String get hotelSortMiles => '里程';
+
+  @override
+  String get hotelSortMilesAscending => '里程從少到多';
+
+  @override
+  String get hotelSortMilesDescending => '里程從多到少';
+
+  @override
   String get hotelSortPriceAscending => '價格從低到高';
 
   @override
@@ -10655,7 +10693,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hotelGuestChildren => '兒童';
 
   @override
-  String get hotelGuestRooms => '房間';
+  String get hotelGuestAdultAge => '13歲以上';
+
+  @override
+  String get hotelGuestChildAge => '12歲以下';
+
+  @override
+  String get hotelGuestRooms => '入住房間數';
+
+  @override
+  String hotelGuestRoomQuota(int count) {
+    return '還可同時預訂 $count 間';
+  }
 
   @override
   String hotelGuestSummary(int guests, int rooms) {
@@ -16228,12 +16277,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get hotelMilesSelectHotel => '選擇這間飯店';
+
+  @override
   String hotelMilesPerNight(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString里程起 / 晚';
+    return '$countString 里程/晚';
   }
 
   @override

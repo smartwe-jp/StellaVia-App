@@ -4,11 +4,13 @@ import 'my_page_membership_section.dart';
 import 'my_page_summary_charts.dart';
 
 class MyPageSummarySection extends StatelessWidget {
-  const MyPageSummarySection({super.key});
+  const MyPageSummarySection({super.key, required this.path});
+  final String path;
+
   @override
-  Widget build(BuildContext context) => const MyPageChartRefreshScope(
-    isSummary: true,
-    child: Column(
+  Widget build(BuildContext context) => MyPageChartRefreshScope(
+    summaryPath: path,
+    child: const Column(
       children: [MyPageMembershipSection(summary: true), MyPageSummaryCharts()],
     ),
   );

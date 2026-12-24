@@ -200,8 +200,8 @@ void main() {
           app(const HotelHostMilesPage(), locale: locale, scale: 1.3),
         );
         await tester.pumpAndSettle();
-        expect(find.text('GOLD'), findsOneWidget);
-        expect(find.text('23,456'), findsOneWidget);
+        expect(find.text('GOLD'), findsNothing);
+        expect(find.text('23,456'), findsNothing);
         await tester.scrollUntilVisible(find.byType(HotelHomeCard).first, 300);
         await tester.pumpAndSettle();
         expect(
@@ -294,9 +294,12 @@ void main() {
     final remaining = find.text(l.hotelDetailRemainingRoomsShort(3));
     expect(
       tester.widget<Text>(remaining).style?.color,
-      tester.element(remaining).appColors.warningForeground,
+      AppColorTokens.brandPurple,
     );
-    await tester.tap(find.text('API Hotel'));
+    final select = find.text(l.hotelMilesSelectHotel);
+    await tester.ensureVisible(select);
+    await tester.pumpAndSettle();
+    await tester.tap(select);
     await tester.pumpAndSettle();
     expect(args?.mode, HotelBookingMode.hostMiles);
     expect(args?.buildingCode, liveHotel(eligible: true).buildingCode);
@@ -322,6 +325,10 @@ void main() {
     final l = AppLocalizations.of(tester.element(find.byType(HotelHomeCard)));
     expect(hotelListRegion(l, 'kyoto', '〒600-8076 京都府京都市下京区泉正寺町'), '京都・下京区');
     expect(find.text(l.hotelDetailRemainingRoomsShort(4)), findsNothing);
+    expect(
+      tester.getBottomLeft(find.text(l.hotelAreaKyoto)).dy,
+      lessThan(tester.getTopLeft(find.text('API Hotel')).dy),
+    );
   });
   testWidgets('only ordinary hotel addresses open the map', (tester) async {
     var maps = 0;
@@ -344,7 +351,7 @@ void main() {
       final colors = tester.element(address).appColors;
       expect(
         tester.widget<Text>(address).style?.color,
-        miles ? colors.textSecondary : colors.primary,
+        miles ? AppColorTokens.brandViolet : colors.primary,
       );
       await tester.tap(address);
       expect(maps, 1);

@@ -238,7 +238,6 @@ class HotelDetailRedesignContent extends StatelessWidget {
         HotelDetailReservationPanel(
           selection: selection,
           shortfall: budget.shortfall,
-          showRegularBooking: budget.offerRegular,
           withinAllowance:
               !miles ||
               ((roomLimit == null || selection.roomCount <= roomLimit) &&

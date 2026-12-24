@@ -13,13 +13,13 @@ class MyPageChartRefreshScope extends ConsumerStatefulWidget {
   const MyPageChartRefreshScope({
     super.key,
     required this.child,
-    this.isSummary = false,
+    this.summaryPath,
   });
   final Widget child;
-  final bool isSummary;
+  final String? summaryPath;
 
-  String get path => isSummary ? summaryPath : '/profile';
-  static const summaryPath = '/profile/summary';
+  bool get isSummary => summaryPath != null;
+  String get path => summaryPath ?? '/profile';
   @override
   ConsumerState<MyPageChartRefreshScope> createState() =>
       _MyPageChartRefreshScopeState();

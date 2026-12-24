@@ -14,6 +14,7 @@ class HotelHomeSearch extends ConsumerWidget {
     required this.onApply,
     this.allowMultiNightBenefits = false,
     this.leadTimeMonths,
+    this.remainingBookingRooms,
     this.hints = const [],
     this.showRoomCount = true,
   });
@@ -21,6 +22,7 @@ class HotelHomeSearch extends ConsumerWidget {
   final List<String> hints;
   final bool allowMultiNightBenefits;
   final int? leadTimeMonths;
+  final int? remainingBookingRooms;
   final HotelSearchCriteria criteria;
   final Future<void> Function(HotelSearchCriteria) onApply;
 
@@ -56,6 +58,7 @@ class HotelHomeSearch extends ConsumerWidget {
           builder: (_) => HotelSearchConditionsSheet(
             allowMultiNightBenefits: allowMultiNightBenefits,
             leadTimeMonths: leadTimeMonths,
+            remainingBookingRooms: remainingBookingRooms,
             hints: hints,
             criteria: criteria,
             presenter: presenter,
@@ -104,54 +107,66 @@ class HotelHomeFilters extends StatelessWidget {
     super.key,
     required this.criteria,
     required this.onApply,
+    this.sortByMiles = false,
   });
+  final bool sortByMiles;
   final HotelSearchCriteria criteria;
   final Future<void> Function(HotelSearchCriteria) onApply;
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 12,
-    runSpacing: 8,
-    children: [
-      PopupMenuButton<HotelPriceSort>(
-        initialValue: criteria.priceSort,
-        onSelected: (sort) => onApply(criteria.copyWith(priceSort: sort)),
-        itemBuilder: (_) => [
-          PopupMenuItem(
-            value: HotelPriceSort.none,
-            child: Text(context.l10n.hotelSortNone),
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final ascending = sortByMiles
+        ? l.hotelSortMilesAscending
+        : l.hotelSortPriceAscending;
+    final descending = sortByMiles
+        ? l.hotelSortMilesDescending
+        : l.hotelSortPriceDescending;
+    return Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      children: [
+        PopupMenuButton<HotelPriceSort>(
+          initialValue: criteria.priceSort,
+          onSelected: (sort) => onApply(criteria.copyWith(priceSort: sort)),
+          itemBuilder: (_) => [
+            PopupMenuItem(
+              value: HotelPriceSort.none,
+              child: Text(context.l10n.hotelSortNone),
+            ),
+            PopupMenuItem(
+              value: HotelPriceSort.ascending,
+              child: Text(ascending),
+            ),
+            PopupMenuItem(
+              value: HotelPriceSort.descending,
+              child: Text(descending),
+            ),
+          ],
+          child: _FilterPill(
+            label: switch (criteria.priceSort) {
+              HotelPriceSort.none =>
+                sortByMiles ? l.hotelSortMiles : l.hotelToolbarSort,
+              HotelPriceSort.ascending => ascending,
+              HotelPriceSort.descending => descending,
+            },
           ),
-          PopupMenuItem(
-            value: HotelPriceSort.ascending,
-            child: Text(context.l10n.hotelSortPriceAscending),
-          ),
-          PopupMenuItem(
-            value: HotelPriceSort.descending,
-            child: Text(context.l10n.hotelSortPriceDescending),
-          ),
-        ],
-        child: _FilterPill(
-          label: switch (criteria.priceSort) {
-            HotelPriceSort.none => context.l10n.hotelToolbarSort,
-            HotelPriceSort.ascending => context.l10n.hotelSortPriceAscending,
-            HotelPriceSort.descending => context.l10n.hotelSortPriceDescending,
-          },
         ),
-      ),
-      PopupMenuButton<String>(
-        initialValue: criteria.area,
-        onSelected: (area) => onApply(criteria.copyWith(area: area)),
-        itemBuilder: (_) => [
-          for (final area in hotelAreaOptions(context))
-            PopupMenuItem(value: area.value, child: Text(area.label)),
-        ],
-        child: _FilterPill(
-          label: criteria.area.isEmpty
-              ? context.l10n.hotelHomeArea
-              : hotelAreaLabel(context, criteria.area),
+        PopupMenuButton<String>(
+          initialValue: criteria.area,
+          onSelected: (area) => onApply(criteria.copyWith(area: area)),
+          itemBuilder: (_) => [
+            for (final area in hotelAreaOptions(context))
+              PopupMenuItem(value: area.value, child: Text(area.label)),
+          ],
+          child: _FilterPill(
+            label: criteria.area.isEmpty
+                ? context.l10n.hotelHomeArea
+                : hotelAreaLabel(context, criteria.area),
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class _FilterPill extends StatelessWidget {

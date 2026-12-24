@@ -1643,6 +1643,12 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get mainTabHome;
 
+  /// No description provided for @mainTabAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'My Assets'**
+  String get mainTabAssets;
+
   /// No description provided for @mainTabHotel.
   ///
   /// In en, this message translates to:
@@ -3249,6 +3255,24 @@ abstract class AppLocalizations {
   /// **'Price sort'**
   String get hotelSortPriceHigh;
 
+  /// No description provided for @hotelSortMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles'**
+  String get hotelSortMiles;
+
+  /// No description provided for @hotelSortMilesAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles low to high'**
+  String get hotelSortMilesAscending;
+
+  /// No description provided for @hotelSortMilesDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles high to low'**
+  String get hotelSortMilesDescending;
+
   /// No description provided for @hotelSortPriceAscending.
   ///
   /// In en, this message translates to:
@@ -3303,11 +3327,29 @@ abstract class AppLocalizations {
   /// **'Children'**
   String get hotelGuestChildren;
 
+  /// No description provided for @hotelGuestAdultAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Ages 13 and up'**
+  String get hotelGuestAdultAge;
+
+  /// No description provided for @hotelGuestChildAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Ages 12 and under'**
+  String get hotelGuestChildAge;
+
   /// No description provided for @hotelGuestRooms.
   ///
   /// In en, this message translates to:
   /// **'Rooms'**
   String get hotelGuestRooms;
+
+  /// No description provided for @hotelGuestRoomQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 room left to book} other{{count} rooms left to book}}'**
+  String hotelGuestRoomQuota(int count);
 
   /// No description provided for @hotelGuestSummary.
   ///
@@ -13875,10 +13917,16 @@ abstract class AppLocalizations {
   /// **'Host miles eligible · {count} miles / night'**
   String hotelMilesEligibility(int count);
 
+  /// No description provided for @hotelMilesSelectHotel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select this hotel'**
+  String get hotelMilesSelectHotel;
+
   /// No description provided for @hotelMilesPerNight.
   ///
   /// In en, this message translates to:
-  /// **'From {count} miles / night'**
+  /// **'{count} miles/night'**
   String hotelMilesPerNight(num count);
 
   /// No description provided for @hotelMilesChoose.

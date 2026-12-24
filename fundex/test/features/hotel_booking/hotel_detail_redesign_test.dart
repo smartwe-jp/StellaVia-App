@@ -270,7 +270,7 @@ void main() {
   );
 
   testWidgets(
-    'insufficient balance blocks miles checkout and offers the same stay at regular rates',
+    'insufficient balance blocks miles checkout without a cash booking shortcut',
     (tester) async {
       final c = controller(mode: HotelBookingMode.hostMiles);
       addTearDown(c.dispose);
@@ -330,14 +330,8 @@ void main() {
             .onPressed,
         isNull,
       );
-      await tester.tap(find.text(l.hotelBookWithoutMiles));
-      await tester.pumpAndSettle();
-      expect(opened?.mode, HotelBookingMode.regular);
-      expect(opened?.criteria.stayBenefit, false);
-      expect(opened?.criteria.checkInDate, criteria.checkInDate);
-      expect(opened?.criteria.checkOutDate, criteria.checkOutDate);
-      expect(opened?.criteria.occupancy, criteria.occupancy);
-      expect(opened?.criteria.kids, criteria.kids);
+      expect(find.text(l.hotelBookWithoutMiles), findsNothing);
+      expect(opened, isNull);
     },
   );
   test('detail cache separates cash and miles requests', () {

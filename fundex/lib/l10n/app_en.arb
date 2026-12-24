@@ -281,6 +281,7 @@
   "commonBackToLogin": "Back to sign in",
   "homeTitle": "Home",
   "mainTabHome": "Home",
+  "mainTabAssets": "My Assets",
   "mainTabHotel": "Hotels",
   "mainTabDiscussion": "Board",
   "mainTabInvestment": "Funds",
@@ -657,6 +658,9 @@
   "hotelSortRecommended": "Featured",
   "hotelSortPriceLow": "Price sort",
   "hotelSortPriceHigh": "Price sort",
+  "hotelSortMiles": "Miles",
+  "hotelSortMilesAscending": "Miles low to high",
+  "hotelSortMilesDescending": "Miles high to low",
   "hotelSortPriceAscending": "Price low to high",
   "hotelSortPriceDescending": "Price high to low",
   "hotelToolbarSort": "Sort",
@@ -666,7 +670,17 @@
   "hotelMapNearbyButton": "Nearby",
   "hotelGuestAdults": "Adults",
   "hotelGuestChildren": "Children",
+  "hotelGuestAdultAge": "Ages 13 and up",
+  "hotelGuestChildAge": "Ages 12 and under",
   "hotelGuestRooms": "Rooms",
+  "hotelGuestRoomQuota": "{count, plural, =1{1 room left to book} other{{count} rooms left to book}}",
+  "@hotelGuestRoomQuota": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hotelGuestSummary": "{guests} adults · {rooms} rooms",
   "@hotelGuestSummary": {
     "placeholders": {
@@ -3058,7 +3072,8 @@
       }
     }
   },
-  "hotelMilesPerNight": "From {count} miles / night",
+  "hotelMilesSelectHotel": "Select this hotel",
+  "hotelMilesPerNight": "{count} miles/night",
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {

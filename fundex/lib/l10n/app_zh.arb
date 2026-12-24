@@ -267,6 +267,7 @@
   "commonBackToLogin": "返回登录",
   "homeTitle": "首页",
   "mainTabHome": "首页",
+  "mainTabAssets": "我的资产",
   "mainTabHotel": "酒店预订",
   "mainTabDiscussion": "讨论板",
   "mainTabInvestment": "基金",
@@ -611,6 +612,9 @@
   "hotelSortRecommended": "精选推荐",
   "hotelSortPriceLow": "价格排序",
   "hotelSortPriceHigh": "价格排序",
+  "hotelSortMiles": "里程",
+  "hotelSortMilesAscending": "里程从少到多",
+  "hotelSortMilesDescending": "里程从多到少",
   "hotelSortPriceAscending": "价格从低到高",
   "hotelSortPriceDescending": "价格从高到低",
   "hotelToolbarSort": "排序",
@@ -620,7 +624,17 @@
   "hotelMapNearbyButton": "附近",
   "hotelGuestAdults": "成人",
   "hotelGuestChildren": "儿童",
-  "hotelGuestRooms": "房间",
+  "hotelGuestAdultAge": "13岁及以上",
+  "hotelGuestChildAge": "12岁及以下",
+  "hotelGuestRooms": "入住房间数",
+  "hotelGuestRoomQuota": "还可同时预订 {count} 间",
+  "@hotelGuestRoomQuota": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hotelGuestSummary": "{guests}位成人 · {rooms}间",
   "@hotelGuestSummary": {
     "placeholders": {
@@ -2999,7 +3013,8 @@
       }
     }
   },
-  "hotelMilesPerNight": "{count}里程起 / 晚",
+  "hotelMilesSelectHotel": "选择这家酒店",
+  "hotelMilesPerNight": "{count} 里程/晚",
   "@hotelMilesPerNight": {
     "placeholders": {
       "count": {

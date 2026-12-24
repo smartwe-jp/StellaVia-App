@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../controllers/hotel_host_miles_controller.dart';
 import '../../domain/entities/hotel_models.dart';
-import '../support/hotel_miles_display.dart';
-import 'hotel_miles_summary.dart';
 import 'hotel_home_search.dart';
 
 class HotelHostMilesHeader extends StatelessWidget {
@@ -24,40 +22,33 @@ class HotelHostMilesHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final display = HotelMilesDisplay(
-      state.account.valueOrNull,
-      state.tier.valueOrNull,
-      l,
-      Localizations.localeOf(context).toLanguageTag(),
-    );
+    final results = l.hotelHomeResults(state.hotels.totalCount);
+    final countStart =
+        RegExp(r'\d').firstMatch(results)?.start ?? results.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        HotelMilesSummary(
-          rank: display.rank,
-          balance: display.balance,
-          rooms: display.rooms,
-        ),
         if (!authenticated)
           AppButton(
             label: l.hotelMilesLogin,
             onPressed: onLogin,
             variant: AppButtonVariant.text,
           ),
-        if (state.account.isLoading || state.tier.isLoading)
-          const LinearProgressIndicator(),
-        if (state.account.hasError || state.tier.hasError)
+        if (state.tier.isLoading) const LinearProgressIndicator(),
+        if (state.tier.hasError)
           AppButton(
             label: '${l.homeDataLoadError} ${l.commonRetry}',
             onPressed: onRetry,
             variant: AppButtonVariant.text,
           ),
-        const SizedBox(height: 18),
+        if (!authenticated || state.tier.isLoading || state.tier.hasError)
+          const SizedBox(height: 18),
         HotelHomeSearch(
           criteria: state.hotels.criteria,
           onApply: onApply,
           allowMultiNightBenefits: true,
           leadTimeMonths: state.tier.valueOrNull?.leadTimeMonths,
+          remainingBookingRooms: state.tier.valueOrNull?.remainingBookingRooms,
           showRoomCount: false,
           hints: [
             if (state.tier.valueOrNull?.leadTimeMonths case final months?)
@@ -65,11 +56,23 @@ class HotelHostMilesHeader extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        HotelHomeFilters(criteria: state.hotels.criteria, onApply: onApply),
+        HotelHomeFilters(
+          criteria: state.hotels.criteria,
+          onApply: onApply,
+          sortByMiles: true,
+        ),
         const SizedBox(height: 8),
         if (!state.hotels.isLoading && state.hotels.error == null)
-          Text(
-            l.hotelHomeResults(state.hotels.totalCount),
+          Text.rich(
+            TextSpan(
+              text: results.substring(0, countStart),
+              children: [
+                TextSpan(
+                  text: results.substring(countStart),
+                  style: TextStyle(color: context.appColors.textSecondary),
+                ),
+              ],
+            ),
             style: Theme.of(context).textTheme.labelLarge,
           ),
         const SizedBox(height: 10),

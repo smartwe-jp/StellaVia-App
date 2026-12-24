@@ -29,11 +29,15 @@ void main() {
     expect(shell.branches.map((b) => (b.routes.first as GoRoute).path), [
       '/home',
       '/funds',
+      '/assets',
       '/hotel-booking',
-      '/bookings',
       '/profile',
       '/discussion-board',
     ]);
+    expect(
+      router.configuration.findMatch(Uri.parse('/bookings')).last.route.path,
+      '/bookings',
+    );
     expect(
       router.configuration
           .findMatch(Uri.parse('/hotel-booking/orders'))
@@ -61,6 +65,24 @@ void main() {
     expect(
       router.configuration.findMatch(Uri.parse('/bookings/42')).last.route.path,
       ':orderId',
+    );
+  });
+  test('third visible tab opens the protected assets branch', () {
+    expect(MainShellBottomBar.tabs[2], MainShellTab.assets);
+    expect(MainShellBottomBar.tabs[3], MainShellTab.hotel);
+    expect(
+      resolveAuthRedirect(
+        authState: const AsyncData(false),
+        location: '/assets',
+      ),
+      '/login',
+    );
+    expect(
+      resolveAuthRedirect(
+        authState: const AsyncData(true),
+        location: '/assets',
+      ),
+      isNull,
     );
   });
   setUpAll(() async {
@@ -120,8 +142,8 @@ void main() {
         expect(bar.items.map((item) => item.label), [
           labels.mainTabHome,
           labels.mainTabInvestment,
+          labels.mainTabAssets,
           labels.mainTabHotel,
-          labels.mainTabBookings,
           labels.mainTabProfile,
         ]);
         for (final item in bar.items) {

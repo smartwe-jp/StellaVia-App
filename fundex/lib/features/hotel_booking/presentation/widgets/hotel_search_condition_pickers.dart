@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/hotel_models.dart';
 import '../../domain/utils/hotel_miles_booking_window.dart';
+import '../../domain/utils/hotel_search_limits.dart';
+import 'hotel_guest_stepper_row.dart';
 
 Future<HotelSearchCriteria?> pickHotelStayDates({
   required BuildContext context,
@@ -63,42 +65,58 @@ Future<HotelSearchCriteria?> editHotelGuests({
   required BuildContext context,
   required HotelSearchCriteria criteria,
   bool includeRooms = true,
+  int? remainingBookingRooms,
 }) async {
   var adults = criteria.occupancy;
   var children = criteria.kids;
-  var rooms = criteria.roomCount;
+  final roomLimit = hotelSearchRoomLimit(remainingBookingRooms);
+  var rooms = criteria.roomCount.clamp(1, roomLimit);
   final result = await showModalBottomSheet<(int, int, int)>(
     context: context,
     useRootNavigator: true,
+    isScrollControlled: true,
     builder: (context) {
       final colors = Theme.of(context).appColors;
       return StatefulBuilder(
         builder: (context, setSheetState) {
           return SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   HotelGuestStepperRow(
                     label: context.l10n.hotelGuestAdults,
+                    subtitle: context.l10n.hotelGuestAdultAge,
+                    max: hotelSearchGuestLimit,
                     value: adults,
                     min: 1,
                     onChanged: (value) => setSheetState(() => adults = value),
                   ),
+                  Divider(height: 1, color: colors.borderSoft),
                   HotelGuestStepperRow(
                     label: context.l10n.hotelGuestChildren,
+                    subtitle: context.l10n.hotelGuestChildAge,
+                    max: hotelSearchGuestLimit,
                     value: children,
                     min: 0,
                     onChanged: (value) => setSheetState(() => children = value),
                   ),
-                  if (includeRooms)
+                  if (includeRooms) ...[
+                    Divider(height: 1, color: colors.borderSoft),
                     HotelGuestStepperRow(
                       label: context.l10n.hotelGuestRooms,
+                      subtitle: remainingBookingRooms == null
+                          ? null
+                          : context.l10n.hotelGuestRoomQuota(
+                              remainingBookingRooms,
+                            ),
+                      max: roomLimit,
                       value: rooms,
                       min: 1,
                       onChanged: (value) => setSheetState(() => rooms = value),
                     ),
+                  ],
                   const SizedBox(height: 16),
                   SizedBox(
                     width: double.infinity,
@@ -140,63 +158,6 @@ DateTime _normalizedCheckoutDate(DateTime checkIn, DateTime checkOut) {
     return date;
   }
   return checkIn.add(const Duration(days: 1));
-}
-
-class HotelGuestStepperRow extends StatelessWidget {
-  const HotelGuestStepperRow({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.min,
-    required this.onChanged,
-  });
-
-  final String label;
-  final int value;
-  final int min;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).appColors;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: colors.brandPrimaryDark,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          IconButton(
-            onPressed: value <= min ? null : () => onChanged(value - 1),
-            color: colors.brandPrimary,
-            icon: const Icon(Icons.remove_rounded),
-          ),
-          SizedBox(
-            width: 34,
-            child: Text(
-              '$value',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: colors.brandPrimaryDark,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-          ),
-          IconButton(
-            onPressed: () => onChanged(value + 1),
-            color: colors.brandPrimary,
-            icon: const Icon(Icons.add_rounded),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class HotelStayDateRangePicker extends StatefulWidget {

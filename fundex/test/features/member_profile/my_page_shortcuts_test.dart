@@ -53,9 +53,10 @@ void main() {
                     onFunds: () => taps.add(1),
                     onTrades: () => taps.add(2),
                     onMiles: () => taps.add(4),
-                    onSettings: () => taps.add(6),
-                    onFaq: () => taps.add(7),
-                    onMember: () => taps.add(5),
+                    onBookings: () => taps.add(5),
+                    onSettings: () => taps.add(7),
+                    onFaq: () => taps.add(8),
+                    onMember: () => taps.add(6),
                     onDocuments: () => taps.add(3),
                   ),
                 ),
@@ -69,8 +70,8 @@ void main() {
         of: find.byType(MyPageShortcuts),
         matching: find.byType(InkWell),
       );
-      expect(buttons, findsNWidgets(8));
-      for (var i = 0; i < 8; i++) {
+      expect(buttons, findsNWidgets(9));
+      for (var i = 0; i < 9; i++) {
         if (i > 0) {
           expect(
             tester.getTopLeft(buttons.at(i)).dy,
@@ -79,7 +80,7 @@ void main() {
         }
         await tester.tap(buttons.at(i));
       }
-      expect(taps, List.generate(8, (i) => i));
+      expect(taps, List.generate(9, (i) => i));
       expect(tester.takeException(), isNull);
       taps.clear();
       final preview = Platform.environment['MYPAGE_SHORTCUT_PREVIEW'];

@@ -7,12 +7,34 @@ import 'package:fundex/features/hotel_booking/domain/usecases/search_hotels_usec
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/features/hotel_booking/domain/entities/hotel_models.dart';
+import 'package:fundex/features/hotel_booking/domain/utils/hotel_search_limits.dart';
 import '../../hotel_host_miles_fakes.dart';
 
 final loggedIn = StateProvider<bool>((ref) => false);
 final identity = StateProvider<String>((ref) => 'A');
 Future<void> flush() => Future<void>.delayed(Duration.zero);
 void main() {
+  test(
+    'miles search starts with two adults and respects the tier room limit',
+    () async {
+      final hotels = HotelsFake();
+      final controller = milesController(hotels, MilesFake());
+      addTearDown(controller.dispose);
+      await controller.initialize();
+      final initial = hotels.criteria.single;
+      expect([initial.occupancy, initial.kids, initial.roomCount], [2, 0, 1]);
+      await controller.applyCriteria(initial.copyWith(roomCount: 9));
+      expect(hotels.criteria.last.roomCount, 3);
+    },
+  );
+
+  test('search allows browsing without exceeding the room search cap', () {
+    expect(hotelSearchRoomLimit(0), 1);
+    expect(hotelSearchRoomLimit(2), 2);
+    expect(hotelSearchRoomLimit(null), 10);
+    expect(hotelSearchRoomLimit(15), 10);
+  });
+
   test(
     'first miles search uses the previous list criteria after loading the tier',
     () async {
