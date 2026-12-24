@@ -356,7 +356,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/auth/real-person',
         builder: (BuildContext context, GoRouterState state) {
-          return const RealPersonAuthPage();
+          return RealPersonAuthPage(
+            personalOnboarding:
+                state.extra == MemberProfileEditStep.realPersonAuth,
+          );
         },
       ),
       GoRoute(

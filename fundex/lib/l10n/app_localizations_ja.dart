@@ -5775,6 +5775,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonOther => 'その他';
 
   @override
+  String get verificationPreviewLiveness => '生体検知を試す（実機SDK）';
+
+  @override
+  String get verificationPreviewNoSubmit => '顔写真は本人確認のためにサーバーへ送信しません。';
+
+  @override
+  String get verificationPreviewCaptured => '生体検知が完了しました';
+
+  @override
+  String get verificationPreviewSimulateSuccess => '成功を再現';
+
+  @override
+  String get verificationPreviewSimulateFailure => '失敗を再現';
+
+  @override
   String get verificationPreviewTitle => '個人認証プレビュー';
 
   @override
@@ -6002,6 +6017,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get personalStageSuitability => '適合性確認';
+
+  @override
+  String get personalFacePhotoStage => '顔写真撮影';
+
+  @override
+  String get personalFaceVerifyStage => '顔認証';
+
+  @override
+  String get personalFaceReview => '顔写真をご確認ください';
+
+  @override
+  String get personalFaceReady => '顔写真の撮影が完了しました';
+
+  @override
+  String get personalFaceNext => '続いて、本人確認のために顔認証を行います。';
+
+  @override
+  String get personalFaceStart => '顔認証をはじめる';
+
+  @override
+  String get personalFaceRetake => '顔写真を撮り直す';
+
+  @override
+  String get personalFaceTurn => '枠の中にお顔を合わせ、ゆっくり左右に首を振ってください';
+
+  @override
+  String get personalFaceAccessories => '帽子・マスク・サングラスは外してください。';
 
   @override
   String get personalStageIdentity => '本人確認';

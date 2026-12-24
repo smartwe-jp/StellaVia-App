@@ -5720,6 +5720,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonOther => '其他';
 
   @override
+  String get verificationPreviewLiveness => '体验活体检测（真实 SDK）';
+
+  @override
+  String get verificationPreviewNoSubmit => 'App 不会将照片提交到业务后台核验身份。';
+
+  @override
+  String get verificationPreviewCaptured => '活体采集成功';
+
+  @override
+  String get verificationPreviewSimulateSuccess => '模拟成功';
+
+  @override
+  String get verificationPreviewSimulateFailure => '模拟失败';
+
+  @override
   String get verificationPreviewTitle => '个人认证预览';
 
   @override
@@ -5942,6 +5957,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get personalStageSuitability => '适当性评估';
+
+  @override
+  String get personalFacePhotoStage => '拍摄自拍照';
+
+  @override
+  String get personalFaceVerifyStage => '人脸认证';
+
+  @override
+  String get personalFaceReview => '请确认自拍照';
+
+  @override
+  String get personalFaceReady => '自拍照已上传';
+
+  @override
+  String get personalFaceNext => '接下来将通过人脸认证确认您的身份。';
+
+  @override
+  String get personalFaceStart => '开始人脸认证';
+
+  @override
+  String get personalFaceRetake => '重新拍摄自拍照';
+
+  @override
+  String get personalFaceTurn => '请将面部对准框内，缓慢向左右转头';
+
+  @override
+  String get personalFaceAccessories => '请摘下帽子、口罩和太阳镜。';
 
   @override
   String get personalStageIdentity => '身份认证';
@@ -14733,6 +14775,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get commonOther => '其他';
 
   @override
+  String get verificationPreviewLiveness => '體驗活體偵測（真實 SDK）';
+
+  @override
+  String get verificationPreviewNoSubmit => 'App 不會將照片提交到業務後台核驗身分。';
+
+  @override
+  String get verificationPreviewCaptured => '活體採集成功';
+
+  @override
+  String get verificationPreviewSimulateSuccess => '模擬成功';
+
+  @override
+  String get verificationPreviewSimulateFailure => '模擬失敗';
+
+  @override
   String get verificationPreviewTitle => '個人認證預覽';
 
   @override
@@ -14955,6 +15012,33 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get personalStageSuitability => '適合度評估';
+
+  @override
+  String get personalFacePhotoStage => '拍攝自拍照';
+
+  @override
+  String get personalFaceVerifyStage => '人臉驗證';
+
+  @override
+  String get personalFaceReview => '請確認自拍照';
+
+  @override
+  String get personalFaceReady => '自拍照已上傳';
+
+  @override
+  String get personalFaceNext => '接下來將透過人臉驗證確認您的身分。';
+
+  @override
+  String get personalFaceStart => '開始人臉驗證';
+
+  @override
+  String get personalFaceRetake => '重新拍攝自拍照';
+
+  @override
+  String get personalFaceTurn => '請將臉部對準框內，緩慢向左右轉頭';
+
+  @override
+  String get personalFaceAccessories => '請取下帽子、口罩和太陽眼鏡。';
 
   @override
   String get personalStageIdentity => '身分驗證';

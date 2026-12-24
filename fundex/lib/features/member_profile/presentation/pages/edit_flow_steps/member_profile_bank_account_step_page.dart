@@ -26,7 +26,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
     required this.domesticTip,
     required this.overseasTip,
     this.primaryButtonEnabled = true,
-    this.showSkip = false,
     this.titleOverride,
     this.descriptionOverride,
     this.secondaryButtonLabelOverride,
@@ -35,7 +34,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
     this.onBankRegionChanged,
     this.onAccountTypeChanged,
     this.onNext,
-    this.onSkip,
   });
 
   final String bankRegionLabel;
@@ -56,7 +54,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
   final String domesticTip;
   final String overseasTip;
   final bool primaryButtonEnabled;
-  final bool showSkip;
   final String? titleOverride;
   final String? descriptionOverride;
   final String? secondaryButtonLabelOverride;
@@ -65,7 +62,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
   final ValueChanged<String?>? onBankRegionChanged;
   final ValueChanged<String?>? onAccountTypeChanged;
   final VoidCallback? onNext;
-  final VoidCallback? onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -194,11 +190,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
               secondaryLabel: secondaryButtonLabelOverride,
               onSecondaryPressed: onSecondaryPressed,
             ),
-            if (showSkip)
-              TextButton(
-                onPressed: onSkip,
-                child: Text(l10n.commonSkipChevron),
-              ),
           ],
         ),
       ),

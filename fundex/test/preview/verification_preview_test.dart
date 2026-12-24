@@ -16,7 +16,7 @@ void main() {
         '03-04': MemberProfileEditStep.suitability,
         '03-05': MemberProfileEditStep.ekyc,
         '03-06': MemberProfileEditStep.ekyc,
-        'face': MemberProfileEditStep.realPersonAuth,
+        '03-07': MemberProfileEditStep.realPersonAuth,
         '03-08': MemberProfileEditStep.bankAccount,
         '03-09': MemberProfileEditStep.consent,
         '03-10': MemberProfileEditStep.consent,
@@ -25,6 +25,7 @@ void main() {
         '03-13': MemberProfileEditStep.consent,
       };
       expect(VerificationScenario.values.map((s) => s.id), steps.keys);
+      expect(VerificationScenario.parse('face'), VerificationScenario.face);
       for (final entry in steps.entries) {
         final page = VerificationScenario.parse(entry.key);
         final profile = page.seed();
@@ -35,7 +36,10 @@ void main() {
         );
         expect(profile.isComplete, isFalse);
         if (page.step.index > MemberProfileEditStep.ekyc.index) {
-          expect(isUploadedSelfie(profile.selfiePhotoPath), isTrue);
+          expect(
+            isUploadedSelfie(profile.selfiePhotoPath),
+            page.step.index > MemberProfileEditStep.realPersonAuth.index,
+          );
           expect(profile.idDocumentPhotoPath, startsWith(previewImageBase));
         }
       }

@@ -10,6 +10,7 @@ import '../support/document_capture_plan.dart';
 import '../support/profile_document_image_picker.dart';
 import '../widgets/document_camera_viewfinder.dart';
 import '../widgets/document_capture_steps.dart';
+import '../widgets/personal_profile_step_widgets.dart';
 
 class PersonalDocumentCameraPage extends StatefulWidget {
   const PersonalDocumentCameraPage({
@@ -249,6 +250,7 @@ class _PersonalDocumentCameraPageState extends State<PersonalDocumentCameraPage>
           top: false,
           child: Column(
             children: [
+              const PersonalIdentityProgress(),
               DocumentCaptureSteps(
                 sides: widget.sides,
                 side: side,

@@ -85,6 +85,7 @@ class PersonalApplicationReceivedPage extends ConsumerWidget {
                         child: Row(
                           children: [
                             Expanded(
+                              flex: 43,
                               child: Text(
                                 l.personalReceivedStatus,
                                 style: text.bodySmall?.copyWith(
@@ -92,14 +93,20 @@ class PersonalApplicationReceivedPage extends ConsumerWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                l.personalReceivedPending,
-                                textAlign: TextAlign.end,
-                                style: text.labelLarge?.copyWith(
-                                  color: colors.primary,
-                                  fontWeight: FontWeight.bold,
+                            const SizedBox(width: 6),
+                            Expanded(
+                              flex: 57,
+                              child: FittedBox(
+                                alignment: AlignmentDirectional.centerEnd,
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  l.personalReceivedPending,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: text.labelLarge?.copyWith(
+                                    color: colors.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ),

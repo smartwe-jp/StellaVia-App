@@ -6093,6 +6093,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonOther => 'Other';
 
   @override
+  String get verificationPreviewLiveness => 'Try live detection (SDK)';
+
+  @override
+  String get verificationPreviewNoSubmit =>
+      'The app will not submit the photo for identity verification.';
+
+  @override
+  String get verificationPreviewCaptured => 'Liveness capture complete';
+
+  @override
+  String get verificationPreviewSimulateSuccess => 'Simulate success';
+
+  @override
+  String get verificationPreviewSimulateFailure => 'Simulate failure';
+
+  @override
   String get verificationPreviewTitle => 'Personal verification preview';
 
   @override
@@ -6327,6 +6343,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalStageSuitability => 'Suitability';
+
+  @override
+  String get personalFacePhotoStage => 'Selfie';
+
+  @override
+  String get personalFaceVerifyStage => 'Face verification';
+
+  @override
+  String get personalFaceReview => 'Check your selfie';
+
+  @override
+  String get personalFaceReady => 'Selfie uploaded';
+
+  @override
+  String get personalFaceNext =>
+      'Next, verify your identity with a live face check.';
+
+  @override
+  String get personalFaceStart => 'Start face verification';
+
+  @override
+  String get personalFaceRetake => 'Retake selfie';
+
+  @override
+  String get personalFaceTurn =>
+      'Center your face in the frame and slowly turn your head from side to side.';
+
+  @override
+  String get personalFaceAccessories => 'Remove your hat, mask and sunglasses.';
 
   @override
   String get personalStageIdentity => 'Identity';

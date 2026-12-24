@@ -10941,6 +10941,36 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get commonOther;
 
+  /// No description provided for @verificationPreviewLiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Try live detection (SDK)'**
+  String get verificationPreviewLiveness;
+
+  /// No description provided for @verificationPreviewNoSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'The app will not submit the photo for identity verification.'**
+  String get verificationPreviewNoSubmit;
+
+  /// No description provided for @verificationPreviewCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Liveness capture complete'**
+  String get verificationPreviewCaptured;
+
+  /// No description provided for @verificationPreviewSimulateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate success'**
+  String get verificationPreviewSimulateSuccess;
+
+  /// No description provided for @verificationPreviewSimulateFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate failure'**
+  String get verificationPreviewSimulateFailure;
+
   /// No description provided for @verificationPreviewTitle.
   ///
   /// In en, this message translates to:
@@ -11384,6 +11414,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suitability'**
   String get personalStageSuitability;
+
+  /// No description provided for @personalFacePhotoStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Selfie'**
+  String get personalFacePhotoStage;
+
+  /// No description provided for @personalFaceVerifyStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Face verification'**
+  String get personalFaceVerifyStage;
+
+  /// No description provided for @personalFaceReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your selfie'**
+  String get personalFaceReview;
+
+  /// No description provided for @personalFaceReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Selfie uploaded'**
+  String get personalFaceReady;
+
+  /// No description provided for @personalFaceNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, verify your identity with a live face check.'**
+  String get personalFaceNext;
+
+  /// No description provided for @personalFaceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start face verification'**
+  String get personalFaceStart;
+
+  /// No description provided for @personalFaceRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake selfie'**
+  String get personalFaceRetake;
+
+  /// No description provided for @personalFaceTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Center your face in the frame and slowly turn your head from side to side.'**
+  String get personalFaceTurn;
+
+  /// No description provided for @personalFaceAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove your hat, mask and sunglasses.'**
+  String get personalFaceAccessories;
 
   /// No description provided for @personalStageIdentity.
   ///

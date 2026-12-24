@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 
 import '../support/document_capture_plan.dart';
+import 'personal_camera_shutter.dart';
 
 class DocumentCameraViewfinder extends StatelessWidget {
   const DocumentCameraViewfinder({
@@ -127,39 +128,7 @@ class DocumentCameraViewfinder extends StatelessWidget {
                       right: landscape ? 8 : 0,
                       bottom: landscape ? 0 : 20,
                     ),
-                    child: Semantics(
-                      button: true,
-                      label: l.profileDocumentTakePhoto,
-                      enabled: onCapture != null,
-                      child: Material(
-                        shape: const CircleBorder(
-                          side: BorderSide(color: white, width: 3),
-                        ),
-                        color: AppColorTokens.brandNavy,
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: onCapture,
-                          child: Padding(
-                            padding: const EdgeInsets.all(9),
-                            child: SizedBox.square(
-                              dimension: 58,
-                              child: onCapture == null
-                                  ? const Center(
-                                      child: CircularProgressIndicator(
-                                        color: white,
-                                      ),
-                                    )
-                                  : const DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: white,
-                                      ),
-                                    ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                    child: PersonalCameraShutter(onCapture: onCapture),
                   ),
                 ),
               ],

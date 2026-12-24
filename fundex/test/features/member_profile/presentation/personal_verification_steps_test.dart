@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
+
 import 'package:core_identity_auth/core_identity_auth.dart';
 import 'package:fundex/features/auth/presentation/providers/identity_auth_sdk_providers.dart';
 import 'package:fundex/features/settings/presentation/pages/settings_face_verification_page.dart';
@@ -26,6 +28,8 @@ import 'package:fundex/features/member_profile/presentation/providers/member_pro
 import 'package:fundex/features/member_profile/presentation/support/member_profile_edit_step.dart';
 import 'package:fundex/features/member_profile/presentation/widgets/member_document_examples.dart';
 import 'package:fundex/l10n/app_localizations.dart';
+import 'package:fundex/features/member_profile/presentation/widgets/personal_face_panel.dart';
+import 'package:fundex/features/member_profile/presentation/widgets/personal_profile_step_widgets.dart';
 
 class _Collector implements LivenessCollector {
   int calls = 0;
@@ -92,6 +96,14 @@ class _Profiles implements MemberProfileRepository {
   @override
   Future<MemberProfileDetails?> readLocalProfile() async =>
       MemberProfileDetails(
+        familyNameKana: 'ヤマダ',
+        givenNameKana: 'タロウ',
+        bankName: 'テスト銀行',
+        branchBankName: '丸の内支店',
+        branchBankNumber: '001',
+        bankNumber: '1234567',
+        bankAccountType: 'ordinary',
+        bankAccountOwnerName: 'ヤマダ タロウ',
         nationality: nationality,
         taxcountry: taxcountry,
         ekycDocumentType: 'my_number',
@@ -108,6 +120,38 @@ class _Profiles implements MemberProfileRepository {
 }
 
 void main() {
+  testWidgets(
+    'face preview covers the panel below progress including bottom inset',
+    (tester) async {
+      const preview = Key('full_face_preview');
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppThemeFactory.light(),
+          locale: const Locale('ja'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const Scaffold(
+            body: MediaQuery(
+              data: MediaQueryData(padding: EdgeInsets.only(bottom: 34)),
+              child: PersonalFacePanel(
+                instruction: 'Test',
+                preview: SizedBox(key: preview),
+                actions: [],
+              ),
+            ),
+          ),
+        ),
+      );
+      final panel = tester.getRect(find.byType(PersonalFacePanel));
+      final progress = tester.getRect(find.byType(PersonalIdentityProgress));
+      final image = tester.getRect(find.byKey(preview));
+      expect(
+        image,
+        Rect.fromLTRB(panel.left, progress.bottom, panel.right, panel.bottom),
+      );
+    },
+  );
+
   for (final (flavor, fails, expectedCalls) in [
     (AppFlavor.staging, true, 1),
     (AppFlavor.prod, true, 0),
@@ -290,6 +334,15 @@ void main() {
       'selfie upload and face verification in ${scenario.$1}, failure=${scenario.$2}',
       (tester) async {
         final repo = _Profiles(failUpload: scenario.$2);
+        // No live camera in this test. Verify the system camera/gallery fallback.
+        const permissions = MethodChannel(
+          'flutter.baseflow.com/permissions/methods',
+        );
+        final messenger = tester.binding.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(permissions, (_) async => 4);
+        addTearDown(
+          () => messenger.setMockMethodCallHandler(permissions, null),
+        );
         final picker = _SelfiePicker();
         var verified = false;
         final router = GoRouter(
@@ -347,11 +400,11 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        await tap(l.identityAuthStartAction);
+        expect(find.text(l.personalFaceStart), findsNothing);
         expect(find.text('result'), findsNothing);
         await tap(l.memberProfileSelfieTitle);
         await tap(l.profileDocumentTakePhoto);
-        await tap(l.identityAuthStartAction);
+        expect(find.text(l.personalFaceStart), findsNothing);
         expect(find.text('result'), findsNothing);
         await tap(l.memberProfileSelfieTitle);
         await tap(l.profileDocumentPickFromGallery);
@@ -361,7 +414,7 @@ void main() {
         ]);
         if (scenario.$2 && scenario.$1 == AppFlavor.prod) {
           expect(repo.draft?.selfiePhotoPath, isNull);
-          await tap(l.identityAuthStartAction);
+          expect(find.text(l.personalFaceStart), findsNothing);
           expect(find.text('result'), findsNothing);
           await tester.pump(const Duration(seconds: 3));
           await tester.pumpAndSettle();
@@ -373,16 +426,42 @@ void main() {
               ? testSelfieUploadFallbackMarker
               : selfieUploadCompletedMarker,
         );
-        await tap(l.identityAuthStartAction);
+        if (scenario.$2) {
+          expect(find.text('result'), findsNothing);
+          await tap(l.personalFaceStart);
+        }
         await tap('result');
-        expect(find.text(l.identityAuthStartAction), findsOneWidget);
+        final progress = tester.widget<AppStepProgressBar>(
+          find.byType(AppStepProgressBar),
+        );
+        expect(progress.stepCount, 4);
+        expect(progress.currentStep, 2);
+        expect(find.text(l.personalStageIdentity), findsOneWidget);
+        expect(find.text(l.personalFaceTurn), findsNothing);
+        expect(find.text(l.personalFacePhotoStage), findsOneWidget);
+        expect(find.text(l.personalFaceVerifyStage), findsOneWidget);
+        expect(find.text(l.personalFaceReady), findsOneWidget);
+        expect(find.text(l.personalFaceStart), findsOneWidget);
+        await tap(l.personalFaceRetake);
+        expect(repo.draft?.selfiePhotoPath, isNull);
+        expect(repo.draft?.faceVerified, isFalse);
+        expect(find.text(l.personalFaceStart), findsNothing);
+        await tap(l.memberProfileSelfieTitle);
+        await tap(l.profileDocumentPickFromGallery);
         verified = true;
-        await tap(l.identityAuthStartAction);
+        if (scenario.$2) await tap(l.personalFaceStart);
         await tap('result');
         expect(find.byType(MemberProfileBankAccountStepPage), findsOneWidget);
-        await tap(l.commonSkipChevron);
+        expect(
+          tester
+              .widget<AppStepProgressBar>(find.byType(AppStepProgressBar))
+              .currentStep,
+          3,
+        );
+        expect(find.text(l.commonSkipChevron), findsNothing);
+        await tap(l.personalReviewNext);
         expect(find.byType(MemberProfileConsentStepPage), findsOneWidget);
-        expect(repo.draft?.skipBankAccount, isTrue);
+        expect(repo.draft?.skipBankAccount, isFalse);
         await tester.tap(find.byTooltip(l.commonClose));
         await tester.pumpAndSettle();
         await tap(l.corpExitStay);

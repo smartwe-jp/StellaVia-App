@@ -24,6 +24,7 @@ import '../features/settings/presentation/providers/settings_content_providers.d
 import '../features/settings/presentation/providers/settings_two_factor_providers.dart';
 import '../features/settings/presentation/support/settings_operating_company_content.dart';
 import '../l10n/app_localizations.dart';
+import 'verification_liveness_preview.dart';
 import 'verification_images.dart';
 import 'verification_repository.dart';
 import 'verification_scenario.dart';
@@ -197,35 +198,22 @@ class _VerificationPreviewState extends State<VerificationPreview> {
     );
   }
 
-  Widget _faceResult(BuildContext context) {
-    final l = context.l10n;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.verificationPreviewTitle)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            Text(l.memberProfileStep5RealPersonTitle),
-            const SizedBox(height: 24),
-            AppButton(
-              label: l.memberProfileOverviewStatusVerified,
-              onPressed: () => context.pop(true),
-            ),
-            TextButton(
-              onPressed: () {
-                context.pop(false);
-                AppNotice.show(
-                  context,
-                  message: l.memberProfileOverviewStatusFailed,
-                );
-              },
-              child: Text(l.memberProfileOverviewStatusFailed),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _faceResult(BuildContext context) => ProviderScope(
+    overrides: [
+      appLocaleProvider.overrideWithValue(Localizations.localeOf(context)),
+    ],
+    child: VerificationLivenessPreview(
+      onFinish: (success) {
+        if (!success) {
+          AppNotice.show(
+            context,
+            message: context.l10n.memberProfileOverviewStatusFailed,
+          );
+        }
+        context.pop(success);
+      },
+    ),
+  );
 }
 
 class _PreviewFlow extends StatefulWidget {

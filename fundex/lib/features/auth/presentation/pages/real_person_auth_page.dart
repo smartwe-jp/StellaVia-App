@@ -6,11 +6,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/support/app_permission_dialogs.dart';
+import '../../../member_profile/presentation/widgets/personal_face_panel.dart';
 import '../providers/identity_auth_sdk_providers.dart';
 import '../support/identity_auth_message_resolver.dart';
 
 class RealPersonAuthPage extends ConsumerStatefulWidget {
-  const RealPersonAuthPage({super.key});
+  const RealPersonAuthPage({super.key, this.personalOnboarding = false});
+  final bool personalOnboarding;
 
   @override
   ConsumerState<RealPersonAuthPage> createState() => _RealPersonAuthPageState();
@@ -19,6 +21,19 @@ class RealPersonAuthPage extends ConsumerStatefulWidget {
 class _RealPersonAuthPageState extends ConsumerState<RealPersonAuthPage> {
   bool _isRunning = false;
   String? _statusMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    // Onboarding enters after selfie upload or an explicit retry.
+    if (widget.personalOnboarding) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+          _startVerification();
+        }
+      });
+    }
+  }
 
   Future<void> _startVerification() async {
     if (_isRunning) {
@@ -81,6 +96,12 @@ class _RealPersonAuthPageState extends ConsumerState<RealPersonAuthPage> {
         } else {
           AppNotice.show(context, message: message);
         }
+        // Cancellation and collection failures do not invalidate the selfie.
+        if (mounted &&
+            widget.personalOnboarding &&
+            ModalRoute.of(context)?.isCurrent == true) {
+          context.pop(false);
+        }
         return;
       }
 
@@ -136,6 +157,28 @@ class _RealPersonAuthPageState extends ConsumerState<RealPersonAuthPage> {
     final theme = Theme.of(context);
     final colors = theme.appColors;
     final appText = theme.appTextTheme;
+    if (widget.personalOnboarding) {
+      return Scaffold(
+        appBar: AppNavigationBar.standardBack(
+          context,
+          title: l10n.memberProfileFlowTitle,
+          onBack: () => context.pop(false),
+        ),
+        body: PersonalFacePanel(
+          verification: true,
+          instruction: _statusMessage ?? l10n.personalFaceVerifyStage,
+          actions: [
+            AppButton(
+              label: _statusMessage == null
+                  ? l10n.personalFaceStart
+                  : l10n.commonRetry,
+              isLoading: _isRunning,
+              onPressed: _isRunning ? null : _startVerification,
+            ),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       backgroundColor: colors.background,
       appBar: AppNavigationBar(

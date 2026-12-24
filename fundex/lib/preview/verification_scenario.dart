@@ -9,7 +9,7 @@ enum VerificationScenario {
   suitability('03-04', MemberProfileEditStep.suitability),
   document('03-05', MemberProfileEditStep.ekyc),
   camera('03-06', MemberProfileEditStep.ekyc),
-  face('face', MemberProfileEditStep.realPersonAuth),
+  face('03-07', MemberProfileEditStep.realPersonAuth),
   bank('03-08', MemberProfileEditStep.bankAccount),
   consent('03-09', MemberProfileEditStep.consent),
   received('03-10', MemberProfileEditStep.consent),
@@ -61,7 +61,9 @@ enum VerificationScenario {
       idDocumentPhotoPath: documents ? '${previewImageBase}front' : null,
       idDocumentObliquePhotoPath: documents ? '${previewImageBase}tilt' : null,
       idDocumentBackPhotoPath: documents ? '${previewImageBase}back' : null,
-      selfiePhotoPath: documents ? selfieUploadCompletedMarker : null,
+      selfiePhotoPath: step.index > MemberProfileEditStep.realPersonAuth.index
+          ? selfieUploadCompletedMarker
+          : null,
       faceVerified: step.index > MemberProfileEditStep.realPersonAuth.index,
       bankName: 'テスト銀行',
       branchBankName: '丸の内支店',

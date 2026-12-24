@@ -660,7 +660,9 @@ class _MemberProfileEditFlowPageState
           .read(profileDocumentImagePickerProvider)
           .pick(
             source,
-            frontCamera: side == null,
+            // A confirmed camera file already has its lens selected. Pass it
+            // through the shared compression and temporary-file cleanup path.
+            frontCamera: side == null && capturePath == null,
             documentCamera: capturePath == null
                 ? null
                 : () async => (path: capturePath, useSystemCamera: false),
@@ -856,12 +858,45 @@ class _MemberProfileEditFlowPageState
     await _advanceToNextStep();
   }
 
+  Future<void> _retakeSelfie() async {
+    if (_isSubmitting || _isUploadingPhoto) return;
+    setState(() {
+      _selfiePhotoPath = null;
+      _facePassed = false;
+    });
+    await _persistOnboardingDraft();
+  }
+
+  Future<String?> _uploadSelfieAndVerify({
+    ProfileDocumentImageSource? initialSource,
+    String? capturePath,
+  }) async {
+    final receipt = await _pickAndSaveImage(
+      initialSource: initialSource,
+      capturePath: capturePath,
+    );
+    // A test-only upload bypass still requires a manual start.
+    if (mounted &&
+        !_isSingleSectionMode &&
+        _currentStep == MemberProfileEditStep.realPersonAuth &&
+        ModalRoute.of(context)?.isCurrent == true &&
+        isUploadedSelfie(receipt)) {
+      await _verifyFaceAndContinue();
+    }
+    return receipt;
+  }
+
   Future<void> _verifyFaceAndContinue() async {
     if (_isSubmitting || _isUploadingPhoto || !_selfieUploaded) return;
     setState(() => _isSubmitting = true);
     try {
       if (!_facePassed) {
-        final verified = await context.push<bool>('/auth/real-person');
+        final verified = await context.push<bool>(
+          '/auth/real-person',
+          extra: _isSingleSectionMode
+              ? null
+              : MemberProfileEditStep.realPersonAuth,
+        );
         if (!mounted || verified != true) return;
         _facePassed = true;
       }
@@ -873,17 +908,6 @@ class _MemberProfileEditFlowPageState
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
-  }
-
-  Future<void> _skipBankAccountStep() async {
-    if (_isSubmitting || _isUploadingPhoto) {
-      return;
-    }
-    if (_currentStep != MemberProfileEditStep.bankAccount) {
-      return;
-    }
-    _skipBankAccount = true;
-    await _advanceToNextStep();
   }
 
   Future<void> _goPreviousStep() async {
@@ -1621,18 +1645,6 @@ class _MemberProfileEditFlowPageState
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.appColors;
-    const flowSteps = MemberProfileEditStep.values;
-    final hasGroupedProgress =
-        _currentStep.isFirst ||
-        _currentStep == MemberProfileEditStep.addressInfo ||
-        _currentStep == MemberProfileEditStep.suitability ||
-        _currentStep == MemberProfileEditStep.ekyc ||
-        _currentStep == MemberProfileEditStep.bankAccount ||
-        _currentStep == MemberProfileEditStep.consent;
-    final currentStepIndex = flowSteps.contains(_currentStep)
-        ? flowSteps.indexOf(_currentStep)
-        : 0;
-
     return PopScope<void>(
       canPop: _isSingleSectionMode || _currentStep.isFirst,
       onPopInvokedWithResult: (bool didPop, void _) {
@@ -1645,9 +1657,7 @@ class _MemberProfileEditFlowPageState
         }
       },
       child: Scaffold(
-        backgroundColor: _showGuide || hasGroupedProgress
-            ? colors.surface
-            : colors.background,
+        backgroundColor: colors.surface,
         appBar: AppNavigationBar(
           title: _showGuide
               ? l10n.personalGuideNav
@@ -1695,12 +1705,6 @@ class _MemberProfileEditFlowPageState
               )
             : Column(
                 children: <Widget>[
-                  if (!_isSingleSectionMode && !hasGroupedProgress)
-                    AppStepProgressBar(
-                      stepCount: flowSteps.length,
-                      currentStep: currentStepIndex,
-                      pendingColor: colors.borderSoft,
-                    ),
                   Expanded(
                     child: _isLoading
                         ? const Center(child: CircularProgressIndicator())
@@ -1899,20 +1903,29 @@ class _MemberProfileEditFlowPageState
       case MemberProfileEditStep.realPersonAuth:
         final busy = _isSubmitting || _isUploadingPhoto;
         return MemberProfileRealPersonAuthStepPage(
-          titleOverride: _stepTitle,
+          showProgress: !_isSingleSectionMode,
+          verified: _facePassed,
+          onRetake: _retakeSelfie,
           secondaryButtonLabelOverride: secondaryButtonLabel,
           onSecondaryPressed: onSecondaryPressed,
           primaryButtonLabelOverride: _facePassed
               ? l10n.commonNext
-              : l10n.identityAuthStartAction,
-          isProcessing: _isUploadingPhoto,
+              : l10n.personalFaceStart,
+          isProcessing: busy,
           selfieUploaded: _selfieUploaded,
           selfiePreviewUrl: _isRemoteImageUrl(_selfiePhotoPath)
               ? _selfiePhotoPath
               : null,
           previewActionLabel: l10n.memberProfilePhotoPreviewAction,
           primaryButtonEnabled: _selfieUploaded && !busy,
-          onUploadSelfie: busy ? null : () => _pickAndSaveImage(),
+          onUploadSelfie: busy ? null : () => _uploadSelfieAndVerify(),
+          onGallery: () => _uploadSelfieAndVerify(
+            initialSource: ProfileDocumentImageSource.gallery,
+          ),
+          onCapture: (path) => _uploadSelfieAndVerify(
+            initialSource: ProfileDocumentImageSource.camera,
+            capturePath: path,
+          ),
           onStartVerification: _verifyFaceAndContinue,
         );
       case MemberProfileEditStep.consent:
@@ -2019,7 +2032,6 @@ class _MemberProfileEditFlowPageState
           domesticTip: l10n.walletBankSettingsDomesticTip,
           overseasTip: l10n.walletBankSettingsOverseasTip,
           primaryButtonEnabled: _canProceedFromCurrentStep,
-          showSkip: !_isSingleSectionMode,
           titleOverride: _isSingleSectionMode ? _stepTitle : null,
           descriptionOverride: _isSingleSectionMode ? _stepDescription : null,
           secondaryButtonLabelOverride: secondaryButtonLabel,
@@ -2042,7 +2054,6 @@ class _MemberProfileEditFlowPageState
             });
           },
           onNext: _isSingleSectionMode ? _saveCurrentSection : _goNextStep,
-          onSkip: _isSingleSectionMode ? null : _skipBankAccountStep,
         );
     }
   }

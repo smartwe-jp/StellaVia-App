@@ -4,13 +4,9 @@ import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 
 class PersonalProfileHeader extends StatelessWidget {
-  const PersonalProfileHeader({
-    super.key,
-    required this.eyebrow,
-    this.currentStage = 0,
-  });
+  const PersonalProfileHeader({super.key, this.eyebrow, this.currentStage = 0});
   final int currentStage;
-  final String eyebrow;
+  final String? eyebrow;
 
   @override
   Widget build(BuildContext context) {
@@ -59,18 +55,33 @@ class PersonalProfileHeader extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: 16),
-        Text(
-          eyebrow,
-          style: type.labelMedium?.copyWith(
-            color: colors.primary,
-            letterSpacing: 1.1,
+        if (eyebrow case final label?) ...[
+          const SizedBox(height: 16),
+          Text(
+            label,
+            style: type.labelMedium?.copyWith(
+              color: colors.primary,
+              letterSpacing: 1.1,
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
+          const SizedBox(height: 12),
+        ],
       ],
     );
   }
+}
+
+class PersonalIdentityProgress extends StatelessWidget {
+  const PersonalIdentityProgress({super.key});
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: context.appColors.surface,
+    child: const Padding(
+      padding: EdgeInsets.fromLTRB(20, 16, 20, 16),
+      child: PersonalProfileHeader(currentStage: 2),
+    ),
+  );
 }
 
 class PersonalProfileActions extends StatelessWidget {
