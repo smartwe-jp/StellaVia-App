@@ -13,6 +13,7 @@ import '../providers/home_banners_provider.dart';
 import '../widgets/home_miles_hotels_section.dart';
 import '../widgets/home_featured_section.dart';
 import '../widgets/home_featured_fund_card.dart';
+import '../widgets/home_member_fund_card.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../investment/domain/entities/fund_project.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
@@ -32,6 +33,12 @@ import '../widgets/home_miles_refresh_scope.dart';
 import '../providers/home_miles_providers.dart';
 import '../widgets/home_simulation_card.dart';
 import '../support/home_design_theme.dart';
+import '../support/home_featured_projects.dart';
+
+const _showMemberBanners = false;
+const _showMemberQuickActions = false;
+const _showMemberIdentity = false;
+const _showMemberSimulation = false;
 
 class HomeOverviewTabPage extends ConsumerStatefulWidget {
   const HomeOverviewTabPage({super.key}) : _guestGuide = false;
@@ -70,15 +77,22 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
             ),
           )
         : 0;
-    final showHotels = authState.asData?.value == false;
-    final featuredHotels = showHotels
+    final isGuest = authState.asData?.value == false;
+    final featuredHotels = isGuest
         ? ref.watch(homeFeaturedHotelsProvider)
         : null;
     final asyncProjects = ref.watch(fundProjectListProvider);
     final projects = asyncProjects.valueOrNull ?? const <FundProject>[];
-    final featuredProjects = projects.take(4).toList(growable: false);
+    final featuredProjects = homeFeaturedProjects(
+      projects,
+      signedIn: isAuthenticated,
+    );
     final featuredFundCards = featuredProjects
-        .map((FundProject project) => HomeFeaturedFundCard(project: project))
+        .map(
+          (project) => isAuthenticated
+              ? HomeMemberFundCard(project: project)
+              : HomeFeaturedFundCard(project: project),
+        )
         .toList(growable: false);
     final loadError = asyncProjects.asError;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -124,18 +138,28 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
               child: _withTabRefresh(
                 RefreshIndicator(
                   onRefresh: () =>
-                      _refreshHomeOverviewTab(ref, refreshHotels: showHotels),
+                      _refreshHomeOverviewTab(ref, refreshHotels: isGuest),
                   child: ListView(
                     key: const Key('home_tab_content'),
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(bottom: 24),
                     children: [
-                      HomeServiceBanners(memberLayout: isAuthenticated),
+                      if (isGuest || (isAuthenticated && _showMemberBanners))
+                        HomeServiceBanners(memberLayout: isAuthenticated),
                       if (isAuthenticated)
                         const Padding(
                           padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
-                          child: HomeMemberShortcuts(),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              HomeContactVerificationReminders(),
+                              HomeMemberShortcuts(
+                                showIdentity: _showMemberIdentity,
+                                showQuickActions: _showMemberQuickActions,
+                              ),
+                            ],
+                          ),
                         ),
 
                       Padding(
@@ -146,8 +170,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             const SizedBox(height: 12),
-                            if (isAuthenticated)
-                              const HomeContactVerificationReminders(),
                             if (asyncProjects.isLoading && projects.isEmpty)
                               const Padding(
                                 padding: EdgeInsets.all(16),
@@ -176,7 +198,10 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                       ),
                       if (featuredFundCards.isNotEmpty) ...[
                         HomeFeaturedSection(
-                          title: l10n.homeFeaturedFundsTitle,
+                          memberFunds: isAuthenticated,
+                          title: isAuthenticated
+                              ? l10n.homeMemberFundsTitle
+                              : l10n.homeFeaturedFundsTitle,
                           actionLabel: l10n.homeFeaturedFundsViewAll,
                           onActionTap: () {
                             if (isAuthenticated) {
@@ -188,17 +213,18 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           cards: featuredFundCards,
                         ),
                       ],
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-                        child: HomeSimulationCard(
-                          featured: true,
-                          onTap: () => context.push(
-                            widget._guestGuide
-                                ? '/guest-guide/simulation'
-                                : '/home/simulation',
+                      if (isGuest || (isAuthenticated && _showMemberSimulation))
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+                          child: HomeSimulationCard(
+                            featured: true,
+                            onTap: () => context.push(
+                              widget._guestGuide
+                                  ? '/guest-guide/simulation'
+                                  : '/home/simulation',
+                            ),
                           ),
                         ),
-                      ),
                       if (featuredHotels != null)
                         HomeMilesHotelsSection(
                           state: featuredHotels,
@@ -260,9 +286,11 @@ Future<void> _refreshHomeOverviewTab(
   await Future.wait<void>([
     _refreshHomeMiles(ref),
     refreshRootTabSharedData(ref),
-    ref
-        .refresh(homeBannersProvider.future)
-        .then<void>((_) {}, onError: (Object _) {}),
+    if (_showMemberBanners ||
+        ref.read(isAuthenticatedProvider).asData?.value == false)
+      ref
+          .refresh(homeBannersProvider.future)
+          .then<void>((_) {}, onError: (Object _) {}),
     ref.refresh(fundProjectListProvider.future).then((_) {}),
     if (refreshHotels)
       ref

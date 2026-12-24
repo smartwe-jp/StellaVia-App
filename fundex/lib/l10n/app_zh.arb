@@ -399,6 +399,8 @@
   "homeReminderCoolingOffBody": "「心斋桥商业楼」合同书面交付日 3/2 → 取消期限 3/10（8天）",
   "homeReminderCoolingOffBadge": "剩余5天",
   "homeReminderCoolingOffAction": "办理取消",
+  "homeMemberFundsTitle": "宿主基金列表",
+  "homeFundSubscriptionRate": "认购率",
   "homeFeaturedFundsTitle": "最新基金",
   "homeFeaturedHotelsTitle": "可用里程预订的酒店",
   "homeFeaturedFundRemainingDays": "剩余 {days} 天",

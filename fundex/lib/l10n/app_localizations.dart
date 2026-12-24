@@ -2321,6 +2321,18 @@ abstract class AppLocalizations {
   /// **'Cancel contract'**
   String get homeReminderCoolingOffAction;
 
+  /// No description provided for @homeMemberFundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Host Funds'**
+  String get homeMemberFundsTitle;
+
+  /// No description provided for @homeFundSubscriptionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription rate'**
+  String get homeFundSubscriptionRate;
+
   /// No description provided for @homeFeaturedFundsTitle.
   ///
   /// In en, this message translates to:

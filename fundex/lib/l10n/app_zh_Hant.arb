@@ -399,6 +399,8 @@
   "homeReminderCoolingOffBody": "「商業大樓心齋橋」契約書面交付日 3/2 → 取消期限 3/10（8日間）",
   "homeReminderCoolingOffBadge": "剩餘5天",
   "homeReminderCoolingOffAction": "取消手續",
+  "homeMemberFundsTitle": "宿主基金列表",
+  "homeFundSubscriptionRate": "認購率",
   "homeFeaturedFundsTitle": "基金",
   "homeFeaturedHotelsTitle": "可用里程預訂的飯店",
   "homeFeaturedFundRemainingDays": "剩餘 {days} 天",

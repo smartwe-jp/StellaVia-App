@@ -399,6 +399,8 @@
   "homeReminderCoolingOffBody": "「商業ビル心斎橋」契約書面交付日 3/2 → 取消期限 3/10（8日間）",
   "homeReminderCoolingOffBadge": "残り5日",
   "homeReminderCoolingOffAction": "取消手続き",
+  "homeMemberFundsTitle": "宿主ファンド一覧",
+  "homeFundSubscriptionRate": "応募率",
   "homeFeaturedFundsTitle": "最新ファンド",
   "homeFeaturedHotelsTitle": "泊まれるホテル",
   "homeFeaturedFundRemainingDays": "残り {days}日",

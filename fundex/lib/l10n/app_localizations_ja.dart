@@ -1164,6 +1164,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeReminderCoolingOffAction => '取消手続き';
 
   @override
+  String get homeMemberFundsTitle => '宿主ファンド一覧';
+
+  @override
+  String get homeFundSubscriptionRate => '応募率';
+
+  @override
   String get homeFeaturedFundsTitle => '最新ファンド';
 
   @override

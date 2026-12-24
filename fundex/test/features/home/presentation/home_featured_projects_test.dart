@@ -1,0 +1,37 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fundex/features/home/presentation/support/home_featured_projects.dart';
+import 'package:fundex/features/investment/domain/entities/fund_project.dart';
+
+void main() {
+  FundProject fund(String id, int? status) =>
+      FundProject(id: id, projectName: id, projectStatus: status);
+
+  final projects = List<FundProject>.unmodifiable([
+    fund('upcoming A', 0),
+    fund('closed', 3),
+    fund('upcoming B', 0),
+    fund('upcoming C', 0),
+    fund('open A', 1),
+    fund('open B', 1),
+  ]);
+
+  test('signed-in home filters and prioritizes before limiting to four', () {
+    expect(homeFeaturedProjects(projects, signedIn: true).map((p) => p.id), [
+      'open A',
+      'open B',
+      'upcoming A',
+      'upcoming B',
+    ]);
+  });
+
+  test('no fallback for ended, operating, failed or unknown statuses', () {
+    final others = [
+      for (final status in [2, 3, 4, 5, 7, 99, null]) fund('other', status),
+    ];
+    expect(homeFeaturedProjects(others, signedIn: true), isEmpty);
+  });
+
+  test('guest home retains the first four projects in API order', () {
+    expect(homeFeaturedProjects(projects, signedIn: false), projects.take(4));
+  });
+}

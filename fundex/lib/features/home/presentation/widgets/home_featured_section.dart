@@ -13,6 +13,7 @@ class HomeFeaturedSection extends StatelessWidget {
     required this.onActionTap,
     required this.cards,
     this.status,
+    this.memberFunds = false,
   });
 
   final String title;
@@ -20,35 +21,55 @@ class HomeFeaturedSection extends StatelessWidget {
   final VoidCallback onActionTap;
   final List<Widget> cards;
   final Widget? status;
+  final bool memberFunds;
 
   @override
   Widget build(BuildContext context) {
-    const inset = EdgeInsets.symmetric(horizontal: UiTokens.spacing16);
+    final inset = EdgeInsets.symmetric(
+      horizontal: memberFunds ? 20 : UiTokens.spacing16,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: inset,
-          child: HomeFeaturedSectionHeader(
-            title: title,
-            actionLabel: actionLabel,
-            onActionTap: onActionTap,
-          ),
+          child: memberFunds
+              ? AppSectionHeader(
+                  title: title,
+                  titleTextStyle: context.appTextTheme.sectionTitle.copyWith(
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
+                  actionLabel: actionLabel,
+                  actionTextStyle: context.appTextTheme.bodyStrong.copyWith(
+                    fontSize: 12,
+                    color: AppColorTokens.brandViolet,
+                  ),
+                  onActionTap: onActionTap,
+                )
+              : HomeFeaturedSectionHeader(
+                  title: title,
+                  actionLabel: actionLabel,
+                  onActionTap: onActionTap,
+                ),
         ),
-        const SizedBox(height: 8),
+        if (!memberFunds) const SizedBox(height: 8),
         if (status != null) Padding(padding: inset, child: status!),
-        if (cards.length == 1)
+        if (cards.length == 1 && !memberFunds)
           Padding(padding: inset, child: cards.single)
         else if (cards.isNotEmpty)
           LayoutBuilder(
             builder: (context, constraints) {
               final width = math.min(
-                320.0,
+                memberFunds ? 300.0 : 320.0,
                 math.max(0.0, constraints.maxWidth - inset.horizontal),
               );
               return SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                padding: inset,
+                padding: memberFunds
+                    ? inset.copyWith(top: 4, bottom: 10)
+                    : inset,
+                clipBehavior: memberFunds ? Clip.none : Clip.hardEdge,
                 child: IntrinsicHeight(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

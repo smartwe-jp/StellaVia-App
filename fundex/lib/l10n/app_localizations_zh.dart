@@ -1150,6 +1150,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeReminderCoolingOffAction => '办理取消';
 
   @override
+  String get homeMemberFundsTitle => '宿主基金列表';
+
+  @override
+  String get homeFundSubscriptionRate => '认购率';
+
+  @override
   String get homeFeaturedFundsTitle => '最新基金';
 
   @override
@@ -10102,6 +10108,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeReminderCoolingOffAction => '取消手續';
+
+  @override
+  String get homeMemberFundsTitle => '宿主基金列表';
+
+  @override
+  String get homeFundSubscriptionRate => '認購率';
 
   @override
   String get homeFeaturedFundsTitle => '基金';

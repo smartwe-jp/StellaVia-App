@@ -1243,6 +1243,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeReminderCoolingOffAction => 'Cancel contract';
 
   @override
+  String get homeMemberFundsTitle => 'Host Funds';
+
+  @override
+  String get homeFundSubscriptionRate => 'Subscription rate';
+
+  @override
   String get homeFeaturedFundsTitle => 'Latest Funds';
 
   @override
