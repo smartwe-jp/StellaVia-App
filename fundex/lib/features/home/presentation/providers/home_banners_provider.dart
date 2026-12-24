@@ -6,6 +6,7 @@ import '../../../../app/config/environment_provider.dart';
 import '../../../../app/storage/app_storage_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/repositories/home_banner_repository.dart';
+import '../../data/rank_details_document.dart';
 import '../../domain/entities/home_banner.dart';
 
 export '../../domain/entities/home_banner.dart';
@@ -20,6 +21,9 @@ extension HomeBannerTitle on HomeBanner {
     _ => l.homeCampaignTitle,
   };
 }
+
+final rankDetailsDocumentLoaderProvider =
+    Provider<Future<String> Function(Uri)>((ref) => fetchRankDetailsDocument);
 
 final homeBannerManifestProvider = Provider<Uri>((ref) {
   const override = String.fromEnvironment('HOME_BANNERS_URL');

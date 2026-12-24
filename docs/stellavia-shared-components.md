@@ -91,3 +91,7 @@ TabBar点击反馈：`AppBottomTabBar`使用圆形InkResponse和CircleBorder裁�
 ## 主 Tab 顶部导航栏
 
 首页、基金、资产、酒店和 My Page 共用 `MainTabNavigationBar`。安全区外的栏高为 52，左右内边距为 20，标题使用主题主色、字号 20、字重 700。首页保留品牌字标，基金保留英文标题字体。首页和酒店沿用滚动显隐，基金与资产固定，My Page 随列表滚动。独立资产页保留原返回导航栏。
+
+## 设置菜单分组
+
+设置主页使用 `AppMenuSection(grouped: true)`，每组共用白色圆角容器，菜单行及展开的语言、字号选项之间显示内缩分隔线。默认模式仍保留独立菜单项外观。

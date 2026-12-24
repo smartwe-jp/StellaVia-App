@@ -84,12 +84,10 @@ class SettingsOperatingCompanyPage extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.settingsOperatingCompanyTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       body: contentAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),

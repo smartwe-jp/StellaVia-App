@@ -269,6 +269,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         children: <Widget>[
           if (isAuthenticated) ...<Widget>[
             AppMenuSection(
+              grouped: true,
               title: l10n.menuSectionAccount,
               children: <Widget>[
                 AppMenuItem(
@@ -286,13 +287,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   onTap: () => context.push('/profile/wallet/bank-settings'),
                 ),
                 AppMenuItem(
-                  icon: Icons.credit_card_rounded,
-                  label: l10n.menuItemCreditCardSettings,
-                  iconBackgroundColor: colors.infoSubtle,
-                  iconForegroundColor: colors.info,
-                  onTap: () => context.push('/profile/settings/credit-card'),
-                ),
-                AppMenuItem(
                   icon: Icons.group_add_rounded,
                   label: l10n.inviteFriendsTitle,
                   iconBackgroundColor: colors.primarySubtle,
@@ -302,6 +296,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ],
             ),
             AppMenuSection(
+              grouped: true,
               title: l10n.menuSectionSecurity,
               children: <Widget>[
                 AppMenuItem(
@@ -316,6 +311,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ],
             ),
             AppMenuSection(
+              grouped: true,
               title: l10n.menuSectionDocsTax,
               children: <Widget>[
                 // AppMenuItem(
@@ -336,6 +332,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ),
           ],
           AppMenuSection(
+            grouped: true,
             title: l10n.menuSectionPreferences,
             children: <Widget>[
               AppMenuItem(
@@ -354,28 +351,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 },
               ),
               if (_showLanguageOptions)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colors.surface,
-                      borderRadius: BorderRadius.circular(UiTokens.radius16),
-                      border: Border.all(color: colors.border),
-                    ),
-                    child: Column(
-                      children: AppLanguage.values
-                          .map(
-                            (language) => _SettingsOptionTile(
-                              label: _languageLabel(language),
-                              selected: currentLanguage == language,
-                              isLast: language == AppLanguage.values.last,
-                              onTap: () => _switchLanguage(language),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
+                for (final language in AppLanguage.values)
+                  _SettingsOptionTile(
+                    label: _languageLabel(language),
+                    selected: currentLanguage == language,
+                    onTap: () => _switchLanguage(language),
                   ),
-                ),
               AppMenuItem(
                 icon: Icons.format_size_rounded,
                 label: l10n.settingsFontSizeTitle,
@@ -392,33 +373,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 },
               ),
               if (_showTextScaleOptions)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colors.surface,
-                      borderRadius: BorderRadius.circular(UiTokens.radius16),
-                      border: Border.all(color: colors.border),
-                    ),
-                    child: Column(
-                      children: AppTextScalePreference.values
-                          .map(
-                            (preference) => _SettingsOptionTile(
-                              label: _textScaleLabel(preference),
-                              selected: currentTextScale == preference,
-                              isLast:
-                                  preference ==
-                                  AppTextScalePreference.values.last,
-                              onTap: () => _switchTextScale(preference),
-                            ),
-                          )
-                          .toList(growable: false),
-                    ),
+                for (final preference in AppTextScalePreference.values)
+                  _SettingsOptionTile(
+                    label: _textScaleLabel(preference),
+                    selected: currentTextScale == preference,
+                    onTap: () => _switchTextScale(preference),
                   ),
-                ),
             ],
           ),
           AppMenuSection(
+            grouped: true,
             title: l10n.menuSectionSupport,
             children: <Widget>[
               AppMenuItem(
@@ -455,6 +419,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ),
           if (isAuthenticated && !environment.isProduction)
             AppMenuSection(
+              grouped: true,
               title: 'Debug',
               children: <Widget>[
                 AppMenuItem(
@@ -518,42 +483,32 @@ class _SettingsOptionTile extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    required this.isLast,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.appColors;
     final appText = theme.appTextTheme;
-    return Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        onTap: onTap,
-        child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            border: isLast
-                ? null
-                : Border(bottom: BorderSide(color: colors.border)),
-          ),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  label,
-                  style: appText.bodyStrong.copyWith(color: colors.textPrimary),
-                ),
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                label,
+                style: appText.bodyStrong.copyWith(color: colors.textPrimary),
               ),
-              if (selected)
-                Icon(Icons.check_rounded, size: 18, color: colors.primary),
-            ],
-          ),
+            ),
+            if (selected)
+              Icon(Icons.check_rounded, size: 18, color: colors.primary),
+          ],
         ),
       ),
     );

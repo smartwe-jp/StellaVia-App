@@ -299,17 +299,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: 'funds',
             builder: (_, _) => const InvestmentTabPage.standalone(),
           ),
-          GoRoute(
-            path: 'hotels',
-            redirect: (_, _) => hotelMilesTabLocation,
-          ),
+          GoRoute(path: 'hotels', redirect: (_, _) => hotelMilesTabLocation),
           GoRoute(
             path: 'discover',
             builder: (_, _) => const GuestDiscoveryPage(),
           ),
           GoRoute(
             path: 'register',
-            builder: (_, state) => RegisterPage(initialInviteCode: state.uri.queryParameters['ref']),
+            builder: (_, state) => RegisterPage(
+              initialInviteCode: state.uri.queryParameters['ref'],
+            ),
           ),
           GoRoute(
             path: 'simulation',
@@ -320,28 +319,33 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/guest-registration-complete',
         builder: (_, state) => GuestRegistrationCompletePage(
-          intent: state.extra is InvestorIntent ? state.extra as InvestorIntent : null,
+          intent: state.extra is InvestorIntent
+              ? state.extra as InvestorIntent
+              : null,
         ),
       ),
       GoRoute(
         path: '/login',
         redirect: (_, state) => state.uri.queryParameters['openRegister'] == '1'
-            ? state.uri.replace(path: '/guest-guide/register', queryParameters: {
-                ...state.uri.queryParameters,
-              }..remove('openRegister')).toString()
+            ? state.uri
+                  .replace(
+                    path: '/guest-guide/register',
+                    queryParameters: {...state.uri.queryParameters}
+                      ..remove('openRegister'),
+                  )
+                  .toString()
             : null,
         builder: (BuildContext context, GoRouterState state) {
           final initialAccount = state.extra is String
               ? (state.extra! as String)
               : null;
-          return LoginPage(
-            initialAccount: initialAccount,
-          );
+          return LoginPage(initialAccount: initialAccount);
         },
       ),
       GoRoute(
         path: '/register',
-        redirect: (_, state) => state.uri.replace(path: '/guest-guide/register').toString(),
+        redirect: (_, state) =>
+            state.uri.replace(path: '/guest-guide/register').toString(),
       ),
       GoRoute(
         path: '/forgot-password',
@@ -668,7 +672,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                           ? extra.criteria
                           : extra is HotelSearchCriteria
                           ? extra
-                          : HotelSearchCriteria.initial(DateTime.now()).copyWith(
+                          : HotelSearchCriteria.initial(
+                              DateTime.now(),
+                            ).copyWith(
                               stayBenefit: mode == HotelBookingMode.hostMiles,
                             );
                       return HotelDetailPage(
@@ -860,27 +866,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             },
           ),
           GoRoute(
-            path: 'credit-card',
-            builder: (BuildContext context, GoRouterState state) {
-              return const SettingsCreditCardPage();
+            path: 'credit-card/add',
+            redirect: (_, state) =>
+                state.extra is SettingsCreditCardAddRouteArgs
+                ? null
+                : '/profile/settings',
+            pageBuilder: (BuildContext context, GoRouterState state) {
+              return MaterialPage<Object?>(
+                key: state.pageKey,
+                fullscreenDialog: true,
+                child: SettingsCreditCardAddPage(
+                  args: state.extra as SettingsCreditCardAddRouteArgs,
+                ),
+              );
             },
-            routes: <RouteBase>[
-              GoRoute(
-                path: 'add',
-                pageBuilder: (BuildContext context, GoRouterState state) {
-                  final extra = state.extra;
-                  return MaterialPage<Object?>(
-                    key: state.pageKey,
-                    fullscreenDialog: true,
-                    child: SettingsCreditCardAddPage(
-                      args: extra is SettingsCreditCardAddRouteArgs
-                          ? extra
-                          : null,
-                    ),
-                  );
-                },
-              ),
-            ],
           ),
           GoRoute(
             path: 'x-account',

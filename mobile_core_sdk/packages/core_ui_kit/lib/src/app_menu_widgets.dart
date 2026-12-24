@@ -8,10 +8,12 @@ class AppMenuSection extends StatelessWidget {
     super.key,
     required this.title,
     required this.children,
+    this.grouped = false,
   });
 
   final String title;
   final List<Widget> children;
+  final bool grouped;
 
   @override
   Widget build(BuildContext context) {
@@ -37,11 +39,42 @@ class AppMenuSection extends StatelessWidget {
               ),
             ),
           ),
-          ...children,
+          if (grouped)
+            _GroupedMenu(
+              child: Material(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(UiTokens.radius16),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    for (var i = 0; i < children.length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          thickness: 1,
+                          indent: 16,
+                          endIndent: 16,
+                          color: colors.borderSoft,
+                        ),
+                      children[i],
+                    ],
+                  ],
+                ),
+              ),
+            )
+          else
+            ...children,
         ],
       ),
     );
   }
+}
+
+class _GroupedMenu extends InheritedWidget {
+  const _GroupedMenu({required super.child});
+
+  @override
+  bool updateShouldNotify(_GroupedMenu oldWidget) => false;
 }
 
 class AppMenuItem extends StatelessWidget {
@@ -74,59 +107,56 @@ class AppMenuItem extends StatelessWidget {
     final effectiveIconForegroundColor =
         iconForegroundColor ?? colors.textSecondary;
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 2),
-      child: Material(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(UiTokens.radius12),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(UiTokens.radius12),
-          onTap: onTap,
-          child: Ink(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(UiTokens.radius12),
-              border: Border.all(color: colors.border),
+    final grouped =
+        context.dependOnInheritedWidgetOfExactType<_GroupedMenu>() != null;
+    final radius = BorderRadius.circular(UiTokens.radius12);
+    final row = InkWell(
+      borderRadius: grouped ? null : radius,
+      onTap: onTap,
+      child: Ink(
+        padding: const EdgeInsets.all(12),
+        decoration: grouped
+            ? null
+            : BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(color: colors.border),
+              ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: effectiveIconBackgroundColor,
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Icon(icon, size: 16, color: effectiveIconForegroundColor),
             ),
-            child: Row(
-              children: <Widget>[
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    color: effectiveIconBackgroundColor,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: Icon(
-                    icon,
-                    size: 16,
-                    color: effectiveIconForegroundColor,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: appText.cardTitle.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                ),
-                if (trailing != null) ...<Widget>[
-                  trailing!,
-                  if (showChevron) const SizedBox(width: 8),
-                ],
-                if (showChevron)
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    size: 18,
-                    color: colors.textTertiary,
-                  ),
-              ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: appText.cardTitle.copyWith(color: colors.textPrimary),
+              ),
             ),
-          ),
+            if (trailing != null) ...<Widget>[
+              trailing!,
+              if (showChevron) const SizedBox(width: 8),
+            ],
+            if (showChevron)
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: colors.textTertiary,
+              ),
+          ],
         ),
       ),
+    );
+    if (grouped) return row;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Material(color: colors.surface, borderRadius: radius, child: row),
     );
   }
 }

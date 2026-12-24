@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../../host_miles/presentation/providers/host_miles_providers.dart';
 import '../support/rank_details_web.dart';
+import '../providers/home_banners_provider.dart';
 import '../../../../app/config/environment_provider.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../widgets/home_rank_details_section.dart';
@@ -23,6 +24,7 @@ class HomeRankDetailsPage extends ConsumerWidget {
         key: ValueKey((locale, url)),
         title: l.homeRankDetails,
         pageUri: url,
+        loadPageHtml: ref.watch(rankDetailsDocumentLoaderProvider),
         fallbackAssetKey: 'assets/banner-h5/ranks.html',
         useAppNavigation: true,
         texts: AppWebViewerTexts(

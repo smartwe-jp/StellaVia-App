@@ -364,12 +364,10 @@ class _SettingsContactPageState extends ConsumerState<SettingsContactPage> {
     final isFormReady = _isFormReady;
 
     return Scaffold(
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.settingsContactTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       body: _didSubmitSuccessfully
           ? _SettingsContactSuccessView(

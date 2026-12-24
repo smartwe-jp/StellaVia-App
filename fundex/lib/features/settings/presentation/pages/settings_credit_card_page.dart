@@ -29,121 +29,6 @@ class SettingsCreditCardAddResult {
   final bool paid;
 }
 
-class SettingsCreditCardPage extends ConsumerWidget {
-  const SettingsCreditCardPage({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    final cardsState = ref.watch(hotelCreditCardsProvider);
-
-    return Scaffold(
-      appBar: AppNavigationBar(
-        title: context.l10n.creditCardListTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
-      ),
-      body: RefreshIndicator(
-        onRefresh: () => ref.refresh(hotelCreditCardsProvider.future),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-          children: <Widget>[
-            Text(
-              context.l10n.creditCardManagementSubtitle,
-              style: appText.bodyMuted.copyWith(color: colors.textSecondary),
-            ),
-            const SizedBox(height: 10),
-            Divider(height: 1, color: colors.borderSoft),
-            const SizedBox(height: 16),
-            SettingsRegisteredCreditCardSection(
-              cardsState: cardsState,
-              onRetry: () => ref.invalidate(hotelCreditCardsProvider),
-              onDelete: (card) => _deleteCard(context, ref, card),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-          child: PrimaryCtaButton(
-            label: context.l10n.creditCardAddAction,
-            horizontalPadding: 0,
-            onPressed: () => _openAddPage(context, ref),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _openAddPage(BuildContext context, WidgetRef ref) async {
-    final result = await context.push<Object?>(
-      '/profile/settings/credit-card/add',
-    );
-    final added =
-        result == true ||
-        (result is SettingsCreditCardAddResult && result.saved);
-    if (!context.mounted || !added) {
-      return;
-    }
-    ref.invalidate(hotelCreditCardsProvider);
-    AppNotice.show(context, message: context.l10n.creditCardSaved);
-  }
-
-  Future<void> _deleteCard(
-    BuildContext context,
-    WidgetRef ref,
-    HotelCreditCard card,
-  ) async {
-    final l10n = context.l10n;
-    final cardId = card.id.trim();
-    if (cardId.isEmpty) {
-      AppNotice.show(context, message: l10n.creditCardDeleteFailed);
-      return;
-    }
-    final confirmed = await AppDialogs.showAdaptiveAlert<bool>(
-      context: context,
-      title: l10n.creditCardDeleteConfirmTitle,
-      message: l10n.creditCardDeleteConfirmBody,
-      barrierDismissible: false,
-      actions: <AppDialogAction<bool>>[
-        AppDialogAction<bool>(label: l10n.commonCancel, value: false),
-        AppDialogAction<bool>(
-          label: l10n.creditCardDeleteAction,
-          value: true,
-          isDestructive: true,
-        ),
-      ],
-    );
-    if (!context.mounted || confirmed != true) {
-      return;
-    }
-    try {
-      final message = await AppLoadingDialog.run(
-        context,
-        () => ref.read(unregisterHotelCreditCardUseCaseProvider)(cardId),
-      );
-      if (!context.mounted) {
-        return;
-      }
-      ref.invalidate(hotelCreditCardsProvider);
-      AppNotice.show(
-        context,
-        message: message.trim().isEmpty ? l10n.creditCardDeleted : message,
-      );
-    } catch (_) {
-      if (context.mounted) {
-        AppNotice.show(context, message: l10n.creditCardDeleteFailed);
-      }
-    }
-  }
-}
-
 class SettingsCreditCardAddPage extends ConsumerStatefulWidget {
   const SettingsCreditCardAddPage({super.key, this.args});
 
@@ -337,7 +222,6 @@ class _SettingsCreditCardAddPageState
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppNavigationBar(
         title: context.l10n.creditCardSettingsTitle,

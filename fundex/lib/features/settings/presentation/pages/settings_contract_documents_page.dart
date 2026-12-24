@@ -29,12 +29,10 @@ class SettingsContractDocumentsPage extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.menuItemContractList,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       body: projectsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),

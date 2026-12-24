@@ -33,12 +33,10 @@ class SettingsTwoFactorPage extends ConsumerWidget {
     final canOpenFaceVerification = faceVerified.asData?.value != true;
 
     return Scaffold(
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.menuItemTwoFactor,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),

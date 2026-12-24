@@ -63,6 +63,7 @@ class AppWebViewerPage<T> extends StatefulWidget {
     required this.pageUri,
     this.assetKey,
     this.fallbackAssetKey,
+    this.loadPageHtml,
     this.configureController,
     this.onPageFinished,
     this.useAppNavigation = false,
@@ -78,6 +79,9 @@ class AppWebViewerPage<T> extends StatefulWidget {
 
   /// Local copy used only if the remote document fails to load.
   final String? fallbackAssetKey;
+
+  /// Fetch and validate HTML before rendering. Throw to use the bundled fallback.
+  final Future<String> Function(Uri)? loadPageHtml;
   final bool useAppNavigation;
   final Future<void> Function(WebViewController)? configureController;
   final Future<void> Function(WebViewController, Uri)? onPageFinished;
@@ -232,7 +236,17 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
           if (mounted) await _controller.loadHtmlString(html);
         }
       } else {
-        await _controller.loadRequest(widget.pageUri);
+        final loadHtml = widget.loadPageHtml;
+        if (loadHtml == null) {
+          await _controller.loadRequest(widget.pageUri);
+        } else {
+          final html = await loadHtml(widget.pageUri);
+          if (!mounted) return;
+          await _controller.loadHtmlString(
+            html,
+            baseUrl: widget.pageUri.toString(),
+          );
+        }
       }
     } catch (_) {
       if (_tryFallback()) return;
