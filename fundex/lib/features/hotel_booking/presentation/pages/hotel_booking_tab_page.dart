@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
+import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
 import '../providers/hotel_host_miles_provider.dart';
-import '../widgets/hotel_home_header.dart';
 import 'hotel_host_miles_page.dart';
 
 class HotelBookingTabPage extends ConsumerStatefulWidget {
@@ -41,7 +42,8 @@ class _HotelBookingTabPageState extends ConsumerState<HotelBookingTabPage> {
             AppScrollNavigationBar(
               reveal: ref.watch(mainShellChromeRevealProvider),
               backgroundColor: colors.surface,
-              navigationBar: HotelHomeNavigationBar(
+              navigationBar: MainTabNavigationBar(
+                title: Text(context.l10n.homeFeaturedHotelsTitle),
                 onBack:
                     ref.watch(isAuthenticatedProvider).asData?.value == false
                     ? () => context.go('/guest-guide/discover')

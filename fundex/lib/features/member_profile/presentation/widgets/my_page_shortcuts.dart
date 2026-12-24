@@ -77,7 +77,7 @@ class _Group extends StatelessWidget {
         Material(
           color: Theme.of(context).brightness == Brightness.dark
               ? colors.surfaceAlt
-              : AppColorTokens.travelBorderSoft,
+              : colors.surface,
           borderRadius: BorderRadius.circular(16),
           clipBehavior: Clip.antiAlias,
           child: Column(

@@ -62,36 +62,43 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
       onRefresh: (_) => _refreshPage(),
       scrollController: _scrollController,
       child: Scaffold(
-        backgroundColor: colors.background,
+        backgroundColor: colors.surface,
         body: SafeArea(
           bottom: false,
-          child: RefreshIndicator(
-            onRefresh: _refreshPage,
-            child: ListView(
-              key: const Key('profile_tab_content'),
-              controller: _scrollController,
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.only(bottom: 16),
-              children: <Widget>[
-                MyPageIdentityHeader(
-                  unread: unreadNotificationCount,
-                  onSettings: openSettings,
-                  onNotifications: () => context.push('/profile/notifications'),
-                ),
-                const MyPageChartRefreshScope(child: MyPageMembershipSection()),
-                MyPageShortcuts(
-                  onSummary: () => context.push('/profile/summary'),
-                  onFunds: () => context.push(hostFundManagementLocation),
-                  onTrades: () => context.push('/profile/my/secondary-market'),
-                  onMiles: () => context.push('/profile/miles'),
-                  onBookings: () => context.push('/bookings'),
-                  onSettings: openSettings,
-                  onFaq: () => context.push('/profile/settings/faq'),
-                  onMember: _openMemberProfile,
-                  onDocuments: () =>
-                      context.push('/profile/settings/contracts'),
-                ),
-              ],
+          child: Material(
+            color: colors.background,
+            child: RefreshIndicator(
+              onRefresh: _refreshPage,
+              child: ListView(
+                key: const Key('profile_tab_content'),
+                controller: _scrollController,
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.only(bottom: 16),
+                children: <Widget>[
+                  MyPageIdentityHeader(
+                    unread: unreadNotificationCount,
+                    onSettings: openSettings,
+                    onNotifications: () =>
+                        context.push('/profile/notifications'),
+                  ),
+                  const MyPageChartRefreshScope(
+                    child: MyPageMembershipSection(),
+                  ),
+                  MyPageShortcuts(
+                    onSummary: () => context.push('/profile/summary'),
+                    onFunds: () => context.push(hostFundManagementLocation),
+                    onTrades: () =>
+                        context.push('/profile/my/secondary-market'),
+                    onMiles: () => context.push('/profile/miles'),
+                    onBookings: () => context.push('/bookings'),
+                    onSettings: openSettings,
+                    onFaq: () => context.push('/profile/settings/faq'),
+                    onMember: _openMemberProfile,
+                    onDocuments: () =>
+                        context.push('/profile/settings/contracts'),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -1,49 +1,49 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
-import 'hotel_reservation_order_card.dart';
+import 'hotel_today_checkin_widgets.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../support/hotel_management_styles.dart';
-import '../../domain/entities/hotel_models.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../controllers/hotel_today_checkin_controller.dart';
+import '../support/hotel_booking_presenter.dart';
 
-class HotelManagementUnpaidOrders extends StatelessWidget {
-  const HotelManagementUnpaidOrders({
+class HotelManagementCheckIns extends StatelessWidget {
+  const HotelManagementCheckIns({
     super.key,
-    required this.orders,
+    required this.state,
     required this.onRetry,
     required this.onSearch,
-    required this.onOrder,
+    required this.onCheckIn,
   });
-  final AsyncValue<List<HotelOrderSummary>> orders;
+  final HotelTodayCheckInState state;
   final Future<void> Function() onRetry;
   final VoidCallback onSearch;
-  final ValueChanged<String> onOrder;
+  final ValueChanged<String> onCheckIn;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final colors = context.appColors;
-    final items = orders.valueOrNull ?? const <HotelOrderSummary>[];
+    final presenter = HotelBookingPresenter(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          l.hotelManagementUnpaidOrders,
+          l.hotelTodayCheckInTitle,
           style: HotelManagementStyles.nextTitle(context),
         ),
         const SizedBox(height: 12),
-        if (items.isNotEmpty) ...[
-          for (final order in items) ...[
-            if (order != items.first) const SizedBox(height: 12),
-            HotelReservationOrderCard(
-              key: ValueKey(order.id),
-              order: order,
-              onTap: () => onOrder(order.id),
-              onRefresh: onRetry,
-              onExpired: onRetry,
-            ),
-          ],
-        ] else if (!orders.hasError && orders.hasValue)
+        for (final item in state.items) ...[
+          if (item != state.items.first) const SizedBox(height: 12),
+          HotelTodayCheckInCard(
+            item: item,
+            presenter: presenter,
+            onTap: item.id.isEmpty ? null : () => onCheckIn(item.id),
+            onCheckIn: item.id.isEmpty ? null : () => onCheckIn(item.id),
+          ),
+        ],
+        if (!state.hasContent && state.error == null && !state.isLoading)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
             decoration: BoxDecoration(
@@ -56,7 +56,7 @@ class HotelManagementUnpaidOrders extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  l.hotelManagementNoUnpaidOrders,
+                  l.hotelTodayCheckInEmpty,
                   style: context.appTextTheme.bodyMuted.copyWith(fontSize: 13),
                 ),
                 const SizedBox(height: 12),
@@ -73,9 +73,9 @@ class HotelManagementUnpaidOrders extends StatelessWidget {
               ],
             ),
           )
-        else if (orders.isLoading && !orders.hasError)
+        else if (state.isLoading && !state.hasContent)
           const Center(child: CircularProgressIndicator.adaptive()),
-        if (orders.hasError)
+        if (state.error != null)
           TextButton(
             onPressed: onRetry,
             child: Text('${l.hotelLoadFailed} · ${l.commonRetry}'),

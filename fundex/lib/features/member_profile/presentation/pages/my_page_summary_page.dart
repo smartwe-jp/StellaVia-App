@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/network/app_network_connectivity_providers.dart';
+import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
 import '../../domain/entities/mypage_chart.dart';
 import '../providers/mypage_chart_providers.dart';
 import '../providers/mypage_membership_providers.dart';
@@ -20,24 +21,23 @@ class MyPageSummaryPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppNavigationBar(
-      title: _isTab
-          ? context.l10n.mainTabAssets
-          : context.l10n.myPageShortcutSummary,
-      backgroundColor: context.appColors.surface,
-      foregroundColor: context.appColors.textPrimary,
-      statusBarIconBrightness: Theme.of(context).brightness == Brightness.light
-          ? Brightness.dark
-          : Brightness.light,
-      leading: _isTab
-          ? null
-          : AppNavigationIconButton(
+    appBar: _isTab
+        ? MainTabNavigationBar(title: Text(context.l10n.mainTabAssets))
+        : AppNavigationBar(
+            title: context.l10n.myPageShortcutSummary,
+            backgroundColor: context.appColors.surface,
+            foregroundColor: context.appColors.textPrimary,
+            statusBarIconBrightness:
+                Theme.of(context).brightness == Brightness.light
+                ? Brightness.dark
+                : Brightness.light,
+            leading: AppNavigationIconButton(
               icon: Icons.arrow_back_rounded,
               backgroundColor: context.appColors.surface,
               foregroundColor: context.appColors.textPrimary,
               onTap: () => context.pop(),
             ),
-    ),
+          ),
     body: RefreshIndicator(
       onRefresh: () async {
         if (shouldSkipAppNetworkRefresh(ref)) return;

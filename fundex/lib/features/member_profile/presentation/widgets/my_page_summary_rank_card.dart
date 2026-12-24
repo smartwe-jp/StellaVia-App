@@ -35,6 +35,7 @@ class MyPageSummaryRankCard extends StatelessWidget {
     final colors = context.appColors;
     final text = context.appTextTheme;
     return AppCard(
+      variant: AppCardVariant.filled,
       backgroundColor: palette.header,
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -121,6 +122,7 @@ class MyPageSummaryRankCard extends StatelessWidget {
           const SizedBox(height: 8),
           AppCard(
             backgroundColor: colors.background,
+            variant: AppCardVariant.filled,
             borderRadius: BorderRadius.circular(12),
             padding: const EdgeInsets.all(12),
             child: Column(

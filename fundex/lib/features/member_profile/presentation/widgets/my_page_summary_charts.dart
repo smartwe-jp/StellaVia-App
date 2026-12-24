@@ -72,7 +72,7 @@ class MyPageSummaryChartCard extends ConsumerWidget {
         : l.myPageChartYenUnit;
     return AppCard(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-      borderColor: context.appColors.borderSoft,
+      variant: AppCardVariant.filled,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

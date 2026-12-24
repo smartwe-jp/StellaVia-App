@@ -8,18 +8,14 @@ class HotelManagementActions extends StatelessWidget {
   const HotelManagementActions({
     super.key,
     required this.onOrders,
-    required this.onCheckIn,
-    required this.onCoupons,
     required this.onContacts,
   });
-  final VoidCallback onOrders, onCheckIn, onCoupons, onContacts;
+  final VoidCallback onOrders, onContacts;
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final items = [
       ('orders', l.hotelQuickActionOrders, onOrders),
-      ('checkin', l.hotelQuickActionCheckIn, onCheckIn),
-      ('coupons', l.hotelQuickActionCoupons, onCoupons),
       ('contacts', l.hotelOrderDetailGuestInfo, onContacts),
     ];
     return LayoutBuilder(

@@ -62,21 +62,7 @@ final hotelUnpaidOrdersResourceProvider = FutureProvider.autoDispose
       return orders;
     });
 
-final hotelUnpaidOrdersProvider =
-    Provider.autoDispose<AsyncValue<List<HotelOrderSummary>>>((ref) {
-      final identity = ref.watch(hotelManagementIdentityProvider);
-      if (identity == null) return const AsyncLoading();
-      return ref.watch(hotelUnpaidOrdersResourceProvider(identity));
-    });
-
 Future<void> refreshHotelManagement(WidgetRef ref) async {
-  final identity = ref.read(hotelManagementIdentityProvider);
-  if (identity == null) return;
-  try {
-    final orders = hotelUnpaidOrdersResourceProvider(identity);
-    ref.invalidate(orders);
-    await ref.read(orders.future);
-  } catch (_) {
-    // The orders provider exposes the error alongside its last successful value.
-  }
+  if (ref.read(hotelManagementIdentityProvider) == null) return;
+  await ref.read(hotelTodayCheckInControllerProvider.notifier).refresh();
 }

@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/network/app_network_connectivity_providers.dart';
-import '../../../../app/widgets/stellavia_wordmark.dart';
 import '../../../home/presentation/widgets/home_member_fund_card.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
+import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
 import '../providers/fund_project_providers.dart';
 import '../support/fund_list_filter.dart';
 import '../widgets/fund_list_empty_state.dart';
@@ -135,19 +135,10 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
         color: colors.background,
         child: Column(
           children: [
-            ColoredBox(
-              color: colors.surface,
-              child: SafeArea(
-                bottom: false,
-                child: Container(
-                  height: 52,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  alignment: AlignmentDirectional.centerStart,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: StellaviaWordmark(color: colors.primary),
-                  ),
-                ),
+            MainTabNavigationBar(
+              title: Text(l.fundListHeading),
+              titleStyle: context.appTextTheme.numericTitle.copyWith(
+                letterSpacing: 1.2,
               ),
             ),
             Expanded(child: SafeArea(top: false, child: list)),

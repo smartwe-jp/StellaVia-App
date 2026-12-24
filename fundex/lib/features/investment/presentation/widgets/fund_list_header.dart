@@ -49,25 +49,9 @@ class FundListHeader extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(top: 60),
+      padding: const EdgeInsets.only(top: 16),
       child: Column(
         children: [
-          Semantics(
-            header: true,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                l.fundListHeading,
-                style: text.numericTitle.copyWith(
-                  fontSize: 32,
-                  height: 46 / 32,
-                  letterSpacing: 1.2,
-                  color: colors.primary,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
           Text(
             l.homeMemberFundsTitle,
             style: text.sectionTitle.copyWith(fontSize: 16, height: 23 / 16),
@@ -86,7 +70,7 @@ class FundListHeader extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 20),
           for (var row = 0; row < 2; row++) ...[
             if (row > 0) const SizedBox(height: 8),
             IntrinsicHeight(
@@ -162,7 +146,7 @@ class FundListPinnedFilters extends StatelessWidget {
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeInCubic,
                 transitionBuilder: _transition,
-                child: pinned ? bar : const SizedBox(height: 48),
+                child: pinned ? bar : const SizedBox(height: 24),
               ),
             ),
           ),

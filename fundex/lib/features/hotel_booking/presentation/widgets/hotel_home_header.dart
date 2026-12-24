@@ -3,7 +3,6 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../controllers/hotel_booking_controller.dart';
 import '../../domain/entities/hotel_models.dart';
 import 'hotel_home_search.dart';
-import '../support/hotel_home_text_styles.dart';
 
 class HotelHomeHeader extends StatelessWidget {
   const HotelHomeHeader({
@@ -34,39 +33,6 @@ class HotelHomeHeader extends StatelessWidget {
           ],
         ),
       ),
-    ],
-  );
-}
-
-class HotelHomeNavigationBar extends StatelessWidget
-    implements PreferredSizeWidget {
-  const HotelHomeNavigationBar({super.key, this.onBack});
-  final VoidCallback? onBack;
-  @override
-  Size get preferredSize => const Size.fromHeight(57);
-  @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      SafeArea(
-        bottom: false,
-        child: SizedBox(
-          height: 56,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: [
-                if (onBack != null) BackButton(onPressed: onBack),
-                Text(
-                  context.l10n.homeFeaturedHotelsTitle,
-                  style: HotelHomeTextStyles.pageTitle(context),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      const Divider(height: 1),
     ],
   );
 }

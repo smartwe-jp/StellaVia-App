@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'my_page_asset_summary.dart' show MyPageHeaderAction;
+
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../home/presentation/support/home_member_profile_reminder_support.dart';
 import '../../../home/presentation/widgets/home_verification_reminder.dart';
-import '../providers/member_profile_providers.dart';
-import '../support/my_page_identity_display.dart';
+import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
 import '../../domain/repositories/verification_entry_repository.dart';
+import '../providers/member_profile_providers.dart';
 import '../support/corporate_progress.dart';
+import '../support/my_page_identity_display.dart';
+import 'my_page_asset_summary.dart' show MyPageHeaderAction;
 
 class MyPageIdentityHeader extends ConsumerWidget {
   const MyPageIdentityHeader({
@@ -55,85 +57,72 @@ class MyPageIdentityHeader extends ConsumerWidget {
     };
     final locale = Localizations.localeOf(context);
     final name = profile == null ? '—' : myPageDisplayName(locale, profile);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 56,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l.mainTabProfile,
-                    style: context.appTextTheme.pageTitle.copyWith(
-                      fontSize: 20,
-                    ),
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MainTabNavigationBar(
+          title: Text(l.mainTabProfile),
+          actions: [
+            IconButton(
+              onPressed: onNotifications,
+              tooltip: l.notificationsTitle,
+              icon: Badge(
+                isLabelVisible: unread > 0,
+                label: Text(unread > 99 ? '99+' : '$unread'),
+                backgroundColor: colors.brandPrimaryBright,
+                child: SvgPicture.asset(
+                  'assets/images/home-unverified-bell.svg',
+                  width: 20,
+                  height: 26,
                 ),
-                IconButton(
-                  onPressed: onNotifications,
-                  tooltip: l.notificationsTitle,
-                  icon: Badge(
-                    isLabelVisible: unread > 0,
-                    label: Text(unread > 99 ? '99+' : '$unread'),
-                    backgroundColor: colors.brandPrimaryBright,
-                    child: SvgPicture.asset(
-                      'assets/images/home-unverified-bell.svg',
-                      width: 20,
-                      height: 26,
-                    ),
-                  ),
-                ),
-                MyPageHeaderAction(icon: Symbols.settings, onTap: onSettings),
-              ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 4),
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  locale.languageCode == 'ja'
-                      ? name.replaceFirst(RegExp(r'\s*さん$'), ' さま')
-                      : name,
-                  style: context.appTextTheme.bodyStrong.copyWith(fontSize: 18),
-                ),
-                if (badge != null)
-                  DecoratedBox(
-                    decoration: ShapeDecoration(
-                      color: badgeBackground,
-                      shape: const StadiumBorder(),
+            MyPageHeaderAction(icon: Symbols.settings, onTap: onSettings),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                locale.languageCode == 'ja'
+                    ? name.replaceFirst(RegExp(r'\s*さん$'), ' さま')
+                    : name,
+                style: context.appTextTheme.bodyStrong.copyWith(fontSize: 18),
+              ),
+              if (badge != null)
+                DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: badgeBackground,
+                    shape: const StadiumBorder(),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 2,
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 2,
-                      ),
-                      child: Text(
-                        badge.$1,
-                        style: context.appTextTheme.caption.copyWith(
-                          color: badgeInk,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10,
-                        ),
+                    child: Text(
+                      badge.$1,
+                      style: context.appTextTheme.caption.copyWith(
+                        color: badgeInk,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 10,
                       ),
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
-          if (entry != null && shouldShowHomeMemberProfileReminder(entry))
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: HomeVerificationReminder(compact: true),
-            ),
-        ],
-      ),
+        ),
+        if (entry != null && shouldShowHomeMemberProfileReminder(entry))
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
+            child: HomeVerificationReminder(compact: true),
+          ),
+      ],
     );
   }
 }

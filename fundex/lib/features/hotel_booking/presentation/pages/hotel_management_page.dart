@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../controllers/hotel_today_checkin_controller.dart';
+import '../providers/hotel_booking_providers.dart';
 import '../providers/hotel_management_providers.dart';
 import '../widgets/hotel_bookings_refresh_scope.dart';
 import '../widgets/hotel_management_actions.dart';
@@ -31,7 +33,14 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
 
   @override
   Widget build(BuildContext context) {
-    final orders = ref.watch(hotelUnpaidOrdersProvider);
+    ref.listen(hotelManagementIdentityProvider, (previous, next) {
+      if (previous != null && previous != next) {
+        ref.invalidate(hotelTodayCheckInControllerProvider);
+      }
+    });
+    final checkIns = ref.watch(hotelManagementIdentityProvider) == null
+        ? const HotelTodayCheckInState(isLoading: true)
+        : ref.watch(hotelTodayCheckInControllerProvider);
     return HotelBookingsRefreshScope(
       onRefresh: _refresh,
       child: Scaffold(
@@ -57,16 +66,15 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
               children: [
                 HotelManagementActions(
                   onOrders: () => _open('/bookings/history'),
-                  onCheckIn: () => _open('/hotel-booking/check-in'),
-                  onCoupons: () => _open('/hotel-booking/coupons'),
                   onContacts: () => _open('/hotel-booking/contacts'),
                 ),
                 const SizedBox(height: 20),
-                HotelManagementUnpaidOrders(
-                  orders: orders,
+                HotelManagementCheckIns(
+                  state: checkIns,
                   onRetry: _refresh,
-                  onOrder: (id) =>
-                      _open('/bookings/${Uri.encodeComponent(id)}'),
+                  onCheckIn: (id) => context.push(
+                    '/hotel-booking/check-in/${Uri.encodeComponent(id)}',
+                  ),
                   onSearch: () => context.go('/hotel-booking'),
                 ),
               ],

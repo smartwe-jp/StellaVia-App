@@ -30,7 +30,7 @@ void main() {
     expect(semanticText, isNotNull);
     expect(semanticColors!.brandPrimary, const Color(0xFF4C0679));
     expect(semanticColors.primary, AppColorTokens.fundexAccent);
-    expect(semanticColors.background, const Color(0xFFFFFFFF));
+    expect(semanticColors.background, const Color(0xFFF9F7F5));
     expect(theme.scaffoldBackgroundColor, semanticColors.background);
     expect(semanticColors.surface, const Color(0xFFFFFFFF));
     expect(theme.cardTheme.color, semanticColors.surface);

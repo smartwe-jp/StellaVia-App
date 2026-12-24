@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:fundex/features/hotel_booking/domain/usecases/fetch_hotel_today_checkins_usecase.dart';
 import 'package:fundex/features/hotel_booking/domain/entities/hotel_models.dart';
 import 'package:fundex/features/hotel_booking/domain/usecases/fetch_hotel_order_list_usecase.dart';
 import 'package:fundex/features/hotel_booking/presentation/providers/hotel_booking_providers.dart';
@@ -17,6 +18,16 @@ import 'package:fundex/features/host_miles/domain/repositories/host_miles_reposi
 import 'package:fundex/features/host_miles/presentation/providers/host_miles_providers.dart';
 import 'package:fundex/features/hotel_booking/presentation/providers/hotel_management_providers.dart';
 import 'package:fundex/features/hotel_booking/presentation/pages/hotel_management_page.dart';
+
+class _TodayCheckIns implements FetchHotelTodayCheckInsUseCase {
+  List<HotelTodayCheckIn> items = [];
+  bool offline = false;
+  @override
+  Future<List<HotelTodayCheckIn>> call({required String languageCode}) async {
+    if (offline) throw StateError('offline');
+    return items;
+  }
+}
 
 class FakeMiles extends HostMilesRepository {
   var calls = 0;
@@ -152,6 +163,50 @@ void main() {
       expect(orders.pages, [1, 2]);
     },
   );
+  test(
+    'management check-ins survive a refresh failure and clear on retry',
+    () async {
+      final checkIns = _TodayCheckIns()
+        ..items = [
+          const HotelTodayCheckIn(
+            id: 'stay',
+            hotelName: 'Hotel',
+            buildingName: '',
+            hotelImageUrl: '',
+            hotelAddress: '',
+            checkIn: '',
+            checkOut: '',
+            orderStatus: '',
+            orderStatusCode: null,
+            paymentStatus: '',
+            paymentStatusCode: null,
+            totalAmount: null,
+            roomNo: '',
+            checkedIn: false,
+          ),
+        ];
+      final c = ProviderContainer(
+        overrides: [
+          fetchHotelTodayCheckInsUseCaseProvider.overrideWithValue(checkIns),
+          hotelLocaleLanguageCodeProvider.overrideWithValue('JP'),
+        ],
+      );
+      addTearDown(c.dispose);
+      final provider = hotelTodayCheckInControllerProvider;
+      c.listen(provider, (_, __) {});
+      await Future<void>.delayed(Duration.zero);
+      expect(c.read(provider).items.single.id, 'stay');
+      checkIns.offline = true;
+      await c.read(provider.notifier).refresh();
+      expect(c.read(provider).error, isNotNull);
+      expect(c.read(provider).items.single.id, 'stay');
+      checkIns.offline = false;
+      checkIns.items = [];
+      await c.read(provider.notifier).refresh();
+      expect(c.read(provider).error, isNull);
+      expect(c.read(provider).items, isEmpty);
+    },
+  );
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('management layout and all entries $locale', (tester) async {
       tester.view.physicalSize = const Size(393, 852);
@@ -161,8 +216,6 @@ void main() {
       final key = GlobalKey();
       final destinations = [
         '/bookings/history',
-        '/hotel-booking/check-in',
-        '/hotel-booking/coupons',
         '/hotel-booking/contacts',
         '/hotel-booking',
       ];
@@ -184,8 +237,11 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            hotelManagementIdentityProvider.overrideWith((ref) => null),
-            hotelUnpaidOrdersProvider.overrideWith((_) => const AsyncData([])),
+            hotelManagementIdentityProvider.overrideWithValue(('A', 1, 'A')),
+            fetchHotelTodayCheckInsUseCaseProvider.overrideWithValue(
+              _TodayCheckIns(),
+            ),
+            hotelLocaleLanguageCodeProvider.overrideWithValue('JP'),
             hotelManagementTierProvider.overrideWith(
               (ref) => const AsyncData(
                 HostMilesTier(currentBookingRooms: 1, maxRooms: 3),
@@ -208,10 +264,12 @@ void main() {
       final l = AppLocalizations.of(
         tester.element(find.byType(HotelManagementPage)),
       );
+      expect(find.text(l.hotelQuickActionCoupons), findsNothing);
+      expect(find.text(l.hotelManagementUnpaidOrders), findsNothing);
+      expect(find.text(l.hotelTodayCheckInTitle), findsOneWidget);
+      expect(find.text(l.hotelTodayCheckInEmpty), findsOneWidget);
       final labels = [
         l.hotelQuickActionOrders,
-        l.hotelQuickActionCheckIn,
-        l.hotelQuickActionCoupons,
         l.hotelOrderDetailGuestInfo,
         l.homeFindHotels,
       ];

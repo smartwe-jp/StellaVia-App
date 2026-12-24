@@ -46,11 +46,14 @@ class HotelTodayCheckInController
   final String _languageCode;
 
   Future<void> refresh() async {
+    if (!mounted || state.isLoading) return;
     state = state.copyWith(isLoading: true, error: null);
     try {
       final items = await _fetchTodayCheckIns(languageCode: _languageCode);
+      if (!mounted) return;
       state = state.copyWith(items: items, isLoading: false, error: null);
     } catch (error) {
+      if (!mounted) return;
       state = state.copyWith(isLoading: false, error: error);
     }
   }

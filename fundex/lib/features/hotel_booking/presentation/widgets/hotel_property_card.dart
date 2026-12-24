@@ -29,6 +29,7 @@ class HotelPropertyCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final nameStyle = HotelHomeTextStyles.hotelName(context);
     return AppCard(
+      variant: bookingList ? AppCardVariant.filled : AppCardVariant.outlined,
       backgroundColor: colors.surface,
       borderColor: colors.borderSoft,
       borderRadius: BorderRadius.circular(20),

@@ -1,4 +1,3 @@
-import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -6,33 +5,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
-import '../../../../app/network/app_network_connectivity_providers.dart';
 import '../../../../app/navigation/app_root_tab_refresh.dart';
-import '../providers/home_featured_hotels_provider.dart';
-import '../providers/home_banners_provider.dart';
-import '../widgets/home_miles_hotels_section.dart';
-import '../widgets/home_featured_section.dart';
-import '../widgets/home_featured_fund_card.dart';
-import '../widgets/home_member_fund_card.dart';
+import '../../../../app/network/app_network_connectivity_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 import '../../../investment/domain/entities/fund_project.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
+import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
 import '../../../member_profile/presentation/providers/member_profile_providers.dart';
-
-import '../widgets/home_redesign_header.dart';
-import '../widgets/home_member_shortcuts.dart';
-import '../widgets/home_service_banners.dart';
-import '../widgets/home_verification_reminder.dart';
-import '../widgets/home_contact_verification_reminders.dart';
-import '../../../settings/presentation/providers/settings_two_factor_providers.dart';
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
-import '../widgets/home_miles_refresh_scope.dart';
+import '../../../settings/presentation/providers/settings_two_factor_providers.dart';
+import '../providers/home_banners_provider.dart';
+import '../providers/home_featured_hotels_provider.dart';
 import '../providers/home_miles_providers.dart';
-import '../widgets/home_simulation_card.dart';
 import '../support/home_design_theme.dart';
 import '../support/home_featured_projects.dart';
+import '../widgets/home_contact_verification_reminders.dart';
+import '../widgets/home_featured_fund_card.dart';
+import '../widgets/home_featured_section.dart';
+import '../widgets/home_member_fund_card.dart';
+import '../widgets/home_member_shortcuts.dart';
+import '../widgets/home_miles_hotels_section.dart';
+import '../widgets/home_miles_refresh_scope.dart';
+import '../widgets/home_redesign_header.dart';
+import '../widgets/home_service_banners.dart';
+import '../widgets/home_simulation_card.dart';
+import '../widgets/home_verification_reminder.dart';
 
 const _showMemberBanners = false;
 const _showMemberQuickActions = false;
@@ -103,7 +103,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                   ? context.appColors.surface
                   : HomeDesignTheme.background(context),
               navigationBar: PreferredSize(
-                preferredSize: Size.fromHeight(isAuthenticated ? 52 : 56),
+                preferredSize: MainTabNavigationBar.size,
                 child: HomeTabHeader(isAuthenticated: isAuthenticated),
               ),
             ),
