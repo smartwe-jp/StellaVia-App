@@ -3,8 +3,8 @@ import 'package:fundex/app/storage/app_storage_providers.dart';
 import 'package:fundex/features/guest_onboarding/presentation/providers/welcome_campaign_provider.dart';
 import 'package:fundex/features/auth/presentation/pages/register_page.dart';
 import 'package:fundex/features/guest_onboarding/presentation/pages/guest_welcome_page.dart';
-import 'package:fundex/features/home/presentation/controllers/home_simulation_controller.dart';
-import 'package:fundex/features/home/presentation/pages/home_simulation_page.dart';
+import 'package:fundex/features/home/presentation/widgets/home_service_banners.dart';
+import 'package:fundex/features/home/presentation/widgets/home_simulation_card.dart';
 import 'dart:io';
 import 'package:fundex/features/investment/data/datasources/fund_project_favorites_local_data_source.dart';
 import 'package:fundex/features/investment/presentation/providers/fund_project_favorite_providers.dart';
@@ -12,7 +12,7 @@ import 'package:fundex/features/home/presentation/widgets/home_featured_section.
 import 'package:fundex/features/investment/domain/entities/fund_project.dart';
 import 'package:fundex/features/investment/presentation/providers/fund_project_providers.dart';
 import 'package:fundex/features/main_shell/presentation/widgets/main_shell_bottom_bar.dart';
-import 'package:core_ui_kit/core_ui_kit.dart' show AppBottomTabBar, AppButton;
+import 'package:core_ui_kit/core_ui_kit.dart' show AppBottomTabBar;
 import 'package:fundex/features/home/presentation/pages/home_overview_tab_page.dart';
 
 import 'package:core_network/core_network.dart';
@@ -341,6 +341,8 @@ void main() {
         await tester.binding.setSurfaceSize(const Size(480, 1600));
         addTearDown(() => tester.binding.setSurfaceSize(null));
         await finishNavigation();
+        await tester.pump(const Duration(seconds: 3));
+        await finishNavigation();
         final welcome = find.byType(GuestWelcomePage);
         expect(welcome, findsOneWidget);
         final l = AppLocalizations.of(tester.element(welcome));
@@ -357,27 +359,19 @@ void main() {
         await finishNavigation();
         expect(find.byType(HomeOverviewTabPage), findsOneWidget);
         expect(find.byType(AppBottomTabBar), findsNothing);
-        expect(find.text(l.homeLearnService), findsOneWidget);
-        tester.view.padding = FakeViewPadding(
-          bottom: 34 * tester.view.devicePixelRatio,
+        expect(find.byType(HomeServiceBanners), findsOneWidget);
+        expect(find.byType(HomeSimulationCard), findsNothing);
+        expect(find.text(l.homeFeaturedHotelsTitle), findsNothing);
+        expect(find.text(l.homeRegisterFree), findsOneWidget);
+        expect(find.text(l.homeMemberFundsTitle), findsOneWidget);
+        expect(
+          find.byTooltip(
+            MaterialLocalizations.of(
+              tester.element(find.byType(HomeOverviewTabPage)),
+            ).backButtonTooltip,
+          ),
+          findsNothing,
         );
-        addTearDown(tester.view.resetPadding);
-        await tester.pump();
-        final back = find.byTooltip(
-          MaterialLocalizations.of(
-            tester.element(find.byType(HomeOverviewTabPage)),
-          ).backButtonTooltip,
-        );
-        final register = find.text(l.homeRegisterFree);
-        expect(back, findsNothing);
-        final registerButton = find.ancestor(
-          of: register,
-          matching: find.byType(AppButton),
-        );
-        final pageBottom = tester
-            .getBottomLeft(find.byType(HomeOverviewTabPage))
-            .dy;
-        expect(pageBottom - tester.getBottomLeft(registerButton).dy, 34);
         await tester.dragFrom(const Offset(1, 120), const Offset(400, 0));
         await finishNavigation();
         expect(welcome, findsOneWidget);
@@ -395,35 +389,19 @@ void main() {
         expect(tester.getCenter(tagline).dy, closeTo(restingY, 1));
         await tester.dragFrom(const Offset(160, 390), const Offset(0, -100));
         await finishNavigation();
-        for (final entry in {
-          l.homeFeaturedFundsTitle: l.fundListTitle,
-          l.homeFeaturedHotelsTitle: l.homeBookWithMiles,
-        }.entries) {
-          final section = find.byWidgetPredicate(
-            (w) => w is HomeFeaturedSection && w.title == entry.key,
-          );
-          final action = find.descendant(
-            of: section,
-            matching: find.text(l.homeViewAllAction),
-          );
-          await tester.ensureVisible(action);
-          await tester.tap(action);
-          await finishNavigation();
-          expect(find.text(entry.value), findsOneWidget);
-          expect(find.byType(MainShellBottomBar), findsNothing);
-          await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
-          await finishNavigation();
-          expect(find.byType(HomeOverviewTabPage), findsOneWidget);
-        }
-        await tester.ensureVisible(find.text(l.homeSimulationTitle));
-        await tester.tap(find.text(l.homeSimulationTitle));
-        await finishNavigation();
-        final scope = ProviderScope.containerOf(
-          tester.element(find.byType(HomeSimulationPage)),
+        final action = find.descendant(
+          of: find.byType(HomeFeaturedSection),
+          matching: find.text(l.homeFeaturedFundsViewAll),
         );
-        expect(scope.read(homeSimulationInputProvider).principal, 100000);
-        await tester.ensureVisible(find.text(l.simRegister));
-        await tester.tap(find.text(l.simRegister));
+        await tester.ensureVisible(action);
+        await tester.tap(action);
+        await finishNavigation();
+        expect(find.text(l.fundListTitle), findsOneWidget);
+        expect(find.byType(MainShellBottomBar), findsNothing);
+        await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
+        await finishNavigation();
+        expect(find.byType(HomeOverviewTabPage), findsOneWidget);
+        await tester.tap(find.text(l.homeRegisterFree));
         await finishNavigation();
         expect(find.text(l.signupPersonalBank), findsOneWidget);
         expect(find.text(l.signupCorporateCertificate), findsNothing);
@@ -465,6 +443,7 @@ void main() {
         );
         await tester.ensureVisible(find.text(l.signupCorporateContinue));
         await tester.tap(find.text(l.signupCorporateContinue));
+        await finishNavigation();
         await finishNavigation();
         expect(
           find.byType(CorporateVerificationGuide, skipOffstage: false),

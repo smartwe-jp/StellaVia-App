@@ -1,3 +1,5 @@
+import 'package:fundex/features/home/presentation/widgets/home_member_fund_card.dart';
+import 'package:fundex/features/investment/domain/entities/fund_project.dart';
 import 'package:fundex/features/home/presentation/widgets/home_simulation_card.dart';
 import 'package:fundex/features/home/presentation/widgets/home_quick_actions.dart';
 import 'package:fundex/features/home/presentation/widgets/home_miles_data_sections.dart';
@@ -29,7 +31,7 @@ import '../../hotel_booking/hotel_host_miles_fakes.dart';
 void main() {
   setUpAll(() => initializeDateFormatting());
   for (final entry in <(String, Widget, double)>[
-    ('home', const HomeOverviewTabPage(), 56),
+    ('home', const HomeOverviewTabPage(), 52),
     ('hotel', const HotelBookingTabPage(), 57),
   ]) {
     testWidgets('${entry.$1} observes shell reveal without shrinking navigation', (
@@ -55,7 +57,11 @@ void main() {
                   : AppNetworkAvailability.online,
             ),
           ),
-          fundProjectListProvider.overrideWith((ref) async => []),
+          fundProjectListProvider.overrideWith(
+            (ref) async => const [
+              FundProject(id: '1', projectName: 'Guest fund'),
+            ],
+          ),
           homeFeaturedHotelsProvider.overrideWith((ref) async {
             hotelLoads++;
             return HomeFeaturedHotels(
@@ -143,18 +149,18 @@ void main() {
           expect(rect.bottom, tester.getTopLeft(list).dy);
         }
 
-        final carousel = tester.getRect(find.byType(HomeServiceBanners));
-        expect(carousel.topLeft, tester.getTopLeft(list));
-        expect(carousel.width, tester.getSize(list).width);
-        expect(tester.getTopLeft(find.byType(PageView).first).dy, carousel.top);
+        expect(find.byType(HomeServiceBanners), findsOneWidget);
+        expect(find.text('Guest fund'), findsOneWidget);
+        expect(find.byType(HomeMemberFundCard), findsOneWidget);
+        await tester.pumpAndSettle();
         final strings = AppLocalizations.of(tester.element(list));
+        expect(find.text(strings.homeMemberFundsTitle), findsOneWidget);
+        final register = find.text(strings.homeRegisterFree);
+        final registerPosition = tester.getCenter(register);
         expect(find.text(strings.homeQuickActionsTitle), findsNothing);
         expect(find.byType(HomeMilesAccountSection), findsNothing);
         expect(find.byType(HomeQuickActions), findsNothing);
-        expect(
-          tester.getTopLeft(find.byType(HomeSimulationCard)).dy,
-          carousel.bottom + 12,
-        );
+        expect(find.byType(HomeSimulationCard), findsNothing);
         expectBannerBelowNavigation();
         final scroll = tester.widget<ListView>(list).controller!;
         await tester.drag(banner, const Offset(0, -50));
@@ -185,7 +191,8 @@ void main() {
           scroll.jumpTo(0);
           await tester.pumpAndSettle();
         }
-        expect(hotelLoads, 1);
+        expect(tester.getCenter(register), registerPosition);
+        expect(hotelLoads, 0);
         expect(tester.takeException(), isNull);
       }
       await tester.pumpWidget(const SizedBox());

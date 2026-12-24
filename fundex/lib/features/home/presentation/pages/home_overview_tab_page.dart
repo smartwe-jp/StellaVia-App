@@ -8,7 +8,6 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/navigation/app_root_tab_refresh.dart';
 import '../../../../app/network/app_network_connectivity_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
-import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 import '../../../investment/domain/entities/fund_project.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
@@ -18,16 +17,13 @@ import '../../../member_profile/presentation/providers/member_profile_providers.
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
 import '../../../settings/presentation/providers/settings_two_factor_providers.dart';
 import '../providers/home_banners_provider.dart';
-import '../providers/home_featured_hotels_provider.dart';
 import '../providers/home_miles_providers.dart';
 import '../support/home_design_theme.dart';
 import '../support/home_featured_projects.dart';
 import '../widgets/home_contact_verification_reminders.dart';
-import '../widgets/home_featured_fund_card.dart';
 import '../widgets/home_featured_section.dart';
 import '../widgets/home_member_fund_card.dart';
 import '../widgets/home_member_shortcuts.dart';
-import '../widgets/home_miles_hotels_section.dart';
 import '../widgets/home_miles_refresh_scope.dart';
 import '../widgets/home_redesign_header.dart';
 import '../widgets/home_service_banners.dart';
@@ -69,10 +65,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
         AppNetworkAvailability.online;
     final networkAccessState = ref.watch(appNetworkAccessStateProvider);
     final isAuthenticated = authState.asData?.value ?? false;
-    final isGuest = authState.asData?.value == false;
-    final featuredHotels = isGuest
-        ? ref.watch(homeFeaturedHotelsProvider)
-        : null;
     final asyncProjects = ref.watch(fundProjectListProvider);
     final projects = asyncProjects.valueOrNull ?? const <FundProject>[];
     final featuredProjects = homeFeaturedProjects(
@@ -80,14 +72,9 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
       signedIn: isAuthenticated,
     );
     final featuredFundCards = featuredProjects
-        .map(
-          (project) => isAuthenticated
-              ? HomeMemberFundCard(project: project)
-              : HomeFeaturedFundCard(project: project),
-        )
+        .map((project) => HomeMemberFundCard(project: project))
         .toList(growable: false);
     final loadError = asyncProjects.asError;
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return HomeMilesRefreshScope(
       onRefresh: () => _refreshHomeMiles(ref),
@@ -123,15 +110,15 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
             Expanded(
               child: _withTabRefresh(
                 RefreshIndicator(
-                  onRefresh: () =>
-                      _refreshHomeOverviewTab(ref, refreshHotels: isGuest),
+                  onRefresh: () => _refreshHomeOverviewTab(ref),
                   child: ListView(
                     key: const Key('home_tab_content'),
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(bottom: 24),
                     children: [
-                      if (isGuest || (isAuthenticated && _showMemberBanners))
+                      if (authState.asData?.value == false ||
+                          (isAuthenticated && _showMemberBanners))
                         HomeServiceBanners(memberLayout: isAuthenticated),
                       if (isAuthenticated)
                         const Padding(
@@ -184,10 +171,8 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                       ),
                       if (featuredFundCards.isNotEmpty) ...[
                         HomeFeaturedSection(
-                          memberFunds: isAuthenticated,
-                          title: isAuthenticated
-                              ? l10n.homeMemberFundsTitle
-                              : l10n.homeFeaturedFundsTitle,
+                          memberFunds: true,
+                          title: l10n.homeMemberFundsTitle,
                           actionLabel: l10n.homeFeaturedFundsViewAll,
                           onActionTap: () {
                             if (isAuthenticated) {
@@ -199,7 +184,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                           cards: featuredFundCards,
                         ),
                       ],
-                      if (isGuest || (isAuthenticated && _showMemberSimulation))
+                      if (isAuthenticated && _showMemberSimulation)
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                           child: HomeSimulationCard(
@@ -210,11 +195,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                                   : '/home/simulation',
                             ),
                           ),
-                        ),
-                      if (featuredHotels != null)
-                        HomeMilesHotelsSection(
-                          state: featuredHotels,
-                          onViewAll: () => context.go(hotelMilesTabLocation),
                         ),
                       const SizedBox(height: 20),
                     ],
@@ -228,7 +208,9 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                   18,
                   12,
                   18,
-                  widget._guestGuide ? bottomInset : 12,
+                  widget._guestGuide
+                      ? MediaQuery.paddingOf(context).bottom
+                      : 12,
                 ),
                 child: AppButton(
                   label: l10n.homeRegisterFree,
@@ -257,32 +239,24 @@ bool get _isApplePlatform =>
     (defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS);
 
-Future<void> _refreshHomeOverviewTab(
-  WidgetRef ref, {
-  bool refreshHotels = false,
-}) async {
+Future<void> _refreshHomeOverviewTab(WidgetRef ref) async {
   if (shouldSkipAppNetworkRefresh(ref)) return;
-  ref.invalidate(homeVerificationReminderProvider);
-  if (ref.read(isAuthenticatedProvider).asData?.value == true) {
+  final signedIn = ref.read(isAuthenticatedProvider).asData?.value == true;
+  if (signedIn) {
+    ref.invalidate(homeVerificationReminderProvider);
     ref.invalidate(settingsRemoteVerificationStatusProvider);
     ref.invalidate(settingsEmailVerifiedProvider);
+    ref.invalidate(memberProfileDetailsProvider);
   }
-  ref.invalidate(fundProjectListProvider);
-  ref.invalidate(memberProfileDetailsProvider);
   await Future.wait<void>([
-    _refreshHomeMiles(ref),
-    refreshRootTabSharedData(ref),
-    if (_showMemberBanners ||
-        ref.read(isAuthenticatedProvider).asData?.value == false)
+    if (signedIn) _refreshHomeMiles(ref),
+    if (signedIn) refreshRootTabSharedData(ref),
+    if (!signedIn || _showMemberBanners)
       ref
           .refresh(homeBannersProvider.future)
           .then<void>((_) {}, onError: (Object _) {}),
     ref.refresh(fundProjectListProvider.future).then((_) {}),
-    if (refreshHotels)
-      ref
-          .refresh(homeFeaturedHotelsProvider.future)
-          .then<void>((_) {}, onError: (Object _) {}),
-    ref.refresh(memberProfileDetailsProvider.future).then((_) {}),
+    if (signedIn) ref.refresh(memberProfileDetailsProvider.future).then((_) {}),
   ]);
 }
 
