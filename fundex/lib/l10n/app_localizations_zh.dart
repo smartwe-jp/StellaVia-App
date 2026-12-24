@@ -7689,6 +7689,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hostManageFundTabDividend => '分红实绩';
 
   @override
+  String get hostManageFundEmptyHint => '您可以在宿主基金列表中选择感兴趣的基金并申请。';
+
+  @override
+  String get hostManageFundPendingHint => '申请后待入金的基金将在这里显示。';
+
+  @override
+  String get hostManageFundWithdraw => '撤回申请';
+
+  @override
+  String get hostManageFundOperatingUnits => '运用口数';
+
+  @override
+  String get hostManageFundDistribution => '分配明细';
+
+  @override
   String get hostManageFundEmptyApplying => '暂无应募中的基金';
 
   @override
@@ -16782,6 +16797,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hostManageFundTabDividend => '配息實績';
+
+  @override
+  String get hostManageFundEmptyHint => '您可以在宿主基金列表中選擇感興趣的基金並申請。';
+
+  @override
+  String get hostManageFundPendingHint => '申請後待入金的基金將在這裡顯示。';
+
+  @override
+  String get hostManageFundWithdraw => '撤回申請';
+
+  @override
+  String get hostManageFundOperatingUnits => '運用口數';
+
+  @override
+  String get hostManageFundDistribution => '分配明細';
 
   @override
   String get hostManageFundEmptyApplying => '暫無應募中的基金';

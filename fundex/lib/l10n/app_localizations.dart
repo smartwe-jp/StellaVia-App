@@ -14691,6 +14691,36 @@ abstract class AppLocalizations {
   /// **'Dividend history'**
   String get hostManageFundTabDividend;
 
+  /// No description provided for @hostManageFundEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse host funds and apply for a fund that interests you.'**
+  String get hostManageFundEmptyHint;
+
+  /// No description provided for @hostManageFundPendingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications awaiting payment will appear here.'**
+  String get hostManageFundPendingHint;
+
+  /// No description provided for @hostManageFundWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw application'**
+  String get hostManageFundWithdraw;
+
+  /// No description provided for @hostManageFundOperatingUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units in operation'**
+  String get hostManageFundOperatingUnits;
+
+  /// No description provided for @hostManageFundDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution details'**
+  String get hostManageFundDistribution;
+
   /// No description provided for @hostManageFundEmptyApplying.
   ///
   /// In en, this message translates to:

@@ -11,6 +11,10 @@ extension AssetInvestmentMapping on AssetInvestmentDto {
       investMoneyValid: investMoneyValid,
       beginDate: beginDate,
       endDate: endDate,
+      earningsType: earningsType,
+      earningsRatio: earningsRatio,
+      investorType: investorType,
+      interestRatio: interestRatio,
     );
   }
 }

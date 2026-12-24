@@ -1,29 +1,17 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../home/presentation/support/home_member_profile_reminder_support.dart';
 import '../../../home/presentation/widgets/home_verification_reminder.dart';
-import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
 import '../../domain/repositories/verification_entry_repository.dart';
 import '../providers/member_profile_providers.dart';
 import '../support/corporate_progress.dart';
 import '../support/my_page_identity_display.dart';
-import 'my_page_asset_summary.dart' show MyPageHeaderAction;
 
 class MyPageIdentityHeader extends ConsumerWidget {
-  const MyPageIdentityHeader({
-    super.key,
-    required this.onNotifications,
-    required this.onSettings,
-    required this.unread,
-  });
-  final VoidCallback onNotifications;
-  final VoidCallback onSettings;
-  final int unread;
+  const MyPageIdentityHeader({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,26 +48,6 @@ class MyPageIdentityHeader extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MainTabNavigationBar(
-          title: Text(l.mainTabProfile),
-          actions: [
-            IconButton(
-              onPressed: onNotifications,
-              tooltip: l.notificationsTitle,
-              icon: Badge(
-                isLabelVisible: unread > 0,
-                label: Text(unread > 99 ? '99+' : '$unread'),
-                backgroundColor: colors.brandPrimaryBright,
-                child: SvgPicture.asset(
-                  'assets/images/home-unverified-bell.svg',
-                  width: 20,
-                  height: 26,
-                ),
-              ),
-            ),
-            MyPageHeaderAction(icon: Symbols.settings, onTap: onSettings),
-          ],
-        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
           child: Wrap(

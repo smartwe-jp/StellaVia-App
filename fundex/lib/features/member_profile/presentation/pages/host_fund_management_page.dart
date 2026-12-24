@@ -5,8 +5,10 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/host_fund_management_providers.dart';
 import '../providers/mypage_membership_providers.dart';
 import '../support/host_fund_management.dart';
+import '../support/host_fund_theme.dart';
 import '../support/mypage_section_support.dart';
 import '../widgets/host_fund_applications.dart';
+import '../widgets/host_fund_categories.dart';
 import '../widgets/host_fund_holdings.dart';
 import '../widgets/host_fund_returns.dart';
 import 'my_page_section_list_page.dart';
@@ -28,6 +30,7 @@ class HostFundManagementPage extends ConsumerWidget {
     ),
     body: SafeArea(
       top: false,
+      bottom: false,
       child: _FundSections(
         key: ValueKey(ref.watch(myPageMembershipIdentityProvider)),
       ),
@@ -54,53 +57,65 @@ class _FundSectionsState extends ConsumerState<_FundSections> {
   HostFundTab tab = HostFundTab.applying;
   final ranges = <HostFundTab, int>{};
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      AppFilterBar<HostFundTab>(
-        value: tab,
-        height: 54,
-        backgroundColor: context.appColors.surface,
-        items: [
-          for (final t in HostFundTab.values)
-            AppFilterBarItem(value: t, label: t.label(context.l10n)),
-        ],
-        onChanged: (value) => setState(() => tab = value),
+  Widget build(BuildContext context) {
+    final categories = HostFundCategories(
+      value: tab,
+      onChanged: (value) => setState(() => tab = value),
+    );
+    if (tab == HostFundTab.forecast || tab == HostFundTab.dividends) {
+      return SafeArea(top: false, child: _list(categories));
+    }
+    return ColoredBox(
+      color: HostFundTheme(context).background,
+      child: _list(
+        categories,
+        bottomInset: MediaQuery.paddingOf(context).bottom,
       ),
-      Expanded(
-        child: tab == HostFundTab.running
-            ? MyPageSectionListPage.operating(
-                header: HostFundHoldings(tab: tab),
-                onRefreshHeader: () => refreshHoldings(HostFundTab.running),
-              )
-            : tab == HostFundTab.beforeOperation
-            ? RefreshIndicator(
-                onRefresh: () => refreshHoldings(HostFundTab.beforeOperation),
-                child: ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  children: [HostFundHoldings(tab: tab)],
-                ),
-              )
-            : ListView(
-                key: ValueKey(tab),
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                children: [
-                  if (tab == HostFundTab.applying || tab == HostFundTab.pending)
-                    HostFundApplications(
-                      key: ValueKey(tab),
-                      pending: tab == HostFundTab.pending,
-                    )
-                  else
-                    HostFundReturns(
-                      key: ValueKey(tab),
-                      forecast: tab == HostFundTab.forecast,
-                      years: ranges[tab] ?? 1,
-                      onYearsChanged: (value) =>
-                          setState(() => ranges[tab] = value),
-                    ),
-                ],
-              ),
-      ),
-    ],
-  );
+    );
+  }
+
+  Widget _list(Widget categories, {double bottomInset = 0}) {
+    if (tab == HostFundTab.running) {
+      return MyPageSectionListPage.operating(
+        header: categories,
+        operatingChart: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+          child: HostFundHoldings(tab: tab),
+        ),
+        onRefreshHeader: () => refreshHoldings(HostFundTab.running),
+      );
+    }
+    final list = ListView(
+      key: ValueKey(tab),
+      padding: EdgeInsets.only(bottom: bottomInset),
+      physics: const AlwaysScrollableScrollPhysics(),
+      children: [
+        categories,
+        Padding(
+          padding: tab == HostFundTab.forecast || tab == HostFundTab.dividends
+              ? const EdgeInsets.fromLTRB(16, 12, 16, 24)
+              : const EdgeInsets.fromLTRB(16, 20, 16, 24),
+          child: switch (tab) {
+            HostFundTab.beforeOperation ||
+            HostFundTab.running => HostFundHoldings(tab: tab),
+            HostFundTab.applying || HostFundTab.pending => HostFundApplications(
+              key: ValueKey(tab),
+              pending: tab == HostFundTab.pending,
+            ),
+            HostFundTab.forecast || HostFundTab.dividends => HostFundReturns(
+              key: ValueKey(tab),
+              forecast: tab == HostFundTab.forecast,
+              years: ranges[tab] ?? 1,
+              onYearsChanged: (value) => setState(() => ranges[tab] = value),
+            ),
+          },
+        ),
+      ],
+    );
+    if (tab != HostFundTab.beforeOperation) return list;
+    return RefreshIndicator(
+      onRefresh: () => refreshHoldings(HostFundTab.beforeOperation),
+      child: list,
+    );
+  }
 }

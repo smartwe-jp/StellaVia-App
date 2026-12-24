@@ -8190,6 +8190,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hostManageFundTabDividend => 'Dividend history';
 
   @override
+  String get hostManageFundEmptyHint =>
+      'Browse host funds and apply for a fund that interests you.';
+
+  @override
+  String get hostManageFundPendingHint =>
+      'Applications awaiting payment will appear here.';
+
+  @override
+  String get hostManageFundWithdraw => 'Withdraw application';
+
+  @override
+  String get hostManageFundOperatingUnits => 'Units in operation';
+
+  @override
+  String get hostManageFundDistribution => 'Distribution details';
+
+  @override
   String get hostManageFundEmptyApplying => 'No funds currently in application';
 
   @override

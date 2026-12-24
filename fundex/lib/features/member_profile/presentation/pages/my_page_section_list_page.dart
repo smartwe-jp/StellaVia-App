@@ -13,6 +13,8 @@ import '../providers/mypage_providers.dart';
 import '../support/mypage_section_support.dart';
 import '../support/mypage_withdraw_action.dart';
 import '../widgets/my_page_apply_card_detail.dart';
+import '../widgets/host_fund_content.dart';
+import '../widgets/host_fund_position_card.dart';
 import '../widgets/my_page_active_fund_summary_card.dart';
 
 class MyPageSectionListPage extends ConsumerStatefulWidget {
@@ -21,17 +23,20 @@ class MyPageSectionListPage extends ConsumerStatefulWidget {
     required this.sectionType,
     this.initialApplyFilter = MyPageApplyHistoryFilter.all,
   }) : operatingHeader = null,
+       operatingChart = null,
        onRefreshHeader = null;
 
   const MyPageSectionListPage.operating({
     super.key,
     required Widget header,
+    required this.operatingChart,
     this.onRefreshHeader,
   }) : operatingHeader = header,
        sectionType = MyPageSectionType.activeFunds,
        initialApplyFilter = MyPageApplyHistoryFilter.all;
 
   final Widget? operatingHeader;
+  final Widget? operatingChart;
   final Future<void> Function()? onRefreshHeader;
   final MyPageSectionType sectionType;
   final MyPageApplyHistoryFilter initialApplyFilter;
@@ -299,14 +304,19 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
         controller: _scrollController,
         slivers: <Widget>[
           if (widget.operatingHeader case final header?)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: header,
-              ),
-            ),
+            SliverToBoxAdapter(child: header),
+          if (_visibleItemCount > 0 && widget.operatingChart != null)
+            SliverToBoxAdapter(child: widget.operatingChart),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              24 +
+                  (widget.operatingHeader == null
+                      ? 0
+                      : MediaQuery.paddingOf(context).bottom),
+            ),
             sliver: _buildSliverContent(context, formatter: currencyFormatter),
           ),
         ],
@@ -658,19 +668,44 @@ class _MyPageSectionListPageState extends ConsumerState<MyPageSectionListPage> {
         _filteredInvestmentRecords
             .map(
               (record) => Consumer(
-                builder: (context, ref, _) => _buildActiveFundCard(
-                  context,
-                  investmentRecordToGroup(record),
-                  project: ref.watch(holdingProjectProvider(record.projectId)),
-                  seed: MyPageActiveFundDetailSeed.fromRecord(record),
-                  investorType: record.investorType,
-                ),
+                builder: (context, ref, _) {
+                  final project = ref.watch(
+                    holdingProjectProvider(record.projectId),
+                  );
+                  if (widget.operatingHeader != null) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: HostFundPositionCard.operating(
+                        context,
+                        record: record,
+                        project: project,
+                        onTap: _buildActiveFundTapHandler(
+                          context,
+                          investmentRecordToGroup(record),
+                          seed: MyPageActiveFundDetailSeed.fromRecord(record),
+                        ),
+                      ),
+                    );
+                  }
+                  return _buildActiveFundCard(
+                    context,
+                    investmentRecordToGroup(record),
+                    project: project,
+                    seed: MyPageActiveFundDetailSeed.fromRecord(record),
+                    investorType: record.investorType,
+                  );
+                },
               ),
             )
             .toList(growable: false),
     };
 
     if (children.isEmpty) {
+      if (widget.operatingHeader != null) {
+        return SliverToBoxAdapter(
+          child: HostFundEmpty(l10n.hostManageFundEmptyRunning),
+        );
+      }
       return _buildSliverState(
         message: widget.sectionType == MyPageSectionType.pendingApplications
             ? l10n.myPageApplyHistoryEmptyState

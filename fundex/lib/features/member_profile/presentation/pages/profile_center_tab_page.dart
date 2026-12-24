@@ -1,4 +1,3 @@
-import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +13,7 @@ import '../support/member_profile_entry_navigation.dart';
 import '../support/mypage_section_support.dart';
 import '../widgets/my_page_identity_header.dart';
 import '../widgets/my_page_shortcuts.dart';
+import '../widgets/my_page_tab_scaffold.dart';
 import '../widgets/my_page_chart_refresh_scope.dart';
 import '../widgets/my_page_membership_section.dart';
 import '../providers/mypage_membership_providers.dart';
@@ -52,8 +52,6 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
   Widget build(BuildContext context) {
     void openSettings() => context.push('/profile/settings');
     final ref = this.ref;
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
     final unreadNotificationCount = ref.watch(
       notificationsControllerProvider.select((state) => state.unreadCount),
     );
@@ -61,47 +59,27 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
       tabIndex: MainShellTab.profile.index,
       onRefresh: (_) => _refreshPage(),
       scrollController: _scrollController,
-      child: Scaffold(
-        backgroundColor: colors.surface,
-        body: SafeArea(
-          bottom: false,
-          child: Material(
-            color: colors.background,
-            child: RefreshIndicator(
-              onRefresh: _refreshPage,
-              child: ListView(
-                key: const Key('profile_tab_content'),
-                controller: _scrollController,
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.only(bottom: 16),
-                children: <Widget>[
-                  MyPageIdentityHeader(
-                    unread: unreadNotificationCount,
-                    onSettings: openSettings,
-                    onNotifications: () =>
-                        context.push('/profile/notifications'),
-                  ),
-                  const MyPageChartRefreshScope(
-                    child: MyPageMembershipSection(),
-                  ),
-                  MyPageShortcuts(
-                    onSummary: () => context.push('/profile/summary'),
-                    onFunds: () => context.push(hostFundManagementLocation),
-                    onTrades: () =>
-                        context.push('/profile/my/secondary-market'),
-                    onMiles: () => context.push('/profile/miles'),
-                    onBookings: () => context.push('/bookings'),
-                    onSettings: openSettings,
-                    onFaq: () => context.push('/profile/settings/faq'),
-                    onMember: _openMemberProfile,
-                    onDocuments: () =>
-                        context.push('/profile/settings/contracts'),
-                  ),
-                ],
-              ),
-            ),
+      child: MyPageTabScaffold(
+        unread: unreadNotificationCount,
+        onSettings: openSettings,
+        onNotifications: () => context.push('/profile/notifications'),
+        onRefresh: _refreshPage,
+        scrollController: _scrollController,
+        children: [
+          const MyPageIdentityHeader(),
+          const MyPageChartRefreshScope(child: MyPageMembershipSection()),
+          MyPageShortcuts(
+            onSummary: () => context.push('/profile/summary'),
+            onFunds: () => context.push(hostFundManagementLocation),
+            onTrades: () => context.push('/profile/my/secondary-market'),
+            onMiles: () => context.push('/profile/miles'),
+            onBookings: () => context.push('/bookings'),
+            onSettings: openSettings,
+            onFaq: () => context.push('/profile/settings/faq'),
+            onMember: _openMemberProfile,
+            onDocuments: () => context.push('/profile/settings/contracts'),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -9,6 +9,8 @@ import '../providers/mypage_providers.dart';
 import '../support/host_fund_management.dart';
 import '../support/mypage_withdraw_action.dart';
 import 'host_fund_content.dart';
+import 'host_fund_card.dart';
+import '../support/host_fund_theme.dart';
 import 'host_fund_bank_sheet.dart';
 
 class HostFundApplications extends ConsumerStatefulWidget {
@@ -31,7 +33,20 @@ class _ApplicationsState extends ConsumerState<HostFundApplications> {
       retry: () => ref.invalidate(provider),
       builder: (data) {
         final pages = (data.total / 10).ceil();
+        final pagerStyle = OutlinedButton.styleFrom(
+          backgroundColor: context.appColors.surface,
+          foregroundColor: context.appColors.textPrimary,
+          side: BorderSide(color: context.appColors.border),
+          minimumSize: const Size(0, 32),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          textStyle: Theme.of(context).textTheme.labelSmall?.copyWith(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+          ),
+        );
         return Column(
+          spacing: 12,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (data.rows.isEmpty)
@@ -39,6 +54,7 @@ class _ApplicationsState extends ConsumerState<HostFundApplications> {
                 widget.pending
                     ? l.hostManageFundEmptyPending
                     : l.hostManageFundEmptyApplying,
+                pending: widget.pending,
               ),
             for (final record in data.rows)
               _ApplicationCard(
@@ -48,16 +64,23 @@ class _ApplicationsState extends ConsumerState<HostFundApplications> {
               ),
             if (pages > 1 || page > 1)
               Wrap(
-                alignment: WrapAlignment.center,
+                alignment: WrapAlignment.end,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 10,
                 children: [
-                  TextButton(
+                  OutlinedButton(
+                    style: pagerStyle,
                     onPressed: page > 1 ? () => setState(() => page--) : null,
                     child: Text(l.myPageMilesHistoryPrev),
                   ),
-                  Text('$page / ${pages == 0 ? 1 : pages}'),
-                  TextButton(
+                  Text(
+                    '$page / ${pages == 0 ? 1 : pages}',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: HostFundTheme(context).muted,
+                    ),
+                  ),
+                  OutlinedButton(
+                    style: pagerStyle,
                     onPressed: page < pages
                         ? () => setState(() => page++)
                         : null,
@@ -110,62 +133,83 @@ class _ApplicationCard extends StatelessWidget {
     final l = context.l10n,
         locale = Localizations.localeOf(context).toLanguageTag();
     final id = record.projectId?.trim();
-    return FundMyPageProjectCard(
+    final canCancel =
+        (record.status == 0 || record.status == 2) &&
+        record.processId?.trim().isNotEmpty == true;
+    final months = record.period?.trim() ?? '';
+    final due = pendingDepositDeadline(record);
+    final amounts = FundFieldPair(
+      HostFundField(
+        l.hostManageFundApplyUnits,
+        fundMoney(record.applyNum, locale),
+        unit: l.lotteryApplyStep1UnitSuffix,
+        numeric: true,
+      ),
+      HostFundField(
+        l.hostManageFundApplyAmount,
+        fundMoney(record.applyMoney, locale),
+        unit: l.myPageChartYenUnit,
+        numeric: true,
+      ),
+    );
+    return HostFundCard(
       title: record.projectName,
-      accentColor: context.appColors.primary,
       onTap: id == null || id.isEmpty
           ? null
           : () => context.push('/funds/${Uri.encodeComponent(id)}'),
-      rows: [
-        if (!pending) ...[
-          FundLabeledValue(
-            label: l.hostManageFundYield,
-            value: applyYield(record, l),
+      cells: [
+        if (!pending)
+          FundFieldPair(
+            HostFundYield(applyYield(record, l)),
+            num.tryParse(months) == null
+                ? HostFundField(
+                    l.hostManageFundPeriod,
+                    applicationPeriod(record, l),
+                  )
+                : HostFundField(
+                    l.hostManageFundPeriod,
+                    months,
+                    numeric: true,
+                    unit: l.hostManageFundMonthUnit,
+                  ),
           ),
-          FundLabeledValue(
-            label: l.hostManageFundPeriod,
-            value: applicationPeriod(record, l),
-          ),
-        ],
-        FundLabeledValue(
-          label: l.hostManageFundApplyUnits,
-          value:
-              '${fundMoney(record.applyNum, locale)} ${l.lotteryApplyStep1UnitSuffix}',
-        ),
-        FundLabeledValue(
-          label: l.hostManageFundApplyAmount,
-          value:
-              '${fundMoney(record.applyMoney, locale)} ${l.myPageChartYenUnit}',
-        ),
+        amounts,
         if (pending)
-          FundLabeledValue(
-            label: l.hostManageFundDepositDue,
-            value:
-                pendingDepositDeadline(record) ??
-                l.myPageApplyStatusPendingConfirmation,
-          ),
-      ],
-      footer: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          if (pending)
-            OutlinedButton(
-              onPressed: () => AppBottomSheet.showAdaptive(
+          FundFieldPair(
+            HostFundField(
+              l.hostManageFundDepositDue,
+              due ?? l.myPageApplyStatusPendingConfirmation,
+              numeric: due != null,
+              color: HostFundTheme(context).accent,
+            ),
+            HostFundField(
+              l.hostManageFundBankAccount,
+              l.hostManageFundBankConfirm,
+              onTap: () => AppBottomSheet.showAdaptive(
                 context: context,
                 useRootNavigator: true,
                 builder: (_) => HostFundBankSheet(projectId: id),
               ),
-              child: Text(l.hostManageFundBankConfirm),
             ),
-          if ((record.status == 0 || record.status == 2) &&
-              record.processId?.trim().isNotEmpty == true)
-            OutlinedButton(
+          ),
+      ],
+      footer: canCancel
+          ? OutlinedButton(
               onPressed: cancel,
-              child: Text(l.myPageCancelRequestAction),
-            ),
-        ],
-      ),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 44),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                foregroundColor: context.appColors.primary,
+                side: BorderSide(color: context.appColors.primary),
+                textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
+                shape: const StadiumBorder(),
+              ),
+              child: Text(l.hostManageFundWithdraw),
+            )
+          : null,
     );
   }
 }

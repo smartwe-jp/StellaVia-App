@@ -11,7 +11,9 @@ class MyPageBalanceRing extends StatefulWidget {
     required this.unit,
     required this.label,
     required this.holdings,
+    this.fundManagement = false,
   });
+  final bool fundManagement;
   final String value, unit, label;
   final List<AssetInvestment> holdings;
   @override
@@ -32,20 +34,24 @@ class _MyPageBalanceRingState extends State<MyPageBalanceRing> {
     return Column(
       children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 228),
+          constraints: BoxConstraints(
+            maxWidth: widget.fundManagement ? 260 : 228,
+          ),
           child: AspectRatio(
             aspectRatio: 1,
             child: LayoutBuilder(
               builder: (context, box) {
                 final radius = box.maxWidth / 2;
+                final inner = widget.fundManagement ? 0.52 : .60;
+                final outer = widget.fundManagement ? 0.72 : .93;
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTapUp: (tap) {
                     final offset = tap.localPosition - Offset(radius, radius);
                     int? hit;
                     if (sum > 0 &&
-                        offset.distance >= radius * .60 &&
-                        offset.distance <= radius * .93) {
+                        offset.distance >= radius * inner &&
+                        offset.distance <= radius * outer) {
                       final angle =
                           (math.atan2(offset.dy, offset.dx) + math.pi / 2) %
                           (2 * math.pi);
@@ -67,10 +73,11 @@ class _MyPageBalanceRingState extends State<MyPageBalanceRing> {
                       sum,
                       selected,
                       context.appColors.primarySoft,
+                      widget.fundManagement,
                     ),
                     child: Center(
                       child: FractionallySizedBox(
-                        widthFactor: .58,
+                        widthFactor: widget.fundManagement ? 0.50 : .58,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -109,7 +116,14 @@ class _MyPageBalanceRingState extends State<MyPageBalanceRing> {
 }
 
 class _HoldingsPainter extends CustomPainter {
-  const _HoldingsPainter(this.amounts, this.sum, this.selected, this.track);
+  const _HoldingsPainter(
+    this.amounts,
+    this.sum,
+    this.selected,
+    this.track,
+    this.fundManagement,
+  );
+  final bool fundManagement;
   final List<int> amounts;
   final int sum;
   final int? selected;
@@ -119,11 +133,11 @@ class _HoldingsPainter extends CustomPainter {
     final r = size.shortestSide / 2;
     final rect = Rect.fromCircle(
       center: size.center(Offset.zero),
-      radius: r * .75,
+      radius: r * (fundManagement ? 0.62 : .75),
     );
     final paint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = r * .30
+      ..strokeWidth = r * (fundManagement ? 0.20 : .30)
       ..color = track;
     canvas.drawOval(rect, paint);
     if (sum == 0) return;
@@ -133,7 +147,8 @@ class _HoldingsPainter extends CustomPainter {
       paint
         ..color = MyPageChartDisplay
             .ringColors[i % MyPageChartDisplay.ringColors.length]
-        ..strokeWidth = r * (i == selected ? .35 : .30);
+        ..strokeWidth =
+            r * ((fundManagement ? 0.20 : .30) + (i == selected ? 0.05 : 0));
       canvas.drawArc(rect, start, sweep, false, paint);
       start += sweep;
     }
@@ -141,5 +156,8 @@ class _HoldingsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HoldingsPainter old) =>
-      old.amounts != amounts || old.selected != selected || old.track != track;
+      old.fundManagement != fundManagement ||
+      old.amounts != amounts ||
+      old.selected != selected ||
+      old.track != track;
 }

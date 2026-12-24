@@ -18,7 +18,8 @@ import 'package:fundex/features/member_profile/domain/entities/mypage_models.dar
 import 'package:fundex/features/member_profile/domain/repositories/mypage_repository.dart';
 import 'package:fundex/features/member_profile/presentation/pages/host_fund_management_page.dart';
 import 'package:fundex/features/member_profile/presentation/support/mypage_section_support.dart';
-import 'package:fundex/features/member_profile/presentation/widgets/my_page_active_fund_summary_card.dart';
+import 'package:fundex/features/member_profile/presentation/widgets/host_fund_card.dart';
+import 'package:fundex/features/member_profile/presentation/widgets/host_fund_position_card.dart';
 import 'package:fundex/features/member_profile/presentation/providers/host_fund_management_providers.dart';
 import 'package:fundex/features/member_profile/presentation/providers/member_profile_providers.dart';
 import 'package:fundex/features/member_profile/presentation/providers/mypage_membership_providers.dart';
@@ -75,6 +76,7 @@ class _Wallet implements WalletRepository {
 
 class _Applications implements MyPageRepository {
   final calls = <(int, int)>[];
+  bool empty = false;
   bool fail = false;
   final withdrawals = <String>[];
   @override
@@ -84,6 +86,7 @@ class _Applications implements MyPageRepository {
     int limit = 20,
   }) async {
     expect(projectStatus, 4);
+    if (empty) return [];
     return [
       for (final order in ['first', 'second'])
         MyPageInvestmentRecord(
@@ -91,6 +94,14 @@ class _Applications implements MyPageRepository {
           projectName: '運用投資 $order',
           projectStatus: 4,
           processId: order,
+          investNum: 20,
+          investNumValid: 12,
+          investMoney: 200000,
+          investMoneyValid: 120000,
+          earnings: 3000,
+          earningRadio: .065,
+          beginDate: '2026-03-01',
+          endDate: '2027-03-01',
         ),
     ];
   }
@@ -110,6 +121,7 @@ class _Applications implements MyPageRepository {
     required int status,
   }) async {
     calls.add((status, page));
+    if (empty) return (total: 0, rows: <MyPageApplyRecord>[]);
     if (fail) throw StateError('offline');
     return (
       total: 12,
@@ -137,17 +149,20 @@ class _Assets implements AssetStatisticsRepository {
   DateTime? endMonth, start;
   int? startYear;
   final statuses = <List<int>>[];
+  bool empty = false;
   @override
   Future<AssetInvestmentChart> fetchInvestments({
     required List<int> status,
   }) async {
     statuses.add(status);
+    if (empty) return const AssetInvestmentChart();
     return const AssetInvestmentChart(
       investTotal: 120000,
       investList: [
         AssetInvestment(
           projectId: 'p',
           projectName: '神戸ファンド',
+          earningsRatio: .05,
           investMoneyValid: 120000,
           investNumValid: 12,
           beginDate: '2026-03-01',
@@ -314,6 +329,8 @@ void main() {
     (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
+      tester.view.padding = const FakeViewPadding(bottom: 34);
+      addTearDown(tester.view.resetPadding);
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPhysicalSize);
       final capture = GlobalKey();
@@ -416,12 +433,41 @@ void main() {
         });
       }
 
+      void checkViewport(double expectedBottom) {
+        final viewport = find.ancestor(
+          of: find.text('応募中'),
+          matching: find.byType(Scrollable),
+        );
+        expect(tester.getBottomLeft(viewport).dy, expectedBottom);
+      }
+
       await tap('宿主ファンド管理');
+      checkViewport(844);
+      expect(
+        tester.widget<ListView>(find.byType(ListView).first).padding,
+        const EdgeInsets.only(bottom: 34),
+      );
       expect(applications.calls, [(0, 1)]);
-      expect(find.byType(FundMyPageProjectCard), findsOneWidget);
-      expect(find.text('6.25%'), findsOneWidget);
+      expect(find.byType(HostFundCard), findsOneWidget);
+      expect(find.text('6.25 %', findRichText: true), findsOneWidget);
+      final before = tester.getCenter(find.text('運用前'));
+      final applying = tester.getCenter(find.text('応募中'));
+      final pending = tester.getCenter(find.text('入金前'));
+      final running = tester.getCenter(find.text('運用中'));
+      final forecast = tester.getCenter(find.text('償還・配当予定'));
+      final dividends = tester.getCenter(find.text('配当実績'));
+      expect(applying.dy, pending.dy);
+      expect(applying.dx, lessThan(pending.dx));
+      expect(running.dy, greaterThan(applying.dy));
+      expect(before.dy, running.dy);
+      expect(before.dx, applying.dx);
+      expect(running.dx, pending.dx);
+      expect(forecast.dx, applying.dx);
+      expect(dividends.dx, pending.dx);
+      expect(forecast.dy, dividends.dy);
+      expect(dividends.dy, greaterThan(running.dy));
       await preview('applying');
-      await tap('キャンセル');
+      await tap('申込を撤回');
       expect(find.text('この申込を撤回します。よろしいですか？'), findsOneWidget);
       expect(applications.withdrawals, isEmpty);
       await tap('撤回する');
@@ -429,8 +475,11 @@ void main() {
       await tap('次へ');
       expect(applications.calls.last, (0, 2));
       await tap('入金前');
+      checkViewport(844);
       expect(applications.calls.last, (2, 1));
-      expect(find.text('2026/11/20'), findsOneWidget);
+      expect(find.text('2026/11/20', findRichText: true), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
       await preview('pending');
       await tap('振込先口座を確認');
       expect(find.text('テスト銀行'), findsOneWidget);
@@ -438,22 +487,48 @@ void main() {
       await tester.tap(find.byType(CloseButton));
       await tester.pumpAndSettle();
       await tap('運用前');
+      checkViewport(844);
       expect(assets.statuses.last, [1, 7, 3]);
       expect(find.text('神戸ファンド'), findsOneWidget);
+      await preview('pre');
       await tap('運用中');
+      checkViewport(844);
       expect(assets.statuses.last, [4]);
-      expect(find.byType(MyPageActiveFundSummaryCard), findsWidgets);
+      expect(find.byType(HostFundPositionCard), findsWidgets);
       await preview('running');
-      await tester.scrollUntilVisible(
-        find.text('運用投資 second'),
-        180,
-        scrollable: find.byType(Scrollable).last,
+      Future<void> checkCategoryScroll() async {
+        final category = find.text('応募中');
+        final title = find.text('宿主ファンド管理');
+        final top = tester.getTopLeft(category).dy;
+        final nav = tester.getTopLeft(title);
+        final position = Scrollable.of(tester.element(category)).position;
+        expect(position.maxScrollExtent, greaterThan(0));
+        position.jumpTo(40);
+        await tester.pumpAndSettle();
+        expect(tester.getTopLeft(category).dy, lessThan(top));
+        expect(tester.getTopLeft(title), nav);
+        position.jumpTo(0);
+        await tester.pumpAndSettle();
+      }
+
+      await checkCategoryScroll();
+      await tester.drag(
+        find.byType(CustomScrollView).last,
+        const Offset(0, -590),
       );
+      await tester.pumpAndSettle();
+      await preview('running-cards');
       await tap('運用投資 second');
       expect(find.text('Detail p second'), findsOneWidget);
       router.pop();
       await tester.pumpAndSettle();
+      tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .jumpTo(0);
+      await tester.pumpAndSettle();
       await tap('償還・配当予定');
+      checkViewport(810);
       expect(find.text('103,000 円'), findsOneWidget);
       expect(find.byType(HostFundReturnChart), findsNWidgets(2));
       expect(
@@ -463,6 +538,7 @@ void main() {
         1000,
       );
       await preview('forecast');
+      await checkCategoryScroll();
       await tap('未来1年間');
       await tap('未来3年間');
       expect(find.text('(単位: 円)'), findsOneWidget);
@@ -475,6 +551,7 @@ void main() {
       final now = DateTime.now();
       expect(assets.endMonth, DateTime(now.year, now.month + 37));
       await tap('配当実績');
+      checkViewport(810);
       expect(assets.startYear, now.year - 1);
       expect(assets.start, DateTime(now.year - 1, now.month, now.day));
       expect(find.text('6,500 円'), findsOneWidget);
@@ -487,6 +564,27 @@ void main() {
       applications.fail = false;
       await tap('再試行');
       expect(find.text('軽井沢ファンド 1'), findsOneWidget);
+      applications.empty = true;
+      assets.empty = true;
+      for (final (label, title) in [
+        ('入金前', '入金待ちのファンドはありません'),
+        ('運用前', '運用前のファンドはありません'),
+        ('運用中', '運用中のファンドはありません'),
+        ('応募中', '応募中のファンドはありません'),
+      ]) {
+        await tap(label);
+        expect(find.text(title), findsOneWidget);
+        expect(find.text('宿主ファンド一覧へ'), findsOneWidget);
+        expect(
+          find.text(
+            label == '入金前'
+                ? '応募後の入金待ち案件がここに表示されます。'
+                : '宿主ファンド一覧から、気になるファンドに応募できます。',
+          ),
+          findsOneWidget,
+        );
+        await preview('empty-$label');
+      }
       expect(tester.takeException(), isNull);
     },
   );

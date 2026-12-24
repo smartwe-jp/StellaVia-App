@@ -39,6 +39,10 @@ void main() {
             'investNumValid': 1,
             'investMoneyValid': 102000,
             'beginDate': '2024-05-01',
+            'investorType': {
+              'earningsType': 'FIXED',
+              'earningsRadio': '0.0625',
+            },
           },
         ],
       },
@@ -62,6 +66,8 @@ void main() {
     expect(value.investTotal, 90203200);
     expect(value.investList.single.projectId, '453461223651215337');
     expect(value.investList.single.projectStatus, 4);
+    expect(value.investList.single.earningsRatio, .0625);
+    expect(value.investList.single.earningsType, 'FIXED');
   });
   test('fetchInvestments rejects backend failure', () async {
     final api = AssetStatisticsApiClient(

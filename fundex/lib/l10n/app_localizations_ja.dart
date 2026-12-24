@@ -7769,6 +7769,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hostManageFundTabDividend => '配当実績';
 
   @override
+  String get hostManageFundEmptyHint => '宿主ファンド一覧から、気になるファンドに応募できます。';
+
+  @override
+  String get hostManageFundPendingHint => '応募後の入金待ち案件がここに表示されます。';
+
+  @override
+  String get hostManageFundWithdraw => '申込を撤回';
+
+  @override
+  String get hostManageFundOperatingUnits => '運用口数';
+
+  @override
+  String get hostManageFundDistribution => '分配明細';
+
+  @override
   String get hostManageFundEmptyApplying => '応募中のファンドはありません';
 
   @override
@@ -7852,7 +7867,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hostManageFundPeriod => '運用期間';
 
   @override
-  String get hostManageGoFundList => 'ファンド一覧を見る';
+  String get hostManageGoFundList => '宿主ファンド一覧へ';
 
   @override
   String get myPageChartOperating => '運用残高';

@@ -9,6 +9,10 @@ class AssetInvestmentDto {
     this.investMoneyValid,
     this.beginDate,
     this.endDate,
+    this.earningsType,
+    this.earningsRatio,
+    this.investorType,
+    this.interestRatio,
   });
   final String? projectId;
   final String? projectName;
@@ -17,16 +21,48 @@ class AssetInvestmentDto {
   final int? investMoneyValid;
   final String? beginDate;
   final String? endDate;
-  factory AssetInvestmentDto.fromJson(Map<String, dynamic> json) =>
-      AssetInvestmentDto(
-        projectId: readString(json['projectId']),
-        projectName: readString(json['projectName']),
-        projectStatus: readInteger(json['projectStatus']),
-        investNumValid: readInteger(json['investNumValid']),
-        investMoneyValid: readInteger(json['investMoneyValid']),
-        beginDate: readString(json['beginDate']),
-        endDate: readString(json['endDate']),
-      );
+  final String? earningsType;
+  final double? earningsRatio;
+  final String? investorType;
+  final double? interestRatio;
+  factory AssetInvestmentDto.fromJson(Map<String, dynamic> json) {
+    final nested = json['investorType'] ?? json['investor_type'];
+    final investor = nested is Map ? nested : const {};
+    return AssetInvestmentDto(
+      projectId: readString(json['projectId']),
+      projectName: readString(json['projectName']),
+      projectStatus: readInteger(json['projectStatus']),
+      investNumValid: readInteger(json['investNumValid']),
+      investMoneyValid: readInteger(json['investMoneyValid']),
+      beginDate: readString(json['beginDate']),
+      endDate: readString(json['endDate']),
+      investorType: readString(
+        investor['investorType'] ?? investor['investor_type'],
+      ),
+      earningsType: readString(
+        investor['earningsType'] ??
+            investor['earnings_type'] ??
+            json['earningsType'] ??
+            json['earnings_type'],
+      ),
+      earningsRatio: readNumber(
+        investor['earningsRadio'] ??
+            investor['earnings_radio'] ??
+            json['earningsRadio'] ??
+            json['earnings_radio'] ??
+            json['expectedYield'] ??
+            json['expected_yield'] ??
+            json['yieldRate'] ??
+            json['yield'],
+      )?.toDouble(),
+      interestRatio: readNumber(
+        investor['interestRadio'] ??
+            investor['interest_radio'] ??
+            json['interestRadio'] ??
+            json['interest_radio'],
+      )?.toDouble(),
+    );
+  }
 }
 
 class AssetInvestmentChartDto {

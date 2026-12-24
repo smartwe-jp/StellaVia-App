@@ -7,6 +7,10 @@ class AssetInvestment {
     this.investMoneyValid,
     this.beginDate,
     this.endDate,
+    this.earningsType,
+    this.earningsRatio,
+    this.investorType,
+    this.interestRatio,
   });
   final String? projectId;
   final String? projectName;
@@ -15,6 +19,10 @@ class AssetInvestment {
   final int? investMoneyValid;
   final String? beginDate;
   final String? endDate;
+  final String? earningsType;
+  final double? earningsRatio;
+  final String? investorType;
+  final double? interestRatio;
 }
 
 class AssetInvestmentChart {

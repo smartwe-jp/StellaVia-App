@@ -66,15 +66,30 @@ String applicationPeriod(MyPageApplyRecord record, AppLocalizations l) {
 }
 
 String applyYield(MyPageApplyRecord r, AppLocalizations l) {
-  final investor = r.investorType;
-  final type = investor?.earningsType?.toUpperCase();
+  return hostFundYield(
+    l,
+    kind: r.investorType?.earningsType,
+    investor: r.investorType?.investorType,
+    ratio: r.investorType?.earningsRadio ?? r.expectedYield,
+    interest: r.investorType?.interestRadio,
+  );
+}
+
+String hostFundYield(
+  AppLocalizations l, {
+  String? kind,
+  String? investor,
+  num? ratio,
+  num? interest,
+}) {
+  final type = kind?.toUpperCase();
   if (type == 'FLOATING') return l.hostManageFundYieldFloating;
   final rate =
-      investor?.investorType?.toUpperCase() == 'BORROWING' &&
+      investor?.toUpperCase() == 'BORROWING' &&
           type != 'FIXED' &&
           type != 'FIXED_FLOATING'
-      ? investor?.interestRadio
-      : investor?.earningsRadio ?? r.expectedYield;
+      ? interest
+      : ratio;
   final pct = rate == null || rate == 0
       ? null
       : (rate.abs() > 1 ? rate : rate * 100).toStringAsFixed(2);
