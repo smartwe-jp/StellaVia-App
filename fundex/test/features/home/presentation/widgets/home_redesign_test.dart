@@ -53,7 +53,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       var taps = 0;
-      var settingsTaps = 0;
+      var menuTaps = 0;
       for (final locale in AppLocalizations.supportedLocales) {
         for (final member in [true, false]) {
           for (final width in [390.0, 320.0]) {
@@ -79,8 +79,9 @@ void main() {
                             HomeRedesignHeader(
                               isAuthenticated: member,
                               unreadCount: 2,
+                              onMenu: () => menuTaps++,
                               onLogin: () => taps++,
-                              onSettings: () => settingsTaps++,
+                              onSettings: () {},
                               onNotifications: () => taps++,
                             ),
                             Expanded(
@@ -137,20 +138,19 @@ void main() {
             expect(wordmark.style?.fontSize, 21);
             expect(wordmark.style?.color, context.appColors.primary);
             final l10n = AppLocalizations.of(context);
-            final settings = find.byTooltip(l10n.mainTabSettings);
-            if (member) {
-              expect(settings, findsNothing);
-            } else {
-              expect(
-                tester.getTopLeft(settings).dx,
-                greaterThanOrEqualTo(
-                  tester.getTopRight(find.text(l10n.loginSubmit)).dx,
-                ),
-              );
-              final before = settingsTaps;
-              await tester.tap(settings);
-              expect(settingsTaps, before + 1);
-            }
+            final menu = find.byTooltip(l10n.menuTitle);
+            expect(menu, findsOneWidget);
+            expect(find.byTooltip(l10n.mainTabSettings), findsNothing);
+            expect(
+              find.descendant(
+                of: find.byType(HomeRedesignHeader),
+                matching: find.text(l10n.loginSubmit),
+              ),
+              findsNothing,
+            );
+            final beforeMenu = menuTaps;
+            await tester.tap(menu);
+            expect(menuTaps, beforeMenu + 1);
             final label = AppLocalizations.of(
               context,
             ).homeFeaturedFundViewDetailAction;

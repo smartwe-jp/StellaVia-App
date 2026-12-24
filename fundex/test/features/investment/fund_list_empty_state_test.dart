@@ -10,21 +10,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/app/network/app_network_connectivity_providers.dart';
-import 'package:fundex/features/investment/data/datasources/fund_project_favorites_local_data_source.dart';
 import 'package:fundex/features/investment/domain/entities/fund_project.dart';
-import 'package:fundex/features/investment/presentation/controllers/fund_project_favorites_controller.dart';
 import 'package:fundex/features/investment/presentation/pages/investment_tab_page.dart';
-import 'package:fundex/features/investment/presentation/providers/fund_project_favorite_providers.dart';
 import 'package:fundex/features/investment/presentation/providers/fund_project_providers.dart';
 import 'package:fundex/features/investment/presentation/widgets/fund_list_empty_state.dart';
 import 'package:fundex/l10n/app_localizations.dart';
-
-class _Favorites implements FundProjectFavoritesLocalDataSource {
-  @override
-  Future<Set<String>> readFavoriteProjectIds() async => {};
-  @override
-  Future<void> saveFavoriteProjectIds(Set<String> ids) async {}
-}
 
 Future<void> pumpList(
   WidgetTester tester,
@@ -34,9 +24,6 @@ Future<void> pumpList(
     ProviderScope(
       overrides: [
         fundProjectListProvider.overrideWith((_) => load()),
-        fundProjectFavoritesControllerProvider.overrideWith(
-          (_) => FundProjectFavoritesController(_Favorites()),
-        ),
         appNetworkAvailabilityProvider.overrideWith(
           (_) => Stream.value(AppNetworkAvailability.online),
         ),
@@ -69,7 +56,7 @@ void main() {
     )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
   testWidgets(
-    'fund card displays senior funding target, applications and progress',
+    'fund list reuses the home card with subscription progress without favorites',
     (tester) async {
       await pumpList(
         tester,
@@ -88,16 +75,17 @@ void main() {
       await tester.pumpAndSettle();
       final cover = find.byType(FundHeroMediaBackground);
       final title = find.text('Test fund');
-      expect(tester.getSize(cover).height, 160);
+      expect(tester.getSize(cover).aspectRatio, closeTo(284 / 157, .001));
       expect(
         tester.getTopLeft(title).dy,
         greaterThan(tester.getBottomLeft(cover).dy),
       );
       expect(tester.widget<Text>(title).maxLines, 2);
-      expect(find.byIcon(Icons.star_border_rounded), findsOneWidget);
-      expect(find.text('募集金額'), findsOneWidget);
-      expect(find.text('¥1,000,000'), findsOneWidget);
-      expect(find.textContaining('応募金額 ¥900,000（100.00%）'), findsOneWidget);
+      expect(find.byIcon(Icons.star_border_rounded), findsNothing);
+      expect(find.text('応募率'), findsOneWidget);
+      expect(find.text('100%'), findsOneWidget);
+      expect(find.text('想定利回り（年率）'), findsOneWidget);
+      expect(find.text('運用期間'), findsOneWidget);
     },
   );
 
@@ -125,7 +113,10 @@ void main() {
     await tester.tap(find.text('すべて'));
     await tester.pumpAndSettle();
     expect(find.text('COMING SOON'), findsOneWidget);
-    await tester.drag(find.byType(ListView).last, const Offset(0, 350));
+    await tester.drag(
+      find.byKey(const Key('investment_tab_content')),
+      const Offset(0, 350),
+    );
     await tester.pumpAndSettle();
     expect(requests, 2);
     expect(find.byType(FundListEmptyState), findsNothing);

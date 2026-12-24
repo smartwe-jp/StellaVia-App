@@ -1274,6 +1274,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeMockActiveFundD => '札幌市 複合施設ファンド #03';
 
   @override
+  String get fundListHeading => 'HOTEL FUNDS';
+
+  @override
+  String get fundListIntro =>
+      '現在募集中・運用中・過去のファンドを一覧で開示します。各ステータス毎にソートでき、気になるファンドは詳細ページに進めます。';
+
+  @override
+  String get fundListRiskNotice =>
+      '※想定利回りは将来の運用成果を保証するものではありません。元本割れが生じるおそれがあります。';
+
+  @override
   String get fundListTitle => 'ファンド一覧';
 
   @override
@@ -2883,6 +2894,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsTabSubtitle => 'アカウント・セキュリティ・法定書面・各種設定をここに統合します。';
+
+  @override
+  String get homeMenuNews => 'NEWS / JOURNAL';
+
+  @override
+  String get homeMenuAbout => '私たちについて';
+
+  @override
+  String get homeMenuRegister => '宿主登録';
+
+  @override
+  String get homeMenuJapanese => 'JP';
+
+  @override
+  String get homeMenuEnglish => 'EN';
 
   @override
   String get menuTitle => 'メニュー';

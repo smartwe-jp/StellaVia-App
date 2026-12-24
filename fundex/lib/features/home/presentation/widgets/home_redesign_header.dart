@@ -6,18 +6,47 @@ import '../../../member_profile/presentation/widgets/my_page_asset_summary.dart'
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/widgets/stellavia_wordmark.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
+import 'home_menu.dart';
+
+class HomeTabHeader extends ConsumerWidget {
+  const HomeTabHeader({super.key, required this.isAuthenticated});
+  final bool isAuthenticated;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => HomeRedesignHeader(
+    isAuthenticated: isAuthenticated,
+    unreadCount: isAuthenticated
+        ? ref.watch(
+            notificationsControllerProvider.select(
+              (state) => state.unreadCount,
+            ),
+          )
+        : 0,
+    onMenu: () => showHomeMenu(context, ref),
+    onLogin: () => context.push('/login'),
+    onSettings: () => context.push('/profile/settings'),
+    onNotifications: () => context.push('/profile/notifications'),
+  );
+}
 
 class HomeRedesignHeader extends StatelessWidget {
   const HomeRedesignHeader({
     super.key,
     required this.isAuthenticated,
     required this.unreadCount,
+    required this.onMenu,
+    this.showGuestActions = false,
     required this.onLogin,
     required this.onSettings,
     required this.onNotifications,
   });
   final bool isAuthenticated;
   final int unreadCount;
+  final VoidCallback onMenu;
+  final bool showGuestActions;
   final VoidCallback onLogin;
   final VoidCallback onSettings;
   final VoidCallback onNotifications;
@@ -51,7 +80,7 @@ class HomeRedesignHeader extends StatelessWidget {
                   IconButton(
                     tooltip: context.l10n.notificationsTitle,
                     onPressed: onNotifications,
-                    alignment: Alignment.centerRight,
+                    alignment: Alignment.center,
                     padding: EdgeInsets.zero,
                     icon: Badge(
                       isLabelVisible: unreadCount > 0,
@@ -64,7 +93,7 @@ class HomeRedesignHeader extends StatelessWidget {
                       ),
                     ),
                   )
-                else ...[
+                else if (showGuestActions) ...[
                   AppButton(
                     label: context.l10n.loginSubmit,
                     onPressed: onLogin,
@@ -74,6 +103,11 @@ class HomeRedesignHeader extends StatelessWidget {
                   ),
                   MyPageHeaderAction(icon: Symbols.settings, onTap: onSettings),
                 ],
+                IconButton(
+                  tooltip: context.l10n.menuTitle,
+                  onPressed: onMenu,
+                  icon: Icon(Icons.menu, color: colors.primary, size: 26),
+                ),
               ],
             ),
           ),

@@ -11,6 +11,7 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/network/app_network_providers.dart';
 import '../../../../app/observability/app_observability_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../../auth/presentation/support/logout_flow.dart';
 import '../providers/settings_content_providers.dart';
 import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 
@@ -71,11 +72,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     });
 
     try {
-      await ref.read(logoutUseCaseProvider).call();
-      await ref.read(authSessionProvider.notifier).markUnauthenticated();
-      if (mounted) {
-        context.go('/login');
-      }
+      await performLogout(context, ref);
     } finally {
       if (mounted) {
         setState(() {
@@ -90,22 +87,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       return;
     }
 
-    final l10n = context.l10n;
-    final confirmed = await AppDialogs.showAdaptiveAlert<bool>(
-      context: context,
-      title: l10n.settingsLogoutConfirmTitle,
-      message: l10n.settingsLogoutConfirmBody,
-      actions: <AppDialogAction<bool>>[
-        AppDialogAction<bool>(label: l10n.profileGuardCancel, value: false),
-        AppDialogAction<bool>(
-          label: l10n.homeLogout,
-          value: true,
-          isDefaultAction: true,
-        ),
-      ],
-    );
-
-    if (confirmed == true) {
+    final confirmed = await confirmLogout(context);
+    if (mounted && confirmed) {
       await _logout();
     }
   }

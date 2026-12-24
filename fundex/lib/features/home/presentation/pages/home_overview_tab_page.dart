@@ -20,7 +20,6 @@ import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
 import '../../../member_profile/presentation/providers/member_profile_providers.dart';
-import '../../../notifications/presentation/providers/notifications_providers.dart';
 
 import '../widgets/home_redesign_header.dart';
 import '../widgets/home_member_shortcuts.dart';
@@ -70,13 +69,6 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
         AppNetworkAvailability.online;
     final networkAccessState = ref.watch(appNetworkAccessStateProvider);
     final isAuthenticated = authState.asData?.value ?? false;
-    final unreadNotificationCount = isAuthenticated
-        ? ref.watch(
-            notificationsControllerProvider.select(
-              (state) => state.unreadCount,
-            ),
-          )
-        : 0;
     final isGuest = authState.asData?.value == false;
     final featuredHotels = isGuest
         ? ref.watch(homeFeaturedHotelsProvider)
@@ -112,13 +104,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                   : HomeDesignTheme.background(context),
               navigationBar: PreferredSize(
                 preferredSize: Size.fromHeight(isAuthenticated ? 52 : 56),
-                child: HomeRedesignHeader(
-                  isAuthenticated: isAuthenticated,
-                  unreadCount: unreadNotificationCount,
-                  onLogin: () => context.push('/login'),
-                  onSettings: () => context.push('/profile/settings'),
-                  onNotifications: () => context.push('/profile/notifications'),
-                ),
+                child: HomeTabHeader(isAuthenticated: isAuthenticated),
               ),
             ),
             if (networkAccessState == AppNetworkAccessState.denied ||

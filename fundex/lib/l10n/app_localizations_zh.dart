@@ -1260,6 +1260,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeMockActiveFundD => '札幌市 复合设施基金 #03';
 
   @override
+  String get fundListHeading => 'HOTEL FUNDS';
+
+  @override
+  String get fundListIntro => '这里列出了正在募集、运用中和过往的基金。可按状态筛选，点击感兴趣的基金查看详情。';
+
+  @override
+  String get fundListRiskNotice => '※ 预期收益率不保证未来的投资表现，投资可能发生本金损失。';
+
+  @override
   String get fundListTitle => '基金列表';
 
   @override
@@ -2861,6 +2870,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTabSubtitle => '账号、安全、法定文档与偏好设置将在此统一管理。';
+
+  @override
+  String get homeMenuNews => '新闻 / 专栏';
+
+  @override
+  String get homeMenuAbout => '关于我们';
+
+  @override
+  String get homeMenuRegister => '注册会员';
+
+  @override
+  String get homeMenuJapanese => 'JP';
+
+  @override
+  String get homeMenuEnglish => 'EN';
 
   @override
   String get menuTitle => '菜单';
@@ -10220,6 +10244,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeMockActiveFundD => '札幌市 複合設施基金 #03';
 
   @override
+  String get fundListHeading => 'HOTEL FUNDS';
+
+  @override
+  String get fundListIntro => '這裡列出正在募集、運用中及過往的基金。可依狀態篩選，點選感興趣的基金查看詳情。';
+
+  @override
+  String get fundListRiskNotice => '※ 預期收益率不保證未來的投資表現，投資可能發生本金損失。';
+
+  @override
   String get fundListTitle => '基金列表';
 
   @override
@@ -11821,6 +11854,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsTabSubtitle => '帳號、安全、法定文件與偏好設定將在此統一管理。';
+
+  @override
+  String get homeMenuNews => '新聞 / 專欄';
+
+  @override
+  String get homeMenuAbout => '關於我們';
+
+  @override
+  String get homeMenuRegister => '註冊會員';
+
+  @override
+  String get homeMenuJapanese => 'JP';
+
+  @override
+  String get homeMenuEnglish => 'EN';
 
   @override
   String get menuTitle => '選單';

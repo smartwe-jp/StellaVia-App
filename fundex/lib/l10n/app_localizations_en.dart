@@ -1357,6 +1357,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeMockActiveFundD => 'Sapporo Mixed-Use Fund #03';
 
   @override
+  String get fundListHeading => 'HOTEL FUNDS';
+
+  @override
+  String get fundListIntro =>
+      'Browse open, active and past funds. Filter by status and select a fund to see its details.';
+
+  @override
+  String get fundListRiskNotice =>
+      'Estimated yields do not guarantee future returns. You may lose some or all of your principal.';
+
+  @override
   String get fundListTitle => 'Fund List';
 
   @override
@@ -3044,6 +3055,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsTabSubtitle =>
       'Account, security, legal documents, and preference settings will be integrated here.';
+
+  @override
+  String get homeMenuNews => 'NEWS / JOURNAL';
+
+  @override
+  String get homeMenuAbout => 'About us';
+
+  @override
+  String get homeMenuRegister => 'Sign up';
+
+  @override
+  String get homeMenuJapanese => 'JP';
+
+  @override
+  String get homeMenuEnglish => 'EN';
 
   @override
   String get menuTitle => 'Menu';

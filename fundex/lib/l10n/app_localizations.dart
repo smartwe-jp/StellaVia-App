@@ -2537,6 +2537,24 @@ abstract class AppLocalizations {
   /// **'Sapporo Mixed-Use Fund #03'**
   String get homeMockActiveFundD;
 
+  /// No description provided for @fundListHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'HOTEL FUNDS'**
+  String get fundListHeading;
+
+  /// No description provided for @fundListIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse open, active and past funds. Filter by status and select a fund to see its details.'**
+  String get fundListIntro;
+
+  /// No description provided for @fundListRiskNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated yields do not guarantee future returns. You may lose some or all of your principal.'**
+  String get fundListRiskNotice;
+
   /// No description provided for @fundListTitle.
   ///
   /// In en, this message translates to:
@@ -5480,6 +5498,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account, security, legal documents, and preference settings will be integrated here.'**
   String get settingsTabSubtitle;
+
+  /// No description provided for @homeMenuNews.
+  ///
+  /// In en, this message translates to:
+  /// **'NEWS / JOURNAL'**
+  String get homeMenuNews;
+
+  /// No description provided for @homeMenuAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get homeMenuAbout;
+
+  /// No description provided for @homeMenuRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get homeMenuRegister;
+
+  /// No description provided for @homeMenuJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'JP'**
+  String get homeMenuJapanese;
+
+  /// No description provided for @homeMenuEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get homeMenuEnglish;
 
   /// No description provided for @menuTitle.
   ///
