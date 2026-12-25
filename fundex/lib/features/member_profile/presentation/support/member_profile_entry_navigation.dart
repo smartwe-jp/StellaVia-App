@@ -5,9 +5,20 @@ import '../../domain/repositories/verification_entry_repository.dart';
 import '../providers/verification_entry_provider.dart';
 import 'personal_review_status.dart';
 
+Future<void> openPersonalReviewStatus(
+  BuildContext context,
+  WidgetRef ref,
+) async {
+  ref.invalidate(verificationEntryProvider);
+  await context.push('/home/verification?view=review');
+}
+
 bool shouldPresentMemberProfileEntry(VerificationEntry entry) =>
     switch (entry.kind) {
-      VerificationEntryKind.personal => personalReviewStatus(entry) != null,
+      VerificationEntryKind.personal => switch (personalReviewStatus(entry)) {
+        PersonalReviewStatus.pending || PersonalReviewStatus.rejected => true,
+        PersonalReviewStatus.approved || null => false,
+      },
       VerificationEntryKind.choice => true,
       VerificationEntryKind.corporate => entry.status != 'CONFIRMED',
     };

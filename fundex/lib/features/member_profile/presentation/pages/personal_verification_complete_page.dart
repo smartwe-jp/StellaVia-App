@@ -43,6 +43,9 @@ class PersonalVerificationCompletePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Row(
+                        mainAxisAlignment: onDetails == null
+                            ? MainAxisAlignment.end
+                            : MainAxisAlignment.spaceBetween,
                         children: [
                           if (onDetails != null)
                             Flexible(
@@ -52,7 +55,6 @@ class PersonalVerificationCompletePage extends StatelessWidget {
                                 child: Text(l.memberProfileOverviewTitle),
                               ),
                             ),
-                          const Spacer(),
                           IconButton(
                             color: white,
                             tooltip: l.commonClose,

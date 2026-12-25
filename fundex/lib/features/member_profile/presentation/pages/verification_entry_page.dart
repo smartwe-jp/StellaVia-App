@@ -22,7 +22,12 @@ import '../providers/personal_registration_bonus_provider.dart';
 import '../support/personal_review_status.dart';
 
 class VerificationEntryPage extends ConsumerStatefulWidget {
-  const VerificationEntryPage({super.key, this.initialIntent});
+  const VerificationEntryPage({
+    super.key,
+    this.initialIntent,
+    this.showReviewResult = false,
+  });
+  final bool showReviewResult;
   final InvestorIntent? initialIntent;
   @override
   ConsumerState<VerificationEntryPage> createState() =>
@@ -118,6 +123,7 @@ class _VerificationEntryPageState extends ConsumerState<VerificationEntryPage> {
     }
 
     if (status == PersonalReviewStatus.approved) {
+      if (!widget.showReviewResult) return const MemberProfileOverviewPage();
       final bonus = ref.watch(personalRegistrationBonusProvider);
       return PersonalVerificationCompletePage(
         miles: bonus.asData?.value,

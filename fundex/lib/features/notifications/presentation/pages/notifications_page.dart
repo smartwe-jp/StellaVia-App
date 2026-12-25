@@ -165,22 +165,15 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     final items = state.items;
 
     return Scaffold(
-      appBar: 
-      AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.notificationsTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       body: SafeArea(
         bottom: false,
         child: Column(
           children: <Widget>[
-            // _NotificationsHeader(
-            //   title: l10n.notificationsTitle,
-            //   onBack: () => context.pop(),
-            // ),
             Expanded(
               child: RefreshIndicator(
                 color: colors.danger,
@@ -228,49 +221,6 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _NotificationsHeader extends StatelessWidget {
-  const _NotificationsHeader({required this.title, required this.onBack});
-
-  final String title;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
-      child: Row(
-        children: <Widget>[
-          SizedBox.square(
-            dimension: 32,
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: onBack,
-                child: Icon(
-                  Icons.arrow_back,
-                  size: 20,
-                  color: colors.textPrimary,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              title,
-              style: appText.pageTitle.copyWith(color: colors.textPrimary),
-            ),
-          ),
-        ],
       ),
     );
   }

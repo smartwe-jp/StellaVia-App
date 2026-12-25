@@ -44,10 +44,15 @@ class _HomeVerificationReminderState
     }
   }
 
-  Future<void> open() async {
+  Future<void> open({bool review = false}) async {
     if (opening) return;
     opening = true;
     try {
+      if (review) {
+        await openPersonalReviewStatus(context, ref);
+        if (mounted) ref.invalidate(homeVerificationReminderProvider);
+        return;
+      }
       var entry = await refreshEntry();
       if (!mounted || entry == null) return;
       InvestorIntent? selectedType;
@@ -107,7 +112,9 @@ class _HomeVerificationReminderState
       return HomeRegistrationCard(
         entry: entry,
         reviewing: card == HomeMemberCard.review,
-        onTap: open,
+        onTap: () => open(
+          review: personalReviewStatus(entry) == PersonalReviewStatus.pending,
+        ),
       );
     }
     if (!shouldShowHomeMemberProfileReminder(entry)) {

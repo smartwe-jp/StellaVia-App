@@ -429,6 +429,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       key: state.pageKey,
                       fullscreenDialog: true,
                       child: VerificationEntryPage(
+                        showReviewResult:
+                            state.uri.queryParameters['view'] == 'review',
                         initialIntent: state.extra is InvestorIntent
                             ? state.extra as InvestorIntent
                             : null,

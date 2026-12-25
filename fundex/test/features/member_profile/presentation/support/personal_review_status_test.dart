@@ -17,7 +17,10 @@ void main() {
         4: PersonalReviewStatus.approved,
       }[status];
       expect(personalReviewStatus(entry), expected);
-      expect(shouldPresentMemberProfileEntry(entry), expected != null);
+      expect(
+        shouldPresentMemberProfileEntry(entry),
+        const [2, 3, 5].contains(status),
+      );
     });
   }
   test('other applicant kinds do not enter personal review', () {

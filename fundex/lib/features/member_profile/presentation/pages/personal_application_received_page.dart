@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_locale_providers.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../guest_onboarding/presentation/providers/welcome_campaign_provider.dart';
-import '../providers/verification_entry_provider.dart';
+import '../support/member_profile_entry_navigation.dart';
 
 class PersonalApplicationReceivedPage extends ConsumerWidget {
   const PersonalApplicationReceivedPage({super.key});
@@ -148,10 +148,7 @@ class PersonalApplicationReceivedPage extends ConsumerWidget {
                         style: OutlinedButton.styleFrom(
                           shape: const StadiumBorder(),
                         ),
-                        onPressed: () {
-                          ref.invalidate(verificationEntryProvider);
-                          context.push('/home/verification');
-                        },
+                        onPressed: () => openPersonalReviewStatus(context, ref),
                       ),
                       const SizedBox(height: 14),
                       AppButton(
