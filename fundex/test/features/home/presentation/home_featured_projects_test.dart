@@ -7,6 +7,7 @@ void main() {
       FundProject(id: id, projectName: id, projectStatus: status);
 
   final projects = List<FundProject>.unmodifiable([
+    fund('operating', 4),
     fund('upcoming A', 0),
     fund('closed', 3),
     fund('upcoming B', 0),
@@ -24,9 +25,9 @@ void main() {
     ]);
   });
 
-  test('no fallback for ended, operating, failed or unknown statuses', () {
+  test('no fallback for ended, failed or unknown statuses', () {
     final others = [
-      for (final status in [2, 3, 4, 5, 7, 99, null]) fund('other', status),
+      for (final status in [2, 3, 5, 7, 99, null]) fund('other', status),
     ];
     expect(homeFeaturedProjects(others), isEmpty);
   });
@@ -34,11 +35,13 @@ void main() {
   test('a short list only includes matching projects', () {
     expect(
       homeFeaturedProjects([
+        fund('operating A', 4),
         fund('closed', 3),
+        fund('operating B', 4),
         fund('upcoming', 0),
         fund('open', 1),
       ]).map((p) => p.id),
-      ['open', 'upcoming'],
+      ['open', 'upcoming', 'operating A', 'operating B'],
     );
   });
 }

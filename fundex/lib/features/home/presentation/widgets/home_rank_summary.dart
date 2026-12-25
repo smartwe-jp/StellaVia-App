@@ -70,8 +70,9 @@ class HomeRankSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
+              Flexible(
                 child: Text(
                   l.homeSummaryLabel,
                   style: text.chip.copyWith(
@@ -129,7 +130,7 @@ class HomeRankSummary extends StatelessWidget {
                 Expanded(
                   child: metric(
                     l.homeSummaryMiles,
-                    MyPageRankDisplay.number(tier?.pointsBalance, locale),
+                    MyPageRankDisplay.number(tier?.pointsBalance ?? 0, locale),
                     l.myPageChartMileUnit,
                   ),
                 ),

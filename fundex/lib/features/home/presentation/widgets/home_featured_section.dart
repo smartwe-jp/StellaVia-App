@@ -28,6 +28,9 @@ class HomeFeaturedSection extends StatelessWidget {
     final inset = EdgeInsets.symmetric(
       horizontal: memberFunds ? 20 : UiTokens.spacing16,
     );
+    final cardPadding = memberFunds
+        ? inset.copyWith(top: 4, bottom: 10)
+        : inset;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -55,8 +58,8 @@ class HomeFeaturedSection extends StatelessWidget {
         ),
         if (!memberFunds) const SizedBox(height: 8),
         if (status != null) Padding(padding: inset, child: status!),
-        if (cards.length == 1 && !memberFunds)
-          Padding(padding: inset, child: cards.single)
+        if (cards.length == 1)
+          Padding(padding: cardPadding, child: cards.single)
         else if (cards.isNotEmpty)
           LayoutBuilder(
             builder: (context, constraints) {
@@ -66,9 +69,7 @@ class HomeFeaturedSection extends StatelessWidget {
               );
               return SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                padding: memberFunds
-                    ? inset.copyWith(top: 4, bottom: 10)
-                    : inset,
+                padding: cardPadding,
                 clipBehavior: memberFunds ? Clip.none : Clip.hardEdge,
                 child: IntrinsicHeight(
                   child: Row(

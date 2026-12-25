@@ -110,7 +110,7 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
           ),
           FundListPinnedFilters(filter: _filter, onChanged: selectFilter),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 32 + 150),
             sliver: results(),
           ),
         ],

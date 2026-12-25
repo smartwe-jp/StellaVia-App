@@ -112,7 +112,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                     key: const Key('home_tab_content'),
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 24),
+                    padding: const EdgeInsets.only(bottom: 24 + 150),
                     children: [
                       if (authState.asData?.value == false ||
                           (isAuthenticated && _showMemberBanners))
