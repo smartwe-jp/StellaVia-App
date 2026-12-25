@@ -11,8 +11,11 @@ import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../auth/presentation/support/logout_flow.dart';
 import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 
+const _showNews = false;
+
 enum _Destination {
   features,
+  about,
   miles,
   funds,
   hotels,
@@ -39,9 +42,8 @@ Future<void> showHomeMenu(
     transitionDuration: reduceMotion
         ? Duration.zero
         : const Duration(milliseconds: 480),
-    reverseTransitionDuration: reduceMotion
-        ? Duration.zero
-        : const Duration(milliseconds: 480),
+    reverseTransitionDuration: 
+        Duration.zero,
     pageBuilder: (_, _, _) => const _HomeMenu(),
     transitionsBuilder: (_, animation, _, child) {
       if (reduceMotion) return child;
@@ -57,6 +59,8 @@ Future<void> showHomeMenu(
   if (!context.mounted || target == null) return;
   final member = ref.read(isAuthenticatedProvider).valueOrNull == true;
   switch (target) {
+    case _Destination.about:
+      context.push('/home/banner/about');
     case _Destination.features:
       context.push('/home/banner/features');
     case _Destination.miles:
@@ -205,8 +209,8 @@ class _HomeMenu extends ConsumerWidget {
                         () => select(_Destination.hotels),
                         native: true,
                       ),
-                      link(l.homeMenuNews, comingSoon),
-                      link(l.homeMenuAbout, comingSoon),
+                      if (_showNews) link(l.homeMenuNews, comingSoon),
+                      link(l.homeMenuAbout, () => select(_Destination.about)),
                       const SizedBox(height: 16),
                       const _MenuLanguages(),
                     ],

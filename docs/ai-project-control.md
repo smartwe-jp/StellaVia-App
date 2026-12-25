@@ -291,6 +291,8 @@ Update these files by scope:
 
 ### 2026-10-29 首页数据接入
 
+首页菜单「私たちについて」通过 /home/banner/about 打开 Banner 清单相对路径 banners/pages/about.html，不加入轮播。后台缺失或返回网站外壳时使用 assets/banner-h5/about.html，上传版在 exports/home-banners/banners/pages/about.html。
+
 首页菜单从右上角按钮中心以圆弧展开，关闭时反向收回。系统开启减少动态效果时直接切换。
 
 未登录首页展示 Banner 和基金，底部固定注册按钮。两种登录状态共用首页基金卡片、区域标题及筛选规则。仅显示「募集中」和「募集前」，募集中优先，同状态保留接口顺序，最多展示 4 个。游客点击「すべて見る」后共用基金 Tab 的 HOTEL FUNDS 导航栏和列表，独立页面保留返回按钮，不显示底部 Tab。游客下拉刷新更新 Banner 和基金列表。

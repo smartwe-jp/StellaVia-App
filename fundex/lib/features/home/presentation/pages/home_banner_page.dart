@@ -50,6 +50,25 @@ class HomeBannerPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final manifest = ref.watch(homeBannerManifestProvider);
+    final l = context.l10n;
+    final title = HomeBannerTitle.titleFor(id, l);
+    final texts = AppWebViewerTexts(
+      loadingLabel: l.webViewerLoadingLabel,
+      loadFailedLabel: l.webViewerLoadFailedLabel,
+      retryLabel: l.commonRetry,
+    );
+    if (id == 'about') {
+      final uri = manifest.resolve('banners/pages/about.html');
+      return AppWebViewerPage<void>(
+        key: ValueKey(uri),
+        pageUri: uri,
+        title: title,
+        texts: texts,
+        useAppNavigation: true,
+        loadPageHtml: ref.watch(aboutDocumentLoaderProvider),
+        fallbackAssetKey: 'assets/banner-h5/about.html',
+      );
+    }
     final banners = ref.watch(homeBannersProvider);
     final items = banners.asData?.value;
     String? urlFor(String key) =>
@@ -65,13 +84,6 @@ class HomeBannerPage extends ConsumerWidget {
           ? Uri.parse(features).resolve('faq.html').toString()
           : 'assets/banner-h5/faq.html';
     }
-    final l = context.l10n;
-    final title = HomeBannerTitle.titleFor(id, l);
-    final texts = AppWebViewerTexts(
-      loadingLabel: l.webViewerLoadingLabel,
-      loadFailedLabel: l.webViewerLoadFailedLabel,
-      retryLabel: l.commonRetry,
-    );
     if (url == null) {
       return AppWebPageScaffold(
         title: title,

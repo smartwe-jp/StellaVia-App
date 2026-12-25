@@ -7,6 +7,7 @@ import '../../../../app/storage/app_storage_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/repositories/home_banner_repository.dart';
 import '../../data/rank_details_document.dart';
+import '../../data/home_banner_document.dart';
 import '../../domain/entities/home_banner.dart';
 
 export '../../domain/entities/home_banner.dart';
@@ -15,12 +16,18 @@ extension HomeBannerTitle on HomeBanner {
   String title(AppLocalizations l) => titleFor(id, l);
 
   static String titleFor(String id, AppLocalizations l) => switch (id) {
+    'about' => l.homeMenuAbout,
     'features' => l.featuresDetailTitle,
     'faq' => l.featuresFaqTitle,
     'miles' => l.homeServiceTitle,
     _ => l.homeCampaignTitle,
   };
 }
+
+final aboutDocumentLoaderProvider = Provider<Future<String> Function(Uri)>(
+  (ref) =>
+      (uri) => fetchHomeBannerDocument(uri, validateAboutDocument),
+);
 
 final rankDetailsDocumentLoaderProvider =
     Provider<Future<String> Function(Uri)>((ref) => fetchRankDetailsDocument);
