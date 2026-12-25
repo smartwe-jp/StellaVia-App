@@ -84,7 +84,7 @@ void main() {
                       HomeRedesignHeader(
                         isAuthenticated: true,
                         unreadCount: 2,
-                        onMenu: () {},
+                        onMenu: (_) {},
                         onLogin: () {},
                         onSettings: () {},
                         onNotifications: () {},

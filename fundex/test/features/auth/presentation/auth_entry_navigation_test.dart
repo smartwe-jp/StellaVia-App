@@ -398,9 +398,11 @@ void main() {
         await tester.ensureVisible(action);
         await tester.tap(action);
         await finishNavigation();
-        expect(find.text(l.fundListTitle), findsOneWidget);
+        expect(find.text(l.fundListHeading), findsOneWidget);
+        expect(find.byKey(const Key('investment_tab_content')), findsOneWidget);
+        expect(find.byType(BackButton), findsOneWidget);
         expect(find.byType(MainShellBottomBar), findsNothing);
-        await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
+        await tester.tap(find.byType(BackButton));
         await finishNavigation();
         expect(find.byType(HomeOverviewTabPage), findsOneWidget);
         await tester.tap(find.text(l.homeRegisterFree));

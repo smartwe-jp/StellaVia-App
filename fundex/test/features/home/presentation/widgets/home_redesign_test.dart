@@ -79,7 +79,7 @@ void main() {
                             HomeRedesignHeader(
                               isAuthenticated: member,
                               unreadCount: 2,
-                              onMenu: () => menuTaps++,
+                              onMenu: (_) => menuTaps++,
                               onLogin: () => taps++,
                               onSettings: () {},
                               onNotifications: () => taps++,

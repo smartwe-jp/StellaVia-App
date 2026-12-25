@@ -22,14 +22,38 @@ enum _Destination {
   logout,
 }
 
-Future<void> showHomeMenu(BuildContext context, WidgetRef ref) async {
-  final target = await Navigator.of(context, rootNavigator: true)
-      .push<_Destination>(
-        MaterialPageRoute(
-          fullscreenDialog: true,
-          builder: (_) => const _HomeMenu(),
-        ),
+Future<void> showHomeMenu(
+  BuildContext context,
+  WidgetRef ref,
+  BuildContext button,
+) async {
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final box = button.findRenderObject()! as RenderBox;
+  final origin = box.localToGlobal(
+    box.size.center(Offset.zero),
+    ancestor: navigator.overlay!.context.findRenderObject(),
+  );
+  final reduceMotion = MediaQuery.disableAnimationsOf(context);
+  final route = PageRouteBuilder<_Destination>(
+    fullscreenDialog: true,
+    transitionDuration: reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 480),
+    reverseTransitionDuration: reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 480),
+    pageBuilder: (_, _, _) => const _HomeMenu(),
+    transitionsBuilder: (_, animation, _, child) {
+      if (reduceMotion) return child;
+      return ClipOval(
+        clipper: _MenuRevealClipper(origin, animation),
+        child: child,
       );
+    },
+  );
+  final target = await navigator.push(route);
+  // Finish the reveal in reverse before navigating to the selected page.
+  await route.completed;
   if (!context.mounted || target == null) return;
   final member = ref.read(isAuthenticatedProvider).valueOrNull == true;
   switch (target) {
@@ -58,6 +82,30 @@ Future<void> showHomeMenu(BuildContext context, WidgetRef ref) async {
     case _Destination.logout:
       if (member) await performLogout(context, ref);
   }
+}
+
+class _MenuRevealClipper extends CustomClipper<Rect> {
+  _MenuRevealClipper(this.origin, this.animation) : super(reclip: animation);
+
+  final Offset origin;
+  final Animation<double> animation;
+
+  @override
+  Rect getClip(Size size) {
+    final farthest = Offset(
+      origin.dx < size.width / 2 ? size.width : 0,
+      origin.dy < size.height / 2 ? size.height : 0,
+    );
+    final progress = Curves.easeInOutCubic.transform(animation.value);
+    return Rect.fromCircle(
+      center: origin,
+      radius: ((farthest - origin).distance + 1) * progress,
+    );
+  }
+
+  @override
+  bool shouldReclip(_MenuRevealClipper oldClipper) =>
+      origin != oldClipper.origin || animation != oldClipper.animation;
 }
 
 class _HomeMenu extends ConsumerWidget {

@@ -27,7 +27,7 @@ class HomeTabHeader extends ConsumerWidget {
             ),
           )
         : 0,
-    onMenu: () => showHomeMenu(context, ref),
+    onMenu: (button) => showHomeMenu(context, ref, button),
     onLogin: () => context.push('/login'),
     onSettings: () => context.push('/profile/settings'),
     onNotifications: () => context.push('/profile/notifications'),
@@ -47,7 +47,7 @@ class HomeRedesignHeader extends StatelessWidget {
   });
   final bool isAuthenticated;
   final int unreadCount;
-  final VoidCallback onMenu;
+  final ValueChanged<BuildContext> onMenu;
   final bool showGuestActions;
   final VoidCallback onLogin;
   final VoidCallback onSettings;
@@ -90,10 +90,12 @@ class HomeRedesignHeader extends StatelessWidget {
           ),
           MyPageHeaderAction(icon: Symbols.settings, onTap: onSettings),
         ],
-        IconButton(
-          tooltip: context.l10n.menuTitle,
-          onPressed: onMenu,
-          icon: Icon(Icons.menu, color: colors.primary, size: 26),
+        Builder(
+          builder: (button) => IconButton(
+            tooltip: context.l10n.menuTitle,
+            onPressed: () => onMenu(button),
+            icon: Icon(Icons.menu, color: colors.primary, size: 26),
+          ),
         ),
       ],
     );

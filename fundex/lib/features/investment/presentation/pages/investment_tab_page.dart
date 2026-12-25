@@ -116,35 +116,29 @@ class _InvestmentTabPageState extends ConsumerState<InvestmentTabPage> {
         ],
       ),
     );
+    final content = ColoredBox(
+      color: colors.background,
+      child: Column(
+        children: [
+          MainTabNavigationBar(
+            onBack: widget._standalone ? () => context.pop() : null,
+            title: Text(l.fundListHeading),
+            titleStyle: context.appTextTheme.numericTitle.copyWith(
+              letterSpacing: 1.2,
+            ),
+          ),
+          Expanded(child: SafeArea(top: false, child: list)),
+        ],
+      ),
+    );
     if (widget._standalone) {
-      return Scaffold(
-        backgroundColor: colors.background,
-        appBar: AppNavigationBar.standardBack(
-          context,
-          title: l.fundListTitle,
-          onBack: () => context.pop(),
-        ),
-        body: SafeArea(top: false, child: list),
-      );
+      return Scaffold(body: content);
     }
     return MainShellTabRefreshScope(
       tabIndex: MainShellTab.investment.index,
       onRefresh: _refreshInvestmentTab,
       scrollController: _scrollController,
-      child: ColoredBox(
-        color: colors.background,
-        child: Column(
-          children: [
-            MainTabNavigationBar(
-              title: Text(l.fundListHeading),
-              titleStyle: context.appTextTheme.numericTitle.copyWith(
-                letterSpacing: 1.2,
-              ),
-            ),
-            Expanded(child: SafeArea(top: false, child: list)),
-          ],
-        ),
-      ),
+      child: content,
     );
   }
 }
