@@ -71,3 +71,7 @@ final myPageExpiringMilesTotalProvider = Provider.autoDispose<int?>((ref) {
     ref.watch(myPageMilesExpiryProvider).valueOrNull,
   );
 });
+
+final myPageAvailableMilesProvider = Provider.autoDispose<int?>((ref) {
+  return ref.watch(myPageMilesAccountProvider).valueOrNull?.availablePoints;
+});

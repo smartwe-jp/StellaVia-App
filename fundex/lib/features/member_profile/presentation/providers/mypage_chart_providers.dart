@@ -52,3 +52,15 @@ final myPageChartProvider = StateNotifierProvider.autoDispose
       }
       return controller;
     });
+
+final myPageOperatingBalanceProvider = Provider.autoDispose<num?>((ref) {
+  final data = ref
+      .watch(myPageChartProvider(MyPageChartKind.operating))
+      .data
+      .valueOrNull;
+  return data?.total ??
+      data?.holdings.fold<int>(
+        0,
+        (sum, holding) => sum + (holding.investMoneyValid ?? 0),
+      );
+});

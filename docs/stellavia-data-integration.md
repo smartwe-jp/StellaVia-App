@@ -114,7 +114,7 @@ My Page 的サマリー入口打开 `/profile/summary`。サマリー使用 Figm
 
 | 图表 | 数据及显示 |
 | --- | --- |
-| 宿主里程余额 | POST /crowdfunding/points/chart，date / points 折线。标题优先使用等级接口余额（pointsBalance、currentPoints、pointBalance、availablePoints、points），其次使用序列末值。 |
+| 宿主里程余额 | POST /crowdfunding/points/chart，date / points 折线。标题与首页 SUMMARY 共用 user-account-summary.availablePoints，历史曲线仅用于绘图。 |
 | 运用余额 | POST /crowdfunding/user/invest/chart，status: [1, 7, 3, 4]。每只基金的 investMoneyValid 为扇区权重。标题和圆心使用 investTotal，缺失时合计同一响应的持仓。点选扇区显示基金、期间和金额。 |
 | 累计分红 | POST /crowdfunding/benefit/chart/cumulative，顶部用 total，dates 与 values 同索引绘制面积图。纵轴以千日元显示，点选显示原始日元。 |
 | 可用余额 | GET /member/login/account-statistic 的 firstLevelAccountTotal；曲线从 GET /member/wx/account/history（无账户类型筛选）的有效余额按交易时间排序，切换范围在本地筛选。提供出金及交易履历入口。 |

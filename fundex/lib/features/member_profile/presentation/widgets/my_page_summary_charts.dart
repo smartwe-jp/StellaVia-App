@@ -46,15 +46,8 @@ class MyPageSummaryChartCard extends ConsumerWidget {
     final l = context.l10n;
     final title = MyPageChartDisplay.title(l, kind);
     final headerTotal = switch (kind) {
-      MyPageChartKind.miles =>
-        ref.watch(myPageTierProvider).asData?.value.pointsBalance ??
-            data?.total,
-      MyPageChartKind.operating =>
-        data?.total ??
-            data?.holdings.fold<int>(
-              0,
-              (sum, holding) => sum + (holding.investMoneyValid ?? 0),
-            ),
+      MyPageChartKind.miles => ref.watch(myPageAvailableMilesProvider),
+      MyPageChartKind.operating => ref.watch(myPageOperatingBalanceProvider),
       MyPageChartKind.available =>
         ref
             .watch(myPageAccountStatisticProvider)

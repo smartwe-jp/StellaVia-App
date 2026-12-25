@@ -7,7 +7,14 @@ import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
 import '../../../member_profile/presentation/support/mypage_rank_display.dart';
 
 class HomeRankSummary extends StatelessWidget {
-  const HomeRankSummary({super.key, required this.tier});
+  const HomeRankSummary({
+    super.key,
+    required this.tier,
+    required this.operatingBalance,
+    required this.availableMiles,
+  });
+  final num? operatingBalance;
+  final int? availableMiles;
   final HostMilesTier? tier;
 
   @override
@@ -110,7 +117,7 @@ class HomeRankSummary extends StatelessWidget {
           const SizedBox(height: 12),
           metric(
             l.homeRankInvestmentLabel,
-            MyPageRankDisplay.number(tier?.currentAum, locale),
+            MyPageRankDisplay.number(operatingBalance, locale),
             l.myPageChartYenUnit,
             main: true,
           ),
@@ -130,7 +137,7 @@ class HomeRankSummary extends StatelessWidget {
                 Expanded(
                   child: metric(
                     l.homeSummaryMiles,
-                    MyPageRankDisplay.number(tier?.pointsBalance ?? 0, locale),
+                    MyPageRankDisplay.number(availableMiles, locale),
                     l.myPageChartMileUnit,
                   ),
                 ),
