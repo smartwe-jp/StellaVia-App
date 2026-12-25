@@ -2,6 +2,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
@@ -30,6 +31,7 @@ class _HotelBookingTabPageState extends ConsumerState<HotelBookingTabPage> {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    final signedIn = ref.watch(isAuthenticatedProvider).asData?.value;
     return MainShellTabRefreshScope(
       tabIndex: MainShellTab.hotel.index,
       scrollController: _milesScroll,
@@ -44,10 +46,23 @@ class _HotelBookingTabPageState extends ConsumerState<HotelBookingTabPage> {
               backgroundColor: colors.surface,
               navigationBar: MainTabNavigationBar(
                 title: Text(context.l10n.homeFeaturedHotelsTitle),
-                onBack:
-                    ref.watch(isAuthenticatedProvider).asData?.value == false
+                onBack: signedIn == false
                     ? () => context.go('/guest-guide/discover')
                     : null,
+                actions: [
+                  if (signedIn == true)
+                    IconButton(
+                      tooltip: context.l10n.mainTabBookings,
+                      onPressed: () => context.push('/bookings'),
+                      alignment: Alignment.centerRight,
+                      padding: EdgeInsets.zero,
+                      icon: Icon(
+                        Symbols.event_available,
+                        color: colors.primary,
+                        size: 24,
+                      ),
+                    ),
+                ],
               ),
             ),
             Expanded(child: HotelHostMilesPage(scrollController: _milesScroll)),

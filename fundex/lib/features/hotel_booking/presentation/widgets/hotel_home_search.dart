@@ -152,8 +152,7 @@ class HotelHomeFilters extends StatelessWidget {
           ],
           child: _FilterPill(
             label: switch (criteria.priceSort) {
-              HotelPriceSort.none =>
-                sortByMiles ? l.hotelSortMiles : l.hotelToolbarSort,
+              HotelPriceSort.none => l.hotelToolbarSort,
               HotelPriceSort.ascending => ascending,
               HotelPriceSort.descending => descending,
             },
