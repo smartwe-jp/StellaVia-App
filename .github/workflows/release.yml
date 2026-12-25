@@ -33,6 +33,14 @@ on:
         options:
           - internal
           - production
+      ios_runner:
+        description: "iOS runner (use Intel if arm64 capacity is limited)"
+        type: choice
+        required: false
+        default: macos-26
+        options:
+          - macos-26
+          - macos-26-intel
       upload_ios:
         description: "Upload iOS IPA to App Store Connect"
         type: boolean
@@ -241,7 +249,7 @@ jobs:
   ios:
     name: iOS Prod IPA
     if: ${{ inputs.platform == 'all' || inputs.platform == 'ios' }}
-    runs-on: macos-26
+    runs-on: ${{ inputs.ios_runner == 'macos-26-intel' && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 75
     defaults:
       run:

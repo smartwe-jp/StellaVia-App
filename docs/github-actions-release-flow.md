@@ -87,6 +87,7 @@ flutter test
 | `build_number` | string | 空 | 可覆盖 build number，例如 `43` |
 | `upload_android` | boolean | `false` | 是否上传 Android AAB 到 Google Play |
 | `android_track` | choice | `internal` | `internal` / `production` |
+| `ios_runner` | choice | `macos-26` | 默认 arm64，容量不足时可手动选择 `macos-26-intel` |
 | `upload_ios` | boolean | `false` | 是否上传 iOS IPA 到 App Store Connect |
 
 如果 `build_name` 或 `build_number` 为空，workflow 会从 `fundex/pubspec.yaml` 的 `version` 读取。当前格式示例：
@@ -342,7 +343,7 @@ platform = all 或 ios
 
 | 项目 | 值 |
 | --- | --- |
-| Runner | `macos-26` |
+| Runner | `macos-26`（默认）或 `macos-26-intel` |
 | 工作目录 | `fundex` |
 | Flutter | `3.41.4` |
 | 超时 | 75 分钟 |
@@ -636,6 +637,14 @@ STELLAVIA_ANDROID_KEY_ALIAS
 STELLAVIA_ANDROID_KEY_PASSWORD
 ```
 
+### iOS 任务未分配到构建机
+
+如果提示 `The job was not acquired by Runner` 和 macOS arm64 容量不足，先确认 iOS 任务没有执行任何步骤，且同一版本没有其他上传正在进行或已成功。
+
+- 原配置重试时，只重跑失败的 iOS 任务。
+- 要换用 Intel，请在包含此配置的分支上重新选择 `Release Build` → `Run workflow`，设置 `platform=ios` 和 `ios_runner=macos-26-intel`，核对版本号、构建号和 `upload_ios`。旧任务的 Re-run 不能修改这些参数。
+- 工作流不会自动启动第二次上传。两种构建机均执行相同的 SDK 校验和签名流程。
+
 ### iOS 构建失败：SDK 版本不足
 
 如果日志显示：
@@ -647,7 +656,7 @@ App Store Connect requires iOS 26 SDK or later.
 需要升级 GitHub Actions runner / Xcode 环境。当前 workflow 使用：
 
 ```text
-runs-on: macos-26
+runs-on: ${{ inputs.ios_runner == 'macos-26-intel' && 'macos-26-intel' || 'macos-26' }}
 ```
 
 ### iOS 签名失败
