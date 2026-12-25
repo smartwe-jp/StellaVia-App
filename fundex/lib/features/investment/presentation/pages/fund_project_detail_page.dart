@@ -8,7 +8,6 @@ import '../../../home/presentation/support/fund_simulation_terms.dart';
 import '../../../../app/config/environment_provider.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/fund_project.dart';
-import '../providers/fund_project_favorite_providers.dart';
 import '../providers/fund_project_providers.dart';
 import '../widgets/fund_project_detail_action_bar.dart';
 import '../widgets/fund_project_web_content.dart';
@@ -72,18 +71,8 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
   Widget build(BuildContext context) {
     final projectId = widget.projectId;
     final detailAsync = ref.watch(fundProjectDetailProvider(projectId));
-    final favoriteProjectIds = ref.watch(
-      fundProjectFavoritesControllerProvider,
-    );
-    final favoriteAddedMessage = context.l10n.favoriteAddedToast;
-    final favoriteRemovedMessage = context.l10n.favoriteRemovedToast;
-
     final environment = ref.watch(appEnvironmentProvider);
     final project = detailAsync.asData?.value;
-    final favoriteProjectId = project?.id.trim().isNotEmpty == true
-        ? project!.id.trim()
-        : projectId;
-    final isFavorite = favoriteProjectIds.contains(favoriteProjectId);
     final webOrigin = environment.isProduction
         ? Uri.https('stellavia.co.jp')
         : Uri.parse(environment.oaApiBaseUrl);
@@ -92,17 +81,7 @@ class _FundProjectDetailPageState extends ConsumerState<FundProjectDetailPage> {
       extendBodyBehindAppBar: true,
       appBar: FundProjectWebNavigation(
         visible: _webNavigationVisible,
-        isFavorite: isFavorite,
         onBack: _handleBack,
-        onFavorite: () {
-          ref
-              .read(fundProjectFavoritesControllerProvider.notifier)
-              .toggleFavorite(favoriteProjectId);
-          AppNotice.show(
-            context,
-            message: isFavorite ? favoriteRemovedMessage : favoriteAddedMessage,
-          );
-        },
         onShare: project == null ? null : () => _shareFundProject(project),
       ),
       body: SafeArea(

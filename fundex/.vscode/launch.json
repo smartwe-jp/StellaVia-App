@@ -2,6 +2,17 @@
   "version": "0.2.0",
   "inputs": [
     {
+      "id": "fundApplyPage",
+      "type": "pickString",
+      "description": "基金申请预览起始页面",
+      "options": [
+        { "label": "20-04 书面确认", "value": "20-04" },
+        { "label": "20-05 口数输入", "value": "20-05" },
+        { "label": "20-06 申请确认", "value": "20-06" },
+        { "label": "20-07 申请完成", "value": "20-07" }
+      ]
+    },
+    {
       "id": "hotelPage",
       "type": "pickString",
       "description": "酒店专项预览起始页面",
@@ -37,6 +48,14 @@
     }
   ],
   "configurations": [
+    {
+      "name": "FUNDEX Preview - 基金申请",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_fund_application_preview.dart",
+      "flutterMode": "debug",
+      "args": ["--flavor", "dev", "--dart-define=FUND_APPLY_PAGE=${input:fundApplyPage}"]
+    },
     {
       "name": "FUNDEX Preview - 酒店首页与搜索结果",
       "request": "launch",

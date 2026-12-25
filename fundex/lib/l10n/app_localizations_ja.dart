@@ -3871,6 +3871,110 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fundDetailApplyComingSoonToast => '申込フローは次の実装で接続します。';
 
   @override
+  String get fundApplyPreviewHint => 'プレビュー用のサンプルです。実際の投資申込は送信されません。';
+
+  @override
+  String get fundApplyTitle => '投資申込';
+
+  @override
+  String get fundApplyDocs => '書面確認';
+
+  @override
+  String get fundApplyUnits => '口数';
+
+  @override
+  String get fundApplyReview => '確認';
+
+  @override
+  String get fundApplyDone => '完了';
+
+  @override
+  String get fundApplyReadTitle => '書面をご確認ください';
+
+  @override
+  String get fundApplyReadBody => 'お申込みの前に、以下の書面を必ずお読みください。すべて確認すると同意できます。';
+
+  @override
+  String get fundApplyRead => '確認済み';
+
+  @override
+  String get fundApplyUnread => '未確認';
+
+  @override
+  String get fundApplyReviewed => '内容を確認しました';
+
+  @override
+  String get fundApplyRisk => '主なリスク';
+
+  @override
+  String get fundApplyRiskBody =>
+      '元本割れが生じるおそれがあります。不動産市況などの要因で損益が変動します。途中売却は買い手が見つかった場合のみ可能です。';
+
+  @override
+  String get fundApplyRiskConsent => '上記のリスクを理解し、同意します';
+
+  @override
+  String get fundApplyAgree => '上記書面の内容を理解し、同意します';
+
+  @override
+  String get fundApplyToUnits => '次へ（口数の入力）';
+
+  @override
+  String get fundApplyToReview => '申込内容の確認へ';
+
+  @override
+  String fundApplyEstimate(String period) {
+    return '$period運用した場合の目安';
+  }
+
+  @override
+  String get fundApplyEstimateNote =>
+      '※ 概算です。将来の運用成果を保証するものではなく、元本割れが生じるおそれがあります。宿主マイルは換金できず、1マイル＝1円ではありません。';
+
+  @override
+  String get fundApplyReviewTitle => '申込内容の確認';
+
+  @override
+  String get fundApplyAmount => '申込金額';
+
+  @override
+  String get fundApplyFirstCome => '先着順';
+
+  @override
+  String get fundApplyDue => '当選通知後、所定の期日まで';
+
+  @override
+  String get fundApplyFirstDue => 'ご案内の期日まで';
+
+  @override
+  String get fundApplyNote => '※ 結果はメールとアプリの通知でお知らせします。元本割れが生じるおそれがあります。';
+
+  @override
+  String get fundApplySubmit => 'この内容で申し込む';
+
+  @override
+  String get fundApplySuccess => '応募が完了しました';
+
+  @override
+  String get fundApplySuccessBody =>
+      'ご登録のメールをご確認ください。当選後、振込先口座情報をご確認のうえ、ご入金ください。';
+
+  @override
+  String get fundApplyFirstSuccess => 'ご登録のメールと宿主ファンド管理で、入金方法と期日をご確認ください。';
+
+  @override
+  String get fundApplyReward => '運用開始後、運用残高に応じて宿主マイルが毎月貯まります';
+
+  @override
+  String get fundApplyManage => '宿主ファンド管理へ';
+
+  @override
+  String get fundApplyDocsTag => 'DOCUMENTS';
+
+  @override
+  String get fundApplyReviewTag => 'INVEST';
+
+  @override
   String get lotteryApplyFlowTitle => '抽選申込';
 
   @override

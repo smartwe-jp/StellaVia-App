@@ -1,429 +1,236 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:fundex/app/localization/app_localizations_ext.dart';
+
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import '../../../../home/domain/entities/home_simulation.dart';
+import '../../../../home/presentation/providers/home_miles_providers.dart';
+import '../../../../home/presentation/support/fund_simulation_terms.dart';
+import '../../../domain/entities/fund_project.dart';
+import '../../support/fund_application_display.dart';
+import '../../widgets/fund_application_layout.dart';
 
 class FundLotteryApplyAmountStep extends StatelessWidget {
   const FundLotteryApplyAmountStep({
     super.key,
-    required this.title,
-    required this.balanceLabel,
-    required this.balanceValue,
-    required this.depositActionLabel,
-    required this.investmentAmountLabel,
-    required this.unitPriceLabel,
-    required this.unitPriceValue,
-    required this.unitCountLabel,
-    required this.unitCountController,
-    required this.onDecreaseUnits,
-    required this.onIncreaseUnits,
-    required this.unitSuffix,
-    required this.totalAmountLabel,
-    required this.totalAmountValue,
-    required this.onDepositTap,
-    required this.estimatedDistributionLabel,
-    required this.estimatedDistributionAmount,
-    required this.estimatedDistributionSuffix,
-    required this.nextButtonLabel,
+    required this.project,
+    required this.units,
+    required this.unitAmount,
+    required this.maximum,
+    required this.controller,
+    required this.onDecrease,
+    required this.onIncrease,
+    required this.onSelect,
     required this.onNext,
-    this.showBalanceWarning = false,
-    this.balanceWarningTitle,
-    this.balanceWarningBody,
-    this.balanceWarningActionLabel,
-    this.onBalanceWarningActionTap,
-    this.showEstimatedDistribution = false,
   });
-
-  final String title;
-  final String balanceLabel;
-  final String balanceValue;
-  final String depositActionLabel;
-  final String investmentAmountLabel;
-  final String unitPriceLabel;
-  final String unitPriceValue;
-  final String unitCountLabel;
-  final TextEditingController unitCountController;
-  final VoidCallback? onDecreaseUnits;
-  final VoidCallback? onIncreaseUnits;
-  final String unitSuffix;
-  final String totalAmountLabel;
-  final String totalAmountValue;
-  final VoidCallback onDepositTap;
-  final String estimatedDistributionLabel;
-  final String estimatedDistributionAmount;
-  final String estimatedDistributionSuffix;
-  final String nextButtonLabel;
+  final FundProject project;
+  final int units, unitAmount, maximum;
+  final TextEditingController controller;
+  final VoidCallback onDecrease, onIncrease;
+  final ValueChanged<int> onSelect;
   final VoidCallback? onNext;
-  final bool showBalanceWarning;
-  final String? balanceWarningTitle;
-  final String? balanceWarningBody;
-  final String? balanceWarningActionLabel;
-  final VoidCallback? onBalanceWarningActionTap;
-  final bool showEstimatedDistribution;
-
-  void _moveUnitCountSelectionToEnd() {
-    final text = unitCountController.text;
-    final selection = TextSelection.collapsed(offset: text.length);
-    if (unitCountController.selection == selection) {
-      return;
-    }
-    unitCountController.selection = selection;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 28, 20, 32),
-      children: <Widget>[
-        Text(
-          title,
-          style: appText.sectionTitle.copyWith(color: colors.textPrimary),
-        ),
-        // const SizedBox(height: 18),
-        // _BalanceCard(
-        //   label: balanceLabel,
-        //   value: balanceValue,
-        //   actionLabel: depositActionLabel,
-        //   onTap: onDepositTap,
-        // ),
-        const SizedBox(height: 18),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceAlt,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: colors.border, width: 2),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                Text(
-                  investmentAmountLabel,
-                  style: appText.inputLabel.copyWith(
-                    color: colors.textSecondary,
-                  ),
+    final l = context.l10n, c = context.appColors, t = context.appTextTheme;
+    final amount = units * unitAmount;
+    Widget button(IconData icon, VoidCallback onPressed) => IconButton.outlined(
+      onPressed: onPressed,
+      icon: Icon(icon),
+      style: IconButton.styleFrom(
+        foregroundColor: c.primary,
+        side: BorderSide(color: c.primary),
+        minimumSize: const Size.square(44),
+      ),
+    );
+    return FundApplicationLayout(
+      action: l.fundApplyToReview,
+      onPressed: onNext,
+      children: [
+        ApplicationProject(project),
+        ApplicationPanel(
+          child: Column(
+            children: [
+              Text(
+                l.lotteryApplyStep1AmountLabelWithRules(
+                  applicationYen(context, unitAmount),
+                  '$maximum${l.lotteryApplyStep1UnitSuffix}',
                 ),
-                const SizedBox(height: 14),
-                Row(
-                  children: <Widget>[
-                    Text(
-                      unitPriceLabel,
-                      style: appText.meta.copyWith(color: colors.textSecondary),
-                    ),
-                    const Spacer(),
-                    Text(
-                      unitPriceValue,
-                      style: appText.numericBody.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: colors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: <Widget>[
-                    _UnitAdjustButton(
-                      icon: Icons.remove_rounded,
-                      onTap: onDecreaseUnits,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: colors.surface,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: colors.border, width: 1.5),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Text(
-                                unitCountLabel,
-                                style: appText.meta.copyWith(
-                                  color: colors.textSecondary,
+                textAlign: TextAlign.center,
+                style: t.bodyMuted.copyWith(fontSize: 13),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  button(Icons.remove, onDecrease),
+                  Flexible(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 150),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: IntrinsicWidth(
+                              child: TextField(
+                                controller: controller,
+                                keyboardType: TextInputType.number,
+                                textAlign: TextAlign.center,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                ],
+                                decoration: InputDecoration(
+                                  isCollapsed: true,
+                                  border: InputBorder.none,
+                                  filled: false,
+                                  hintText: '0',
+                                  hintStyle: t.numericTitle,
+                                  semanticCounterText:
+                                      l.lotteryApplyStep1UnitCountLabel,
+                                ),
+                                style: t.numericTitle.copyWith(
+                                  fontSize: 40,
+                                  height: 1.25,
                                 ),
                               ),
-                              const SizedBox(height: 2),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: <Widget>[
-                                  Flexible(
-                                    child: TextField(
-                                      controller: unitCountController,
-                                      textAlign: TextAlign.center,
-                                      keyboardType: TextInputType.number,
-                                      showCursor: false,
-                                      enableInteractiveSelection: false,
-                                      onTap: _moveUnitCountSelectionToEnd,
-                                      onChanged: (_) =>
-                                          _moveUnitCountSelectionToEnd(),
-                                      inputFormatters: <TextInputFormatter>[
-                                        FilteringTextInputFormatter.digitsOnly,
-                                        const _TrailingSelectionFormatter(),
-                                      ],
-                                      style: appText.numericHeadline.copyWith(
-                                        fontSize: 28,
-                                        color: colors.textPrimary,
-                                        fontWeight: FontWeight.w900,
-                                      ),
-                                      decoration: const InputDecoration(
-                                        isDense: true,
-                                        border: InputBorder.none,
-                                        enabledBorder: InputBorder.none,
-                                        focusedBorder: InputBorder.none,
-                                        filled: false,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 6),
-                                    child: Text(
-                                      unitSuffix,
-                                      style: appText.numericBody.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                        color: colors.textSecondary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    _UnitAdjustButton(
-                      icon: Icons.add_rounded,
-                      onTap: onIncreaseUnits,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Divider(color: colors.borderSoft, height: 1),
-                const SizedBox(height: 14),
-                Row(
-                  children: <Widget>[
-                    Text(
-                      totalAmountLabel,
-                      style: appText.bodyMuted.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      totalAmountValue,
-                      style: appText.numericTitle.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        if (showBalanceWarning) ...<Widget>[
-          const SizedBox(height: 14),
-          _BalanceWarningCard(
-            title: balanceWarningTitle ?? '',
-            body: balanceWarningBody ?? '',
-            actionLabel: balanceWarningActionLabel,
-            onActionTap: onBalanceWarningActionTap,
-          ),
-        ],
-        if (showEstimatedDistribution) ...<Widget>[
-          const SizedBox(height: 18),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: <Color>[colors.primarySubtle, colors.surface],
-              ),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: colors.primary.withValues(alpha: 0.18),
-                width: 1.5,
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 22, 14, 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Text(
-                    estimatedDistributionLabel,
-                    style: appText.meta.copyWith(color: colors.textSecondary),
-                  ),
-                  const SizedBox(height: 4),
-                  RichText(
-                    text: TextSpan(
-                      style: appText.numericHeadline.copyWith(
-                        color: colors.infoForeground,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w900,
-                      ),
-                      children: <InlineSpan>[
-                        TextSpan(text: estimatedDistributionAmount),
-                        TextSpan(
-                          text: ' $estimatedDistributionSuffix',
-                          style: appText.numericBody.copyWith(
-                            color: colors.infoForeground,
+                          const SizedBox(width: 4),
+                          Text(
+                            l.lotteryApplyStep1UnitSuffix,
+                            style: t.bodyStrong,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
+                  button(Icons.add, onIncrease),
                 ],
               ),
-            ),
+              const SizedBox(height: 10),
+              Text(
+                applicationYen(context, amount),
+                style: t.numericTitle.copyWith(fontSize: 21, color: c.primary),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 14),
+              Row(
+                spacing: 6,
+                children: [
+                  for (final n in [1, 10, 50, 100])
+                    Expanded(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 34),
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          shape: const StadiumBorder(),
+                          side: BorderSide(
+                            color: n == units ? c.primary : c.borderSoft,
+                          ),
+                          backgroundColor: n == units
+                              ? c.primarySubtle
+                              : c.surface,
+                          foregroundColor: n == units
+                              ? c.primary
+                              : c.textPrimary,
+                        ),
+                        onPressed: n <= maximum ? () => onSelect(n) : null,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '$n${l.lotteryApplyStep1UnitSuffix}',
+                            style: t.caption.copyWith(
+                              color: n > maximum
+                                  ? c.disabled
+                                  : n == units
+                                  ? c.primary
+                                  : c.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              if (units > maximum)
+                Text(
+                  l.lotteryApplyStep1MaximumUnitsNotice(maximum.toString()),
+                  style: t.caption.copyWith(color: c.danger),
+                ),
+            ],
           ),
-        ],
-        const SizedBox(height: 18),
-        PrimaryCtaButton(
-          label: nextButtonLabel,
-          onPressed: onNext,
-          horizontalPadding: 0,
         ),
+        const SizedBox(height: 18),
+        _Estimate(project: project, amount: amount),
       ],
     );
   }
 }
 
-class _TrailingSelectionFormatter extends TextInputFormatter {
-  const _TrailingSelectionFormatter();
-
+class _Estimate extends ConsumerWidget {
+  const _Estimate({required this.project, required this.amount});
+  final FundProject project;
+  final int amount;
   @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    return newValue.copyWith(
-      selection: TextSelection.collapsed(offset: newValue.text.length),
-      composing: TextRange.empty,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final terms = simulationTermsFor(project);
+    final months = terms.months;
+    final l = context.l10n, t = context.appTextTheme;
+    if (months == null) {
+      return ApplicationPanel(
+        muted: true,
+        child: Text(l.simFundTermsUnavailable, style: t.bodyMuted),
+      );
+    }
+    final rules = ref.watch(homeMilesRulesProvider).data;
+    final result = const CalculateHomeSimulation().estimate(
+      principal: amount,
+      annualPercent: terms.annualPercent ?? 0,
+      months: months,
+      rules: rules ?? const [],
     );
-  }
-}
-
-class _UnitAdjustButton extends StatelessWidget {
-  const _UnitAdjustButton({required this.icon, required this.onTap});
-
-  final IconData icon;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    return SizedBox.square(
-      dimension: 52,
-      child: OutlinedButton(
-        onPressed: onTap,
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          backgroundColor: colors.surface,
-          foregroundColor: colors.textPrimary,
-          side: BorderSide(color: colors.border, width: 1.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+    final rate = result.monthlyPointRate;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final percent = NumberFormat.decimalPercentPattern(
+      locale: locale,
+      decimalDigits: 2,
+    )..minimumFractionDigits = 0;
+    final miles = result.miles;
+    return ApplicationPanel(
+      muted: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          Text(
+            l.fundApplyEstimate(project.investmentPeriod!.trim()),
+            style: t.bodyStrong,
           ),
-        ),
-        child: Icon(icon, size: 22),
-      ),
-    );
-  }
-}
-
-class _BalanceWarningCard extends StatelessWidget {
-  const _BalanceWarningCard({
-    required this.title,
-    required this.body,
-    this.actionLabel,
-    this.onActionTap,
-  });
-
-  final String title;
-  final String body;
-  final String? actionLabel;
-  final VoidCallback? onActionTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.dangerSubtle,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.dangerBorder),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(
-                  child: RichText(
-                    text: TextSpan(
-                      style: appText.caption.copyWith(
-                        color: colors.dangerForeground,
-                        height: 1.6,
-                      ),
-                      children: <InlineSpan>[
-                        TextSpan(
-                          text: '$title\n',
-                          style: appText.caption.copyWith(
-                            color: colors.dangerForeground,
-                            height: 1.6,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        TextSpan(text: body),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+          ApplicationValue(
+            l.lotteryApplyStep1EstimatedDistributionLabel,
+            terms.annualPercent == null
+                ? '—'
+                : applicationYen(context, result.termDividend),
+          ),
+          ApplicationValue(
+            [
+              l.simEarnedMiles,
+              if (rate != null)
+                '(${result.tierCode ?? ''} ${percent.format(rate)})',
+            ].join(' '),
+            miles == null
+                ? '—'
+                : l.simMiles(NumberFormat.decimalPattern(locale).format(miles)),
+          ),
+          Text(
+            l.fundApplyEstimateNote,
+            style: t.caption.copyWith(
+              color: context.appColors.textSecondary,
+              height: 1.6,
             ),
-            if ((actionLabel?.isNotEmpty ?? false) &&
-                onActionTap != null) ...<Widget>[
-              const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: onActionTap,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 42),
-                  foregroundColor: colors.dangerForeground,
-                  backgroundColor: colors.surface,
-                  side: BorderSide(color: colors.danger),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                child: Text(
-                  actionLabel!,
-                  style: appText.button.copyWith(
-                    color: colors.dangerForeground,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

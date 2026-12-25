@@ -7353,6 +7353,204 @@ abstract class AppLocalizations {
   /// **'The application flow will be connected in the next implementation.'**
   String get fundDetailApplyComingSoonToast;
 
+  /// No description provided for @fundApplyPreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview with sample data. No investment application will be sent.'**
+  String get fundApplyPreviewHint;
+
+  /// No description provided for @fundApplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment application'**
+  String get fundApplyTitle;
+
+  /// No description provided for @fundApplyDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get fundApplyDocs;
+
+  /// No description provided for @fundApplyUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get fundApplyUnits;
+
+  /// No description provided for @fundApplyReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get fundApplyReview;
+
+  /// No description provided for @fundApplyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get fundApplyDone;
+
+  /// No description provided for @fundApplyReadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the documents'**
+  String get fundApplyReadTitle;
+
+  /// No description provided for @fundApplyReadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Read each document and confirm it before agreeing below.'**
+  String get fundApplyReadBody;
+
+  /// No description provided for @fundApplyRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get fundApplyRead;
+
+  /// No description provided for @fundApplyUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get fundApplyUnread;
+
+  /// No description provided for @fundApplyReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'I have reviewed this document'**
+  String get fundApplyReviewed;
+
+  /// No description provided for @fundApplyRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Key risks'**
+  String get fundApplyRisk;
+
+  /// No description provided for @fundApplyRiskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You may lose principal. Property market conditions can affect returns. Selling before maturity requires a buyer.'**
+  String get fundApplyRiskBody;
+
+  /// No description provided for @fundApplyRiskConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand and accept the risks above.'**
+  String get fundApplyRiskConsent;
+
+  /// No description provided for @fundApplyAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand and agree to the documents above.'**
+  String get fundApplyAgree;
+
+  /// No description provided for @fundApplyToUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: Enter units'**
+  String get fundApplyToUnits;
+
+  /// No description provided for @fundApplyToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review application'**
+  String get fundApplyToReview;
+
+  /// No description provided for @fundApplyEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate for {period}'**
+  String fundApplyEstimate(String period);
+
+  /// No description provided for @fundApplyEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates only. Returns are not guaranteed and you may lose principal. Miles cannot be exchanged for cash and are not equivalent to yen.'**
+  String get fundApplyEstimateNote;
+
+  /// No description provided for @fundApplyReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review application'**
+  String get fundApplyReviewTitle;
+
+  /// No description provided for @fundApplyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Application amount'**
+  String get fundApplyAmount;
+
+  /// No description provided for @fundApplyFirstCome.
+  ///
+  /// In en, this message translates to:
+  /// **'First come, first served'**
+  String get fundApplyFirstCome;
+
+  /// No description provided for @fundApplyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'By the deadline in your selection notice'**
+  String get fundApplyDue;
+
+  /// No description provided for @fundApplyFirstDue.
+  ///
+  /// In en, this message translates to:
+  /// **'By the specified deadline'**
+  String get fundApplyFirstDue;
+
+  /// No description provided for @fundApplyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email and app notifications for the result. You may lose principal.'**
+  String get fundApplyNote;
+
+  /// No description provided for @fundApplySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit application'**
+  String get fundApplySubmit;
+
+  /// No description provided for @fundApplySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Application submitted'**
+  String get fundApplySuccess;
+
+  /// No description provided for @fundApplySuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your registered email. If selected, verify the bank details before transferring funds.'**
+  String get fundApplySuccessBody;
+
+  /// No description provided for @fundApplyFirstSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email and fund management page for payment instructions and deadlines.'**
+  String get fundApplyFirstSuccess;
+
+  /// No description provided for @fundApplyReward.
+  ///
+  /// In en, this message translates to:
+  /// **'After operations begin, you earn miles monthly based on your invested balance.'**
+  String get fundApplyReward;
+
+  /// No description provided for @fundApplyManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage funds'**
+  String get fundApplyManage;
+
+  /// No description provided for @fundApplyDocsTag.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCUMENTS'**
+  String get fundApplyDocsTag;
+
+  /// No description provided for @fundApplyReviewTag.
+  ///
+  /// In en, this message translates to:
+  /// **'INVEST'**
+  String get fundApplyReviewTag;
+
   /// No description provided for @lotteryApplyFlowTitle.
   ///
   /// In en, this message translates to:

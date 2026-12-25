@@ -14,6 +14,10 @@ import '../providers/fund_project_providers.dart';
 import '../providers/fund_application_start_provider.dart';
 import '../support/fund_application_rejection.dart';
 import '../support/fund_lottery_apply_models.dart';
+import '../support/fund_application_display.dart';
+import '../widgets/fund_application_layout.dart';
+import 'fund_lottery_apply/application_document_page.dart';
+import 'fund_lottery_apply/fund_application_success.dart';
 import '../support/fund_lottery_apply_step.dart';
 import 'fund_lottery_apply/fund_lottery_apply_amount_step.dart';
 import 'fund_lottery_apply/fund_lottery_apply_completed_step.dart';
@@ -34,7 +38,7 @@ class FundLotteryApplyFlowPage extends ConsumerStatefulWidget {
   const FundLotteryApplyFlowPage({
     super.key,
     required this.projectId,
-    this.initialStep = FundLotteryApplyStep.amountInput,
+    this.initialStep = FundLotteryApplyStep.contractDocuments,
     this.allowSubmittedResultAdvance = true,
     this.initialSeed,
   });
@@ -58,7 +62,6 @@ class _FundLotteryApplyFlowPageState
   static const int _minimumUnits = 1;
   static const int _defaultUnitAmount = 100000;
   static const int _defaultMaxMultiplier = 10;
-  static const int _mockStandbyBalance = 650000;
 
   late final TextEditingController _unitsController;
 
@@ -66,9 +69,8 @@ class _FundLotteryApplyFlowPageState
   int _selectedUnits = _minimumUnits;
   int _currentMaximumUnits = _defaultMaxMultiplier;
   bool _isSyncingUnitsController = false;
-  final Set<int> _checkedDocuments = <int>{};
-  final Set<int> _openedDocuments = <int>{};
-  bool _agreedToApply = false;
+  final _confirmedDocuments = <ApplicationDocument>{};
+  Set<ApplicationDocument>? _agreedDocuments;
   bool _isApplying = false;
   bool _showingRejection = false;
   bool _isReportingDeposit = false;
@@ -79,7 +81,10 @@ class _FundLotteryApplyFlowPageState
   @override
   void initState() {
     super.initState();
-    _currentStep = widget.initialStep;
+    // A legacy deep link to an input step must not bypass document review.
+    _currentStep = _requiresVerifiedApplicationAccess
+        ? FundLotteryApplyStep.contractDocuments
+        : widget.initialStep;
     _selectedUnits = _resolveInitialUnits();
     _unitsController = TextEditingController(text: _selectedUnits.toString());
     _unitsController.addListener(_handleUnitsChanged);
@@ -191,22 +196,17 @@ class _FundLotteryApplyFlowPageState
     if (!mounted) {
       return;
     }
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _currentStep = step;
     });
   }
 
-  void _goNextStep() {
-    final next = _currentStep.next;
-    if (next == null) {
-      return;
-    }
-    _goToStep(next);
-  }
-
   void _goPreviousOrPop() {
     final previous = _currentStep.previous;
-    if (previous == null || previous.index < widget.initialStep.index) {
+    if (previous == null ||
+        (!_requiresVerifiedApplicationAccess &&
+            previous.index < widget.initialStep.index)) {
       _leaveApplication();
       return;
     }
@@ -230,7 +230,7 @@ class _FundLotteryApplyFlowPageState
     try {
       await AppDialogs.showAdaptiveAlert<void>(
         context: context,
-        title: l10n.lotteryApplyFlowTitle,
+        title: _title(context),
         message: message,
         barrierDismissible: false,
         actions: [
@@ -277,8 +277,9 @@ class _FundLotteryApplyFlowPageState
       _currentStep == FundLotteryApplyStep.submitted &&
       _blocksBackOnSubmittedStep;
 
-  bool _canProceedStep2(int requiredCount) =>
-      _checkedDocuments.length == requiredCount;
+  String _title(BuildContext context) => _requiresVerifiedApplicationAccess
+      ? context.l10n.fundApplyTitle
+      : context.l10n.lotteryApplyFlowTitle;
 
   NumberFormat _currencyFormatter(BuildContext context) {
     return NumberFormat.currency(
@@ -286,10 +287,6 @@ class _FundLotteryApplyFlowPageState
       symbol: '¥',
       decimalDigits: 0,
     );
-  }
-
-  String _formatCurrency(BuildContext context, int value) {
-    return _currencyFormatter(context).format(value);
   }
 
   int _resolveTotalAmount(int calculatedTotalAmount) {
@@ -344,16 +341,6 @@ class _FundLotteryApplyFlowPageState
     return DateTime.tryParse(sanitized)?.toLocal();
   }
 
-  double _resolveYield(FundProject project) {
-    if ((project.expectedDistributionRatioMax ?? 0) > 0) {
-      return project.expectedDistributionRatioMax!;
-    }
-    if ((project.expectedDistributionRatioMin ?? 0) > 0) {
-      return project.expectedDistributionRatioMin!;
-    }
-    return 8.5;
-  }
-
   int _resolveUnitAmount(
     FundProject project,
     FundProjectApplyDetail applyDetail,
@@ -394,29 +381,6 @@ class _FundLotteryApplyFlowPageState
   }) {
     final totalAmount = units * unitAmount;
     return units > 0 && totalAmount > 0 && totalAmount <= maximumAmount;
-  }
-
-  bool _canProceedStep1({
-    required int units,
-    required int unitAmount,
-    required int maximumAmount,
-  }) {
-    return _isAmountInAllowedRange(
-      units: units,
-      unitAmount: unitAmount,
-      maximumAmount: maximumAmount,
-    );
-  }
-
-  String _buildAmountLabel(
-    BuildContext context, {
-    required int unitAmount,
-    required int maximumUnits,
-  }) {
-    return context.l10n.lotteryApplyStep1AmountLabelWithRules(
-      _formatCurrency(context, unitAmount),
-      '${maximumUnits.toString()}${context.l10n.lotteryApplyStep1UnitSuffix}',
-    );
   }
 
   String _resolveApplyErrorMessage(BuildContext context, Object error) {
@@ -464,7 +428,8 @@ class _FundLotteryApplyFlowPageState
     required int unitAmount,
     required int maximumAmount,
   }) async {
-    if (_isApplying) {
+    if (_isApplying ||
+        _currentStep != FundLotteryApplyStep.confirmApplication) {
       return;
     }
 
@@ -505,7 +470,7 @@ class _FundLotteryApplyFlowPageState
         return;
       }
       _blocksBackOnSubmittedStep = true;
-      _goNextStep();
+      _goToStep(FundLotteryApplyStep.submitted);
     } catch (error) {
       if (!mounted) {
         return;
@@ -515,7 +480,7 @@ class _FundLotteryApplyFlowPageState
             ref.read(appEnvironmentProvider).allowsTestFundIdentityError) {
           _showToast(_identityVerificationBypassNotice);
           _blocksBackOnSubmittedStep = true;
-          _goNextStep();
+          _goToStep(FundLotteryApplyStep.submitted);
         } else {
           await _rejectApplication(_resolveApplyErrorMessage(context, error));
         }
@@ -640,50 +605,17 @@ class _FundLotteryApplyFlowPageState
     }
   }
 
-  List<FundLotteryDocumentGroup> _buildRequiredDocuments(
-    BuildContext context,
-    FundProject project,
-  ) {
-    var selectionIndex = 0;
-    return project.pdfDocuments
-        .map((FundProjectPdfDocument document) {
-          final groupTitle = _documentGroupTitle(context, document);
-          final items = _availablePdfUrls(document)
-              .asMap()
-              .entries
-              .map((MapEntry<int, FundProjectPdfUrl> entry) {
-                final currentSelectionIndex = selectionIndex++;
-                final itemTitle = _documentLinkTitle(
-                  context,
-                  entry.value,
-                  entry.key,
-                );
-                final item = FundLotteryDocumentItem(
-                  selectionIndex: currentSelectionIndex,
-                  title: itemTitle,
-                  subtitle:
-                      _formatDocumentCreatedAt(context, entry.value) ??
-                      context.l10n.fundDetailDocumentReady,
-                  onOpen: () {
-                    if (mounted) {
-                      setState(() {
-                        _openedDocuments.add(currentSelectionIndex);
-                      });
-                    }
-                    _openPdfDocument(
-                      context,
-                      groupTitle: groupTitle,
-                      linkTitle: itemTitle,
-                      item: entry.value,
-                    );
-                  },
-                );
-                return item;
-              })
-              .toList(growable: false);
-          return FundLotteryDocumentGroup(title: groupTitle, items: items);
-        })
-        .toList(growable: false);
+  Future<void> _openDocument(ApplicationDocument document) async {
+    final review = _currentStep == FundLotteryApplyStep.contractDocuments;
+    final confirmed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            ApplicationDocumentPage(document: document, review: review),
+      ),
+    );
+    if (mounted && review && confirmed == true) {
+      setState(() => _confirmedDocuments.add(document));
+    }
   }
 
   @override
@@ -691,7 +623,7 @@ class _FundLotteryApplyFlowPageState
     final l10n = context.l10n;
     final colors = context.appColors;
     final loading = _FlowLoadingScaffold(
-      title: l10n.lotteryApplyFlowTitle,
+      title: _title(context),
       onBack: _goPreviousOrPop,
     );
     FundApplicationStart? data;
@@ -703,7 +635,7 @@ class _FundLotteryApplyFlowPageState
       final rejection = fundApplicationServerRejection(start.error);
       if (result == null && rejection == null) {
         return _FlowErrorScaffold(
-          title: l10n.lotteryApplyFlowTitle,
+          title: _title(context),
           body: l10n.uiErrorRequestFailed,
           retryLabel: l10n.commonRetry,
           onRetry: () => ref.invalidate(provider),
@@ -745,7 +677,7 @@ class _FundLotteryApplyFlowPageState
     return detailAsync.when(
       loading: () => loading,
       error: (Object _, StackTrace __) => _FlowErrorScaffold(
-        title: l10n.lotteryApplyFlowTitle,
+        title: _title(context),
         body: l10n.fundListLoadError,
         retryLabel: l10n.fundListRetry,
         onBack: _goPreviousOrPop,
@@ -760,7 +692,7 @@ class _FundLotteryApplyFlowPageState
         }
         if (applyDetailAsync.hasError || !applyDetailAsync.hasValue) {
           return _FlowErrorScaffold(
-            title: l10n.lotteryApplyFlowTitle,
+            title: _title(context),
             body: l10n.fundListLoadError,
             retryLabel: l10n.fundListRetry,
             onBack: _goPreviousOrPop,
@@ -781,14 +713,11 @@ class _FundLotteryApplyFlowPageState
         _currentMaximumUnits = resolvedMaximumUnits;
         final calculatedTotalAmount = _selectedUnits * unitAmount;
         final totalAmount = _resolveTotalAmount(calculatedTotalAmount);
-        final canProceedStep1 = _canProceedStep1(
+        final validAmount = _isAmountInAllowedRange(
           units: _selectedUnits,
           unitAmount: unitAmount,
           maximumAmount: maximumAmount,
         );
-        final exceededMaximum = calculatedTotalAmount > maximumAmount;
-        final estimatedDistribution =
-            (totalAmount * _resolveYield(project) / 100).round();
         final formatter = _currencyFormatter(context);
         final amountText = formatter.format(totalAmount);
         final standbyBalance =
@@ -806,12 +735,17 @@ class _FundLotteryApplyFlowPageState
           23,
           59,
         );
-        final requiredDocuments = _buildRequiredDocuments(context, project);
-        final requiredDocumentCount = requiredDocuments.fold<int>(
-          0,
-          (int total, FundLotteryDocumentGroup group) =>
-              total + group.items.length,
+        final documents = applicationDocuments(
+          project,
+          l10n.fundDetailDocumentPickerItem,
         );
+        final reviewed = documents.every(_confirmedDocuments.contains);
+        final agreed =
+            reviewed &&
+            _agreedDocuments != null &&
+            _agreedDocuments!.length == documents.toSet().length &&
+            documents.every(_agreedDocuments!.contains);
+        final showSuccess = _shouldLockSubmittedBackNavigation;
         final liveJapanBank = project.liveJapanBank;
         final notLiveJapanBank = project.notLiveJapanBank;
         final paymentConfirmationBizId = widget.initialSeed?.processId?.trim();
@@ -839,44 +773,28 @@ class _FundLotteryApplyFlowPageState
             );
 
         return PopScope<void>(
-          canPop: _currentStep.isFirst,
+          canPop: _currentStep.isFirst && !_isApplying,
           onPopInvokedWithResult: (bool didPop, void _) {
             if (!didPop &&
+                !_isApplying &&
                 !_currentStep.isFirst &&
                 !_shouldLockSubmittedBackNavigation) {
               _goPreviousOrPop();
             }
           },
           child: Scaffold(
-            appBar: AppNavigationBar(
-              title: l10n.lotteryApplyFlowTitle,
-              backgroundColor: colors.surface,
-              foregroundColor: colors.textPrimary,
-              leading: _shouldLockSubmittedBackNavigation
-                  ? null
-                  : SizedBox.square(
-                      dimension: 32,
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(8),
-                          onTap: _goPreviousOrPop,
-                          child: Icon(
-                            Icons.arrow_back_rounded,
-                            size: 20,
-                            color: colors.textPrimary,
-                          ),
-                        ),
-                      ),
-                    ),
+            backgroundColor: _requiresVerifiedApplicationAccess
+                ? colors.surface
+                : null,
+            appBar: AppNavigationBar.standardBack(
+              context,
+              title: _title(context),
+              onBack: showSuccess || _isApplying ? null : _goPreviousOrPop,
             ),
             body: Column(
               children: <Widget>[
-                AppStepProgressBar(
-                  stepCount: FundLotteryApplyStep.values.length,
-                  currentStep: _currentStep.index,
-                  pendingColor: colors.border,
-                ),
+                if (_requiresVerifiedApplicationAccess && !showSuccess)
+                  FundApplicationProgress(index: _currentStep.index),
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 220),
@@ -885,128 +803,48 @@ class _FundLotteryApplyFlowPageState
                     child: KeyedSubtree(
                       key: ValueKey<FundLotteryApplyStep>(_currentStep),
                       child: switch (_currentStep) {
-                        FundLotteryApplyStep.amountInput =>
-                          FundLotteryApplyAmountStep(
-                            title: l10n.lotteryApplyStep1Title,
-                            balanceLabel: l10n.lotteryApplyStep1BalanceLabel,
-                            balanceValue: _formatCurrency(
-                              context,
-                              _mockStandbyBalance,
-                            ),
-                            depositActionLabel:
-                                l10n.lotteryApplyStep1DepositAction,
-                            investmentAmountLabel: _buildAmountLabel(
-                              context,
-                              unitAmount: unitAmount,
-                              maximumUnits: resolvedMaximumUnits,
-                            ),
-                            unitPriceLabel:
-                                l10n.lotteryApplyStep1UnitPriceLabel,
-                            unitPriceValue: _formatCurrency(
-                              context,
-                              unitAmount,
-                            ),
-                            unitCountLabel:
-                                l10n.lotteryApplyStep1UnitCountLabel,
-                            unitCountController: _unitsController,
-                            onDecreaseUnits: _decrementUnits,
-                            onIncreaseUnits: _incrementUnits,
-                            unitSuffix: l10n.lotteryApplyStep1UnitSuffix,
-                            totalAmountLabel:
-                                l10n.lotteryApplyStep1TotalAmountLabel,
-                            totalAmountValue: amountText,
-                            onDepositTap: () =>
-                                _showToast(l10n.myPageDepositComingSoon),
-                            showBalanceWarning:
-                                totalAmount > 0 && exceededMaximum,
-                            balanceWarningTitle:
-                                l10n.lotteryApplyStep1MaximumWarningTitle,
-                            balanceWarningBody:
-                                l10n.lotteryApplyStep1MaximumWarningBody,
-                            balanceWarningActionLabel: null,
-                            onBalanceWarningActionTap: null,
-                            estimatedDistributionLabel: l10n
-                                .lotteryApplyStep1EstimatedDistributionLabel,
-                            estimatedDistributionAmount: formatter.format(
-                              estimatedDistribution,
-                            ),
-                            estimatedDistributionSuffix: l10n
-                                .lotteryApplyStep1EstimatedDistributionSuffix,
-                            nextButtonLabel: l10n.lotteryApplyStep1NextAction,
-                            onNext: canProceedStep1 ? _goNextStep : null,
-                          ),
                         FundLotteryApplyStep.contractDocuments =>
                           FundLotteryApplyDocumentsStep(
-                            title: l10n.lotteryApplyStep2Title,
-                            description: l10n.lotteryApplyStep2Description,
-                            documentGroups: requiredDocuments,
-                            checkedIndexes: _checkedDocuments,
-                            openedIndexes: _openedDocuments,
-                            onToggleDocument: (int index) {
-                              if (!_openedDocuments.contains(index)) {
-                                _showToast(
-                                  l10n.lotteryApplyStep2OpenDocumentFirstNotice,
-                                );
-                                return;
-                              }
-                              setState(() {
-                                if (_checkedDocuments.contains(index)) {
-                                  _checkedDocuments.remove(index);
-                                } else {
-                                  _checkedDocuments.add(index);
-                                }
-                              });
-                            },
-                            infoBody: l10n.lotteryApplyStep2InfoBody,
-                            nextButtonLabel: l10n.lotteryApplyStep2NextAction,
-                            onNext: _canProceedStep2(requiredDocumentCount)
-                                ? _goNextStep
+                            documents: documents,
+                            confirmed: _confirmedDocuments,
+                            onOpen: _openDocument,
+                            agreed: agreed,
+                            onAgreement: reviewed
+                                ? (value) => setState(
+                                    () => _agreedDocuments = value
+                                        ? documents.toSet()
+                                        : null,
+                                  )
+                                : null,
+                            onNext: agreed
+                                ? () => _goToStep(
+                                    FundLotteryApplyStep.amountInput,
+                                  )
+                                : null,
+                          ),
+                        FundLotteryApplyStep.amountInput =>
+                          FundLotteryApplyAmountStep(
+                            project: project,
+                            units: _selectedUnits,
+                            unitAmount: unitAmount,
+                            maximum: resolvedMaximumUnits,
+                            controller: _unitsController,
+                            onIncrease: _incrementUnits,
+                            onDecrease: _decrementUnits,
+                            onSelect: _setSelectedUnits,
+                            onNext: validAmount && agreed
+                                ? () => _goToStep(
+                                    FundLotteryApplyStep.confirmApplication,
+                                  )
                                 : null,
                           ),
                         FundLotteryApplyStep.confirmApplication =>
                           FundLotteryApplyConfirmStep(
-                            title: l10n.lotteryApplyStep3Title,
-                            rows: <FundLotterySummaryRow>[
-                              FundLotterySummaryRow(
-                                label: l10n.lotteryApplyFundNameLabel,
-                                value: projectName,
-                              ),
-                              FundLotterySummaryRow(
-                                label: l10n.lotteryApplyInvestmentAmountLabel,
-                                value: amountText,
-                              ),
-                              // FundLotterySummaryRow(
-                              //   label: l10n.fundDetailEstimatedYieldAnnualLabel,
-                              //   value:
-                              //       '${l10n.lotteryApplyAnnualYieldPrefix} $yieldValue',
-                              // ),
-                              FundLotterySummaryRow(
-                                label: l10n.fundListMethodLabel,
-                                value: l10n.homeTagLottery,
-                              ),
-                              FundLotterySummaryRow(
-                                label: l10n.lotteryApplyStep1UnitCountLabel,
-                                value:
-                                    '${_selectedUnits.toString()}${l10n.lotteryApplyStep1UnitSuffix}',
-                              ),
-                              // FundLotterySummaryRow(
-                              //   label: l10n.fundDetailLotteryDateLabel,
-                              //   value: lotteryDate,
-                              // ),
-                            ],
-                            noticeTitle: l10n.lotteryApplyNoticeTitle,
-                            noticeBody: l10n.lotteryApplyNoticeBody,
-                            agreementLabel: l10n.lotteryApplyAgreementLabel,
-                            agreed: _agreedToApply,
-                            onAgreementChanged: (bool value) {
-                              setState(() {
-                                _agreedToApply = value;
-                              });
-                            },
-                            highlightValue: l10n.homeTagLottery,
-                            applyButtonLabel: l10n.lotteryApplySubmitAction,
+                            project: project,
+                            units: _selectedUnits,
+                            unitAmount: unitAmount,
                             isSubmitting: _isApplying,
-                            onApply: _agreedToApply && !_isApplying
+                            onApply: agreed && validAmount && !_isApplying
                                 ? () => _submitLotteryApply(
                                     project: project,
                                     units: _selectedUnits,
@@ -1014,6 +852,14 @@ class _FundLotteryApplyFlowPageState
                                     maximumAmount: maximumAmount,
                                   )
                                 : null,
+                          ),
+                        FundLotteryApplyStep.submitted when showSuccess =>
+                          FundApplicationSuccess(
+                            firstCome: isFirstComeFund(project),
+                            documents: applicationReceiptDocuments(documents),
+                            onOpen: _openDocument,
+                            onManage: _goToHostFundApplications,
+                            onHome: _goHome,
                           ),
                         FundLotteryApplyStep.submitted =>
                           FundLotteryApplySubmittedStep(
@@ -1255,82 +1101,4 @@ class _FlowErrorScaffold extends StatelessWidget {
       ),
     );
   }
-}
-
-List<FundProjectPdfUrl> _availablePdfUrls(FundProjectPdfDocument document) {
-  final list = <FundProjectPdfUrl>[];
-  for (final item in document.urls) {
-    final url = item.url?.trim();
-    if (url != null && url.isNotEmpty) {
-      list.add(item);
-    }
-  }
-  return List<FundProjectPdfUrl>.unmodifiable(list);
-}
-
-String _documentGroupTitle(
-  BuildContext context,
-  FundProjectPdfDocument document,
-) {
-  final title = document.description?.trim();
-  if (title != null && title.isNotEmpty) {
-    return title;
-  }
-  return context.l10n.fundDetailDocumentsTitle;
-}
-
-String _documentLinkTitle(
-  BuildContext context,
-  FundProjectPdfUrl item,
-  int index,
-) {
-  final name = item.name?.trim();
-  if (name != null && name.isNotEmpty) {
-    return name;
-  }
-  return context.l10n.fundDetailDocumentPickerItem(index + 1);
-}
-
-String? _formatDocumentCreatedAt(BuildContext context, FundProjectPdfUrl item) {
-  final raw = item.createTime?.trim();
-  if (raw == null || raw.isEmpty) {
-    return null;
-  }
-  final parsed = DateTime.tryParse(raw);
-  if (parsed == null) {
-    return raw;
-  }
-  final formatter = DateFormat.yMd(
-    Localizations.localeOf(context).toLanguageTag(),
-  ).add_Hm();
-  return formatter.format(parsed.toLocal());
-}
-
-void _openPdfDocument(
-  BuildContext context, {
-  required String groupTitle,
-  required String linkTitle,
-  required FundProjectPdfUrl item,
-}) {
-  final selectedUrl = item.url?.trim();
-  if (selectedUrl == null || selectedUrl.isEmpty) {
-    return;
-  }
-  final l10n = context.l10n;
-  final viewerTexts = AppPdfViewerTexts(
-    pageTitle: l10n.pdfViewerPageTitle,
-    openExternalTooltip: l10n.pdfViewerOpenExternalTooltip,
-    openExternalLabel: l10n.pdfViewerOpenExternalLabel,
-    loadingLabel: l10n.pdfViewerLoadingLabel,
-    loadFailedLabel: l10n.pdfViewerLoadFailedLabel,
-    retryLabel: l10n.fundListRetry,
-    invalidUrlNotice: l10n.pdfViewerInvalidUrlNotice,
-    openExternalFailedNotice: l10n.pdfViewerOpenExternalFailedNotice,
-  );
-  openAppPdfViewer(
-    context,
-    url: selectedUrl,
-    title: linkTitle.isNotEmpty ? linkTitle : groupTitle,
-    texts: viewerTexts,
-  );
 }

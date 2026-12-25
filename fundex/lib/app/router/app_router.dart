@@ -534,7 +534,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       return FundLotteryApplyFlowPage(
                         projectId: id,
                         initialStep:
-                            initialStep ?? FundLotteryApplyStep.amountInput,
+                            initialStep ??
+                            FundLotteryApplyStep.contractDocuments,
                         allowSubmittedResultAdvance:
                             allowSubmittedResultAdvance,
                         initialSeed: extra is FundLotteryApplyFlowSeed

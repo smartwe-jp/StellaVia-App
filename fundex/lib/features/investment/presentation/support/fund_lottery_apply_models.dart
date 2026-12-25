@@ -1,23 +1,43 @@
-class FundLotteryDocumentItem {
-  const FundLotteryDocumentItem({
-    required this.selectionIndex,
-    required this.title,
-    required this.subtitle,
-    this.onOpen,
-  });
+import '../../domain/entities/fund_project.dart';
 
-  final int selectionIndex;
-  final String title;
-  final String subtitle;
-  final void Function()? onOpen;
+typedef ApplicationDocument = ({
+  String title,
+  String url,
+  int? type,
+  String? version,
+});
+
+List<ApplicationDocument> applicationDocuments(
+  FundProject project,
+  String Function(int) fallback,
+) {
+  final result = <ApplicationDocument>[];
+  for (final group in project.pdfDocuments) {
+    final links = group.urls
+        .where((e) => e.url?.trim().isNotEmpty == true)
+        .toList();
+    for (final item in links) {
+      final description = group.description?.trim() ?? '';
+      final name = item.name?.trim() ?? '';
+      result.add((
+        title: links.length == 1 && description.isNotEmpty
+            ? description
+            : name.isNotEmpty
+            ? name
+            : fallback(result.length + 1),
+        url: item.url!.trim(),
+        type: group.type,
+        version: item.createTime,
+      ));
+    }
+  }
+  return result;
 }
 
-class FundLotteryDocumentGroup {
-  const FundLotteryDocumentGroup({required this.title, required this.items});
-
-  final String title;
-  final List<FundLotteryDocumentItem> items;
-}
+// Contract execution documents (type 3) belong to the later contract stage.
+List<ApplicationDocument> applicationReceiptDocuments(
+  List<ApplicationDocument> documents,
+) => documents.where((d) => d.type == 1 || d.type == 2).toList(growable: false);
 
 class FundLotteryApplyFlowSeed {
   const FundLotteryApplyFlowSeed({this.units, this.amount, this.processId});

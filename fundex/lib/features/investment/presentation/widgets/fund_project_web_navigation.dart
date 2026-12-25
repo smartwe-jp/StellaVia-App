@@ -8,16 +8,12 @@ class FundProjectWebNavigation extends StatelessWidget
   const FundProjectWebNavigation({
     super.key,
     required this.visible,
-    required this.isFavorite,
     required this.onBack,
-    required this.onFavorite,
     this.onShare,
   });
 
   final bool visible;
-  final bool isFavorite;
   final VoidCallback onBack;
-  final VoidCallback onFavorite;
   final VoidCallback? onShare;
 
   @override
@@ -81,16 +77,6 @@ class FundProjectWebNavigation extends StatelessWidget
                       ),
                     ),
                     const Spacer(),
-                    IconButton(
-                      tooltip: context.l10n.fundListFilterFavorites,
-                      onPressed: onFavorite,
-                      icon: Icon(
-                        isFavorite
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
-                      ),
-                    ),
-                    const SizedBox(width: UiTokens.spacing8),
                     IconButton(
                       tooltip: context.l10n.fundDetailShareTooltip,
                       onPressed: onShare,

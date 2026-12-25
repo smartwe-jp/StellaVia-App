@@ -4082,6 +4082,115 @@ class AppLocalizationsEn extends AppLocalizations {
       'The application flow will be connected in the next implementation.';
 
   @override
+  String get fundApplyPreviewHint =>
+      'Preview with sample data. No investment application will be sent.';
+
+  @override
+  String get fundApplyTitle => 'Investment application';
+
+  @override
+  String get fundApplyDocs => 'Documents';
+
+  @override
+  String get fundApplyUnits => 'Units';
+
+  @override
+  String get fundApplyReview => 'Review';
+
+  @override
+  String get fundApplyDone => 'Done';
+
+  @override
+  String get fundApplyReadTitle => 'Review the documents';
+
+  @override
+  String get fundApplyReadBody =>
+      'Read each document and confirm it before agreeing below.';
+
+  @override
+  String get fundApplyRead => 'Reviewed';
+
+  @override
+  String get fundApplyUnread => 'Unread';
+
+  @override
+  String get fundApplyReviewed => 'I have reviewed this document';
+
+  @override
+  String get fundApplyRisk => 'Key risks';
+
+  @override
+  String get fundApplyRiskBody =>
+      'You may lose principal. Property market conditions can affect returns. Selling before maturity requires a buyer.';
+
+  @override
+  String get fundApplyRiskConsent => 'I understand and accept the risks above.';
+
+  @override
+  String get fundApplyAgree => 'I understand and agree to the documents above.';
+
+  @override
+  String get fundApplyToUnits => 'Next: Enter units';
+
+  @override
+  String get fundApplyToReview => 'Review application';
+
+  @override
+  String fundApplyEstimate(String period) {
+    return 'Estimate for $period';
+  }
+
+  @override
+  String get fundApplyEstimateNote =>
+      'Estimates only. Returns are not guaranteed and you may lose principal. Miles cannot be exchanged for cash and are not equivalent to yen.';
+
+  @override
+  String get fundApplyReviewTitle => 'Review application';
+
+  @override
+  String get fundApplyAmount => 'Application amount';
+
+  @override
+  String get fundApplyFirstCome => 'First come, first served';
+
+  @override
+  String get fundApplyDue => 'By the deadline in your selection notice';
+
+  @override
+  String get fundApplyFirstDue => 'By the specified deadline';
+
+  @override
+  String get fundApplyNote =>
+      'Check your email and app notifications for the result. You may lose principal.';
+
+  @override
+  String get fundApplySubmit => 'Submit application';
+
+  @override
+  String get fundApplySuccess => 'Application submitted';
+
+  @override
+  String get fundApplySuccessBody =>
+      'Check your registered email. If selected, verify the bank details before transferring funds.';
+
+  @override
+  String get fundApplyFirstSuccess =>
+      'Check your email and fund management page for payment instructions and deadlines.';
+
+  @override
+  String get fundApplyReward =>
+      'After operations begin, you earn miles monthly based on your invested balance.';
+
+  @override
+  String get fundApplyManage => 'Manage funds';
+
+  @override
+  String get fundApplyDocsTag => 'DOCUMENTS';
+
+  @override
+  String get fundApplyReviewTag => 'INVEST';
+
+  @override
   String get lotteryApplyFlowTitle => 'Lottery Application';
 
   @override

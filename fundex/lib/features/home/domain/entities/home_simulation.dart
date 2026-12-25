@@ -70,12 +70,24 @@ class CalculateHomeSimulation {
         input.months > 36) {
       throw ArgumentError('Simulation inputs are outside supported ranges.');
     }
-    final months = input.effectiveMonths;
-    final rateMicros = (input.effectivePercent * 1000000).round();
+    return estimate(
+      principal: input.principal,
+      annualPercent: input.effectivePercent,
+      months: input.effectiveMonths,
+      rules: rules,
+    );
+  }
+
+  // Application units are priced by the fund, independently of the simulator's slider.
+  HomeSimulationResult estimate({
+    required int principal,
+    required double annualPercent,
+    required int months,
+    required List<HostMilesTierRule> rules,
+  }) {
+    final rateMicros = (annualPercent * 1000000).round();
     final candidates =
-        rules
-            .where((r) => r.minAum != null && r.minAum! <= input.principal)
-            .toList()
+        rules.where((r) => r.minAum != null && r.minAum! <= principal).toList()
           ..sort((a, b) => b.minAum!.compareTo(a.minAum!));
     final tier = candidates.isEmpty ? null : candidates.first;
     // Web reference: choose the highest reached minAum; rates use the API
@@ -86,17 +98,15 @@ class CalculateHomeSimulation {
         : null;
     final miles = rate == null
         ? null
-        : (input.principal * rate * months + 1e-8).floor();
-    final term = input.principal * rateMicros * months ~/ 1200000000;
+        : (principal * rate * months + 1e-8).floor();
+    final term = principal * rateMicros * months ~/ 1200000000;
     return HomeSimulationResult(
-      monthlyDividend: input.principal * rateMicros ~/ 1200000000,
+      monthlyDividend: principal * rateMicros ~/ 1200000000,
       termDividend: term,
-      totalReceived: input.principal + term,
+      totalReceived: principal + term,
       miles: miles,
       tierCode: tier?.tierCode,
-      monthlyMiles: rate == null
-          ? null
-          : (input.principal * rate + 1e-8).floor(),
+      monthlyMiles: rate == null ? null : (principal * rate + 1e-8).floor(),
       monthlyPointRate: rate,
     );
   }

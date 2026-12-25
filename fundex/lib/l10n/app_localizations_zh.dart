@@ -3839,6 +3839,108 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fundDetailApplyComingSoonToast => '申购流程会在下一步实现中接入。';
 
   @override
+  String get fundApplyPreviewHint => '当前为示例预览，不会提交真实投资申请。';
+
+  @override
+  String get fundApplyTitle => '投资申请';
+
+  @override
+  String get fundApplyDocs => '确认文件';
+
+  @override
+  String get fundApplyUnits => '份数';
+
+  @override
+  String get fundApplyReview => '确认';
+
+  @override
+  String get fundApplyDone => '完成';
+
+  @override
+  String get fundApplyReadTitle => '请确认以下文件';
+
+  @override
+  String get fundApplyReadBody => '申请前请阅读并确认以下所有文件，然后勾选同意。';
+
+  @override
+  String get fundApplyRead => '已确认';
+
+  @override
+  String get fundApplyUnread => '未确认';
+
+  @override
+  String get fundApplyReviewed => '已阅读并确认';
+
+  @override
+  String get fundApplyRisk => '主要风险';
+
+  @override
+  String get fundApplyRiskBody => '存在本金损失风险，收益会随房地产市场等因素波动。提前出售需有买家接手。';
+
+  @override
+  String get fundApplyRiskConsent => '我已了解并接受上述风险。';
+
+  @override
+  String get fundApplyAgree => '我已理解并同意上述文件内容。';
+
+  @override
+  String get fundApplyToUnits => '下一步（输入份数）';
+
+  @override
+  String get fundApplyToReview => '确认申请内容';
+
+  @override
+  String fundApplyEstimate(String period) {
+    return '$period的预计收益';
+  }
+
+  @override
+  String get fundApplyEstimateNote =>
+      '仅为估算，不保证未来收益，可能损失本金。宿主里程不可兑换现金，1里程不等于1日元。';
+
+  @override
+  String get fundApplyReviewTitle => '确认申请内容';
+
+  @override
+  String get fundApplyAmount => '申请金额';
+
+  @override
+  String get fundApplyFirstCome => '先到先得';
+
+  @override
+  String get fundApplyDue => '中签通知后，在指定期限内';
+
+  @override
+  String get fundApplyFirstDue => '在通知指定的期限内';
+
+  @override
+  String get fundApplyNote => '结果将通过邮件和应用通知告知。存在本金损失风险。';
+
+  @override
+  String get fundApplySubmit => '确认并提交申请';
+
+  @override
+  String get fundApplySuccess => '申请已提交';
+
+  @override
+  String get fundApplySuccessBody => '请查看注册邮箱。中签后请确认收款账户信息再进行汇款。';
+
+  @override
+  String get fundApplyFirstSuccess => '请在注册邮箱及宿主基金管理中确认付款方式和期限。';
+
+  @override
+  String get fundApplyReward => '开始运作后，根据运作余额每月累计宿主里程。';
+
+  @override
+  String get fundApplyManage => '前往宿主基金管理';
+
+  @override
+  String get fundApplyDocsTag => 'DOCUMENTS';
+
+  @override
+  String get fundApplyReviewTag => 'INVEST';
+
+  @override
   String get lotteryApplyFlowTitle => '抽签申请';
 
   @override
@@ -12946,6 +13048,108 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get fundDetailApplyComingSoonToast => '申購流程會在下一步實作中接入。';
+
+  @override
+  String get fundApplyPreviewHint => '目前為範例預覽，不會提交實際投資申請。';
+
+  @override
+  String get fundApplyTitle => '投資申請';
+
+  @override
+  String get fundApplyDocs => '確認文件';
+
+  @override
+  String get fundApplyUnits => '份數';
+
+  @override
+  String get fundApplyReview => '確認';
+
+  @override
+  String get fundApplyDone => '完成';
+
+  @override
+  String get fundApplyReadTitle => '請確認以下文件';
+
+  @override
+  String get fundApplyReadBody => '申請前請閱讀並確認以下所有文件，然後勾選同意。';
+
+  @override
+  String get fundApplyRead => '已確認';
+
+  @override
+  String get fundApplyUnread => '未確認';
+
+  @override
+  String get fundApplyReviewed => '已閱讀並確認';
+
+  @override
+  String get fundApplyRisk => '主要風險';
+
+  @override
+  String get fundApplyRiskBody => '存在本金損失風險，收益會隨房地產市場等因素波動。提前出售需有買家接手。';
+
+  @override
+  String get fundApplyRiskConsent => '我已瞭解並接受上述風險。';
+
+  @override
+  String get fundApplyAgree => '我已理解並同意上述文件內容。';
+
+  @override
+  String get fundApplyToUnits => '下一步（輸入份數）';
+
+  @override
+  String get fundApplyToReview => '確認申請內容';
+
+  @override
+  String fundApplyEstimate(String period) {
+    return '$period的預計收益';
+  }
+
+  @override
+  String get fundApplyEstimateNote =>
+      '僅為估算，不保證未來收益，可能損失本金。宿主里程不可兌換現金，1里程不等於1日圓。';
+
+  @override
+  String get fundApplyReviewTitle => '確認申請內容';
+
+  @override
+  String get fundApplyAmount => '申請金額';
+
+  @override
+  String get fundApplyFirstCome => '先到先得';
+
+  @override
+  String get fundApplyDue => '中籤通知後，在指定期限內';
+
+  @override
+  String get fundApplyFirstDue => '在通知指定的期限內';
+
+  @override
+  String get fundApplyNote => '結果將透過郵件和應用程式通知。存在本金損失風險。';
+
+  @override
+  String get fundApplySubmit => '確認並提交申請';
+
+  @override
+  String get fundApplySuccess => '申請已提交';
+
+  @override
+  String get fundApplySuccessBody => '請查看註冊信箱。中籤後請確認收款帳戶資訊再進行匯款。';
+
+  @override
+  String get fundApplyFirstSuccess => '請在註冊信箱及宿主基金管理中確認付款方式和期限。';
+
+  @override
+  String get fundApplyReward => '開始運作後，根據運作餘額每月累計宿主里程。';
+
+  @override
+  String get fundApplyManage => '前往宿主基金管理';
+
+  @override
+  String get fundApplyDocsTag => 'DOCUMENTS';
+
+  @override
+  String get fundApplyReviewTag => 'INVEST';
 
   @override
   String get lotteryApplyFlowTitle => '抽籤申請';

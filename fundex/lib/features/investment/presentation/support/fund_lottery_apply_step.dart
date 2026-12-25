@@ -1,6 +1,6 @@
 enum FundLotteryApplyStep {
-  amountInput,
   contractDocuments,
+  amountInput,
   confirmApplication,
   submitted,
   selected,
@@ -27,7 +27,7 @@ extension FundLotteryApplyStepX on FundLotteryApplyStep {
 
   int get index => FundLotteryApplyStep.values.indexOf(this);
 
-  bool get isFirst => this == FundLotteryApplyStep.amountInput;
+  bool get isFirst => this == FundLotteryApplyStep.contractDocuments;
 
   FundLotteryApplyStep? get next {
     final current = index;

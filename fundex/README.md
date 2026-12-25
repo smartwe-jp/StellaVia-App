@@ -9,6 +9,23 @@ Flutter business template repository for membership investment + hotel booking s
 - UI and business logic both testable
 - Core capabilities imported from `mobile_core_sdk`
 
+## 基金申请专项预览
+
+用 VS Code 打开 `fundex/`，选择 **FUNDEX Preview - 基金申请**，按提示选择起始页。也可在 `fundex/` 下运行以下命令。
+
+```bash
+rtk fvm flutter run --flavor dev -t lib/main_fund_application_preview.dart --dart-define=FUND_APPLY_PAGE=20-04
+```
+
+| FUND_APPLY_PAGE | 启动内容 |
+| --- | --- |
+| 20-04（默认） | 书面确认，点击三份本地示例文件逐一确认并勾选同意 |
+| 20-05 | 口数输入，默认 10 口，每口 10,000 日元，上限 100 口 |
+| 20-06 | 申请确认，点击提交仅切换到完成页 |
+| 20-07 | 申请完成，两个底部按钮均返回预览选页 |
+
+仅 Debug 可用。直接进入后续页面时预设已确认文件。预览复用正式步骤组件，使用本地样本和示例弹窗，不加载远端 PDF，不登录、不调用申请接口。书面确认页左上角返回也可重新选页，重新选择会重置状态。
+
 ## 酒店首页与搜索专项预览
 
 用 VS Code 打开 `fundex/`，选择 **FUNDEX Preview - 酒店首页与搜索结果**，启动时选择场景。也可以在 `fundex/` 运行以下命令。
