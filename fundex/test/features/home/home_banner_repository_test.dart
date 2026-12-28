@@ -51,6 +51,7 @@ void main() {
           loadBundled: () async => bundled,
         ).load();
         expect(items.length, 3);
+        expect(items.first.action, HomeBannerAction.register);
         for (final item in items) {
           for (final (url, dir) in [
             (item.image, 'images'),
@@ -84,6 +85,26 @@ void main() {
       expect(Uri.parse(item.url).path, '/summer');
     },
   );
+  test(
+    'registration survives cached config and other actions use the URL',
+    () async {
+      const config =
+          '[{"id":"a","image":"a.png","url":"a.html","action":"register"},'
+          '{"id":"b","image":"b.png","url":"b.html","action":"unknown"}]';
+      await repository((_) async => config).load();
+      final cached = await repository(
+        (_) async => throw TimeoutException('offline'),
+      ).load();
+      expect(cached.first.action, HomeBannerAction.register);
+      expect(cached.last.action, HomeBannerAction.page);
+      expect(Uri.parse(cached.first.url).path, '/app/a.html');
+      expect(
+        (await repository((_) async => remote).load()).single.action,
+        HomeBannerAction.page,
+      );
+    },
+  );
+
   test(
     'each successful manifest refresh versions hosted files together',
     () async {
@@ -145,6 +166,7 @@ void main() {
         reply = failure;
         final items = await repo.load();
         expect(items.map((item) => item.id), ['campaign', 'features', 'miles']);
+        expect(items.first.action, HomeBannerAction.register);
         for (final item in items) {
           expect(item.image, startsWith('assets/images/'));
           expect(item.url, startsWith('assets/banner-h5/'));

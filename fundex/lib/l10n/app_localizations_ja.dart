@@ -8008,6 +8008,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myPageMembershipMonthlyRate => 'マイル獲得率（月間）';
 
   @override
+  String get myPageRankAumNote => '（2026/11以前の出資分は除く）';
+
+  @override
   String get myPageRankRate => 'マイル獲得率';
 
   @override

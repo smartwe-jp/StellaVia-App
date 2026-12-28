@@ -15153,6 +15153,12 @@ abstract class AppLocalizations {
   /// **'Monthly miles rate'**
   String get myPageMembershipMonthlyRate;
 
+  /// No description provided for @myPageRankAumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'(Excludes investments made through November 2026)'**
+  String get myPageRankAumNote;
+
   /// No description provided for @myPageRankRate.
   ///
   /// In en, this message translates to:

@@ -241,7 +241,10 @@ void main() {
         );
         await tester.tap(find.bySemanticsLabel(l.homeCampaignTitle).hitTestable());
         await tester.pumpAndSettle();
-        expect(find.text('/home/banner/campaign'), findsOneWidget);
+        expect(
+          find.text(member ? '/home/banner/campaign' : '/guest-guide/register'),
+          findsOneWidget,
+        );
         router.pop();
         await tester.pumpAndSettle();
         await tester.drag(find.byType(PageView), const Offset(-320, 0));

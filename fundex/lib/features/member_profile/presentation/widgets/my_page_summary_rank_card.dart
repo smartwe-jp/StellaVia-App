@@ -54,6 +54,19 @@ class MyPageSummaryRankCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
+          if (!management) ...[
+            _RankRow(
+              label: l.homeRankInvestmentLabel,
+              value: MyPageRankDisplay.number(tier?.currentAum, locale),
+              unit: l.myPageChartYenUnit,
+              ink: ink,
+            ),
+            Text(
+              l.myPageRankAumNote,
+              style: text.meta.copyWith(color: ink.withValues(alpha: .75)),
+            ),
+            const SizedBox(height: 16),
+          ],
           _RankRow(
             label: l.myPageRankRate,
             value: management

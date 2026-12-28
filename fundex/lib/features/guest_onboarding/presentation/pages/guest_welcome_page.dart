@@ -87,16 +87,16 @@ class _GuestWelcomePageState extends State<GuestWelcomePage> {
                   physics: const BouncingScrollPhysics(
                     parent: AlwaysScrollableScrollPhysics(),
                   ),
-                  slivers: const [
+                  slivers: [
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          GuestWelcomeHeader(),
-                          SizedBox(height: 32),
-                          Spacer(),
-                          GuestWelcomeHero(),
+                          const GuestWelcomeHeader(),
+                          const SizedBox(height: 32),
+                          const Spacer(),
+                          GuestWelcomeHero(onBrowse: _openGuestHome),
                         ],
                       ),
                     ),

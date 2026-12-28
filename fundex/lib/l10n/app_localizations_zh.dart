@@ -7926,6 +7926,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPageMembershipMonthlyRate => '每月里程获得率';
 
   @override
+  String get myPageRankAumNote => '（不含2026年11月及以前的出资）';
+
+  @override
   String get myPageRankRate => '里程获得率';
 
   @override
@@ -17135,6 +17138,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get myPageMembershipMonthlyRate => '每月里程獲得率';
+
+  @override
+  String get myPageRankAumNote => '（不含2026年11月及以前的出資）';
 
   @override
   String get myPageRankRate => '里程獲得率';

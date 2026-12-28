@@ -211,9 +211,28 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                       ? MediaQuery.paddingOf(context).bottom
                       : 12,
                 ),
-                child: AppButton(
-                  label: l10n.homeRegisterFree,
-                  onPressed: () => context.push('/guest-guide/register'),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AppButton(
+                      label: l10n.homeRegisterFree,
+                      onPressed: () => context.push('/guest-guide/register'),
+                    ),
+                    const SizedBox(height: 12),
+                    AppButton(
+                      label: l10n.loginSubmit,
+                      variant: AppButtonVariant.secondary,
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: AppColorTokens.brandWhite,
+                        foregroundColor: AppColorTokens.brandPurple,
+                        side: const BorderSide(
+                          color: AppColorTokens.brandPurple,
+                        ),
+                        shape: const StadiumBorder(),
+                      ),
+                      onPressed: () => context.push('/login'),
+                    ),
+                  ],
                 ),
               ),
           ],

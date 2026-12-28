@@ -6,7 +6,9 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import 'guest_welcome_campaign.dart';
 
 class GuestWelcomeHero extends StatelessWidget {
-  const GuestWelcomeHero({super.key});
+  const GuestWelcomeHero({super.key, required this.onBrowse});
+
+  final VoidCallback onBrowse;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +60,26 @@ class GuestWelcomeHero extends StatelessWidget {
             backgroundColor: const WidgetStatePropertyAll(white),
           ),
           onPressed: () => context.push('/login'),
+        ),
+        const SizedBox(height: 6),
+        AppButton(
+          variant: AppButtonVariant.text,
+          style: TextButton.styleFrom(
+            foregroundColor: white,
+            textStyle: type.labelLarge,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+          ),
+          onPressed: onBrowse,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(l.loginBrowseAsGuest, textAlign: TextAlign.center),
+              ),
+              const SizedBox(width: 4),
+              const Icon(Icons.chevron_right_rounded, size: 18),
+            ],
+          ),
         ),
       ],
     );

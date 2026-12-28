@@ -105,6 +105,22 @@ String _buildFeaturedMetadata(BuildContext context, FundProject project) {
   return fundProjectStatusLabel(context.l10n, project.projectStatus);
 }
 
+({double fill, Color track, Color color}) fundCardProgress(
+  int? status,
+  double progress,
+) {
+  // 募集終了 and 運用中 always fill the bar, even without a reported rate.
+  final fill = status == 3 || status == 4
+      ? 1.0
+      : progress.clamp(0.0, 1.0).toDouble();
+  final high = fill >= .5;
+  return (
+    fill: fill,
+    track: high ? AppColorTokens.brandViolet : AppColorTokens.brandBaseCream,
+    color: high ? AppColorTokens.brandPurple : AppColorTokens.brandViolet,
+  );
+}
+
 double _normalizeProgress(double? ratio) {
   if (ratio == null) {
     return 0;

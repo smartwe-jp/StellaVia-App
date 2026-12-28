@@ -14,6 +14,7 @@ class HomeMemberFundCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = buildHomeFeaturedFundCardData(context, project);
     final status = data.tags.first;
+    final bar = fundCardProgress(project.projectStatus, data.progress);
     final l = context.l10n;
     final text = context.appTextTheme;
     final colors = context.appColors;
@@ -111,22 +112,17 @@ class HomeMemberFundCard extends StatelessWidget {
                   ),
                 ),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(
+                    UiTokens.progressHeight / 2,
+                  ),
                   child: ColoredBox(
-                    color: AppColorTokens.brandBaseCream,
+                    color: bar.track,
                     child: FractionallySizedBox(
                       alignment: AlignmentDirectional.centerStart,
-                      widthFactor: data.progress,
-                      child: const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              AppColorTokens.brandPurple,
-                              AppColorTokens.brandViolet,
-                            ],
-                          ),
-                        ),
-                        child: SizedBox(height: 4),
+                      widthFactor: bar.fill,
+                      child: ColoredBox(
+                        color: bar.color,
+                        child: const SizedBox(height: UiTokens.progressHeight),
                       ),
                     ),
                   ),

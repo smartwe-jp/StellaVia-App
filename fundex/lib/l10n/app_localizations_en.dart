@@ -8438,6 +8438,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myPageMembershipMonthlyRate => 'Monthly miles rate';
 
   @override
+  String get myPageRankAumNote =>
+      '(Excludes investments made through November 2026)';
+
+  @override
   String get myPageRankRate => 'Miles earning rate';
 
   @override

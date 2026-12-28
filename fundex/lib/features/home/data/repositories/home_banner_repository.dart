@@ -39,7 +39,12 @@ class HomeBannerRepository {
           key,
           jsonEncode([
             for (final item in items)
-              {'id': item.id, 'image': item.image, 'url': item.url},
+              {
+                'id': item.id,
+                'image': item.image,
+                'url': item.url,
+                'action': item.action.name,
+              },
           ]),
         );
       } on Exception {
@@ -70,7 +75,14 @@ class HomeBannerRepository {
           'image': final String image,
           'url': final String url,
         } when id.trim().isNotEmpty && ids.add(id))
-          HomeBanner(id, _location(image, revision), _location(url, revision))
+          HomeBanner(
+            id,
+            _location(image, revision),
+            _location(url, revision),
+            action: row['action'] == 'register'
+                ? HomeBannerAction.register
+                : HomeBannerAction.page,
+          )
         else
           throw const FormatException('Invalid or duplicate banner entry.'),
     ];

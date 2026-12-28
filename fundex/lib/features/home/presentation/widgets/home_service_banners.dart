@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
+import '../../../auth/presentation/providers/auth_providers.dart';
 import '../providers/home_banners_provider.dart';
 
 class HomeServiceBanners extends ConsumerStatefulWidget {
@@ -194,13 +195,16 @@ class _HomeServiceBannersState extends ConsumerState<HomeServiceBanners>
   }
 }
 
-class _BannerImage extends StatelessWidget {
+class _BannerImage extends ConsumerWidget {
   const _BannerImage({required this.banner});
 
   final HomeBanner banner;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final register =
+        banner.action == HomeBannerAction.register &&
+        ref.watch(isAuthenticatedProvider).asData?.value == false;
     final title = banner.title(context.l10n);
     final network = Uri.parse(banner.image).isScheme('https');
     final image = network
@@ -218,8 +222,11 @@ class _BannerImage extends StatelessWidget {
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () =>
-            context.push('/home/banner/${Uri.encodeComponent(banner.id)}'),
+        onTap: () => context.push(
+          register
+              ? '/guest-guide/register'
+              : '/home/banner/${Uri.encodeComponent(banner.id)}',
+        ),
         child: ExcludeSemantics(child: artwork),
       ),
     );

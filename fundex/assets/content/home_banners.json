@@ -1,6 +1,7 @@
 [
   {
     "id": "campaign",
+    "action": "register",
     "image": "assets/images/campaign.png",
     "url": "assets/banner-h5/fund.html"
   },
