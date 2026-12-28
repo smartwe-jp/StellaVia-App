@@ -6012,7 +6012,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsTwoFactorDescription.
   ///
   /// In en, this message translates to:
-  /// **'Manage phone verification and real-person verification status for sensitive actions.'**
+  /// **'Manage email and phone verification.'**
   String get settingsTwoFactorDescription;
 
   /// No description provided for @settingsEmailVerificationTitle.
@@ -11610,7 +11610,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalDocumentLighting.
   ///
   /// In en, this message translates to:
-  /// **'Take the photos in good light and avoid glare. After uploading your document photos, you’ll take a selfie.'**
+  /// **'Take the photos in good light and avoid glare.'**
   String get personalDocumentLighting;
 
   /// No description provided for @personalDocumentStart.
@@ -11808,7 +11808,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalGuidePhotos.
   ///
   /// In en, this message translates to:
-  /// **'Photograph your ID and face'**
+  /// **'Photograph your ID'**
   String get personalGuidePhotos;
 
   /// No description provided for @personalGuideBank.
@@ -12492,7 +12492,7 @@ abstract class AppLocalizations {
   /// No description provided for @memberProfileStep5Title.
   ///
   /// In en, this message translates to:
-  /// **'Step 6: Bank Account'**
+  /// **'Step 5: Bank Account'**
   String get memberProfileStep5Title;
 
   /// No description provided for @memberProfileStep5Description.
@@ -12570,7 +12570,7 @@ abstract class AppLocalizations {
   /// No description provided for @memberProfileStep6Title.
   ///
   /// In en, this message translates to:
-  /// **'Step 7: Consent'**
+  /// **'Step 6: Consent'**
   String get memberProfileStep6Title;
 
   /// No description provided for @memberProfileStep6Description.
@@ -17436,7 +17436,7 @@ abstract class AppLocalizations {
   /// No description provided for @signupPersonalIdentity.
   ///
   /// In en, this message translates to:
-  /// **'Photograph your ID and verify your face'**
+  /// **'Photograph your ID'**
   String get signupPersonalIdentity;
 
   /// No description provided for @signupPersonalApply.

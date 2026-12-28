@@ -32,7 +32,11 @@ void main() {
         expect(page.step, entry.value);
         expect(
           profile.completedFlowStepCount,
-          greaterThanOrEqualTo(entry.value.index),
+          greaterThanOrEqualTo(
+            entry.value.index > MemberProfileEditStep.realPersonAuth.index
+                ? entry.value.index - 1
+                : entry.value.index,
+          ),
         );
         expect(profile.isComplete, isFalse);
         if (page.step.index > MemberProfileEditStep.ekyc.index) {

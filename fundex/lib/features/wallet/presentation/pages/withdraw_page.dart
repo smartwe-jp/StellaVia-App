@@ -9,7 +9,6 @@ import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/navigation/app_root_route_refresh_scope.dart';
 import '../../../auth/domain/entities/auth_user.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
-import '../../../auth/presentation/support/identity_auth_guard.dart';
 import '../../../member_profile/domain/entities/mypage_models.dart';
 import '../../../member_profile/presentation/providers/member_profile_providers.dart';
 import '../../../member_profile/presentation/providers/mypage_providers.dart';
@@ -343,18 +342,6 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
     );
     if (verificationGate != null) {
       AppNotice.show(context, message: verificationGate.message);
-      return;
-    }
-
-    final allowed = await ensureRealPersonVerifiedAndAuthorizeSensitiveAction(
-      context,
-      ref,
-      faceVerificationTitle:
-          context.l10n.walletWithdrawRequiresFaceVerificationTitle,
-      faceVerificationMessage:
-          context.l10n.walletWithdrawRequiresFaceVerificationMessage,
-    );
-    if (!mounted || !allowed) {
       return;
     }
 

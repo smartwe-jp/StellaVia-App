@@ -302,16 +302,8 @@ class _MemberProfileEditFlowPageState
       final MemberProfileDetails? savedProfile = shouldImportDraft
           ? onboardingDraft
           : officialProfile;
-      final resumeAfterFace =
-          !_isSingleSectionMode &&
-          (widget.initialStep?.index ?? savedProfile?.lastEditingStep ?? 0) >
-              MemberProfileEditStep.realPersonAuth.index;
       if (!mounted) return;
-      if (resumeAfterFace) {
-        _facePassed = await ref
-            .read(settingsRealPersonVerifiedProvider.future)
-            .catchError((Object _) => false);
-      }
+      _facePassed = savedProfile?.faceVerified ?? false;
       final (String savedPrefectureFromAddress, String savedCityFromAddress) =
           _splitAddressFields(savedProfile?.address ?? '');
       final (String authPrefectureFromAddress, String authCityFromAddress) =
@@ -508,16 +500,11 @@ class _MemberProfileEditFlowPageState
             widget.initialStep ??
             (_isSingleSectionMode
                 ? MemberProfileEditStep.basicInfo
-                : resolvedStep);
+                : resolvedStep.resumeStep);
         if (!_isSingleSectionMode &&
             _currentStep.index > MemberProfileEditStep.ekyc.index &&
             !_isEkycStepReady) {
           _currentStep = MemberProfileEditStep.ekyc;
-        }
-        if (!_isSingleSectionMode &&
-            _currentStep.index > MemberProfileEditStep.realPersonAuth.index &&
-            (!_facePassed || !_selfieUploaded)) {
-          _currentStep = MemberProfileEditStep.realPersonAuth;
         }
         if (!_isSingleSectionMode &&
             _currentStep == MemberProfileEditStep.consent &&
@@ -938,8 +925,8 @@ class _MemberProfileEditFlowPageState
       setState(() => _currentStep = MemberProfileEditStep.basicInfo);
       return;
     }
-    if (!_facePassed || !_selfieUploaded) {
-      setState(() => _currentStep = MemberProfileEditStep.realPersonAuth);
+    if (!_isEkycStepReady) {
+      setState(() => _currentStep = MemberProfileEditStep.ekyc);
       return;
     }
     if (!memberIndustryCodes.contains(_industry) || !_isFilled(_occupation)) {
@@ -1199,8 +1186,6 @@ class _MemberProfileEditFlowPageState
     ref.invalidate(settingsPhoneVerifiedProvider);
     ref.invalidate(settingsVerifiedPhoneNumberProvider);
     ref.invalidate(settingsPhoneVerificationUpdatedAtProvider);
-    ref.invalidate(settingsRealPersonVerifiedProvider);
-    ref.invalidate(settingsRealPersonVerificationUpdatedAtProvider);
 
     try {
       await ref.refresh(currentAuthUserProvider.future).catchError((Object _) {

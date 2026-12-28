@@ -3,7 +3,7 @@ enum MemberProfileEditStep {
   addressInfo,
   suitability,
   ekyc,
-  realPersonAuth,
+  realPersonAuth, // Retain the stored index for old drafts and the SDK preview.
   bankAccount,
   consent,
 }
@@ -17,6 +17,9 @@ extension MemberProfileEditStepX on MemberProfileEditStep {
   bool get isLast => this == MemberProfileEditStep.consent;
 
   MemberProfileEditStep? get next {
+    if (this == MemberProfileEditStep.ekyc) {
+      return MemberProfileEditStep.bankAccount;
+    }
     final current = index;
     if (current >= MemberProfileEditStep.values.length - 1) {
       return null;
@@ -25,12 +28,20 @@ extension MemberProfileEditStepX on MemberProfileEditStep {
   }
 
   MemberProfileEditStep? get previous {
+    if (this == MemberProfileEditStep.bankAccount) {
+      return MemberProfileEditStep.ekyc;
+    }
     final current = index;
     if (current == 0) {
       return null;
     }
     return MemberProfileEditStep.values[current - 1];
   }
+
+  MemberProfileEditStep get resumeStep =>
+      this == MemberProfileEditStep.realPersonAuth
+      ? MemberProfileEditStep.bankAccount
+      : this;
 
   bool get appearsInOverview => memberProfileOverviewSteps.contains(this);
 
@@ -60,7 +71,7 @@ MemberProfileEditStep? memberProfileEditStepFromRouteValue(String? raw) {
     'address-info' => MemberProfileEditStep.addressInfo,
     'suitability' => MemberProfileEditStep.suitability,
     'ekyc' => MemberProfileEditStep.ekyc,
-    'real-person-auth' => MemberProfileEditStep.realPersonAuth,
+    'real-person-auth' => MemberProfileEditStep.ekyc,
     'bank-account' => MemberProfileEditStep.bankAccount,
     'consent' => MemberProfileEditStep.consent,
     _ => null,

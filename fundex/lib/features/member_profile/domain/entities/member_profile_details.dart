@@ -6,7 +6,7 @@ part 'member_profile_details.freezed.dart';
 abstract class MemberProfileDetails with _$MemberProfileDetails {
   const MemberProfileDetails._();
 
-  static const int flowStepCount = 7;
+  static const int flowStepCount = 6;
 
   const factory MemberProfileDetails({
     @Default('') String familyName,
@@ -75,7 +75,6 @@ abstract class MemberProfileDetails with _$MemberProfileDetails {
       _isAddressInfoStepComplete,
       _isSuitabilityStepComplete,
       _isEkycStepComplete,
-      faceVerified,
       skipBankAccount || bankNumber.trim().isNotEmpty,
       _isConsentStepComplete,
     ];
@@ -226,7 +225,6 @@ abstract class MemberProfileDetails with _$MemberProfileDetails {
       _isAddressInfoStepComplete &&
       _isSuitabilityStepComplete &&
       _isEkycStepComplete &&
-      faceVerified &&
       _isConsentStepComplete;
 
   static String? mergeNullableString(String? current, String? seed) {

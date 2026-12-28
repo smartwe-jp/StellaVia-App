@@ -29,7 +29,6 @@ List<ReviewSection> personalApplicationReview(
     if (data.ekycDocumentType != 'my_number' &&
         data.idDocumentBackPhotoPath?.isNotEmpty == true)
       l.documentCameraBack,
-    if (data.faceVerified) l.documentCameraFace,
   ];
   final bank = [
     data.bankName,

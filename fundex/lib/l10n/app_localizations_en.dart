@@ -3337,7 +3337,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTwoFactorDescription =>
-      'Manage phone verification and real-person verification status for sensitive actions.';
+      'Manage email and phone verification.';
 
   @override
   String get settingsEmailVerificationTitle => 'Email verification';
@@ -6458,7 +6458,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalDocumentLighting =>
-      'Take the photos in good light and avoid glare. After uploading your document photos, you’ll take a selfie.';
+      'Take the photos in good light and avoid glare.';
 
   @override
   String get personalDocumentStart => 'Start taking photos';
@@ -6560,7 +6560,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personalGuideSuitability => 'Investor suitability check';
 
   @override
-  String get personalGuidePhotos => 'Photograph your ID and face';
+  String get personalGuidePhotos => 'Photograph your ID';
 
   @override
   String get personalGuideBank => 'Withdrawal account';
@@ -6927,7 +6927,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please upload a selfie photo first.';
 
   @override
-  String get memberProfileStep5Title => 'Step 6: Bank Account';
+  String get memberProfileStep5Title => 'Step 5: Bank Account';
 
   @override
   String get memberProfileStep5Description =>
@@ -6967,7 +6967,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberProfileNextConsent => 'Next: Consent Confirmation';
 
   @override
-  String get memberProfileStep6Title => 'Step 7: Consent';
+  String get memberProfileStep6Title => 'Step 6: Consent';
 
   @override
   String get memberProfileStep6Description =>
@@ -9703,8 +9703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signupPersonalTimeline => 'How identity verification works';
 
   @override
-  String get signupPersonalIdentity =>
-      'Photograph your ID and verify your face';
+  String get signupPersonalIdentity => 'Photograph your ID';
 
   @override
   String get signupPersonalApply => 'Register your bank account and apply';

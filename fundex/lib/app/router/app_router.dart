@@ -24,7 +24,6 @@ import '../navigation/app_route_observers.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
-import '../../features/auth/presentation/pages/real_person_auth_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/discussion_board/presentation/pages/discussion_board_tab_page.dart';
 import '../../features/hotel_booking/domain/entities/hotel_models.dart';
@@ -79,7 +78,6 @@ import '../../features/member_profile/presentation/support/mypage_secondary_mark
 import '../../features/member_profile/presentation/support/mypage_section_support.dart';
 import '../../features/member_profile/presentation/support/member_profile_edit_step.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
-import '../../features/settings/presentation/pages/settings_face_verification_page.dart';
 import '../../features/settings/presentation/pages/settings_contact_page.dart';
 import '../../features/settings/presentation/pages/settings_contract_document_detail_page.dart';
 import '../../features/settings/presentation/pages/settings_contract_documents_page.dart';
@@ -355,12 +353,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/auth/real-person',
-        builder: (BuildContext context, GoRouterState state) {
-          return RealPersonAuthPage(
-            personalOnboarding:
-                state.extra == MemberProfileEditStep.realPersonAuth,
-          );
-        },
+        redirect: (_, _) => '/profile/settings/two-factor',
       ),
       GoRoute(
         path: '/discussion-board/drafts',
@@ -925,9 +918,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: 'face',
-                builder: (BuildContext context, GoRouterState state) {
-                  return const SettingsFaceVerificationPage();
-                },
+                redirect: (_, _) => '/profile/settings/two-factor',
               ),
             ],
           ),

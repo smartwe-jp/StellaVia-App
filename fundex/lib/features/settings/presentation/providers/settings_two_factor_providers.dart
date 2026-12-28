@@ -85,17 +85,6 @@ final settingsRemoteVerificationStatusProvider =
               phone: phone.isEmpty ? null : phone,
             );
 
-        final store = ref.read(identityAuthStateStoreProvider);
-        if (store is AuthIdentityAuthStateStore) {
-          await store.syncRemoteSnapshot(
-            IdentityAuthSnapshot(
-              realPersonVerified: remoteStatus.isRealPersonVerified,
-              currentDeviceBiometricEnabled:
-                  remoteStatus.isCurrentDeviceVerified,
-            ),
-          );
-        }
-
         return remoteStatus;
       } catch (_) {
         return null;
@@ -258,6 +247,16 @@ final settingsRealPersonVerifiedProvider = FutureProvider.autoDispose<bool>((
         return null;
       });
   if (remoteStatus != null) {
+    final store = ref.read(identityAuthStateStoreProvider);
+    if (store is AuthIdentityAuthStateStore) {
+      await store.syncRemoteSnapshot(
+        IdentityAuthSnapshot(
+          realPersonVerified: remoteStatus.isRealPersonVerified,
+          currentDeviceBiometricEnabled: remoteStatus.isCurrentDeviceVerified,
+        ),
+      );
+    }
+
     return remoteStatus.isRealPersonVerified;
   }
 

@@ -3,21 +3,36 @@ import 'package:fundex/features/member_profile/presentation/support/member_profi
 
 void main() {
   group('MemberProfileEditStep', () {
-    test('document upload leads to face verification, bank and consent', () {
+    test('documents and bank are adjacent in both directions', () {
       expect(
         MemberProfileEditStep.ekyc.next,
-        MemberProfileEditStep.realPersonAuth,
-      );
-      expect(
-        memberProfileEditStepFromRouteValue('real-person-auth'),
-        MemberProfileEditStep.realPersonAuth,
-      );
-      expect(
-        MemberProfileEditStep.realPersonAuth.next,
         MemberProfileEditStep.bankAccount,
       );
       expect(
+        MemberProfileEditStep.bankAccount.previous,
+        MemberProfileEditStep.ekyc,
+      );
+      expect(
         MemberProfileEditStep.bankAccount.next,
+        MemberProfileEditStep.consent,
+      );
+    });
+
+    test('legacy routes and drafts cannot reopen face verification', () {
+      expect(
+        memberProfileEditStepFromRouteValue('real-person-auth'),
+        MemberProfileEditStep.ekyc,
+      );
+      expect(
+        MemberProfileEditStep.values[4].resumeStep,
+        MemberProfileEditStep.bankAccount,
+      );
+      expect(
+        MemberProfileEditStep.values[5].resumeStep,
+        MemberProfileEditStep.bankAccount,
+      );
+      expect(
+        MemberProfileEditStep.values[6].resumeStep,
         MemberProfileEditStep.consent,
       );
     });

@@ -134,7 +134,6 @@ void main() {
             idDocumentObliquePhotoPath: '/tmp/angle.jpg',
             idDocumentPhotoPath: '/tmp/front.jpg',
             idDocumentBackPhotoPath: '/tmp/back.jpg',
-            faceVerified: true,
             skipBankAccount: true,
             electronicDeliveryConsent: true,
             antiSocialForcesConsent: true,
@@ -145,6 +144,13 @@ void main() {
 
         expect(await useCase.call(), isTrue);
         final complete = repository.profile!;
+        expect(complete.faceVerified, isFalse);
+        expect(complete.selfiePhotoPath, isNull);
+        expect(complete.completedFlowStepCount, 6);
+        expect(
+          complete.copyWith(idDocumentPhotoPath: null).isComplete,
+          isFalse,
+        );
         repository.profile = complete.copyWith(employer: '  ');
         expect(await useCase.call(), isTrue);
         for (final invalid in [

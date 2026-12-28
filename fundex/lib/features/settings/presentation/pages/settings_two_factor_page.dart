@@ -25,12 +25,7 @@ class SettingsTwoFactorPage extends ConsumerWidget {
     final phoneVerifiedAt = ref.watch(
       settingsPhoneVerificationUpdatedAtProvider,
     );
-    final faceVerified = ref.watch(settingsRealPersonVerifiedProvider);
-    final faceVerifiedAt = ref.watch(
-      settingsRealPersonVerificationUpdatedAtProvider,
-    );
     final canOpenEmailVerification = emailVerified.asData?.value != true;
-    final canOpenFaceVerification = faceVerified.asData?.value != true;
 
     return Scaffold(
       appBar: AppNavigationBar.standardBack(
@@ -98,23 +93,6 @@ class SettingsTwoFactorPage extends ConsumerWidget {
                       phoneVerifiedAt.isLoading,
                 ),
                 onTap: () => context.push('/profile/settings/two-factor/phone'),
-              ),
-              AppMenuItem(
-                icon: Icons.verified_user_rounded,
-                label: l10n.settingsFaceVerificationTitle,
-                iconBackgroundColor: colors.communitySecondary.withValues(
-                  alpha: 0.16,
-                ),
-                iconForegroundColor: colors.communitySecondary,
-                trailing: _VerificationStatusText(
-                  verified: faceVerified.asData?.value == true,
-                  verifiedAt: faceVerifiedAt.asData?.value,
-                  isLoading: faceVerified.isLoading || faceVerifiedAt.isLoading,
-                ),
-                showChevron: canOpenFaceVerification,
-                onTap: canOpenFaceVerification
-                    ? () => context.push('/profile/settings/two-factor/face')
-                    : null,
               ),
             ],
           ),

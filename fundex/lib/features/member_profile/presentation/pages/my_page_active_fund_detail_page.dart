@@ -10,7 +10,6 @@ import 'package:intl/intl.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../app/support/app_request_error_message_resolver.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../auth/presentation/support/identity_auth_guard.dart';
 import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../domain/entities/mypage_models.dart';
 import '../providers/mypage_providers.dart';
@@ -470,18 +469,6 @@ Future<void> _confirmBenefitWithdrawal(
     ],
   );
   if (shouldSubmit != true || !context.mounted) {
-    return;
-  }
-
-  final allowed = await ensureRealPersonVerifiedAndAuthorizeSensitiveAction(
-    context,
-    ref,
-    faceVerificationTitle:
-        context.l10n.walletWithdrawRequiresFaceVerificationTitle,
-    faceVerificationMessage:
-        context.l10n.walletWithdrawRequiresFaceVerificationMessage,
-  );
-  if (!context.mounted || !allowed) {
     return;
   }
 

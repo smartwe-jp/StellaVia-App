@@ -3134,7 +3134,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get menuItemTwoFactor => '双重认证';
 
   @override
-  String get settingsTwoFactorDescription => '用于管理手机号认证与人脸认证状态，保护高敏感操作。';
+  String get settingsTwoFactorDescription => '管理邮箱和手机号的认证状态。';
 
   @override
   String get settingsEmailVerificationTitle => '邮箱认证';
@@ -6061,8 +6061,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalDocumentFrame => '将证件正面对准框内拍摄';
 
   @override
-  String get personalDocumentLighting =>
-      '请在光线充足的地方拍摄，避免反光。上传证件照片后，将进行人脸拍摄（自拍）。';
+  String get personalDocumentLighting => '请在光线充足的地方拍摄，避免反光。';
 
   @override
   String get personalDocumentStart => '开始拍摄';
@@ -6161,7 +6160,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalGuideSuitability => '投资者适当性评估';
 
   @override
-  String get personalGuidePhotos => '拍摄证件及面部照片';
+  String get personalGuidePhotos => '拍摄身份证件';
 
   @override
   String get personalGuideBank => '提现账户';
@@ -6508,7 +6507,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memberProfileStep5RealPersonSelfieRequired => '请先完成自拍照上传。';
 
   @override
-  String get memberProfileStep5Title => 'Step 6：银行账户登记';
+  String get memberProfileStep5Title => 'Step 5：银行账户登记';
 
   @override
   String get memberProfileStep5Description => '请登记分配金收款账户';
@@ -6547,7 +6546,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memberProfileNextConsent => '下一步：确认同意事项';
 
   @override
-  String get memberProfileStep6Title => 'Step 7：确认同意事项';
+  String get memberProfileStep6Title => 'Step 6：确认同意事项';
 
   @override
   String get memberProfileStep6Description => '请确认以下事项，并全部同意。';
@@ -9103,7 +9102,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signupPersonalTimeline => '个人认证流程';
 
   @override
-  String get signupPersonalIdentity => '拍摄身份证件并完成人脸认证';
+  String get signupPersonalIdentity => '拍摄身份证件';
 
   @override
   String get signupPersonalApply => '登记银行账户并提交正式注册申请';
@@ -12343,7 +12342,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get menuItemTwoFactor => '雙重驗證';
 
   @override
-  String get settingsTwoFactorDescription => '用於管理手機號碼驗證與人臉驗證狀態，保護高敏感操作。';
+  String get settingsTwoFactorDescription => '管理電子郵件和手機號碼的驗證狀態。';
 
   @override
   String get settingsEmailVerificationTitle => '電子郵件驗證';
@@ -15273,8 +15272,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get personalDocumentFrame => '將證件正面對準框內拍攝';
 
   @override
-  String get personalDocumentLighting =>
-      '請在光線充足的地方拍攝，避免反光。上傳證件照片後，將進行臉部拍攝（自拍）。';
+  String get personalDocumentLighting => '請在光線充足的地方拍攝，避免反光。';
 
   @override
   String get personalDocumentStart => '開始拍攝';
@@ -15373,7 +15371,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get personalGuideSuitability => '投資人適合度評估';
 
   @override
-  String get personalGuidePhotos => '拍攝證件及臉部照片';
+  String get personalGuidePhotos => '拍攝身分證件';
 
   @override
   String get personalGuideBank => '提領帳戶';
@@ -15720,7 +15718,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get memberProfileStep5RealPersonSelfieRequired => '請先完成自拍照上傳。';
 
   @override
-  String get memberProfileStep5Title => 'Step 6：銀行帳戶登記';
+  String get memberProfileStep5Title => 'Step 5：銀行帳戶登記';
 
   @override
   String get memberProfileStep5Description => '請登記配息入帳帳戶';
@@ -15759,7 +15757,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get memberProfileNextConsent => '下一步：確認同意事項';
 
   @override
-  String get memberProfileStep6Title => 'Step 7：同意事項確認';
+  String get memberProfileStep6Title => 'Step 6：同意事項確認';
 
   @override
   String get memberProfileStep6Description => '請確認以下事項，並全部同意。';
@@ -18315,7 +18313,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signupPersonalTimeline => '個人驗證流程';
 
   @override
-  String get signupPersonalIdentity => '拍攝身分證件並完成人臉驗證';
+  String get signupPersonalIdentity => '拍攝身分證件';
 
   @override
   String get signupPersonalApply => '登記銀行帳戶並提交正式註冊申請';

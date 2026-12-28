@@ -3160,7 +3160,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get menuItemTwoFactor => '二段階認証';
 
   @override
-  String get settingsTwoFactorDescription => '重要な操作に備えて、電話番号認証と本人確認の状態を管理します。';
+  String get settingsTwoFactorDescription => 'メールアドレスと電話番号の認証状況を確認・管理できます。';
 
   @override
   String get settingsEmailVerificationTitle => 'メール認証';
@@ -6125,8 +6125,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get personalDocumentFrame => '書類の表面を枠内に合わせて撮影';
 
   @override
-  String get personalDocumentLighting =>
-      '明るい場所で、光が反射しないように撮影してください。書類の撮影後、お顔の撮影（自撮り）に進みます。';
+  String get personalDocumentLighting => '明るい場所で、光が反射しないように撮影してください。';
 
   @override
   String get personalDocumentStart => '撮影をはじめる';
@@ -6225,7 +6224,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get personalGuideSuitability => '適合性の確認';
 
   @override
-  String get personalGuidePhotos => '書類と顔の撮影';
+  String get personalGuidePhotos => '本人確認書類の撮影';
 
   @override
   String get personalGuideBank => '出金口座';
@@ -6573,7 +6572,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '先に自撮り写真のアップロードを完了してください。';
 
   @override
-  String get memberProfileStep5Title => 'Step 6：銀行口座登録';
+  String get memberProfileStep5Title => 'Step 5：銀行口座登録';
 
   @override
   String get memberProfileStep5Description => '分配金の振込先を登録してください';
@@ -6612,7 +6611,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get memberProfileNextConsent => '次へ：同意事項の確認';
 
   @override
-  String get memberProfileStep6Title => 'Step 7：同意事項の確認';
+  String get memberProfileStep6Title => 'Step 6：同意事項の確認';
 
   @override
   String get memberProfileStep6Description => '以下の事項をご確認いただき、すべてに同意してください。';
@@ -9195,7 +9194,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get signupPersonalTimeline => '本人確認の流れ';
 
   @override
-  String get signupPersonalIdentity => '本人確認書類の撮影・顔認証';
+  String get signupPersonalIdentity => '本人確認書類の撮影';
 
   @override
   String get signupPersonalApply => '銀行口座の登録・本登録申請';
