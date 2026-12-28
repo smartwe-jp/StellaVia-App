@@ -122,12 +122,10 @@ class _SecondaryMarketBuyOrderPageState
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.secondaryMarketBuyOrderTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       bottomNavigationBar: SecondaryMarketTradeStickyActionBar(
         amountLabel: l10n.secondaryMarketBuyStickyAmountLabel,

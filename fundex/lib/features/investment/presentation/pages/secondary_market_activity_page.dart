@@ -20,12 +20,10 @@ class SecondaryMarketActivityPage extends ConsumerWidget {
   final bool initialPurchases, initialSalesHistory;
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppNavigationBar(
+    appBar: AppNavigationBar.standardBack(
+      context,
       title: context.l10n.secondaryMarketManage,
-      leading: AppNavigationIconButton(
-        icon: Icons.arrow_back_rounded,
-        onTap: () => context.canPop() ? context.pop() : context.go('/profile'),
-      ),
+      onBack: () => context.canPop() ? context.pop() : context.go('/profile'),
     ),
     body: SafeArea(
       top: false,

@@ -112,12 +112,10 @@ class _MyPageSecondaryMarketSellOrderPageState
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.myPageResaleOrderTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => context.pop(),
-        ),
+        onBack: () => context.pop(),
       ),
       bottomNavigationBar: SecondaryMarketTradeStickyActionBar(
         amountLabel: l10n.myPageResaleNetAmountLabel,

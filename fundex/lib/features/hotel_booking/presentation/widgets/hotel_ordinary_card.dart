@@ -41,18 +41,21 @@ class HotelOrdinaryCard extends StatelessWidget {
         color: onMapTap == null ? colors.textSecondary : colors.primary,
       ),
     );
+    const radius = UiTokens.radius16;
     return AppCard(
+      borderRadius: BorderRadius.circular(radius),
       onTap: onTap,
       borderColor: colors.border,
-      padding: const EdgeInsets.fromLTRB(11, 11, 11, 15),
+      padding: const EdgeInsets.only(bottom: 15),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           HotelCardPhoto(
+            cardRadius: radius,
+            inset: 11,
             imageUrl: hotel.imageUrl,
             aspectRatio: 2,
-            radius: 10,
             previewImageAsset: previewImageAsset,
             badge: HotelDiscountBadge(
               name: hotel.discountName,
@@ -63,7 +66,7 @@ class HotelOrdinaryCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

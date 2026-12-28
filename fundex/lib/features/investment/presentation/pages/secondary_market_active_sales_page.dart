@@ -36,12 +36,10 @@ class SecondaryMarketActiveSalesPage extends ConsumerWidget {
     return SecondaryMarketRefreshScope(
       onRefresh: refresh,
       child: Scaffold(
-        appBar: AppNavigationBar(
+        appBar: AppNavigationBar.standardBack(
+          context,
           title: l.secondaryMarketActiveSalesTitle,
-          leading: AppNavigationIconButton(
-            icon: Icons.arrow_back,
-            onTap: () => context.pop(),
-          ),
+          onBack: () => context.pop(),
         ),
         body: RefreshIndicator(
           onRefresh: refresh,

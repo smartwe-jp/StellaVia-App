@@ -44,12 +44,10 @@ class SecondaryMarketMarketplaceDetailPage extends ConsumerWidget {
     return SecondaryMarketRefreshScope(
       onRefresh: () => ref.invalidate(secondaryMarketOrderProvider(orderId)),
       child: Scaffold(
-        appBar: AppNavigationBar(
+        appBar: AppNavigationBar.standardBack(
+          context,
           title: l10n.homeFreeMarketTitle,
-          leading: AppNavigationIconButton(
-            icon: Icons.arrow_back_rounded,
-            onTap: () => context.pop(),
-          ),
+          onBack: () => context.pop(),
         ),
         bottomNavigationBar: record == null
             ? null

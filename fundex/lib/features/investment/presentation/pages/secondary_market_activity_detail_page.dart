@@ -123,6 +123,8 @@ class _SecondaryMarketActivityDetailPageState
       onRefresh: _refresh,
       child: Scaffold(
         appBar: AppNavigationBar(
+          backgroundColor: context.appColors.surface,
+          foregroundColor: context.appColors.textPrimary,
           title: widget.sale
               ? l.secondaryListingDetail
               : l.secondaryMarketApplicationDetail,
@@ -130,11 +132,13 @@ class _SecondaryMarketActivityDetailPageState
             message: l.secondaryMarketRefresh,
             child: AppNavigationIconButton(
               icon: Icons.refresh_rounded,
+              foregroundColor: context.appColors.textPrimary,
               onTap: busy || loading ? null : _refresh,
             ),
           ),
           leading: AppNavigationIconButton(
-            icon: Icons.arrow_back,
+            icon: Icons.arrow_back_rounded,
+            foregroundColor: context.appColors.textPrimary,
             onTap: () => context.canPop()
                 ? context.pop()
                 : context.go(

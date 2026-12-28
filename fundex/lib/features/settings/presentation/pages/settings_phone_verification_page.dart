@@ -229,12 +229,10 @@ class _SettingsPhoneVerificationPageState
     final verifiedPhoneAsync = ref.watch(settingsVerifiedPhoneNumberProvider);
 
     return Scaffold(
-      appBar: AppNavigationBar(
+      appBar: AppNavigationBar.standardBack(
+        context,
         title: l10n.settingsPhoneVerificationTitle,
-        leading: AppNavigationIconButton(
-          icon: Icons.arrow_back_rounded,
-          onTap: () => Navigator.of(context).maybePop(),
-        ),
+        onBack: () => Navigator.of(context).maybePop(),
       ),
       body: userAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),

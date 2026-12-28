@@ -27,6 +27,7 @@ class HotelManagementActions extends StatelessWidget {
             SizedBox(
               width: (constraints.maxWidth - 10) / 2,
               child: AppCard(
+                variant: AppCardVariant.filled,
                 onTap: item.$3,
                 padding: const EdgeInsets.fromLTRB(8, 15, 8, 13),
                 borderRadius: BorderRadius.circular(12),

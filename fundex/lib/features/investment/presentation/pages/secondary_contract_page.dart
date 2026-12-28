@@ -56,12 +56,12 @@ class _ContractState extends ConsumerState<SecondaryContractPage> {
     final detail = ref.watch(secondaryContractDetailProvider(widget.id));
     final info = detail.asData?.value;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          info != null && info.title.isNotEmpty
-              ? info.title
-              : l.secondaryMarketContract,
-        ),
+      appBar: AppNavigationBar.standardBack(
+        context,
+        title: info != null && info.title.isNotEmpty
+            ? info.title
+            : l.secondaryMarketContract,
+        onBack: () => Navigator.pop(context),
       ),
       body: active == null || active != identity
           ? Center(child: Text(l.secondaryMarketDetailUnavailable))

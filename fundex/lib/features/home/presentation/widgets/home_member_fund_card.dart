@@ -53,30 +53,27 @@ class HomeMemberFundCard extends StatelessWidget {
       onTap: data.onTap,
       variant: AppCardVariant.elevated,
       borderRadius: BorderRadius.circular(20),
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: AspectRatio(
-              aspectRatio: 284 / 157,
-              // Let the outer fund carousel own horizontal swipes over the cover.
-              child: IgnorePointer(
-                child: FundHeroMediaBackground(
-                  gradientColors: data.artworkGradientColors,
-                  imageUrls: data.imageUrls
-                      .where((url) => url.trim().isNotEmpty)
-                      .take(1)
-                      .toList(growable: false),
-                  showArtworkOverlay: false,
-                  autoPlay: false,
-                ),
+          AspectRatio(
+            aspectRatio: 284 / 157,
+            // Let the outer fund carousel own horizontal swipes over the cover.
+            child: IgnorePointer(
+              child: FundHeroMediaBackground(
+                gradientColors: data.artworkGradientColors,
+                imageUrls: data.imageUrls
+                    .where((url) => url.trim().isNotEmpty)
+                    .take(1)
+                    .toList(growable: false),
+                showArtworkOverlay: false,
+                autoPlay: false,
               ),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 8,
