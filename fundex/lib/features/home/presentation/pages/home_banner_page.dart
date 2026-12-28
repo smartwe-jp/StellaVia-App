@@ -57,6 +57,15 @@ class HomeBannerPage extends ConsumerWidget {
       loadFailedLabel: l.webViewerLoadFailedLabel,
       retryLabel: l.commonRetry,
     );
+    if (id == 'news') {
+      return AppWebViewerPage<void>(
+        pageUri: Uri.parse('https://stellavia.co.jp/app/news'),
+        preferWebHistory: true,
+        title: title,
+        texts: texts,
+        useAppNavigation: true,
+      );
+    }
     if (id == 'about') {
       final uri = manifest.resolve('banners/pages/about.html');
       return AppWebViewerPage<void>(

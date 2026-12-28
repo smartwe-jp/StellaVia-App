@@ -4,6 +4,9 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
+
+import 'web_viewer_history.dart';
 
 class AppWebViewerTexts {
   const AppWebViewerTexts({
@@ -30,6 +33,7 @@ Future<T?> openAppWebViewer<T>(
   String? title,
   AppWebViewerTexts texts = const AppWebViewerTexts(),
   bool useRootNavigator = true,
+  bool preferWebHistory = false,
   AppWebViewerResultMatcher<T>? onPageFinishedResult,
   AppWebViewerExitGuard? onExitRequested,
 }) async {
@@ -49,6 +53,7 @@ Future<T?> openAppWebViewer<T>(
             ? title!.trim()
             : texts.pageTitle,
         texts: texts,
+        preferWebHistory: preferWebHistory,
         onPageFinishedResult: onPageFinishedResult,
         onExitRequested: onExitRequested,
       ),
@@ -67,6 +72,7 @@ class AppWebViewerPage<T> extends StatefulWidget {
     this.configureController,
     this.onPageFinished,
     this.useAppNavigation = false,
+    this.preferWebHistory = false,
     this.onInterceptNavigation,
     required this.title,
     this.texts = const AppWebViewerTexts(),
@@ -83,6 +89,9 @@ class AppWebViewerPage<T> extends StatefulWidget {
   /// Fetch and validate HTML before rendering. Throw to use the bundled fallback.
   final Future<String> Function(Uri)? loadPageHtml;
   final bool useAppNavigation;
+
+  /// Back navigates the document first. Close and root Back respect the exit guard.
+  final bool preferWebHistory;
   final Future<void> Function(WebViewController)? configureController;
   final Future<void> Function(WebViewController, Uri)? onPageFinished;
   final bool Function(Uri uri)? onInterceptNavigation;
@@ -97,6 +106,11 @@ class AppWebViewerPage<T> extends StatefulWidget {
 
 class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
   late final WebViewController _controller;
+
+  late final _history = WebViewerHistory(
+    canGoBack: _controller.canGoBack,
+    goBack: _controller.goBack,
+  );
 
   bool _usingFallback = false;
   bool _hasMainFrameError = false;
@@ -116,6 +130,15 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
   Future<void> _initialize() async {
     await _controller.setJavaScriptMode(JavaScriptMode.unrestricted);
     await widget.configureController?.call(_controller);
+    if (widget.preferWebHistory) {
+      final platform = _controller.platform;
+      if (platform is WebKitWebViewController) {
+        await platform.setOnCanGoBackChange((value) {
+          if (mounted && _history.update(value)) setState(() {});
+        });
+        await platform.setAllowsBackForwardNavigationGestures(true);
+      }
+    }
     await _controller.setNavigationDelegate(
       NavigationDelegate(
         onNavigationRequest: widget.onInterceptNavigation == null
@@ -130,6 +153,9 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
                 }
                 return NavigationDecision.navigate;
               },
+        onUrlChange: widget.preferWebHistory
+            ? (_) => unawaited(_refreshHistory())
+            : null,
         onProgress: (int progress) {
           if (!mounted) {
             return;
@@ -144,14 +170,16 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
           }
           setState(() {
             _hasMainFrameError = false;
-            _pageLoaded = false;
-            _progress = _progress == 0 ? 5 : _progress;
+            // Keep the last frame visible during in-page navigation and swipes.
+            if (!widget.preferWebHistory) _pageLoaded = false;
+            _progress = _progress == 0 || _progress == 100 ? 5 : _progress;
           });
         },
         onPageFinished: (String url) {
           if (!mounted) {
             return;
           }
+          if (widget.preferWebHistory) unawaited(_refreshHistory());
           final matcher = widget.onPageFinishedResult;
           final uri = Uri.tryParse(url);
           if (matcher != null) {
@@ -182,6 +210,7 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
           if (error.isForMainFrame != true || !mounted) {
             return;
           }
+          if (widget.preferWebHistory) unawaited(_refreshHistory());
           if (_tryFallback()) return;
           setState(() {
             _hasMainFrameError = true;
@@ -254,26 +283,29 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
     }
   }
 
-  Future<void> _handleExitRequest() async {
-    if (_isHandlingExit) {
-      return;
-    }
-    final guard = widget.onExitRequested;
-    if (guard == null) {
-      _allowRoutePop = true;
-      if (mounted) {
-        Navigator.of(context).pop<T>();
-      }
-      return;
-    }
+  Future<void> _refreshHistory() async {
+    if (!mounted) return;
+    final changed = await _history.refresh();
+    if (mounted && changed) setState(() {});
+  }
+
+  Future<void> _handleExitRequest({bool close = false}) async {
+    if (_isHandlingExit || _allowRoutePop) return;
     _isHandlingExit = true;
-    final shouldExit = await guard(context);
-    _isHandlingExit = false;
-    if (!mounted || !shouldExit) {
-      return;
+    try {
+      if (!close && widget.preferWebHistory && await _history.tryBack()) {
+        await _refreshHistory();
+        return;
+      }
+      if (!mounted || ModalRoute.isCurrentOf(context) != true) return;
+      final guard = widget.onExitRequested;
+      if (guard != null && !await guard(context)) return;
+      if (!mounted || ModalRoute.isCurrentOf(context) != true) return;
+      _allowRoutePop = true;
+      Navigator.of(context).pop<T>();
+    } finally {
+      _isHandlingExit = false;
     }
-    _allowRoutePop = true;
-    Navigator.of(context).pop<T>();
   }
 
   @override
@@ -281,8 +313,20 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
     final theme = Theme.of(context);
     final colors = theme.appColors;
     final appText = theme.appTextTheme;
+    final hasHistory = widget.preferWebHistory && _history.available;
+    final VoidCallback? back = widget.preferWebHistory
+        ? () => unawaited(_handleExitRequest())
+        : null;
+    final VoidCallback? close = hasHistory
+        ? () => unawaited(_handleExitRequest(close: true))
+        : null;
+    // Let iOS use its route gesture at the root and WebKit's gesture inside.
+    final interceptBack =
+        widget.preferWebHistory &&
+        (hasHistory || theme.platform == TargetPlatform.android);
     return PopScope<T>(
-      canPop: widget.onExitRequested == null || _allowRoutePop,
+      canPop:
+          _allowRoutePop || (widget.onExitRequested == null && !interceptBack),
       onPopInvokedWithResult: (bool didPop, T? result) {
         if (!didPop) {
           unawaited(_handleExitRequest());
@@ -295,10 +339,25 @@ class _AppWebViewerPageState<T> extends State<AppWebViewerPage<T>> {
               loading: !_pageLoaded,
               failed: _hasMainFrameError,
               onRetry: _reload,
+              onBack: back,
+              onClose: close,
+              progress:
+                  widget.preferWebHistory && _progress > 0 && _progress < 100
+                  ? _progress / 100
+                  : null,
               child: WebViewWidget(controller: _controller),
             )
           : Scaffold(
               appBar: AppBar(
+                leadingWidth: hasHistory ? 96 : null,
+                leading: back == null
+                    ? null
+                    : Row(
+                        children: [
+                          BackButton(onPressed: back),
+                          if (close != null) CloseButton(onPressed: close),
+                        ],
+                      ),
                 title: Text(
                   widget.title,
                   maxLines: 1,
@@ -352,6 +411,9 @@ class AppWebPageScaffold extends StatelessWidget {
     required this.loading,
     required this.failed,
     required this.onRetry,
+    this.onBack,
+    this.onClose,
+    this.progress,
     this.child,
   });
 
@@ -360,6 +422,8 @@ class AppWebPageScaffold extends StatelessWidget {
   final bool loading;
   final bool failed;
   final VoidCallback onRetry;
+  final VoidCallback? onBack, onClose;
+  final double? progress;
   final Widget? child;
 
   @override
@@ -370,9 +434,12 @@ class AppWebPageScaffold extends StatelessWidget {
       appBar: AppNavigationBar.standardBack(
         context,
         title: title,
-        onBack: Navigator.of(context).canPop()
-            ? () => Navigator.of(context).maybePop()
-            : null,
+        onClose: onClose,
+        onBack:
+            onBack ??
+            (Navigator.of(context).canPop()
+                ? () => Navigator.of(context).maybePop()
+                : null),
       ),
       body: Stack(
         fit: StackFit.expand,
@@ -397,6 +464,11 @@ class AppWebPageScaffold extends StatelessWidget {
                   child: const AppLoadingIndicator(),
                 ),
               ),
+            ),
+          if (!failed && !loading && progress != null)
+            Align(
+              alignment: Alignment.topCenter,
+              child: LinearProgressIndicator(value: progress, minHeight: 2),
             ),
         ],
       ),

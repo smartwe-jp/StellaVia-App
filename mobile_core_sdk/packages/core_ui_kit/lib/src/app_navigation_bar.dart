@@ -23,23 +23,36 @@ class AppNavigationBar extends StatelessWidget implements PreferredSizeWidget {
     BuildContext context, {
     required String title,
     required VoidCallback? onBack,
+    VoidCallback? onClose,
   }) {
     final colors = context.appColors;
+    final labels = MaterialLocalizations.of(context);
+    Widget action(String label, IconData icon, VoidCallback onTap) => Semantics(
+      label: label,
+      button: true,
+      child: AppNavigationIconButton(
+        icon: icon,
+        onTap: onTap,
+        backgroundColor: colors.surface.withValues(alpha: 0),
+        foregroundColor: colors.textPrimary,
+      ),
+    );
+    final back = onBack == null
+        ? null
+        : action(labels.backButtonTooltip, Icons.arrow_back_rounded, onBack);
     return AppNavigationBar(
       title: title,
       backgroundColor: colors.surface,
       foregroundColor: colors.textPrimary,
-      leading: onBack == null
-          ? null
-          : Semantics(
-              label: MaterialLocalizations.of(context).backButtonTooltip,
-              button: true,
-              child: AppNavigationIconButton(
-                icon: Icons.arrow_back_rounded,
-                onTap: onBack,
-                backgroundColor: colors.surface.withValues(alpha: 0),
-                foregroundColor: colors.textPrimary,
-              ),
+      leading: onClose == null
+          ? back
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [
+                if (back != null) back,
+                action(labels.closeButtonTooltip, Icons.close_rounded, onClose),
+              ],
             ),
     );
   }

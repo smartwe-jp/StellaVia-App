@@ -11,14 +11,13 @@ import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../auth/presentation/support/logout_flow.dart';
 import '../../../hotel_booking/presentation/support/hotel_detail_route_args.dart';
 
-const _showNews = false;
-
 enum _Destination {
   features,
   about,
   miles,
   funds,
   hotels,
+  news,
   login,
   register,
   profile,
@@ -59,6 +58,8 @@ Future<void> showHomeMenu(
   if (!context.mounted || target == null) return;
   final member = ref.read(isAuthenticatedProvider).valueOrNull == true;
   switch (target) {
+    case _Destination.news:
+      context.push('/home/banner/news');
     case _Destination.about:
       context.push('/home/banner/about');
     case _Destination.features:
@@ -123,8 +124,6 @@ class _HomeMenu extends ConsumerWidget {
     const purple = AppColorTokens.brandPurple;
     final text = context.appTextTheme;
     void select(_Destination target) => Navigator.pop(context, target);
-    void comingSoon() =>
-        AppNotice.show(context, message: l.homeFeaturePreparing);
     Widget link(String label, VoidCallback onTap, {bool native = false}) {
       return InkWell(
         onTap: onTap,
@@ -209,7 +208,7 @@ class _HomeMenu extends ConsumerWidget {
                         () => select(_Destination.hotels),
                         native: true,
                       ),
-                      if (_showNews) link(l.homeMenuNews, comingSoon),
+                      link(l.homeMenuNews, () => select(_Destination.news)),
                       link(l.homeMenuAbout, () => select(_Destination.about)),
                       const SizedBox(height: 16),
                       const _MenuLanguages(),

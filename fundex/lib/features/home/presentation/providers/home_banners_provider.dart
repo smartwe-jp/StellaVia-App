@@ -17,6 +17,7 @@ extension HomeBannerTitle on HomeBanner {
 
   static String titleFor(String id, AppLocalizations l) => switch (id) {
     'about' => l.homeMenuAbout,
+    'news' => l.homeMenuNews,
     'features' => l.featuresDetailTitle,
     'faq' => l.featuresFaqTitle,
     'miles' => l.homeServiceTitle,
