@@ -1,17 +1,20 @@
-# App icons
+# StellaVia app icons
 
-Use `pearl.png` (1254 × 1254) directly as the approved master. Scale the full image without cropping, compositing or changing the shadows. The relief files are references only.
+The purple gradient design uses the vector mark in `source.svg`. The Swift
+generator renders the mark in white with a soft shadow, over a purple gradient
+with an upper-left highlight. The mark occupies 64.5% of the visible height.
+The pearl and relief images are historical references only.
 
-Regenerate on macOS from `fundex/`:
+Regenerate on macOS from `fundex/` with:
 
 ```sh
 rtk proxy swift tool/app_icon/generate.swift
 ```
 
-- iOS uses opaque RGB icons for every catalog size including 1024 px.
-- Android legacy icons use the full image at 48–192 px.
-- Android adaptive icons center the full image in the 72 dp viewport of a
-  108 dp layer (108–432 px). Only the outer padding is transparent.
-  The launcher applies its own mask.
+- iOS uses opaque full-bleed RGB icons for every catalog size including 1024 px.
+- Android legacy icons use the full tile at 48–192 px.
+- Android adaptive icons use a full-bleed gradient background and a transparent
+  foreground containing the white mark and shadow. The visible 72 dp viewport
+  is centered on a 108 dp layer. The launcher applies the final mask.
 
 Rebuild and reinstall to see launcher changes. Hot reload does not update icons.
