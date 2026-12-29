@@ -76,10 +76,7 @@ class VerificationEntryRepositoryImpl implements VerificationEntryRepository {
           personalStatus: user.status,
           registerTime: user.registerTime,
           baseinfoTime: user.baseinfoTime,
-          intentEmail: user.email?.trim().isNotEmpty == true
-              ? user.email
-              : user.username,
-          intentAccountKey: user.userId != null
+          accountKey: user.userId != null
               ? 'uid_${user.userId}'
               : user.memberId != null
               ? 'member_${user.memberId}'

@@ -10,6 +10,7 @@ import 'corporate_form_page.dart';
 import '../../domain/repositories/verification_entry_repository.dart';
 import '../providers/verification_entry_provider.dart';
 import '../widgets/verification_entry_content.dart';
+import '../widgets/missing_investor_intent_sheet.dart';
 import '../widgets/corporate_flow_scaffold.dart';
 import 'corporate_verification_modal.dart';
 import 'corporate_progress_page.dart';
@@ -36,8 +37,16 @@ class VerificationEntryPage extends ConsumerStatefulWidget {
 
 class _VerificationEntryPageState extends ConsumerState<VerificationEntryPage> {
   // Keep this flag across entry refreshes when returning from either flow.
-  bool _checked = false;
-  InvestorIntent? _selected;
+  bool _openedFlow = false;
+
+  void _leaveEntry() {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home');
+    }
+  }
 
   Future<void> _open(
     VerificationEntry entry,
@@ -58,21 +67,23 @@ class _VerificationEntryPageState extends ConsumerState<VerificationEntryPage> {
     if (mounted) ref.invalidate(verificationEntryProvider);
   }
 
-  Future<void> _restore(VerificationEntry entry) async {
-    if (!mounted) return;
-    final intent = await ref
-        .read(investorIntentStoreProvider)
-        .resolve(entry, initial: widget.initialIntent);
+  Future<void> _startVerification(VerificationEntry entry) async {
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final intent =
+        widget.initialIntent ?? await showMissingInvestorIntentSheet(context);
     if (!mounted ||
-        ref.read(verificationEntryProvider).asData?.value != entry) {
+        ref.read(verificationEntryProvider).asData?.value != entry ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    if (intent == null) {
+      _leaveEntry();
       return;
     }
     // Only the registration completion route supplies an explicit intent.
     // Keep the loading screen up until the account's draft is ready.
     CorporateFormDraft? draft;
-    final directCorporate =
-        widget.initialIntent == InvestorIntent.corporate &&
-        intent == InvestorIntent.corporate;
+    final directCorporate = widget.initialIntent == InvestorIntent.corporate;
     if (directCorporate) {
       try {
         draft = await restoreCorporateDraft(
@@ -89,26 +100,13 @@ class _VerificationEntryPageState extends ConsumerState<VerificationEntryPage> {
         return;
       }
     }
-    setState(() {
-      _checked = true;
-      _selected = intent;
-    });
-    if (intent == null || ModalRoute.of(context)?.isCurrent != true) return;
-    if (directCorporate && draft == null) return;
-    await _open(entry, intent, registrationDraft: draft);
-  }
-
-  Future<void> _choose(VerificationEntry entry, InvestorIntent intent) async {
-    if (_selected != null && intent != _selected) {
-      await ref.read(investorIntentStoreProvider).change(entry, intent);
-      if (!mounted ||
-          ref.read(verificationEntryProvider).asData?.value != entry ||
-          ModalRoute.of(context)?.isCurrent != true) {
-        return;
-      }
-      _selected = intent;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    if (directCorporate && draft == null) {
+      _leaveEntry();
+      return;
     }
-    await _open(entry, intent);
+    _openedFlow = true;
+    await _open(entry, intent, registrationDraft: draft);
   }
 
   Widget _personalPage(VerificationEntry value) {
@@ -159,14 +157,9 @@ class _VerificationEntryPageState extends ConsumerState<VerificationEntryPage> {
       skipLoadingOnRefresh: false,
       data: (value) => switch (value.kind) {
         VerificationEntryKind.personal => _personalPage(value),
-        VerificationEntryKind.choice when !_checked => _RestoreChoice(
-          key: ObjectKey(value),
-          onReady: () => _restore(value),
-        ),
-        VerificationEntryKind.choice => InvestorChoice(
-          initialIntent: _selected,
-          onPersonal: () => _choose(value, InvestorIntent.personal),
-          onCorporate: () => _choose(value, InvestorIntent.corporate),
+        VerificationEntryKind.choice => _VerificationRedirect(
+          key: ValueKey((value, _openedFlow)),
+          onReady: _openedFlow ? _leaveEntry : () => _startVerification(value),
         ),
         VerificationEntryKind.corporate when value.status == 'CONFIRMED' =>
           VerificationEntryScaffold(
@@ -208,14 +201,14 @@ class _VerificationEntryPageState extends ConsumerState<VerificationEntryPage> {
   }
 }
 
-class _RestoreChoice extends StatefulWidget {
-  const _RestoreChoice({super.key, required this.onReady});
+class _VerificationRedirect extends StatefulWidget {
+  const _VerificationRedirect({super.key, required this.onReady});
   final VoidCallback onReady;
   @override
-  State<_RestoreChoice> createState() => _RestoreChoiceState();
+  State<_VerificationRedirect> createState() => _VerificationRedirectState();
 }
 
-class _RestoreChoiceState extends State<_RestoreChoice> {
+class _VerificationRedirectState extends State<_VerificationRedirect> {
   @override
   void initState() {
     super.initState();
@@ -225,7 +218,9 @@ class _RestoreChoiceState extends State<_RestoreChoice> {
   }
 
   @override
-  Widget build(BuildContext context) => const VerificationEntryScaffold(
-    child: Center(child: AppLoadingIndicator()),
+  Widget build(BuildContext context) => VerificationEntryScaffold(
+    child: ModalRoute.isCurrentOf(context) == true
+        ? const Center(child: AppLoadingIndicator())
+        : const SizedBox.shrink(),
   );
 }

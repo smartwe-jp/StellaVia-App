@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import '../../../member_profile/domain/entities/investor_intent.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 
-import 'registration_applicant_card.dart';
+import 'register_policy_row.dart';
+import 'registration_applicant_options.dart';
 
 class RegistrationIntro extends StatelessWidget {
   const RegistrationIntro({
@@ -16,7 +17,7 @@ class RegistrationIntro extends StatelessWidget {
   });
 
   final VoidCallback onStart;
-  final Widget privacyRow;
+  final RegisterPolicyRow privacyRow;
   final InvestorIntent intent;
   final ValueChanged<InvestorIntent> onIntentChanged;
 
@@ -24,53 +25,15 @@ class RegistrationIntro extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final colors = context.appColors;
-    final type = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
       children: [
         const _BenefitsBanner(),
         const SizedBox(height: 20),
-        Text(
-          l.signupBeforeStart,
-          style: type.labelMedium?.copyWith(
-            color: colors.primary,
-            letterSpacing: 1,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 14),
-        Text(
-          l.signupPrepare,
-          style: type.titleLarge?.copyWith(
-            color: colors.textPrimary,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 14),
-        RegistrationApplicantCard(
-          title: l.personalInvestor,
-          summary: l.signupPersonalSummary,
-          items: [
-            l.registerEmailAccountLabel,
-            l.signupPersonalBank,
-            l.signupPersonalId,
-            l.signupPersonalPhone,
-          ],
-          selected: intent == InvestorIntent.personal,
-          onTap: () => onIntentChanged(InvestorIntent.personal),
-        ),
-        const SizedBox(height: 12),
-        RegistrationApplicantCard(
-          title: l.corporateInvestor,
-          summary: l.signupCorporateSummary,
-          items: [
-            l.signupCorporateInfo,
-            l.signupCorporateCertificate,
-            l.signupCorporateId,
-            l.signupCorporateMail,
-          ],
-          selected: intent == InvestorIntent.corporate,
-          onTap: () => onIntentChanged(InvestorIntent.corporate),
+        RegistrationApplicantOptions(
+          intent: intent,
+          onIntentChanged: onIntentChanged,
+          includeEmail: true,
         ),
         const SizedBox(height: 20),
         AppCard(
@@ -84,7 +47,7 @@ class RegistrationIntro extends StatelessWidget {
           label: l.signupStartEmail,
           minHeight: 54,
           style: FilledButton.styleFrom(shape: const StadiumBorder()),
-          onPressed: onStart,
+          onPressed: privacyRow.checked ? onStart : null,
         ),
       ],
     );

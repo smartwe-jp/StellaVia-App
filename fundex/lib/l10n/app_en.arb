@@ -3826,7 +3826,15 @@
   "guestGuideEmailIntro": "Register with a code sent to your email. You can verify your identity later.",
   "signupProgressDone": "Done",
   "signupEmailTitle": "Enter your email address",
-  "signupEmailDescription": "We’ll send a 4-digit code to this email address. You’ll also use it to sign in.",
+  "signupEmailDescription": "We’ll send a 6-digit code to this email address. You’ll also use it to sign in.",
+  "signupCodeInstructions": "Enter the 6-digit code we sent to {email}.",
+  "@signupCodeInstructions": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "signupVerificationEyebrow": "VERIFICATION",
   "signupOfferNote": "See the campaign details for dates and conditions.",
   "signupPersonalNext": "Your registration is provisional. Verify your identity online to complete registration.",

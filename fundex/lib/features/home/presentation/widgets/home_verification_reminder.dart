@@ -10,7 +10,7 @@ import '../../../member_profile/presentation/providers/verification_entry_provid
 import '../../../member_profile/presentation/pages/corporate_verification_modal.dart';
 import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 import '../../../member_profile/presentation/support/personal_review_status.dart';
-import '../../../member_profile/presentation/widgets/verification_entry_content.dart';
+import '../../../member_profile/presentation/widgets/missing_investor_intent_sheet.dart';
 import '../support/home_member_profile_reminder_support.dart';
 import 'home_registration_card.dart';
 
@@ -57,27 +57,14 @@ class _HomeVerificationReminderState
       if (!mounted || entry == null) return;
       InvestorIntent? selectedType;
       if (entry.kind == VerificationEntryKind.choice) {
-        selectedType = await ref
-            .read(investorIntentStoreProvider)
-            .resolve(entry);
-        if (!mounted) return;
-      }
-      if (entry.kind == VerificationEntryKind.choice && selectedType == null) {
-        final choice = await Navigator.of(context, rootNavigator: true)
-            .push<InvestorIntent>(
-              MaterialPageRoute<InvestorIntent>(
-                fullscreenDialog: true,
-                builder: (context) => InvestorChoice(
-                  onPersonal: () =>
-                      Navigator.pop(context, InvestorIntent.personal),
-                  onCorporate: () =>
-                      Navigator.pop(context, InvestorIntent.corporate),
-                ),
-              ),
-            );
+        final choice = await showMissingInvestorIntentSheet(context);
         if (!mounted || choice == null) return;
         final latest = await refreshEntry();
         if (!mounted || latest == null) return;
+        if (latest.kind == VerificationEntryKind.choice &&
+            latest.accountKey != entry.accountKey) {
+          return;
+        }
         entry = latest;
         selectedType = choice;
       }

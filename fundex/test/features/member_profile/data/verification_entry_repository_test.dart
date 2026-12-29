@@ -39,7 +39,7 @@ void main() {
   }
 
   test(
-    'eligible entry binds preferences to the fresh signed-in identity',
+    'server allows choice even when user ID and email are available',
     () async {
       final entry = await repository({
         'applicantType': 'personal',
@@ -48,8 +48,7 @@ void main() {
         'email': 'first@example.com',
       }).load();
       expect(entry.kind, VerificationEntryKind.choice);
-      expect(entry.intentEmail, 'first@example.com');
-      expect(entry.intentAccountKey, 'uid_73');
+      expect(entry.accountKey, 'uid_73');
     },
   );
 

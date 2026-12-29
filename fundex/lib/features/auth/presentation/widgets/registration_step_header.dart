@@ -79,7 +79,7 @@ class RegistrationStepHeader extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           verification
-              ? l.loginCodeInstructions(email)
+              ? l.signupCodeInstructions(email)
               : l.signupEmailDescription,
           style: type.bodyMedium?.copyWith(
             color: colors.textSecondary,

@@ -12,10 +12,12 @@ class AuthCodeInput extends StatelessWidget {
     this.enabled = true,
     this.autofocus = false,
     this.inputFormatters,
+    this.fixedLength,
     required this.onChanged,
   });
 
   final Key inputKey;
+  final int? fixedLength;
   final bool enabled, autofocus;
   final List<TextInputFormatter>? inputFormatters;
   final TextEditingController controller;
@@ -42,8 +44,9 @@ class AuthCodeInput extends StatelessWidget {
                   valueListenable: controller,
                   builder: (context, value, _) {
                     final digits = value.text;
-                    // Four slots are visual only. Keep longer codes intact.
-                    final count = digits.length < 4 ? 4 : digits.length;
+                    // Login can display longer codes. Registration uses fixed slots.
+                    final count =
+                        fixedLength ?? (digits.length < 4 ? 4 : digits.length);
                     return FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Row(
@@ -84,7 +87,11 @@ class AuthCodeInput extends StatelessWidget {
                   autofocus: autofocus,
                   keyboardType: TextInputType.number,
                   autofillHints: const [AutofillHints.oneTimeCode],
-                  inputFormatters: inputFormatters,
+                  inputFormatters: [
+                    ...?inputFormatters,
+                    if (fixedLength case final length?)
+                      LengthLimitingTextInputFormatter(length),
+                  ],
                   textInputAction: TextInputAction.done,
                   decoration: InputDecoration(
                     labelText: context.l10n.loginCodeLabel,

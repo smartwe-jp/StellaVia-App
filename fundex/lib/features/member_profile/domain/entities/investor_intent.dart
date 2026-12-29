@@ -1,2 +1,2 @@
-/// A local navigation preference. The server determines eligibility.
+/// A choice for the current navigation only. The server determines eligibility.
 enum InvestorIntent { personal, corporate }

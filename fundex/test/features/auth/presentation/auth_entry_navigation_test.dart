@@ -248,8 +248,6 @@ Future<void> _pumpApp(WidgetTester tester, {bool member = false}) async {
           (_) async => const VerificationEntry(
             VerificationEntryKind.choice,
             personalStatus: 1,
-            intentEmail: "new@example.com",
-            intentAccountKey: "uid_1",
           ),
         ),
       ],
@@ -415,6 +413,13 @@ void main() {
         expect(find.text(l.signupPersonalBank), findsNothing);
         expect(find.text(l.signupCorporateCertificate), findsOneWidget);
         await tester.ensureVisible(find.text(l.signupStartEmail));
+        final start = find.widgetWithText(FilledButton, l.signupStartEmail);
+        expect(tester.widget<FilledButton>(start).onPressed, isNull);
+        final privacy = find.bySemanticsLabel(l.signupPrivacy).first;
+        await tester.ensureVisible(privacy);
+        await tester.tap(privacy);
+        await tester.pump();
+        expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
         await tester.tap(find.text(l.signupStartEmail));
         await finishNavigation();
         await tester.enterText(find.byType(TextField).first, 'new@example.com');
@@ -427,7 +432,6 @@ void main() {
           l.settingsCompanyLinkTerms,
           l.guestElectronic,
           l.guestAntiSocial,
-          l.guestPersonal,
           l.settingsCompanyLinkMileageTerms,
         ]) {
           await tester.ensureVisible(find.bySemanticsLabel(label).first);
@@ -477,6 +481,18 @@ void main() {
       expect(find.text(l.personalInvestor), findsOneWidget);
       expect(find.text(l.corpGuideStart), findsNothing);
       await tester.ensureVisible(find.text(l.signupStartEmail));
+      final start = find.widgetWithText(FilledButton, l.signupStartEmail);
+      expect(tester.widget<FilledButton>(start).onPressed, isNull);
+      final privacy = find.bySemanticsLabel(l.signupPrivacy).first;
+      await tester.ensureVisible(privacy);
+      await tester.tap(privacy);
+      await tester.pump();
+      expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
+      await tester.tap(privacy);
+      await tester.pump();
+      expect(tester.widget<FilledButton>(start).onPressed, isNull);
+      await tester.tap(privacy);
+      await tester.pump();
       await tester.tap(find.text(l.signupStartEmail));
       await tester.pumpAndSettle();
       expect(find.text(l.signupEmailTitle), findsOneWidget);
@@ -509,7 +525,6 @@ void main() {
         l.settingsCompanyLinkTerms,
         l.guestElectronic,
         l.guestAntiSocial,
-        l.guestPersonal,
       ]) {
         await toggle(label);
       }

@@ -2,86 +2,15 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/corporate_draft_providers.dart';
-import 'corporate_flow_scaffold.dart';
 import 'corporate_verification_guide.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/corporate_form_draft.dart';
-import '../../domain/entities/investor_intent.dart';
 import '../pages/corporate_form_page.dart';
 import '../pages/corporate_detail_page.dart';
 import 'corporate_application_summary.dart';
 import '../pages/corporate_progress_page.dart';
 import '../support/corporate_progress.dart';
 import '../../domain/repositories/verification_entry_repository.dart';
-
-class InvestorChoice extends StatefulWidget {
-  const InvestorChoice({
-    super.key,
-    this.initialIntent,
-    required this.onPersonal,
-    required this.onCorporate,
-  });
-  final InvestorIntent? initialIntent;
-  final VoidCallback onPersonal, onCorporate;
-  @override
-  State<InvestorChoice> createState() => _InvestorChoiceState();
-}
-
-class _InvestorChoiceState extends State<InvestorChoice> {
-  late bool? corporate = widget.initialIntent == null
-      ? null
-      : widget.initialIntent == InvestorIntent.corporate;
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    return CorporateFlowScaffold(
-      title: l.investorTypeTitle,
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          for (final option in [false, true])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  side: BorderSide(
-                    color: corporate == option
-                        ? theme.colorScheme.primary
-                        : theme.colorScheme.outlineVariant,
-                  ),
-                ),
-                child: ListTile(
-                  selected: corporate == option,
-                  leading: Icon(
-                    corporate == option
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_unchecked,
-                  ),
-                  title: Text(
-                    option ? l.corporateInvestor : l.personalInvestor,
-                  ),
-                  subtitle: Text(
-                    option ? l.corporateInvestorNote : l.personalInvestorNote,
-                  ),
-                  onTap: () => setState(() => corporate = option),
-                ),
-              ),
-            ),
-          AppButton(
-            label: l.profileNextStep,
-            onPressed: corporate == null
-                ? null
-                : corporate!
-                ? widget.onCorporate
-                : widget.onPersonal,
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class CorporateEntryContent extends ConsumerStatefulWidget {
   const CorporateEntryContent({super.key, this.entry, this.seed});

@@ -9087,7 +9087,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signupEmailTitle => '请输入邮箱地址';
 
   @override
-  String get signupEmailDescription => '我们会向该邮箱发送 4 位验证码。此邮箱也将用于登录。';
+  String get signupEmailDescription => '我们会向该邮箱发送 6 位验证码。此邮箱也将用于登录。';
+
+  @override
+  String signupCodeInstructions(String email) {
+    return '请输入发送至 $email 的 6 位验证码。';
+  }
 
   @override
   String get signupVerificationEyebrow => 'VERIFICATION';
@@ -18301,7 +18306,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get signupEmailTitle => '請輸入電子郵件地址';
 
   @override
-  String get signupEmailDescription => '我們會寄送 4 位數驗證碼至此信箱。此電子郵件地址也將用於登入。';
+  String get signupEmailDescription => '我們會寄送 6 位數驗證碼至此信箱。此電子郵件地址也將用於登入。';
+
+  @override
+  String signupCodeInstructions(String email) {
+    return '請輸入寄至 $email 的 6 位數驗證碼。';
+  }
 
   @override
   String get signupVerificationEyebrow => 'VERIFICATION';

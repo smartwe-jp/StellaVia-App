@@ -149,82 +149,100 @@ void main() {
       },
     );
   }
-  testWidgets('member choice opens corporate preparation and personal intake', (
-    tester,
-  ) async {
-    final router = GoRouter(
-      routes: [
-        GoRoute(path: '/', builder: (_, __) => const VerificationEntryPage()),
-        GoRoute(
-          path: '/profile',
-          builder: (_, __) => const Scaffold(body: Text('My Page')),
-        ),
-        GoRoute(
-          path: '/member-profile/onboarding',
-          builder: (_, __) => const Scaffold(body: Text('personal intake')),
-        ),
-      ],
-    );
-    addTearDown(router.dispose);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          corporateDraftAccountProvider.overrideWith((_) async => 'account1'),
-          secureKeyValueStorageProvider.overrideWithValue(
-            InMemoryKeyValueStorage(),
+  testWidgets(
+    'server choice prompts on each entry and Back exits to the caller',
+    (tester) async {
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, __) => const Scaffold(body: Text('caller')),
           ),
-          verificationEntryProvider.overrideWith(
-            (ref) async =>
-                const VerificationEntry(VerificationEntryKind.choice),
+          GoRoute(
+            path: '/edit',
+            builder: (_, __) => const VerificationEntryPage(),
+          ),
+          GoRoute(
+            path: '/profile',
+            builder: (_, __) => const Scaffold(body: Text('My Page')),
+          ),
+          GoRoute(
+            path: '/member-profile/onboarding',
+            builder: (_, __) => const Scaffold(body: Text('personal intake')),
           ),
         ],
-        child: MaterialApp.router(
-          theme: AppThemeFactory.light(locale: const Locale('ja')),
-          routerConfig: router,
-          locale: const Locale('ja'),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            corporateDraftAccountProvider.overrideWith((_) async => 'account1'),
+            secureKeyValueStorageProvider.overrideWithValue(
+              InMemoryKeyValueStorage(),
+            ),
+            verificationEntryProvider.overrideWith(
+              (ref) async =>
+                  const VerificationEntry(VerificationEntryKind.choice),
+            ),
+          ],
+          child: MaterialApp.router(
+            theme: AppThemeFactory.light(locale: const Locale('ja')),
+            routerConfig: router,
+            locale: const Locale('ja'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final context = tester.element(find.byType(VerificationEntryPage));
-    final l = AppLocalizations.of(context);
-    await tester.tap(find.text(l.corporateInvestor));
-    await tester.pump();
-    await tester.tap(find.text(l.profileNextStep));
-    await tester.pumpAndSettle();
-    expect(find.text(l.corpGuideTitle), findsOneWidget);
-    await tester.ensureVisible(find.text(l.corpGuideStart));
-    await tester.tap(find.text(l.corpGuideStart));
-    await tester.pumpAndSettle();
-    expect(find.text(l.corpFormBusinessName), findsOneWidget);
-    final rail = find.byType(AppStepProgressBar);
-    final rect = tester.getRect(rail);
-    await tester.drag(
-      find.byType(SingleChildScrollView),
-      const Offset(0, -300),
-    );
-    await tester.pumpAndSettle();
-    expect(tester.getRect(rail), rect);
-    await tester.tap(find.byTooltip(l.commonClose));
-    await tester.pumpAndSettle();
-    expect(find.text(l.corpDraftExitSave), findsOneWidget);
-    await tester.tap(find.text(l.corpExitStay));
-    await tester.pumpAndSettle();
-    expect(tester.getRect(rail), rect);
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
-    await tester.pumpAndSettle();
-    expect(find.text(l.corpExitTitle), findsNothing);
-    expect(find.byType(VerificationEntryPage), findsOneWidget);
-    router.go('/');
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(l.personalInvestor));
-    await tester.pump();
-    await tester.tap(find.text(l.profileNextStep));
-    await tester.pumpAndSettle();
-    expect(find.text('personal intake'), findsOneWidget);
-  });
+      );
+      await tester.pumpAndSettle();
+      router.push('/edit');
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byType(VerificationEntryPage));
+      final l = AppLocalizations.of(context);
+      expect(find.text(l.investorTypeTitle), findsNothing);
+      expect(find.text(l.signupCorporateSummary), findsOneWidget);
+      await tester.ensureVisible(find.text(l.corporateInvestor));
+      await tester.tap(find.text(l.corporateInvestor));
+      await tester.pumpAndSettle();
+      expect(find.text(l.signupCorporateCertificate), findsOneWidget);
+      await tester.tap(find.text(l.signupCorporateContinue));
+      await tester.pumpAndSettle();
+      expect(find.text(l.corpGuideTitle), findsOneWidget);
+      await tester.ensureVisible(find.text(l.corpGuideStart));
+      await tester.tap(find.text(l.corpGuideStart));
+      await tester.pumpAndSettle();
+      expect(find.text(l.corpFormBusinessName), findsOneWidget);
+      final rail = find.byType(AppStepProgressBar);
+      final rect = tester.getRect(rail);
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -300),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.getRect(rail), rect);
+      await tester.tap(find.byTooltip(l.commonClose));
+      await tester.pumpAndSettle();
+      expect(find.text(l.corpDraftExitSave), findsOneWidget);
+      await tester.tap(find.text(l.corpExitStay));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(rail), rect);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text(l.corpExitTitle), findsNothing);
+      expect(find.text('caller'), findsOneWidget);
+      expect(find.text(l.investorTypeTitle), findsNothing);
+      router.push('/edit');
+      await tester.pumpAndSettle();
+      expect(find.text(l.signupPersonalId), findsOneWidget);
+      await tester.tap(find.text(l.signupPersonalContinue));
+      await tester.pumpAndSettle();
+      expect(find.text('personal intake'), findsOneWidget);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('caller'), findsOneWidget);
+      expect(find.text(l.investorTypeTitle), findsNothing);
+    },
+  );
 }

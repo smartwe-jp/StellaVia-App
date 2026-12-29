@@ -77,7 +77,10 @@ void main() {
               VerificationEntryKind.personal,
               personalStatus: 3,
             )
-          : const VerificationEntry(VerificationEntryKind.choice);
+          : const VerificationEntry(
+              VerificationEntryKind.choice,
+              accountKey: 'account1',
+            );
       final router = GoRouter(
         initialLocation: '/home',
         routes: [
@@ -185,7 +188,9 @@ void main() {
         return;
       }
       expect(find.byType(CupertinoAlertDialog), findsNothing);
-      expect(find.text(l.investorTypeTitle), findsOneWidget);
+      expect(find.text(l.investorTypeTitle), findsNothing);
+      expect(find.text(l.signupPersonalSummary), findsOneWidget);
+      expect(find.text(l.signupCorporateSummary), findsOneWidget);
       expect(find.text(l.personalInvestor), findsOneWidget);
       expect(find.text(l.corporateInvestor), findsOneWidget);
       if (action == 'changed') {
@@ -195,15 +200,20 @@ void main() {
         );
       }
       if (action == 'cancel') {
-        await t.tap(find.byTooltip(l.commonClose));
+        await t.tapAt(const Offset(8, 8));
       } else {
-        await t.tap(
-          find.text(
-            action == 'corporate' ? l.corporateInvestor : l.personalInvestor,
-          ),
-        );
-        await t.pumpAndSettle();
-        await t.tap(find.text(l.profileNextStep));
+        expect(find.text(l.signupPersonalBank), findsOneWidget);
+        expect(find.text(l.signupCorporateMail), findsNothing);
+        if (action == 'corporate') {
+          await t.ensureVisible(find.text(l.corporateInvestor));
+          await t.tap(find.text(l.corporateInvestor));
+          await t.pumpAndSettle();
+          expect(find.text(l.signupPersonalBank), findsNothing);
+          expect(find.text(l.signupCorporateMail), findsOneWidget);
+          await t.tap(find.text(l.signupCorporateContinue));
+        } else {
+          await t.tap(find.text(l.signupPersonalContinue));
+        }
       }
       await t.pumpAndSettle();
       expect(find.byType(CupertinoAlertDialog), findsNothing);
@@ -237,9 +247,12 @@ void main() {
           ),
         );
         await t.pumpAndSettle();
+        expect(find.text(l.investorTypeTitle), findsNothing);
+        expect(find.text(l.corporateInvestor), findsOneWidget);
+        await t.ensureVisible(find.text(l.corporateInvestor));
         await t.tap(find.text(l.corporateInvestor));
         await t.pumpAndSettle();
-        await t.tap(find.text(l.profileNextStep));
+        await t.tap(find.text(l.signupCorporateContinue));
         await t.pumpAndSettle();
         await t.ensureVisible(find.text(l.corpGuideStart));
         await t.tap(find.text(l.corpGuideStart));

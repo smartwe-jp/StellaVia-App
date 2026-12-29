@@ -9178,7 +9178,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get signupEmailDescription =>
-      '入力したメールアドレスに、4桁の認証コードをお送りします。ログインにもこのメールアドレスを使います。';
+      '入力したメールアドレスに、6桁の認証コードをお送りします。ログインにもこのメールアドレスを使います。';
+
+  @override
+  String signupCodeInstructions(String email) {
+    return '$email に送信した6桁の認証コードを入力してください。';
+  }
 
   @override
   String get signupVerificationEyebrow => 'VERIFICATION';

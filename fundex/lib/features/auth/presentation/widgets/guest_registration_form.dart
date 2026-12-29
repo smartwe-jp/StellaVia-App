@@ -1,5 +1,6 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../member_profile/domain/entities/investor_intent.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
@@ -7,10 +8,13 @@ import '../../../guest_onboarding/presentation/widgets/guest_account_layout.dart
 
 import 'auth_code_input.dart';
 import 'auth_entry_app_bar.dart';
+import 'register_policy_row.dart';
 import 'registration_step_header.dart';
 import 'registration_intro.dart';
 
 class GuestRegistrationForm extends StatefulWidget {
+  static const codeLength = 6;
+
   const GuestRegistrationForm({
     super.key,
     required this.intent,
@@ -30,7 +34,7 @@ class GuestRegistrationForm extends StatefulWidget {
   });
   final TextEditingController email, code, invite;
   final bool codeSent, busy;
-  final Widget privacyRow;
+  final RegisterPolicyRow privacyRow;
   final InvestorIntent intent;
   final ValueChanged<InvestorIntent> onIntentChanged;
   final List<Widget> policyRows;
@@ -140,6 +144,8 @@ class _GuestRegistrationFormState extends State<GuestRegistrationForm> {
           AuthCodeInput(
             inputKey: const Key('register_code_input'),
             controller: widget.code,
+            fixedLength: GuestRegistrationForm.codeLength,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             enabled: !widget.busy,
             onChanged: (_) => widget.onChanged(),
           ),

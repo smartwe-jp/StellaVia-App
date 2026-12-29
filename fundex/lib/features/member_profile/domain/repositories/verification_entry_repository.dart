@@ -30,8 +30,7 @@ class VerificationEntry {
     this.personalStatus,
     this.registerTime,
     this.baseinfoTime,
-    this.intentAccountKey,
-    this.intentEmail,
+    this.accountKey,
     this.submittedForm,
     this.status,
     this.hasRegisteredBank = false,
@@ -42,7 +41,7 @@ class VerificationEntry {
   final VerificationEntryKind kind;
   final int? personalStatus;
   final String? registerTime, baseinfoTime;
-  final String? intentAccountKey, intentEmail;
+  final String? accountKey;
   final CorporateFormDraft? submittedForm;
   bool get canCorrect =>
       kind == VerificationEntryKind.corporate &&

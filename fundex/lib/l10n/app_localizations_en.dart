@@ -9686,7 +9686,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signupEmailDescription =>
-      'We’ll send a 4-digit code to this email address. You’ll also use it to sign in.';
+      'We’ll send a 6-digit code to this email address. You’ll also use it to sign in.';
+
+  @override
+  String signupCodeInstructions(String email) {
+    return 'Enter the 6-digit code we sent to $email.';
+  }
 
   @override
   String get signupVerificationEyebrow => 'VERIFICATION';

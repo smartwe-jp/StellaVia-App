@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../member_profile/domain/entities/investor_intent.dart';
-import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
 import '../../../settings/presentation/providers/settings_content_providers.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../providers/auth_providers.dart';
@@ -80,7 +79,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
 
   bool get _canSubmit {
     final hasRequiredFields =
-        _isAccountFormatValid && _codeController.text.trim().isNotEmpty;
+        _isAccountFormatValid &&
+        _codeController.text.length == GuestRegistrationForm.codeLength;
     return hasRequiredFields &&
         _acceptPolicy &&
         _acceptMileageTerms &&
@@ -165,8 +165,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       _isSubmitting = true;
     });
 
-    final intents = ref.read(investorIntentStoreProvider);
-    final email = _accountValue;
     try {
       await ref
           .read(registerAccountUseCaseProvider)
@@ -177,7 +175,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             inviteCode: _inviteCodeController.text.trim(),
           );
     } on RegistrationSignInRequired catch (error) {
-      await intents.registered(email, _intent);
       if (!mounted) return;
       AppNotice.show(
         context,
@@ -207,8 +204,6 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       return;
     }
 
-    await intents.registered(email, _intent);
-    if (!mounted) return;
     final router = GoRouter.of(context);
     ref.read(authSessionProvider.notifier).markAuthenticated();
     router.go('/guest-registration-complete', extra: _intent);

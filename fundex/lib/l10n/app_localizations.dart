@@ -17406,8 +17406,14 @@ abstract class AppLocalizations {
   /// No description provided for @signupEmailDescription.
   ///
   /// In en, this message translates to:
-  /// **'We’ll send a 4-digit code to this email address. You’ll also use it to sign in.'**
+  /// **'We’ll send a 6-digit code to this email address. You’ll also use it to sign in.'**
   String get signupEmailDescription;
+
+  /// No description provided for @signupCodeInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code we sent to {email}.'**
+  String signupCodeInstructions(String email);
 
   /// No description provided for @signupVerificationEyebrow.
   ///
