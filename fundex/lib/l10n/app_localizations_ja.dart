@@ -1098,6 +1098,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeReviewHint => '結果はプッシュ通知とメールでお知らせします。';
 
   @override
+  String get homeTasksTitle => '対応が必要な手続き';
+
+  @override
+  String homeTasksCount(int count) {
+    return '$count件';
+  }
+
+  @override
+  String get homeTasksSignature => '電子契約への署名';
+
+  @override
+  String get homeTasksViewAll => 'すべての手続きを確認する';
+
+  @override
+  String get homeTasksViewContract => '契約内容を確認する';
+
+  @override
   String get homeSummaryLabel => 'SUMMARY';
 
   @override

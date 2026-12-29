@@ -1088,6 +1088,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeReviewHint => '审核结果将通过推送通知和邮件发送。';
 
   @override
+  String get homeTasksTitle => '当前待办';
+
+  @override
+  String homeTasksCount(int count) {
+    return '$count 件';
+  }
+
+  @override
+  String get homeTasksSignature => '签署电子合同';
+
+  @override
+  String get homeTasksViewAll => '查看全部待办';
+
+  @override
+  String get homeTasksViewContract => '查看合同详情';
+
+  @override
   String get homeSummaryLabel => '账户概览';
 
   @override
@@ -10302,6 +10319,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeReviewHint => '審核結果將透過推播通知和電子郵件發送。';
+
+  @override
+  String get homeTasksTitle => '目前待辦事項';
+
+  @override
+  String homeTasksCount(int count) {
+    return '$count 件';
+  }
+
+  @override
+  String get homeTasksSignature => '簽署電子合約';
+
+  @override
+  String get homeTasksViewAll => '查看全部待辦事項';
+
+  @override
+  String get homeTasksViewContract => '查看合約詳情';
 
   @override
   String get homeSummaryLabel => '帳戶概覽';

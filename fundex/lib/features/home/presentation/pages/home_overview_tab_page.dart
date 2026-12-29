@@ -19,10 +19,12 @@ import '../../../member_profile/presentation/providers/mypage_chart_providers.da
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
 import '../../../settings/presentation/providers/settings_two_factor_providers.dart';
 import '../providers/home_banners_provider.dart';
+import '../providers/home_contract_tasks_provider.dart';
 import '../providers/home_miles_providers.dart';
 import '../support/home_design_theme.dart';
 import '../support/home_featured_projects.dart';
 import '../widgets/home_contact_verification_reminders.dart';
+import '../widgets/home_contract_tasks_card.dart';
 import '../widgets/home_featured_section.dart';
 import '../widgets/home_member_fund_card.dart';
 import '../widgets/home_member_shortcuts.dart';
@@ -67,6 +69,8 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
         AppNetworkAvailability.online;
     final networkAccessState = ref.watch(appNetworkAccessStateProvider);
     final isAuthenticated = authState.asData?.value ?? false;
+    // Retain pending tasks when the list scrolls past the member cards.
+    if (isAuthenticated) ref.watch(homeContractTasksProvider.notifier);
     final asyncProjects = ref.watch(fundProjectListProvider);
     final projects = asyncProjects.valueOrNull ?? const <FundProject>[];
     final featuredProjects = homeFeaturedProjects(projects);
@@ -130,6 +134,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                                 showIdentity: _showMemberIdentity,
                                 showQuickActions: _showMemberQuickActions,
                               ),
+                              HomeContractTasksCard(),
                             ],
                           ),
                         ),
@@ -287,6 +292,8 @@ Future<void> _refreshHomeOverviewTab(WidgetRef ref) async {
 Future<void> _refreshHomeMiles(WidgetRef ref) async {
   if (shouldSkipAppNetworkRefresh(ref)) return;
   await Future.wait<void>([
+    if (ref.exists(homeContractTasksProvider))
+      ref.read(homeContractTasksProvider.notifier).refresh(),
     ref.read(homeMilesRulesProvider.notifier).refresh(),
     if (ref.read(myPageMembershipIdentityProvider) != null) ...[
       ref.read(myPageTierProvider.notifier).refresh(),

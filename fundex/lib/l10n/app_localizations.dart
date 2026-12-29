@@ -2201,6 +2201,36 @@ abstract class AppLocalizations {
   /// **'We’ll send the result by push notification and email.'**
   String get homeReviewHint;
 
+  /// No description provided for @homeTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Action required'**
+  String get homeTasksTitle;
+
+  /// No description provided for @homeTasksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String homeTasksCount(int count);
+
+  /// No description provided for @homeTasksSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign the electronic contract'**
+  String get homeTasksSignature;
+
+  /// No description provided for @homeTasksViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all tasks'**
+  String get homeTasksViewAll;
+
+  /// No description provided for @homeTasksViewContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Review contract'**
+  String get homeTasksViewContract;
+
   /// No description provided for @homeSummaryLabel.
   ///
   /// In en, this message translates to:

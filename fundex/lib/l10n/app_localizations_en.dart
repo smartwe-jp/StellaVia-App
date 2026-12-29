@@ -1174,6 +1174,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'We’ll send the result by push notification and email.';
 
   @override
+  String get homeTasksTitle => 'Action required';
+
+  @override
+  String homeTasksCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get homeTasksSignature => 'Sign the electronic contract';
+
+  @override
+  String get homeTasksViewAll => 'View all tasks';
+
+  @override
+  String get homeTasksViewContract => 'Review contract';
+
+  @override
   String get homeSummaryLabel => 'SUMMARY';
 
   @override
