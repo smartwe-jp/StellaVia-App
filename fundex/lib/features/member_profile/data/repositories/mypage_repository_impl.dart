@@ -64,12 +64,14 @@ class MyPageRepositoryImpl implements MyPageRepository {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   }) async {
     final dtos = await _remote.fetchApplyList(
       startPage: startPage,
       limit: limit,
       statuses: statuses,
       marketType: marketType,
+      processId: processId,
     );
     return dtos.map((dto) => dto.toEntity()).toList(growable: false);
   }

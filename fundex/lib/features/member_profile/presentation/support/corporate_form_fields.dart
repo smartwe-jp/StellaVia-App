@@ -1,5 +1,6 @@
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/corporate_form_draft.dart';
+import '../../domain/entities/japanese_bank_directory.dart';
 
 String corporateFieldLabel(AppLocalizations l, CorporateField field) =>
     switch (field) {
@@ -40,15 +41,7 @@ String sectionTitle(AppLocalizations l, CorporateSection s) => switch (s) {
 Map<String, String> pickerOptions(AppLocalizations l, CorporateField f) =>
     switch (f) {
       CorporateField.bankName => {
-        for (final bank in const [
-          'みずほ銀行',
-          '三菱UFJ銀行',
-          '三井住友銀行',
-          'りそな銀行',
-          'ゆうちょ銀行',
-          'PayPay銀行',
-        ])
-          bank: bank,
+        for (final bank in popularBanks.values) bank: bank,
         'other': l.corpFormOther,
       },
       CorporateField.accountType => {

@@ -17,6 +17,11 @@ void main() {
     expect(due('2026-05-12 15:00:00'), '2026/05/12');
   });
 
+  test('handles Japanese dates returned by the application list', () {
+    expect(due('2026年12月01日 00:00'), '2026/12/01');
+    expect(due('2026年2月30日 15:00'), isNull);
+  });
+
   test('unavailable API deadline stays pending despite other dates', () {
     for (final value in [null, '', 'invalid', '2026-02-30']) {
       expect(due(value), isNull);

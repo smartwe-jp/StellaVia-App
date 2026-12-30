@@ -3191,7 +3191,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuItemEditProfile => 'Member profile';
 
   @override
-  String get memberProfileBankAccounts => 'Bank accounts';
+  String get memberProfileBankAccounts => 'Withdrawal accounts';
 
   @override
   String get memberProfileOverviewTitle => 'Member Profile';
@@ -5212,10 +5212,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The account holder name does not match your verified name.';
 
   @override
-  String get walletBankSettingsDomesticTip =>
-      'The withdrawal fee for domestic bank accounts is JPY 1,000.';
-
-  @override
   String get walletBankSettingsOverseasBankNameHint => 'Example National Bank';
 
   @override
@@ -5272,10 +5268,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get walletBankSettingsBranchAddressHint =>
       '456 Sample Street, New York, NY 10005, USA';
-
-  @override
-  String get walletBankSettingsOverseasTip =>
-      'The withdrawal fee for overseas bank accounts is JPY 10,000.';
 
   @override
   String get walletBankSettingsDomesticChipLabel => 'Japan';
@@ -6964,6 +6956,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberProfileBankNameLabel => 'Financial institution';
+
+  @override
+  String get jpBankSearch => 'Search by bank name, code or kana';
+
+  @override
+  String get jpBranchSearch => 'Search by branch name, code or kana';
+
+  @override
+  String get jpBankNoMatch => 'No matching bank found.';
+
+  @override
+  String get jpBranchManual =>
+      'No matching branch. Enter the branch name and three-digit code.';
+
+  @override
+  String get jpSelectBankFirst => 'Select a bank first';
 
   @override
   String get memberProfileBankNameHint => 'MUFG Bank';

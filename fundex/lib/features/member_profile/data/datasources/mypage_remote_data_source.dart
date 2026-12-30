@@ -24,6 +24,7 @@ abstract class MyPageRemoteDataSource {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   });
 
   Future<void> submitUserWithdraw({required String processId, String? remark});
@@ -135,12 +136,14 @@ class MyPageRemoteDataSourceImpl implements MyPageRemoteDataSource {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   }) async {
     return _apiClient.fetchApplyList(
       startPage: startPage,
       limit: limit,
       statuses: statuses,
       marketType: marketType,
+      processId: processId,
     );
   }
 

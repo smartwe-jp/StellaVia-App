@@ -8,6 +8,7 @@ import '../../../../app/support/app_request_error_message_resolver.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../member_profile/presentation/providers/member_profile_providers.dart';
 import '../../../member_profile/presentation/support/member_profile_bank_account_owner_matcher.dart';
+import '../../../member_profile/presentation/widgets/japanese_bank_fields.dart';
 import '../../domain/entities/wallet_bank_account_draft.dart';
 import '../providers/wallet_providers.dart';
 
@@ -149,8 +150,7 @@ class _WalletBankAccountAddPageState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
+    final colors = context.appColors;
     final isAdding = ref.watch(walletBankAccountAddingProvider);
 
     return Scaffold(
@@ -176,49 +176,31 @@ class _WalletBankAccountAddPageState
         primaryButtonEnabled: !isAdding && _canSubmit,
         onPrimaryPressed: isAdding ? null : _submit,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            MemberProfileBankAccountFormSection(
-              bankNameLabel: l10n.memberProfileBankNameLabel,
-              bankNameController: _bankNameController,
-              bankNameHintText: l10n.memberProfileBankNameHint,
-              branchNameLabel: l10n.memberProfileBranchLabel,
-              branchNameController: _branchNameController,
-              branchNameHintText: l10n.memberProfileBranchHint,
-              accountTypeLabel: l10n.memberProfileAccountTypeLabel,
-              accountType: _accountType,
-              accountTypeItems: _accountTypeItems(context),
-              onAccountTypeChanged: (String? value) {
-                setState(() {
-                  _accountType = value;
-                });
-              },
-              branchNumberLabel: l10n.walletBankSettingsBranchNumberLabel,
-              branchNumberController: _branchNumberController,
-              branchNumberHintText: l10n.walletBankSettingsBranchNumberHint,
-              accountNumberLabel: l10n.memberProfileAccountNumberLabel,
-              accountNumberController: _accountNumberController,
-              accountNumberHintText: l10n.memberProfileAccountNumberHint,
-              accountHolderLabel: l10n.memberProfileAccountHolderLabel,
-              accountHolderController: _accountHolderController,
-              accountHolderHintText: l10n.memberProfileAccountHolderHint,
+          children: [
+            JapaneseBankFields.controllers(
+              bank: _bankNameController,
+              branch: _branchNameController,
+              number: _branchNumberController,
             ),
-            const SizedBox(height: 18),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-              decoration: BoxDecoration(
-                color: colors.warningSubtle,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.warningBorder),
-              ),
-              child: Text(
-                l10n.walletBankSettingsDomesticTip,
-                style: theme.appTextTheme.body.copyWith(
-                  color: colors.warningForeground,
-                  height: 1.5,
-                ),
-              ),
+            const SizedBox(height: 14),
+            MemberProfileSelectField<String>(
+              label: l10n.memberProfileAccountTypeLabel,
+              value: _accountType,
+              items: _accountTypeItems(context),
+              onChanged: (value) => setState(() => _accountType = value),
+            ),
+            const SizedBox(height: 14),
+            MemberProfileTextField(
+              label: l10n.memberProfileAccountNumberLabel,
+              controller: _accountNumberController,
+              hintText: l10n.memberProfileAccountNumberHint,
+              keyboardType: TextInputType.number,
+            ),
+            const SizedBox(height: 14),
+            MemberProfileTextField(
+              label: l10n.memberProfileAccountHolderLabel,
+              controller: _accountHolderController,
+              hintText: l10n.memberProfileAccountHolderHint,
             ),
           ],
         ),

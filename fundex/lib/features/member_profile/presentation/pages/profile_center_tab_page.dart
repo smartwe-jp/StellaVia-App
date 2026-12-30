@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../home/presentation/support/home_member_profile_reminder_support.dart';
 import '../../../home/presentation/widgets/home_verification_reminder.dart';
 import '../../../../app/navigation/app_root_tab_refresh.dart';
 import '../../../../app/network/app_network_connectivity_providers.dart';
@@ -52,6 +53,9 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
   Widget build(BuildContext context) {
     void openSettings() => context.push('/profile/settings');
     final ref = this.ref;
+    final card = homeMemberCard(
+      ref.watch(homeVerificationReminderProvider).valueOrNull,
+    );
     final unreadNotificationCount = ref.watch(
       notificationsControllerProvider.select((state) => state.unreadCount),
     );
@@ -67,7 +71,14 @@ class _ProfileCenterTabPageState extends ConsumerState<ProfileCenterTabPage> {
         scrollController: _scrollController,
         children: [
           const MyPageIdentityHeader(),
-          const MyPageChartRefreshScope(child: MyPageMembershipSection()),
+          if (card == HomeMemberCard.summary)
+            const MyPageChartRefreshScope(child: MyPageMembershipSection())
+          else if (card == HomeMemberCard.registration ||
+              card == HomeMemberCard.review)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
+              child: HomeVerificationReminder(compact: true),
+            ),
           MyPageShortcuts(
             onSummary: () => context.push('/profile/summary'),
             onFunds: () => context.push(hostFundManagementLocation),

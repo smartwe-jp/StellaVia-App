@@ -1,3 +1,4 @@
+import 'package:fundex/features/member_profile/domain/usecases/fetch_mypage_apply_list_usecase.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fundex/features/home/presentation/providers/home_contract_tasks_provider.dart';
 import 'package:fundex/features/member_profile/domain/entities/mypage_models.dart';
@@ -23,6 +24,7 @@ MyPageApplyRecord _record(
 class _History extends Fake implements MyPageRepository {
   bool unavailable = false;
   bool fundUnavailable = false;
+  bool shortPage = false;
   List<MyPageApplyRecord> funds = [];
   List<MyPageApplyRecord> purchases = [];
   List<int>? fundStatuses;
@@ -72,6 +74,7 @@ class _History extends Fake implements MyPageRepository {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   }) async {
     if (marketType == 1) {
       fundStatuses = statuses;
@@ -81,7 +84,10 @@ class _History extends Fake implements MyPageRepository {
     market = marketType;
     pages.add(startPage!);
     if (startPage == 1) {
-      return List.generate(limit!, (i) => _record('old$i', todo: false));
+      return List.generate(
+        shortPage ? 2 : limit!,
+        (i) => _record('old$i', todo: false),
+      );
     }
     return [
       ...purchases,
@@ -93,6 +99,21 @@ class _History extends Fake implements MyPageRepository {
 }
 
 void main() {
+  test(
+    'purchase lookup trims IDs and finds later pages if the API ignores processId',
+    () async {
+      final repo = _History()..shortPage = true;
+      final useCase = FetchMyPageApplyListUseCase(repo);
+      final result = await useCase.findByProcessId(' buy 7 ', marketType: 2);
+      expect(result?.processId, 'buy 7');
+      expect(repo.market, 2);
+      expect(repo.pages, [1, 1, 2]);
+      repo.funds = [_record('different', status: 2)];
+      expect(await useCase.findByProcessId('missing', marketType: 1), isNull);
+      expect(repo.fundStatuses, [2]);
+    },
+  );
+
   test(
     'combines own actionable contracts across pages and orders by application time',
     () async {
@@ -110,7 +131,7 @@ void main() {
       );
       expect(
         tasks.state.first.detailLocation,
-        '/profile/my/secondary-market/purchases/buy%207',
+        '/profile/my/secondary-market/purchases/buy%207?marketType=2',
       );
       expect(tasks.state[1].name, 'Fund');
       expect(tasks.state[1].sale, isTrue);
@@ -191,15 +212,15 @@ void main() {
       expect(deposits.map((t) => t.id), ['other', 'A', 'buy']);
       expect(
         deposits.first.detailLocation,
-        '/profile/my/secondary-market/purchases/other',
+        '/profile/my/secondary-market/purchases/other?marketType=1',
       );
       expect(
         deposits[1].detailLocation,
-        '/profile/my/secondary-market/purchases/A',
+        '/profile/my/secondary-market/purchases/A?marketType=1',
       );
       expect(
         deposits.last.detailLocation,
-        '/profile/my/secondary-market/purchases/buy',
+        '/profile/my/secondary-market/purchases/buy?marketType=2',
       );
       expect(
         tasks.state.singleWhere((t) => t.id == 'first-sign').deposit,

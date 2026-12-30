@@ -3023,7 +3023,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get menuItemEditProfile => '会員情報';
 
   @override
-  String get memberProfileBankAccounts => '銀行口座';
+  String get memberProfileBankAccounts => '出金口座';
 
   @override
   String get memberProfileOverviewTitle => '会員基本情報';
@@ -4945,9 +4945,6 @@ class AppLocalizationsJa extends AppLocalizations {
       '口座名義が本人確認情報の氏名と一致しません。';
 
   @override
-  String get walletBankSettingsDomesticTip => '国内口座からの出金手数料は 1,000 円です。';
-
-  @override
   String get walletBankSettingsOverseasBankNameHint => 'Example National Bank';
 
   @override
@@ -5002,9 +4999,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get walletBankSettingsBranchAddressHint =>
       '456 Sample Street, New York, NY 10005, USA';
-
-  @override
-  String get walletBankSettingsOverseasTip => '海外口座からの出金手数料は 10,000 円です。';
 
   @override
   String get walletBankSettingsDomesticChipLabel => '日本国内';
@@ -6608,6 +6602,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memberProfileBankNameLabel => '金融機関名';
+
+  @override
+  String get jpBankSearch => '銀行名・金融機関コード・かなで検索';
+
+  @override
+  String get jpBranchSearch => '支店名・支店番号・かなで検索';
+
+  @override
+  String get jpBankNoMatch => '該当する金融機関がありません。';
+
+  @override
+  String get jpBranchManual => '該当する支店がありません。支店名と3桁の支店番号を入力してください。';
+
+  @override
+  String get jpSelectBankFirst => '先に金融機関を選択してください';
 
   @override
   String get memberProfileBankNameHint => '三菱UFJ銀行';

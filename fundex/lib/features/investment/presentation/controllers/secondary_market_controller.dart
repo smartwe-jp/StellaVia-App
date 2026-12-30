@@ -164,7 +164,10 @@ final secondaryMarketSellerOrderProvider = FutureProvider.autoDispose
       if (userId == null) return null;
       final repo = ref.read(myPageRepositoryProvider);
       for (var page = 1; ; page++) {
-        final result = await repo.fetchTradeListings(page: page, userId: userId);
+        final result = await repo.fetchTradeListings(
+          page: page,
+          userId: userId,
+        );
         for (final row in result.rows) {
           if (row.id == id) return row;
         }
@@ -173,18 +176,15 @@ final secondaryMarketSellerOrderProvider = FutureProvider.autoDispose
     });
 
 final secondaryMarketApplicationProvider = FutureProvider.autoDispose
-    .family<MyPageApplyRecord?, String>((ref, processId) async {
+    .family<MyPageApplyRecord?, ({String id, int? marketType})>((
+      ref,
+      query,
+    ) async {
       final user = await ref.watch(currentAuthUserProvider.future);
       if (user?.userId == null) return null;
-      for (var page = 1; ; page++) {
-        final rows = await ref
-            .read(fetchMyPageApplyListUseCaseProvider)
-            .call(startPage: page, limit: 100);
-        for (final row in rows) {
-          if (row.processId == processId) return row;
-        }
-        if (rows.length < 100) return null;
-      }
+      return ref
+          .read(fetchMyPageApplyListUseCaseProvider)
+          .findByProcessId(query.id, marketType: query.marketType);
     });
 
 void refreshSecondaryMarket(WidgetRef ref) {

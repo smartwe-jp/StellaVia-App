@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
 import 'package:unorm_dart/unorm_dart.dart' as unicode;
 
 import '../../../../l10n/app_localizations.dart';
@@ -35,12 +32,8 @@ class CorporateBankDirectory {
   CorporateBankDirectory._(this._banks);
   final Set<String> _banks;
 
-  static Future<CorporateBankDirectory> load() async {
-    final bytes = await rootBundle.load('assets/content/jp_bank_branches.json');
-    final json = utf8.decode(Uint8List.sublistView(bytes));
-    final data = jsonDecode(json) as Map<String, dynamic>;
-    return CorporateBankDirectory._(data.keys.map(_bankKey).toSet());
-  }
+  factory CorporateBankDirectory.fromNames(Iterable<String> names) =>
+      CorporateBankDirectory._(names.map(_bankKey).toSet());
 
   String? validate(
     AppLocalizations l,

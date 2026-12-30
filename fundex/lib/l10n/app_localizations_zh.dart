@@ -2997,7 +2997,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get menuItemEditProfile => '会员资料';
 
   @override
-  String get memberProfileBankAccounts => '银行账户';
+  String get memberProfileBankAccounts => '提现账户';
 
   @override
   String get memberProfileOverviewTitle => '会员基本情报';
@@ -4899,9 +4899,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '口座名义与本人认证信息中的姓名不一致。';
 
   @override
-  String get walletBankSettingsDomesticTip => '日本国内账户出金手续费为 1,000 日元。';
-
-  @override
   String get walletBankSettingsOverseasBankNameHint => 'Example National Bank';
 
   @override
@@ -4956,9 +4953,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get walletBankSettingsBranchAddressHint =>
       '456 Sample Street, New York, NY 10005, USA';
-
-  @override
-  String get walletBankSettingsOverseasTip => '海外账户出金手续费为 10,000 日元。';
 
   @override
   String get walletBankSettingsDomesticChipLabel => '日本国内';
@@ -6543,6 +6537,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get memberProfileBankNameLabel => '金融机构名称';
+
+  @override
+  String get jpBankSearch => '按银行名称、代码或假名搜索';
+
+  @override
+  String get jpBranchSearch => '按支店名称、编号或假名搜索';
+
+  @override
+  String get jpBankNoMatch => '未找到匹配的银行。';
+
+  @override
+  String get jpBranchManual => '未找到匹配的支店，请输入支店名称和三位支店编号。';
+
+  @override
+  String get jpSelectBankFirst => '请先选择银行';
 
   @override
   String get memberProfileBankNameHint => '三菱UFJ银行';
@@ -12239,7 +12248,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get menuItemEditProfile => '會員資訊';
 
   @override
-  String get memberProfileBankAccounts => '銀行帳戶';
+  String get memberProfileBankAccounts => '提領帳戶';
 
   @override
   String get memberProfileOverviewTitle => '會員基本情報';
@@ -14144,9 +14153,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '口座名義與本人認證資訊中的姓名不一致。';
 
   @override
-  String get walletBankSettingsDomesticTip => '日本國內帳戶出金手續費為 1,000 日圓。';
-
-  @override
   String get walletBankSettingsOverseasBankNameHint => 'Example National Bank';
 
   @override
@@ -14201,9 +14207,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get walletBankSettingsBranchAddressHint =>
       '456 Sample Street, New York, NY 10005, USA';
-
-  @override
-  String get walletBankSettingsOverseasTip => '海外帳戶出金手續費為 10,000 日圓。';
 
   @override
   String get walletBankSettingsDomesticChipLabel => '日本國內';
@@ -15788,6 +15791,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get memberProfileBankNameLabel => '金融機構名稱';
+
+  @override
+  String get jpBankSearch => '依銀行名稱、代碼或假名搜尋';
+
+  @override
+  String get jpBranchSearch => '依分行名稱、代碼或假名搜尋';
+
+  @override
+  String get jpBankNoMatch => '找不到相符的銀行。';
+
+  @override
+  String get jpBranchManual => '找不到相符的分行，請輸入分行名稱和三位數分行代碼。';
+
+  @override
+  String get jpSelectBankFirst => '請先選擇銀行';
 
   @override
   String get memberProfileBankNameHint => '三菱UFJ銀行';

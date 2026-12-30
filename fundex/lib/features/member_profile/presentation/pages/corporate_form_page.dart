@@ -1,5 +1,8 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/japanese_bank_directory_provider.dart';
+import '../widgets/corporate_bank_fields.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/corporate_form_draft.dart';
 import '../support/corporate_form_fields.dart';
@@ -12,7 +15,7 @@ import '../widgets/corporate_postal_code_input.dart';
 import 'corporate_documents_page.dart';
 import '../widgets/beneficial_owner_list.dart';
 
-class CorporateFormPage extends StatefulWidget {
+class CorporateFormPage extends ConsumerStatefulWidget {
   const CorporateFormPage({
     super.key,
     required this.draft,
@@ -38,10 +41,10 @@ class CorporateFormPage extends StatefulWidget {
   final CorporateFormDraft draft;
   final CorporateSection section;
   @override
-  State<CorporateFormPage> createState() => _CorporateFormPageState();
+  ConsumerState<CorporateFormPage> createState() => _CorporateFormPageState();
 }
 
-class _CorporateFormPageState extends State<CorporateFormPage> {
+class _CorporateFormPageState extends ConsumerState<CorporateFormPage> {
   final form = GlobalKey<FormState>();
   CorporateBankDirectory? directory;
   bool loadingDirectory = false;
@@ -58,7 +61,10 @@ class _CorporateFormPageState extends State<CorporateFormPage> {
       if (loadingDirectory) return;
       loadingDirectory = true;
       try {
-        directory = await CorporateBankDirectory.load();
+        final data = await ref.read(japaneseBankDirectoryProvider.future);
+        directory = CorporateBankDirectory.fromNames(
+          data.banks.map((e) => e.name),
+        );
       } catch (_) {
         if (mounted) {
           AppNotice.show(context, message: context.l10n.uiErrorRequestFailed);
@@ -134,30 +140,40 @@ class _CorporateFormPageState extends State<CorporateFormPage> {
                   draft: widget.draft,
                   reviewEdit: widget.reviewEdit,
                 ),
-              for (final field in widget.draft.fields(section))
+              if (section == CorporateSection.bank)
                 Padding(
-                  key: ValueKey(field),
                   padding: const EdgeInsets.only(bottom: 16),
-                  child: field == CorporateField.postal
-                      ? CorporatePostalCodeInput(
-                          draft: widget.draft,
-                          section: section,
-                          onResolved: () => setState(() => addressRevision++),
-                        )
-                      : CorporateFormInput(
-                          key:
-                              field == CorporateField.office ||
-                                  field == CorporateField.address
-                              ? ValueKey(addressRevision)
-                              : null,
-                          draft: widget.draft,
-                          section: section,
-                          field: field,
-                          extraValidation: () =>
-                              directory?.validate(l, widget.draft, field),
-                          onStructureChanged: () => setState(() {}),
-                        ),
+                  child: CorporateBankFields(
+                    draft: widget.draft,
+                    validate: (field) =>
+                        directory?.validate(l, widget.draft, field),
+                  ),
                 ),
+              for (final field in widget.draft.fields(section))
+                if (!CorporateBankFields.fields.contains(field))
+                  Padding(
+                    key: ValueKey(field),
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: field == CorporateField.postal
+                        ? CorporatePostalCodeInput(
+                            draft: widget.draft,
+                            section: section,
+                            onResolved: () => setState(() => addressRevision++),
+                          )
+                        : CorporateFormInput(
+                            key:
+                                field == CorporateField.office ||
+                                    field == CorporateField.address
+                                ? ValueKey(addressRevision)
+                                : null,
+                            draft: widget.draft,
+                            section: section,
+                            field: field,
+                            extraValidation: () =>
+                                directory?.validate(l, widget.draft, field),
+                            onStructureChanged: () => setState(() {}),
+                          ),
+                  ),
               AppButton(
                 label: widget.reviewEdit
                     ? l.corpEditDone

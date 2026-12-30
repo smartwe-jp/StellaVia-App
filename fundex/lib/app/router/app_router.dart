@@ -968,6 +968,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => SecondaryMarketActivityDetailPage(
           id: state.pathParameters['id']!,
           sale: false,
+          marketType: switch (state.uri.queryParameters['marketType']) {
+            '1' => 1,
+            '2' => 2,
+            _ => null,
+          },
         ),
       ),
       GoRoute(

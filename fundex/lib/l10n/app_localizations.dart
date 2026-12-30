@@ -5736,7 +5736,7 @@ abstract class AppLocalizations {
   /// No description provided for @memberProfileBankAccounts.
   ///
   /// In en, this message translates to:
-  /// **'Bank accounts'**
+  /// **'Withdrawal accounts'**
   String get memberProfileBankAccounts;
 
   /// No description provided for @memberProfileOverviewTitle.
@@ -9375,12 +9375,6 @@ abstract class AppLocalizations {
   /// **'The account holder name does not match your verified name.'**
   String get walletBankSettingsAccountHolderMismatchError;
 
-  /// No description provided for @walletBankSettingsDomesticTip.
-  ///
-  /// In en, this message translates to:
-  /// **'The withdrawal fee for domestic bank accounts is JPY 1,000.'**
-  String get walletBankSettingsDomesticTip;
-
   /// No description provided for @walletBankSettingsOverseasBankNameHint.
   ///
   /// In en, this message translates to:
@@ -9488,12 +9482,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'456 Sample Street, New York, NY 10005, USA'**
   String get walletBankSettingsBranchAddressHint;
-
-  /// No description provided for @walletBankSettingsOverseasTip.
-  ///
-  /// In en, this message translates to:
-  /// **'The withdrawal fee for overseas bank accounts is JPY 10,000.'**
-  String get walletBankSettingsOverseasTip;
 
   /// No description provided for @walletBankSettingsDomesticChipLabel.
   ///
@@ -12560,6 +12548,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Financial institution'**
   String get memberProfileBankNameLabel;
+
+  /// No description provided for @jpBankSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by bank name, code or kana'**
+  String get jpBankSearch;
+
+  /// No description provided for @jpBranchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by branch name, code or kana'**
+  String get jpBranchSearch;
+
+  /// No description provided for @jpBankNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching bank found.'**
+  String get jpBankNoMatch;
+
+  /// No description provided for @jpBranchManual.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching branch. Enter the branch name and three-digit code.'**
+  String get jpBranchManual;
+
+  /// No description provided for @jpSelectBankFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a bank first'**
+  String get jpSelectBankFirst;
 
   /// No description provided for @memberProfileBankNameHint.
   ///

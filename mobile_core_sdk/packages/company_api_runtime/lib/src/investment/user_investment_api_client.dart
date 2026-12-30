@@ -146,12 +146,14 @@ class UserInvestmentApiClient {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   }) async {
     return (await fetchApplyPage(
       startPage: startPage,
       limit: limit,
       statuses: statuses,
       marketType: marketType,
+      processId: processId,
     )).rows;
   }
 
@@ -161,12 +163,15 @@ class UserInvestmentApiClient {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   }) async {
     final body = <String, dynamic>{
       if (startPage != null) 'startPage': startPage,
       if (limit != null) 'limit': limit,
       if (statuses != null && statuses.isNotEmpty) 'status': statuses,
       if (marketType != null) 'marketType': marketType,
+      if (processId != null && processId.trim().isNotEmpty)
+        'processId': processId.trim(),
     };
     final response = await _dioForPath(applyListPath)
         .post<Map<String, dynamic>>(

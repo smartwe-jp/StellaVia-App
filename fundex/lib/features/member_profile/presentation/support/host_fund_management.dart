@@ -34,7 +34,10 @@ String fundDate(String? value) {
 }
 
 String? pendingDepositDeadline(MyPageApplyRecord record) {
-  final value = record.paymentDeadlineDate?.trim();
+  final value = record.paymentDeadlineDate?.trim().replaceFirstMapped(
+    RegExp(r'^(\d{4})年(\d{1,2})月(\d{1,2})日'),
+    (match) => '${match[1]}/${match[2]}/${match[3]}',
+  );
   return _calendarDate(value) == null ? null : fundDate(value);
 }
 

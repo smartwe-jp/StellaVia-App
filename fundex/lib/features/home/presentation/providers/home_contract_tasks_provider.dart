@@ -69,7 +69,10 @@ class HomeContractTask {
   String get detailLocation {
     final segment = sale ? 'sales' : 'purchases';
     final reference = sale ? listingId! : record.processId!;
-    return '/profile/my/secondary-market/$segment/${Uri.encodeComponent(reference.trim())}';
+    final path =
+        '/profile/my/secondary-market/$segment/${Uri.encodeComponent(reference.trim())}';
+    if (sale) return path;
+    return '$path?marketType=${source == HomeTaskSource.fund ? 1 : 2}';
   }
 }
 

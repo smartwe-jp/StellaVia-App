@@ -110,32 +110,3 @@ class PersonalOverseasBankFields extends StatelessWidget {
     );
   }
 }
-
-class PersonalBankTip extends StatelessWidget {
-  const PersonalBankTip({super.key, required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      decoration: BoxDecoration(
-        color: colors.warningSubtle,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.warningBorder),
-      ),
-      child: Text(
-        message,
-        style: appText.body.copyWith(
-          color: colors.warningForeground,
-          height: 1.5,
-        ),
-      ),
-    );
-  }
-}

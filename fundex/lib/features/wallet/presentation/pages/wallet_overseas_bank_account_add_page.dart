@@ -164,9 +164,7 @@ class _WalletOverseasBankAccountAddPageState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.appColors;
-    final appText = theme.appTextTheme;
+    final colors = context.appColors;
     final isAdding = ref.watch(walletBankAccountAddingProvider);
 
     return Scaffold(
@@ -266,23 +264,6 @@ class _WalletOverseasBankAccountAddPageState
               hintText: l10n.walletBankSettingsBranchAddressHint,
               maxLines: 2,
               isRequired: true,
-            ),
-            const SizedBox(height: 18),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-              decoration: BoxDecoration(
-                color: colors.warningSubtle,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.warningBorder),
-              ),
-              child: Text(
-                l10n.walletBankSettingsOverseasTip,
-                style: appText.body.copyWith(
-                  color: colors.warningForeground,
-                  height: 1.5,
-                ),
-              ),
             ),
           ],
         ),

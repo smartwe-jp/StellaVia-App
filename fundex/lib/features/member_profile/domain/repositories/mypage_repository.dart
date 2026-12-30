@@ -21,6 +21,7 @@ abstract class MyPageRepository {
     int? limit,
     List<int>? statuses,
     int? marketType,
+    String? processId,
   });
 
   Future<void> submitUserWithdraw({required String processId, String? remark});

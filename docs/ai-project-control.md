@@ -43,6 +43,8 @@ Login, registration and account recovery display nonempty backend error messages
 
 Successful registration exchanges the one-time UUID immediately for an OAuth session using the same Basic client authorization as code login, with the UUID in both multipart username and password fields. The registration completion page offers actions to start verification or browse funds. If the exchange fails after account creation, manual login is available without registering again.
 
+My Page shares the Home verification card rules. Show the compact registration or review reminder below the identity header until verified. Only personal status 4 or corporate CONFIRMED displays the membership section. Keep shortcuts and the separate Summary tab unchanged.
+
 The personal profile overview previews the first two withdrawal accounts in management order below identity documents. Show bank name, branch with its code when available, full account number and account holder. Preserve leading zeros and account number formatting. More opens `/profile/wallet/bank-settings` even when the list is empty. Both pages use walletBankAccountListProvider.
 
 Personal verification collects nationality and country of tax residence separately. After document upload, the member fills or skips the bank account before consent. Skipping the bank omits it from the submission. Document examples are bundled with the app.
@@ -116,7 +118,7 @@ Settings contract documents retain project files from list and application files
 - 03-06 stays on one camera route. Show the selected document, advance after each confirmed upload (front, oblique, back except for My Number), and resume at the first missing shot. A complete set opens a review with per-side retake and manual Next. Gallery, camera permissions, compression and system fallback still apply.
 - 03-05 and 03-06 share the third visible stage (本人確認). Six active internal steps drive progress. The retained 03-07 selfie and liveness implementation is accessible only through the isolated Debug preview. Preview accepts 03-07 and the existing face alias, starts before selfie capture and automatically starts real native liveness collection after simulated upload with simulated outcomes available on failure. Only call the collector in this preview, discard its image and never invoke business verification or persist identity status. SDK licensing may require network access.
 - Personal verification has a separate Debug entry in `fundex/lib/main_verification_preview.dart`. See [launch options](../fundex/README.md#个人认证专项预览). Keep preview-only dependencies out of normal bootstraps. Each run uses a fresh Riverpod scope with a memory repository, simulated phone and face status and local-only submissions. The flow defaults still show the introduction and document selector. Direct camera launch keeps permission, review and size checks.
-- 03-08 shows the fourth visual stage for the withdrawal account. Keep the seven underlying steps, free-text bank and branch inputs, branch number, overseas fields and owner check. Do not offer Skip on 03-08. Existing drafts retain their saved skip state. 03-09 combines the current draft summary and existing three consents with their PDF links. Edit actions return to existing steps. A skipped account stays out of the summary and submission.
+- 03-08 shows the fourth visual stage for the withdrawal account. Keep the seven underlying steps, domestic bank and branch search, overseas fields and owner check. Do not offer Skip on 03-08. Existing drafts retain their saved skip state. 03-09 combines the current draft summary and existing three consents with their PDF links. Edit actions return to existing steps. A skipped account stays out of the summary and submission.
 - 03-10 is an application receipt after successful onboarding submission, not approval. It can show the enabled welcome campaign and links to /home/verification and /home. Section edits keep the original save behavior. Preview accepts 03-08, 03-09 and 03-10 with local campaign and pending status data.
 - 03-11 and 03-12 are full-screen personal review modals with an upper-right close control and no app bar. Personal status 2/5 shows the timeline (registerTime and baseinfoTime when available), read-only member details and discovery links. Status 3 opens reapplication and contact actions. Only the isolated preview shows sample reasons. The live personal DTO has no confirmed customer-facing rejection message. Keep the corporate flow unchanged.
 - 03-13 opens for personal status 4 only when the user selects 「審査状況を見る」 on the application receipt or home reminder. 「会員情報」 from My Page and Settings opens the approved member’s details directly. Only display the credited amount from a positive EARN_FIRST_IDENTIFY transaction. Verification does not itself grant miles. The sample amount and expired December 2026 investment campaign are preview-only.
@@ -149,6 +151,7 @@ Settings contract documents retain project files from list and application files
 - Deposit transfer notice and copy support are shared through wallet support/widgets.
 - Standby-fund purchase uses `api/member/wx/account/auto-fund-dudection` with `processId`.
 - Withdraw requires verified profile/identity status according to current guard rules.
+- Personal 03-08, initial corporate C08 and wallet domestic account addition share the OA site's /data/jp-banks.json and /data/jp-bank-branches.json with a bundled fallback. Seven common banks and Other lead to bank-specific branch search. Changing banks clears branch data. Allow manual branch name and three-digit code if no result. Keep leading zeros and use the bank code for lookup only. Overseas fields remain free text.
 - Bank-account name matching tolerates kanji/English/katakana, surname order, spaces, case, and kana differences according to the implemented matcher.
 
 ### Discussion / KIZUNARK
@@ -293,7 +296,7 @@ Update these files by scope:
 
 ### 2026-10-29 首页数据接入
 
-首页菜单「私たちについて」通过 /home/banner/about 打开 Banner 清单相对路径 banners/pages/about.html，不加入轮播。后台缺失或返回网站外壳时使用 assets/banner-h5/about.html，上传版在 exports/home-banners/banners/pages/about.html。
+首页菜单「私たちについて」通过 /home/banner/about 打开 Banner 清单相对路径 banners/pages/about.html，不加入轮播。后台缺失或返回网站外壳时使用 assets/banner-h5/about.html，上传版在 exports/home-banners/banners/pages/about.html。两份 HTML 保持一致。TRACK RECORD 位于 STELLAVIA SCHEME 上方，由 HTML 直接匿名 GET https://stellavia.co.jp/api/crowdfunding/offline/base/summary，按 totalRaisedAmount、totalOperatingAmount、totalRredeemedAmount（接口原拼写）显示约数，单位为亿日元，保留一位小数。日期为日本时间的取得日。失败时在区域内重试，不展示示例金额。
 
 首页菜单从右上角按钮中心以圆弧展开，关闭时反向收回。系统开启减少动态效果时直接切换。
 

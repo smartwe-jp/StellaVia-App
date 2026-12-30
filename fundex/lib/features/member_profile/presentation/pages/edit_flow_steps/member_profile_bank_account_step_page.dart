@@ -2,6 +2,7 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/localization/app_localizations_ext.dart';
+import '../../widgets/japanese_bank_fields.dart';
 import '../../widgets/personal_bank_fields.dart';
 import '../../widgets/personal_profile_step_widgets.dart';
 
@@ -23,8 +24,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
     required this.swiftCodeController,
     required this.bankCountryController,
     required this.branchAddressController,
-    required this.domesticTip,
-    required this.overseasTip,
     this.primaryButtonEnabled = true,
     this.titleOverride,
     this.descriptionOverride,
@@ -51,8 +50,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
   final TextEditingController swiftCodeController;
   final TextEditingController bankCountryController;
   final TextEditingController branchAddressController;
-  final String domesticTip;
-  final String overseasTip;
   final bool primaryButtonEnabled;
   final String? titleOverride;
   final String? descriptionOverride;
@@ -119,26 +116,10 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
                 branchAddressController: branchAddressController,
               )
             else ...[
-              MemberProfileTextField(
-                label: l10n.memberProfileBankNameLabel,
-                controller: bankNameController,
-                hintText: l10n.memberProfileBankNameHint,
-                isRequired: true,
-              ),
-              const SizedBox(height: 18),
-              MemberProfileTextField(
-                label: l10n.memberProfileBranchLabel,
-                controller: branchNameController,
-                hintText: l10n.memberProfileBranchHint,
-                isRequired: true,
-              ),
-              const SizedBox(height: 18),
-              MemberProfileTextField(
-                label: l10n.walletBankSettingsBranchNumberLabel,
-                controller: branchNumberController,
-                hintText: l10n.walletBankSettingsBranchNumberHint,
-                keyboardType: TextInputType.number,
-                isRequired: true,
+              JapaneseBankFields.controllers(
+                bank: bankNameController,
+                branch: branchNameController,
+                number: branchNumberController,
               ),
               const SizedBox(height: 18),
               AppFieldLabel(label: l10n.memberProfileAccountTypeLabel),
@@ -181,8 +162,6 @@ class MemberProfileBankAccountStepPage extends StatelessWidget {
                 isRequired: true,
               ),
             ],
-            const SizedBox(height: 18),
-            PersonalBankTip(message: isOverseas ? overseasTip : domesticTip),
             PersonalProfileActions(
               primaryLabel:
                   primaryButtonLabelOverride ?? l10n.personalReviewNext,

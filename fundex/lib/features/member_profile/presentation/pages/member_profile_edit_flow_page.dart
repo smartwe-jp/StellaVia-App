@@ -2014,8 +2014,6 @@ class _MemberProfileEditFlowPageState
           swiftCodeController: _swiftCodeController,
           bankCountryController: _bankCountryController,
           branchAddressController: _branchAddressController,
-          domesticTip: l10n.walletBankSettingsDomesticTip,
-          overseasTip: l10n.walletBankSettingsOverseasTip,
           primaryButtonEnabled: _canProceedFromCurrentStep,
           titleOverride: _isSingleSectionMode ? _stepTitle : null,
           descriptionOverride: _isSingleSectionMode ? _stepDescription : null,
@@ -2026,8 +2024,14 @@ class _MemberProfileEditFlowPageState
               : null,
           onBankRegionChanged: (String? value) {
             _applyUserChange(() {
-              _bankRegionType =
+              final region =
                   _normalizeBankRegionType(value) ?? _bankRegionDomestic;
+              if (region != _bankRegionType) {
+                _bankNameController.clear();
+                _branchNameController.clear();
+                _branchNumberController.clear();
+              }
+              _bankRegionType = region;
               if (_bankRegionType != _bankRegionOverseas) {
                 _bankCountryController.text = '日本';
               }

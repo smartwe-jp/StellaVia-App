@@ -21,9 +21,11 @@ class SecondaryMarketActivityDetailPage extends ConsumerStatefulWidget {
     super.key,
     required this.id,
     required this.sale,
+    this.marketType,
   });
   final String id;
   final bool sale;
+  final int? marketType;
   @override
   ConsumerState<SecondaryMarketActivityDetailPage> createState() =>
       _SecondaryMarketActivityDetailPageState();
@@ -32,6 +34,7 @@ class SecondaryMarketActivityDetailPage extends ConsumerStatefulWidget {
 class _SecondaryMarketActivityDetailPageState
     extends ConsumerState<SecondaryMarketActivityDetailPage> {
   bool busy = false;
+  get _query => (id: widget.id, marketType: widget.marketType);
   Future<void> _refresh() async {
     if (widget.sale) {
       await ref
@@ -39,7 +42,7 @@ class _SecondaryMarketActivityDetailPageState
           .catchError((Object _) => null);
     } else {
       await ref
-          .refresh(secondaryMarketApplicationProvider(widget.id).future)
+          .refresh(secondaryMarketApplicationProvider(_query).future)
           .catchError((Object _) => null);
     }
   }
@@ -106,7 +109,7 @@ class _SecondaryMarketActivityDetailPageState
         : null;
     final application = widget.sale
         ? null
-        : ref.watch(secondaryMarketApplicationProvider(widget.id));
+        : ref.watch(secondaryMarketApplicationProvider(_query));
     final user = ref.watch(currentAuthUserProvider).asData?.value;
     final loading = order?.isLoading ?? application!.isLoading;
     final error = order?.hasError ?? application!.hasError;
@@ -155,7 +158,11 @@ class _SecondaryMarketActivityDetailPageState
               if (loading || busy) const LinearProgressIndicator(),
               if (error) Text(l.fundListLoadError),
               if (!loading && !error && ownSale == null && purchase == null)
-                Text(l.secondaryMarketDetailUnavailable),
+                Text(
+                  widget.sale
+                      ? l.secondaryMarketDetailUnavailable
+                      : l.secondaryMarketNoApplications,
+                ),
               if (ownSale != null) ...[
                 SecondaryMarketListingCard(
                   record: ownSale,

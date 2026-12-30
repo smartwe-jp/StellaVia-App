@@ -72,11 +72,10 @@ class MemberBankAccountPreview extends ConsumerWidget {
                                   style: isBank ? text.bodyStrong : text.body,
                                 ),
                                 if (isBank)
-                                  AppStatusBadge(
-                                    label: row.overseas
+                                  _BankRegionLabel(
+                                    row.overseas
                                         ? l.walletBankSettingsOverseasChipLabel
                                         : l.walletBankSettingsDomesticChipLabel,
-                                    tone: AppBadgeTone.subtle,
                                   ),
                               ],
                             ),
@@ -89,5 +88,33 @@ class MemberBankAccountPreview extends ConsumerWidget {
             );
           },
         );
+  }
+}
+
+class _BankRegionLabel extends StatelessWidget {
+  const _BankRegionLabel(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: StadiumBorder(side: BorderSide(color: colors.borderSoft)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: UiTokens.spacing8,
+          vertical: 2,
+        ),
+        child: Text(
+          label,
+          style: context.appTextTheme.chip.copyWith(
+            color: colors.textSecondary,
+          ),
+        ),
+      ),
+    );
   }
 }

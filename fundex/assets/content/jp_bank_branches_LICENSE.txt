@@ -1,7 +1,7 @@
 Japanese financial institution and branch data from ZenginCode contributors.
 https://github.com/zengin-code/source-data
 Upstream credits http://ykaku.net/ginkokensaku/index.php
-Snapshot 658711c701f40189d5a4fb131a7ccb57fb7d04ba (data date 20260824).
+Bundled data from https://stellavia.co.jp/data/jp-banks.json and https://stellavia.co.jp/data/jp-bank-branches.json.
 
 MIT License
 

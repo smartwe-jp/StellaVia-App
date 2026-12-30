@@ -183,6 +183,17 @@ void main() {
       expect(page.rows.single.expectedYield,.052);
     });
 
+    test('purchase lookup preserves the full process ID and market', () async {
+      final dio = _buildDio((options) async {
+        expect(options.path, UserInvestmentApiPaths.applyList);
+        expect(options.data, {'processId': '471315482244153344', 'marketType': 1});
+        return _jsonOk('{"code":200,"data":{"rows":[{"processId":"471315482244153344"}]}}');
+      });
+      final rows = await UserInvestmentApiClient(dioForPath: (_) => dio)
+          .fetchApplyList(processId: ' 471315482244153344 ', marketType: 1);
+      expect(rows.single.processId, '471315482244153344');
+    });
+
     test('fetchApplyList without params posts an empty body and parses rows', () async {
       final dio = _buildDio((options) async {
         expect(options.method, equals('POST'));

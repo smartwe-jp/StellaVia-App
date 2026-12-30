@@ -147,6 +147,19 @@ class _WalletBankSettingsPageState
             foregroundColor: colors.textPrimary,
           ),
         ),
+        bottomNavigationBar: asyncAccounts.whenOrNull(
+          data: (_) => SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: PrimaryCtaButton(
+                label: l10n.walletBankSettingsAddAction,
+                fullWidth: true,
+                onPressed: _openAddBankAccountPage,
+              ),
+            ),
+          ),
+        ),
         body: asyncAccounts.when(
           data: (List<WalletBankAccountInfo> accounts) {
             return ListView(
@@ -162,7 +175,7 @@ class _WalletBankSettingsPageState
                 Divider(height: 1, color: colors.borderSoft),
                 const SizedBox(height: 16),
                 if (accounts.isEmpty)
-                  _WalletBankAccountEmptyCard(onAdd: _openAddBankAccountPage)
+                  const _WalletBankAccountEmptyCard()
                 else ...<Widget>[
                   Text(
                     l10n.walletBankSettingsRegisteredTitle,
@@ -177,12 +190,6 @@ class _WalletBankSettingsPageState
                       ),
                       onDelete: () => _deleteBankAccount(account),
                     ),
-                  const SizedBox(height: 18),
-                  PrimaryCtaButton(
-                    label: l10n.walletBankSettingsAddAction,
-                    fullWidth: true,
-                    onPressed: _openAddBankAccountPage,
-                  ),
                 ],
               ],
             );
@@ -429,9 +436,7 @@ String _buildBranchValue(WalletBankAccountInfo account) {
 }
 
 class _WalletBankAccountEmptyCard extends StatelessWidget {
-  const _WalletBankAccountEmptyCard({required this.onAdd});
-
-  final VoidCallback? onAdd;
+  const _WalletBankAccountEmptyCard();
 
   @override
   Widget build(BuildContext context) {
@@ -446,20 +451,9 @@ class _WalletBankAccountEmptyCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colors.border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            l10n.walletBankSettingsEmptyMessage,
-            style: appText.bodyMuted.copyWith(height: 1.55),
-          ),
-          const SizedBox(height: 14),
-          PrimaryCtaButton(
-            label: l10n.walletBankSettingsAddAction,
-            fullWidth: false,
-            onPressed: onAdd,
-          ),
-        ],
+      child: Text(
+        l10n.walletBankSettingsEmptyMessage,
+        style: appText.bodyMuted.copyWith(height: 1.55),
       ),
     );
   }

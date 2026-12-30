@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
-import '../../../home/presentation/support/home_member_profile_reminder_support.dart';
 import '../../../home/presentation/widgets/home_verification_reminder.dart';
 import '../../domain/repositories/verification_entry_repository.dart';
 import '../providers/member_profile_providers.dart';
@@ -85,11 +84,6 @@ class MyPageIdentityHeader extends ConsumerWidget {
             ],
           ),
         ),
-        if (entry != null && shouldShowHomeMemberProfileReminder(entry))
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, 0),
-            child: HomeVerificationReminder(compact: true),
-          ),
       ],
     );
   }

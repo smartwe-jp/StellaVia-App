@@ -90,7 +90,7 @@ C18 以紫色细边框突出只读状态，各组按左侧字段名、右侧加�
 2. **代表者**：name/nameKana/role/postalCode/address/birthdate/phone 必填，email 可选。
 3. **担当者**：representative 时仅 `{type: representative}`；delegate 时 name/nameKana/department/postalCode/address/birthdate/phone 必填，email 选填，填写时校验邮箱格式。切回本人后清除或忽略隐藏的 delegate 提交数据。
 4. **实质支配者**：YES/NO/UNKNOWN；YES 至少一人，NO/UNKNOWN 提交 people=[]。每人 name/birthdate/country/address/controlType 必填，percentage 可选。支持新增、编辑、删除；ownership_over_25/material_influence。
-5. **出金口座（初回）**：bankType=0、liveType="0"；bankName/branchBankName/branchBankNumber/bankNumber/bankAccountType/bankAccountOwnerName 必填；普通1/当座2/储蓄3；其余文档字段空字符串。修正不重新编辑/提交 bank，已存口座可在资料详情只读展示。
+5. **出金口座（初回）**：与个人资料、追加口座共用日本银行及支店检索，换银行时清空支店。查无支店时可手动补录名称和三位编号。bankType=0、liveType="0"；bankName/branchBankName/branchBankNumber/bankNumber/bankAccountType/bankAccountOwnerName 必填；普通1/当座2/储蓄3；其余文档字段空字符串。修正不重新编辑/提交 bank，已存口座可在资料详情只读展示。
 6. **资料上传**：registry 必填；sealCertificate、beneficialOwnerEvidence 可选；delegate 才有 delegation 及 handlerId 必填。representativeId_front 必填；驾驶证11/在留卡13需背面，My Number12只收正面。法人文档没有斜拍字段，不照搬个人流程新增必填斜拍。
 7. **确认与声明**：完整回显分区，可返回编辑；antiSocial/mail 均须 true。正式声明原文需要业务提供。
 
