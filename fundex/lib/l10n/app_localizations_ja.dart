@@ -1106,12 +1106,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeTasksDepositPending => '入金待ち';
-
-  @override
-  String get homeTasksDepositConfirming => '入金確認待ち';
-
-  @override
   String get homeTasksSignature => '電子契約への署名';
 
   @override
@@ -3487,7 +3481,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': '申込済み',
       's1': '購入不可',
-      's2': '承認済み・入金確認待ち',
+      's2': '入金待ち',
       's3': '入金確認済み',
       's4': '失効',
       's5': '申込者による取消',
@@ -8277,9 +8271,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get secondaryMarketStateRejected => '否認';
-
-  @override
-  String get secondaryMarketStatePayment => '入金確認待ち';
 
   @override
   String get secondaryMarketStateCompleted => '購入完了';

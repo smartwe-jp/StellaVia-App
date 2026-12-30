@@ -151,7 +151,7 @@ Settings contract documents retain project files from list and application files
 - Deposit transfer notice and copy support are shared through wallet support/widgets.
 - Standby-fund purchase uses `api/member/wx/account/auto-fund-dudection` with `processId`.
 - Withdraw requires verified profile/identity status according to current guard rules.
-- Personal 03-08, initial corporate C08 and wallet domestic account addition share the OA site's /data/jp-banks.json and /data/jp-bank-branches.json with a bundled fallback. Seven common banks and Other lead to bank-specific branch search. Changing banks clears branch data. Allow manual branch name and three-digit code if no result. Keep leading zeros and use the bank code for lookup only. Overseas fields remain free text.
+- Personal 03-08, initial corporate C08 and wallet domestic account addition share the OA site's /data/jp-banks.json and /data/jp-bank-branches.json with a bundled fallback. A dropdown lists seven common banks and Other. Selecting Other reveals an inline directory search below the dropdown. Branch search is scoped to the selected bank. Changing banks clears branch data. Allow manual branch name and three-digit code if no result. Keep leading zeros and use the bank code for lookup only. Overseas fields remain free text.
 - Bank-account name matching tolerates kanji/English/katakana, surname order, spaces, case, and kana differences according to the implemented matcher.
 
 ### Discussion / KIZUNARK

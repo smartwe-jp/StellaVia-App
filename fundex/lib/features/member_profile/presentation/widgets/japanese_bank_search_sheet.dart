@@ -9,10 +9,10 @@ class JapaneseBankSearchSheet extends StatefulWidget {
   const JapaneseBankSearchSheet({
     super.key,
     required this.directory,
-    this.bankCode,
+    required this.bankCode,
   });
   final JapaneseBankDirectory directory;
-  final String? bankCode;
+  final String bankCode;
   @override
   State<JapaneseBankSearchSheet> createState() =>
       _JapaneseBankSearchSheetState();
@@ -23,7 +23,6 @@ class _JapaneseBankSearchSheetState extends State<JapaneseBankSearchSheet> {
   final code = TextEditingController();
   String query = '';
   List<BankLocation> results = const [];
-  bool get branch => widget.bankCode != null;
 
   @override
   void dispose() {
@@ -36,7 +35,7 @@ class _JapaneseBankSearchSheetState extends State<JapaneseBankSearchSheet> {
     setState(() {
       query = input.trim();
       results = widget.directory.search(query, bankCode: widget.bankCode);
-      if (branch && results.isEmpty) {
+      if (results.isEmpty) {
         final text = unicode.nfkc(query);
         final numeric = RegExp(r'^\d+$').hasMatch(text);
         name.text = numeric ? '' : query;
@@ -48,22 +47,19 @@ class _JapaneseBankSearchSheetState extends State<JapaneseBankSearchSheet> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final manual = branch && query.isNotEmpty && results.isEmpty;
+    final manual = query.isNotEmpty && results.isEmpty;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          branch ? l.memberProfileBranchLabel : l.memberProfileBankNameLabel,
-          style: context.appTextTheme.cardTitle,
-        ),
+        Text(l.memberProfileBranchLabel, style: context.appTextTheme.cardTitle),
         const SizedBox(height: 12),
         TextField(
           autofocus: true,
           onChanged: update,
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.search),
-            hintText: branch ? l.jpBranchSearch : l.jpBankSearch,
+            hintText: l.jpBranchSearch,
           ),
         ),
         const SizedBox(height: 10),
@@ -127,9 +123,7 @@ class _JapaneseBankSearchSheetState extends State<JapaneseBankSearchSheet> {
                 ],
               ),
             ),
-          )
-        else if (query.isNotEmpty)
-          Text(l.jpBankNoMatch, style: context.appTextTheme.bodyMuted),
+          ),
       ],
     );
   }

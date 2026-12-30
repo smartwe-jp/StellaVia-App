@@ -2213,18 +2213,6 @@ abstract class AppLocalizations {
   /// **'{count}'**
   String homeTasksCount(int count);
 
-  /// No description provided for @homeTasksDepositPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment due'**
-  String get homeTasksDepositPending;
-
-  /// No description provided for @homeTasksDepositConfirming.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirming'**
-  String get homeTasksDepositConfirming;
-
   /// No description provided for @homeTasksSignature.
   ///
   /// In en, this message translates to:
@@ -6624,7 +6612,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsContractApplicationStatus.
   ///
   /// In en, this message translates to:
-  /// **'{status, select, s0{Application submitted} s1{Purchase declined} s2{Approved, awaiting payment confirmation} s3{Payment confirmed} s4{Expired} s5{Withdrawn by applicant} other{Unknown status}}'**
+  /// **'{status, select, s0{Application submitted} s1{Purchase declined} s2{Awaiting payment} s3{Payment confirmed} s4{Expired} s5{Withdrawn by applicant} other{Unknown status}}'**
   String settingsContractApplicationStatus(String status);
 
   /// No description provided for @settingsContractDetailNoPdfAvailable.
@@ -15662,12 +15650,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rejected'**
   String get secondaryMarketStateRejected;
-
-  /// No description provided for @secondaryMarketStatePayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Awaiting payment confirmation'**
-  String get secondaryMarketStatePayment;
 
   /// No description provided for @secondaryMarketStateCompleted.
   ///

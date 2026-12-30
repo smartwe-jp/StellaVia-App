@@ -5,7 +5,7 @@ String secondaryApplicationStatus(AppLocalizations l, int? status) =>
     switch (status) {
       0 => l.secondaryMarketStateSubmitted,
       1 => l.secondaryMarketStateRejected,
-      2 => l.secondaryMarketStatePayment,
+      2 => l.myPageApplyStatusAwaitingPayment,
       3 => l.secondaryMarketStateCompleted,
       4 => l.secondaryMarketStateExpired,
       5 => l.secondaryMarketStateWithdrawn,

@@ -112,6 +112,8 @@ PODS:
   - flutter_inappwebview_ios/Core (0.0.1):
     - Flutter
     - OrderedSet (~> 6.0.3)
+  - flutter_pdfview (1.0.2):
+    - Flutter
   - flutter_secure_storage (6.0.0):
     - Flutter
   - fluwx (0.0.1):
@@ -270,6 +272,7 @@ DEPENDENCIES:
   - flutter_bdface_collect (from `.symlinks/plugins/flutter_bdface_collect/ios`)
   - flutter_image_compress_common (from `.symlinks/plugins/flutter_image_compress_common/ios`)
   - flutter_inappwebview_ios (from `.symlinks/plugins/flutter_inappwebview_ios/ios`)
+  - flutter_pdfview (from `.symlinks/plugins/flutter_pdfview/ios`)
   - flutter_secure_storage (from `.symlinks/plugins/flutter_secure_storage/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - geolocator_apple (from `.symlinks/plugins/geolocator_apple/darwin`)
@@ -349,6 +352,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_image_compress_common/ios"
   flutter_inappwebview_ios:
     :path: ".symlinks/plugins/flutter_inappwebview_ios/ios"
+  flutter_pdfview:
+    :path: ".symlinks/plugins/flutter_pdfview/ios"
   flutter_secure_storage:
     :path: ".symlinks/plugins/flutter_secure_storage/ios"
   fluwx:
@@ -413,6 +418,7 @@ SPEC CHECKSUMS:
   flutter_bdface_collect: 9bb93bf10fe57205c72e8555f2a61092889289ec
   flutter_image_compress_common: ec1d45c362c9d30a3f6a0426c297f47c52007e3e
   flutter_inappwebview_ios: 6f63631e2c62a7c350263b13fa5427aedefe81d4
+  flutter_pdfview: 0f3c214d93afc2978e7cd995d922ba67717b3e1f
   flutter_secure_storage: d33dac7ae2ea08509be337e775f6b59f1ff45f12
   fluwx: 8412a05a734efa58e408f6490ff3fe00cb943e94
   geolocator_apple: 66b711889fd333205763b83c9dcf0a57a28c7afd

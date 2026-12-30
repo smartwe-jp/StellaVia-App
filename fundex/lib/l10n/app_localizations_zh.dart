@@ -1096,12 +1096,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeTasksDepositPending => '待入金';
-
-  @override
-  String get homeTasksDepositConfirming => '到账待确认';
-
-  @override
   String get homeTasksSignature => '签署电子合同';
 
   @override
@@ -3456,7 +3450,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': '已提交申请',
       's1': '购买被拒绝',
-      's2': '已通过，待财务确认到账',
+      's2': '待入金',
       's3': '已确认到账',
       's4': '已失效',
       's5': '用户已撤销',
@@ -8197,9 +8191,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get secondaryMarketStateRejected => '已驳回';
 
   @override
-  String get secondaryMarketStatePayment => '待财务确认到账';
-
-  @override
   String get secondaryMarketStateCompleted => '购买成功';
 
   @override
@@ -10345,12 +10336,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String homeTasksCount(int count) {
     return '$count 件';
   }
-
-  @override
-  String get homeTasksDepositPending => '待入金';
-
-  @override
-  String get homeTasksDepositConfirming => '到帳待確認';
 
   @override
   String get homeTasksSignature => '簽署電子合約';
@@ -12709,7 +12694,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': '已提交申請',
       's1': '購買遭拒',
-      's2': '已通過，待財務確認入帳',
+      's2': '待入金',
       's3': '已確認入帳',
       's4': '已失效',
       's5': '使用者已撤銷',
@@ -17449,9 +17434,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get secondaryMarketStateRejected => '已駁回';
-
-  @override
-  String get secondaryMarketStatePayment => '待財務確認到帳';
 
   @override
   String get secondaryMarketStateCompleted => '購買成功';

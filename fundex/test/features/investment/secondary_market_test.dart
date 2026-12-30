@@ -339,7 +339,7 @@ void main() {
               body: SingleChildScrollView(
                 child: Column(
                   children: [
-                    SecondaryMarketApplicationCard(record: record),
+                    const SecondaryMarketApplicationCard(record: record),
                     SecondaryMarketContractActions(
                       record: record,
                       seller: false,
@@ -352,7 +352,10 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text(l.secondaryMarketStatePayment), findsOneWidget);
+        if (locale.languageCode == 'ja') {
+          expect(find.text('入金待ち'), findsOneWidget);
+        }
+        expect(find.text(l.myPageApplyStatusAwaitingPayment), findsOneWidget);
         expect(find.text(l.secondaryMarketViewContract), findsNothing);
         expect(find.text(l.secondaryMarketSign), findsOneWidget);
         expect(find.text(l.secondaryMarketPaymentPending), findsOneWidget);

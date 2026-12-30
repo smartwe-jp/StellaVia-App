@@ -1,6 +1,6 @@
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart' as native;
 import 'package:pdfx/pdfx.dart';
 
 /// Displays private PDFs from memory without writing a shared file.
@@ -22,7 +22,16 @@ class AppMemoryPdfView extends StatefulWidget {
 class _PdfState extends State<AppMemoryPdfView> {
   PdfDocument? document;
   PdfController? controller;
+  Uint8List? nativeData;
   bool failed = false;
+  bool ready = false;
+
+  // PDFKit and Android PDFium can draw signature widget appearances.
+  // The page-only renderer used on desktop omits these on mobile.
+  bool get useNative =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.android);
 
   @override
   void initState() {
@@ -32,7 +41,14 @@ class _PdfState extends State<AppMemoryPdfView> {
 
   Future<void> load() async {
     try {
-      final next = await PdfDocument.openData(await widget.load());
+      final bytes = await widget.load();
+      if (!mounted) return;
+      if (bytes.isEmpty) throw const FormatException('Empty PDF');
+      if (useNative) {
+        setState(() => nativeData = bytes);
+        return;
+      }
+      final next = await PdfDocument.openData(bytes);
       if (!mounted) {
         await next.close();
         return;
@@ -42,6 +58,15 @@ class _PdfState extends State<AppMemoryPdfView> {
     } catch (_) {
       if (mounted) setState(() => failed = true);
     }
+  }
+
+  void nativeError(Uint8List source) {
+    if (!mounted || nativeData != source) return;
+    setState(() {
+      nativeData = null;
+      failed = true;
+      ready = false;
+    });
   }
 
   @override
@@ -62,6 +87,29 @@ class _PdfState extends State<AppMemoryPdfView> {
           },
           child: Text('${widget.errorLabel} ${widget.retryLabel}'),
         ),
+      );
+    }
+    final data = nativeData;
+    if (data != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          native.PDFView(
+            pdfData: data,
+            pageFling: false,
+            pageSnap: false,
+            preventLinkNavigation: true,
+            onError: (_) => nativeError(data),
+            onPageError: (_, __) => nativeError(data),
+            onRender: (pages) {
+              if (!mounted || nativeData != data || ready) return;
+              if (pages == null || pages < 1) return nativeError(data);
+              setState(() => ready = true);
+              widget.onLoaded?.call();
+            },
+          ),
+          if (!ready) const Center(child: CircularProgressIndicator()),
+        ],
       );
     }
     final pdf = controller;

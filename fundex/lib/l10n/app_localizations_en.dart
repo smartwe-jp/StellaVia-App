@@ -1182,12 +1182,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeTasksDepositPending => 'Payment due';
-
-  @override
-  String get homeTasksDepositConfirming => 'Confirming';
-
-  @override
   String get homeTasksSignature => 'Sign the electronic contract';
 
   @override
@@ -3679,7 +3673,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(status, {
       's0': 'Application submitted',
       's1': 'Purchase declined',
-      's2': 'Approved, awaiting payment confirmation',
+      's2': 'Awaiting payment',
       's3': 'Payment confirmed',
       's4': 'Expired',
       's5': 'Withdrawn by applicant',
@@ -8729,9 +8723,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get secondaryMarketStateRejected => 'Rejected';
-
-  @override
-  String get secondaryMarketStatePayment => 'Awaiting payment confirmation';
 
   @override
   String get secondaryMarketStateCompleted => 'Purchase completed';

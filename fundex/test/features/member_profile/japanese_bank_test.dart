@@ -65,9 +65,27 @@ void main() {
 
   Future<void> tap(WidgetTester t, String label) async {
     final f = find.text(label).first;
-    await t.ensureVisible(f);
+    await Scrollable.ensureVisible(t.element(f), alignment: 0.5);
     await t.pumpAndSettle();
     await t.tap(f);
+    await t.pumpAndSettle();
+  }
+
+  Future<void> selectBank(WidgetTester t, String label) async {
+    final selector = find.byKey(const Key('domestic-bank-selector'));
+    await t.ensureVisible(selector);
+    await t.pumpAndSettle();
+    await t.tap(
+      find.descendant(
+        of: selector,
+        matching: find.byType(DropdownButton<String>),
+      ),
+    );
+    await t.pumpAndSettle();
+    final choice = find.text(label).last;
+    await t.ensureVisible(choice);
+    await t.pumpAndSettle();
+    await t.tap(choice);
     await t.pumpAndSettle();
   }
 
@@ -131,17 +149,28 @@ void main() {
     'wallet selects branch, clears on bank change and searches other banks',
     (t) async {
       await open(t, const WalletBankAccountAddPage());
-      await tap(t, 'みずほ銀行');
+      await selectBank(t, 'みずほ銀行');
       await tap(t, '支店名・支店番号・かなで検索');
       await query(t, '001');
       await tap(t, '東京営業部');
       expect(find.text('001  東京営業部'), findsOneWidget);
-      await tap(t, '三菱UFJ銀行');
+      await selectBank(t, '三菱UFJ銀行');
       expect(find.text('001  東京営業部'), findsNothing);
-      await tap(t, 'その他');
-      await query(t, 'きょうと');
+      await selectBank(t, 'その他');
+      expect(find.byType(JapaneseBankSearchSheet), findsNothing);
+      const search = Key('domestic-bank-search');
+      await t.enterText(find.byKey(search), 'きょうと');
+      await t.pumpAndSettle();
       await tap(t, '京都銀行');
-      expect(find.text('0158  京都銀行'), findsOneWidget);
+      expect(find.text('京都銀行'), findsOneWidget);
+      await tap(t, '支店名・支店番号・かなで検索');
+      await query(t, '本店');
+      await tap(t, '本店営業部');
+      await t.enterText(find.byKey(search), '別の銀行');
+      await t.pumpAndSettle();
+      expect(find.text('先に金融機関を選択してください'), findsOneWidget);
+      await selectBank(t, '三井住友銀行');
+      expect(find.byKey(search), findsNothing);
     },
   );
   testWidgets(
@@ -156,7 +185,7 @@ void main() {
           ),
         ),
       );
-      await tap(t, '三菱UFJ銀行');
+      await selectBank(t, '三菱UFJ銀行');
       await tap(t, '支店名・支店番号・かなで検索');
       await query(t, '新設テスト');
       await t.enterText(find.byType(TextField).last, '007');

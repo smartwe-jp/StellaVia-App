@@ -136,12 +136,14 @@ class _TaskRow extends StatelessWidget {
     final text = context.appTextTheme;
     final (label, tone) = switch (task.source) {
       HomeTaskSource.sale => (l.tradeSubSell, AppBadgeTone.subtle),
-      HomeTaskSource.fund => (l.homeTasksDepositPending, AppBadgeTone.warning),
-      HomeTaskSource.purchase when task.deposit => (
-        l.homeTasksDepositConfirming,
+      HomeTaskSource.purchase when !task.deposit => (
+        l.tradeSubBuy,
+        AppBadgeTone.success,
+      ),
+      HomeTaskSource.fund || HomeTaskSource.purchase => (
+        l.myPageApplyStatusAwaitingPayment,
         AppBadgeTone.warning,
       ),
-      HomeTaskSource.purchase => (l.tradeSubBuy, AppBadgeTone.success),
     };
     return InkWell(
       onTap: onTap,
