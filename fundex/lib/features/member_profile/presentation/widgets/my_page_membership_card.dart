@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
 import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
+import '../../../host_miles/presentation/support/rank_card_finish.dart';
+import '../../../host_miles/presentation/widgets/host_miles_rank_surface.dart';
 import '../support/mypage_rank_display.dart';
 
 class MyPageMembershipCard extends StatelessWidget {
@@ -20,10 +22,10 @@ class MyPageMembershipCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final rank = MyPageRankDisplay.name(tier);
     final palette = HostMilesRankTheme.of(rank);
-    final regular = palette == HostMilesRankTheme.regular;
-    final ink = palette.headerInk;
+    final regular = palette.lightMetal;
+    final ink = palette.cardInk;
     final label = context.appTextTheme.caption.copyWith(
-      color: ink.withValues(alpha: .7),
+      color: ink.withValues(alpha: .9),
       fontSize: 12,
       height: 1.5,
     );
@@ -33,9 +35,8 @@ class MyPageMembershipCard extends StatelessWidget {
       fontWeight: FontWeight.w400,
     );
     final progress = MyPageRankDisplay.progress(tier);
-    return AppCard(
-      variant: AppCardVariant.filled,
-      backgroundColor: regular ? AppColorTokens.brandBaseCream : palette.header,
+    return HostMilesRankSurface(
+      rank: palette,
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

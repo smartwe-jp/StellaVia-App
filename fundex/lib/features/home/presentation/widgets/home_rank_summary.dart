@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
 import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
+import '../../../host_miles/presentation/support/rank_card_finish.dart';
+import '../../../host_miles/presentation/widgets/host_miles_rank_surface.dart';
 import '../../../member_profile/presentation/support/mypage_rank_display.dart';
 
 class HomeRankSummary extends StatelessWidget {
@@ -22,7 +24,7 @@ class HomeRankSummary extends StatelessWidget {
     final text = context.appTextTheme;
     final rank = MyPageRankDisplay.name(tier);
     final theme = HostMilesRankTheme.of(rank);
-    final ink = theme.headerInk;
+    final ink = theme.cardInk;
     final caption = text.caption.copyWith(color: ink, fontSize: 12);
     Widget metric(
       String title,
@@ -57,9 +59,7 @@ class HomeRankSummary extends StatelessWidget {
       if (main) return content;
       return Container(
         decoration: BoxDecoration(
-          color: theme == HostMilesRankTheme.regular
-              ? theme.surface
-              : ink.withValues(alpha: .12),
+          color: theme.inset,
           borderRadius: BorderRadius.circular(12),
         ),
         padding: const EdgeInsets.all(12),
@@ -67,11 +67,8 @@ class HomeRankSummary extends StatelessWidget {
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.header,
-        borderRadius: BorderRadius.circular(16),
-      ),
+    return HostMilesRankSurface(
+      rank: theme,
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

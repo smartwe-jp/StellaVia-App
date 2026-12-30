@@ -5,6 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/domain/entities/host_miles_models.dart';
 import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
+import '../../../host_miles/presentation/support/rank_card_finish.dart';
+import '../../../host_miles/presentation/widgets/host_miles_rank_surface.dart';
 import '../support/mypage_rank_display.dart';
 
 class MyPageSummaryRankCard extends StatelessWidget {
@@ -28,15 +30,14 @@ class MyPageSummaryRankCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final rank = MyPageRankDisplay.name(tier);
     final palette = HostMilesRankTheme.of(rank);
-    final ink = palette.headerInk;
+    final ink = palette.cardInk;
     final displayedRank = management && palette != HostMilesRankTheme.unknown
         ? palette.name.toUpperCase()
         : rank;
     final colors = context.appColors;
     final text = context.appTextTheme;
-    return AppCard(
-      variant: AppCardVariant.filled,
-      backgroundColor: palette.header,
+    return HostMilesRankSurface(
+      rank: palette,
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,7 +64,7 @@ class MyPageSummaryRankCard extends StatelessWidget {
             ),
             Text(
               l.myPageRankAumNote,
-              style: text.meta.copyWith(color: ink.withValues(alpha: .75)),
+              style: text.meta.copyWith(color: ink.withValues(alpha: .9)),
             ),
             const SizedBox(height: 16),
           ],
