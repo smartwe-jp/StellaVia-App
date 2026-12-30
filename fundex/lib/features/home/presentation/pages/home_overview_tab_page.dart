@@ -13,9 +13,7 @@ import '../../../investment/presentation/providers/fund_project_providers.dart';
 import '../../../main_shell/presentation/providers/main_shell_providers.dart';
 import '../../../main_shell/presentation/widgets/main_shell_tab_refresh_scope.dart';
 import '../../../main_shell/presentation/widgets/main_tab_navigation_bar.dart';
-import '../../../member_profile/domain/entities/mypage_chart.dart';
 import '../../../member_profile/presentation/providers/member_profile_providers.dart';
-import '../../../member_profile/presentation/providers/mypage_chart_providers.dart';
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
 import '../../../settings/presentation/providers/settings_two_factor_providers.dart';
 import '../providers/home_banners_provider.dart';
@@ -86,9 +84,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
         child: Column(
           children: [
             AppScrollNavigationBar(
-              reveal: widget._guestGuide
-                  ? 1
-                  : ref.watch(mainShellChromeRevealProvider),
+              reveal: 1,
               backgroundColor: isAuthenticated
                   ? context.appColors.surface
                   : HomeDesignTheme.background(context),
@@ -118,7 +114,7 @@ class _HomeOverviewTabPageState extends ConsumerState<HomeOverviewTabPage> {
                     key: const Key('home_tab_content'),
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 24 + 150),
+                    padding: const EdgeInsets.only(bottom: 24),
                     children: [
                       if (authState.asData?.value == false ||
                           (isAuthenticated && _showMemberBanners))
@@ -273,10 +269,6 @@ Future<void> _refreshHomeOverviewTab(WidgetRef ref) async {
   }
   await Future.wait<void>([
     if (signedIn) _refreshHomeMiles(ref),
-    if (signedIn && ref.exists(myPageOperatingBalanceProvider))
-      ref
-          .read(myPageChartProvider(MyPageChartKind.operating).notifier)
-          .refresh(),
     if (signedIn && ref.exists(myPageAvailableMilesProvider))
       ref.read(myPageMilesAccountProvider.notifier).refresh(),
     if (signedIn) refreshRootTabSharedData(ref),

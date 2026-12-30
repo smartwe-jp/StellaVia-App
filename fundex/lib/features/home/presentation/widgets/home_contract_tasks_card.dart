@@ -1,11 +1,9 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
-import '../../../investment/presentation/controllers/trade_management_provider.dart';
-import '../../../investment/presentation/pages/secondary_contract_page.dart';
-import '../../../member_profile/presentation/support/mypage_rank_display.dart';
 import '../providers/home_contract_tasks_provider.dart';
 
 class HomeContractTasksCard extends ConsumerStatefulWidget {
@@ -24,7 +22,7 @@ class _HomeContractTasksCardState extends ConsumerState<HomeContractTasksCard> {
     _opening = true;
     final owner = ref.read(homeContractTasksProvider.notifier);
     try {
-      final task =
+      final choice =
           selected ??
           await AppBottomSheet.showAdaptive<HomeContractTask>(
             context: context,
@@ -32,23 +30,19 @@ class _HomeContractTasksCardState extends ConsumerState<HomeContractTasksCard> {
             builder: (_) => _TaskSheet(owner: owner),
           );
       if (!mounted ||
-          task == null ||
-          ref.read(homeContractTasksProvider.notifier) != owner ||
-          !ref.read(homeContractTasksProvider).any((t) => t.id == task.id)) {
+          choice == null ||
+          ref.read(homeContractTasksProvider.notifier) != owner) {
         return;
       }
-      final signed = await Navigator.of(context, rootNavigator: true)
-          .push<bool>(
-            MaterialPageRoute(
-              builder: (_) => SecondaryContractPage(id: task.id, sign: true),
-            ),
-          );
-      if (!mounted || ref.read(homeContractTasksProvider.notifier) != owner) {
-        return;
+      final task = ref
+          .read(homeContractTasksProvider)
+          .where((t) => t.key == choice.key)
+          .firstOrNull;
+      if (task == null) return;
+      await context.push(task.detailLocation);
+      if (mounted && ref.read(homeContractTasksProvider.notifier) == owner) {
+        await owner.refresh();
       }
-      if (signed == true) owner.signed(task.id);
-      ref.invalidate(tradePageProvider);
-      await owner.refresh();
     } finally {
       _opening = false;
     }
@@ -80,12 +74,11 @@ class _HomeContractTasksCardState extends ConsumerState<HomeContractTasksCard> {
                 children: [
                   const SizedBox(width: 20),
                   Expanded(
-                    child: Text(
-                      tasks.length == 1
-                          ? l.homeTasksViewContract
-                          : l.homeTasksViewAll,
-                      textAlign: TextAlign.center,
-                    ),
+                    child: Text(switch (tasks) {
+                      [final task] when task.sale => l.secondaryListingDetail,
+                      [_] => l.secondaryMarketApplicationDetail,
+                      _ => l.homeTasksViewAll,
+                    }, textAlign: TextAlign.center),
                   ),
                   const Icon(Icons.arrow_forward_rounded, size: 20),
                 ],
@@ -133,52 +126,56 @@ class _Heading extends StatelessWidget {
 }
 
 class _TaskRow extends StatelessWidget {
-  const _TaskRow({
-    required this.task,
-    required this.onTap,
-    this.details = false,
-  });
+  const _TaskRow({required this.task, required this.onTap});
   final HomeContractTask task;
   final VoidCallback onTap;
-  final bool details;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final text = context.appTextTheme;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final units = task.record.passNum ?? task.record.applyNum;
-    final amount = task.record.passMoney ?? task.record.applyMoney;
-    final info = [
-      if (units != null)
-        '${MyPageRankDisplay.number(units, locale)} ${l.myPageResaleUnitsSuffix}',
-      if (amount != null)
-        '${MyPageRankDisplay.number(amount, locale)} ${l.myPageChartYenUnit}',
-    ];
+    final (label, tone) = switch (task.source) {
+      HomeTaskSource.sale => (l.tradeSubSell, AppBadgeTone.subtle),
+      HomeTaskSource.fund => (l.homeTasksDepositPending, AppBadgeTone.warning),
+      HomeTaskSource.purchase when task.deposit => (
+        l.homeTasksDepositConfirming,
+        AppBadgeTone.warning,
+      ),
+      HomeTaskSource.purchase => (l.tradeSubBuy, AppBadgeTone.success),
+    };
     return InkWell(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            AppStatusBadge(
-              label: task.sale ? l.tradeSubSell : l.tradeSubBuy,
-              tone: task.sale ? AppBadgeTone.subtle : AppBadgeTone.success,
-            ),
+            AppStatusBadge(label: label, tone: tone),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    task.name.isEmpty ? l.secondaryMarketContract : task.name,
-                    maxLines: details ? null : 1,
-                    overflow: details ? null : TextOverflow.ellipsis,
+                    task.name.isNotEmpty
+                        ? task.name
+                        : task.deposit
+                        ? l.secondaryMarketApplicationDetail
+                        : l.secondaryMarketContract,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: text.bodyStrong,
                   ),
-                  Text(l.homeTasksSignature, style: text.caption),
-                  if (details && info.isNotEmpty)
-                    Text(info.join('  ·  '), style: text.numericCaption),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      task.deposit
+                          ? '${l.hostManageFundDepositDue}  ${task.deadline ?? l.myPageApplyStatusPendingConfirmation}'
+                          : l.homeTasksSignature,
+                      maxLines: 1,
+                      style: text.caption,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -219,7 +216,6 @@ class _TaskSheet extends ConsumerWidget {
               separatorBuilder: (_, __) => const Divider(height: 1),
               itemBuilder: (context, index) => _TaskRow(
                 task: tasks[index],
-                details: true,
                 onTap: () => Navigator.pop(context, tasks[index]),
               ),
             ),

@@ -1106,6 +1106,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get homeTasksDepositPending => '入金待ち';
+
+  @override
+  String get homeTasksDepositConfirming => '入金確認待ち';
+
+  @override
   String get homeTasksSignature => '電子契約への署名';
 
   @override
@@ -3015,6 +3021,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get menuItemEditProfile => '会員情報';
+
+  @override
+  String get memberProfileBankAccounts => '銀行口座';
 
   @override
   String get memberProfileOverviewTitle => '会員基本情報';
@@ -7937,7 +7946,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hostManageFundBankConfirm => '振込先口座を確認';
 
   @override
-  String get hostManageFundDepositDue => '入金期日';
+  String get hostManageFundDepositDue => '入金期限';
 
   @override
   String get hostManageFundDividendDate => '日付';

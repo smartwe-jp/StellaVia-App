@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../host_miles/presentation/support/host_miles_rank_theme.dart';
 import '../../../member_profile/presentation/providers/member_profile_providers.dart';
-import '../../../member_profile/presentation/providers/mypage_chart_providers.dart';
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
 import '../../../member_profile/presentation/support/my_page_identity_display.dart';
 import '../support/home_member_profile_reminder_support.dart';
@@ -60,7 +59,6 @@ class HomeMemberShortcuts extends ConsumerWidget {
         if (card == HomeMemberCard.summary)
           HomeRankSummary(
             tier: tier,
-            operatingBalance: ref.watch(myPageOperatingBalanceProvider),
             availableMiles: ref.watch(myPageAvailableMilesProvider),
           )
         else if (card != null)

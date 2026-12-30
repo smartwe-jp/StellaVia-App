@@ -9,10 +9,11 @@ MyPageApplyRecord _record(
   int status = 0,
   int ec = 0,
   String? time,
+  String? processId,
 }) => MyPageApplyRecord(
   projectName: '',
   contractId: id,
-  processId: id,
+  processId: processId ?? id,
   status: status,
   ecStatus: ec,
   ecUserTodo: todo,
@@ -21,6 +22,10 @@ MyPageApplyRecord _record(
 
 class _History extends Fake implements MyPageRepository {
   bool unavailable = false;
+  bool fundUnavailable = false;
+  List<MyPageApplyRecord> funds = [];
+  List<MyPageApplyRecord> purchases = [];
+  List<int>? fundStatuses;
   final pages = <int>[];
   int? seller, market;
   @override
@@ -48,6 +53,11 @@ class _History extends Fake implements MyPageRepository {
         ],
       ),
       MyPageOrderInquiryRecord(
+        memberId: 42,
+        projectName: 'Missing listing ID',
+        applyList: [_record('no-listing')],
+      ),
+      MyPageOrderInquiryRecord(
         id: '2',
         memberId: 99,
         projectName: 'Other',
@@ -63,13 +73,20 @@ class _History extends Fake implements MyPageRepository {
     List<int>? statuses,
     int? marketType,
   }) async {
+    if (marketType == 1) {
+      fundStatuses = statuses;
+      if (fundUnavailable) throw StateError('funds offline');
+      return funds;
+    }
     market = marketType;
     pages.add(startPage!);
     if (startPage == 1) {
       return List.generate(limit!, (i) => _record('old$i', todo: false));
     }
     return [
-      _record('B', ec: 1, time: '2026-12-12 10:00:00'),
+      ...purchases,
+      _record('B', processId: 'buy 7', ec: 1, time: '2026-12-12 10:00:00'),
+      _record('no-process', processId: ' '),
       _record('C', time: '2026-11-01'),
     ];
   }
@@ -87,6 +104,14 @@ void main() {
       expect(repo.seller, 42);
       expect(repo.market, 2);
       expect(tasks.state.map((t) => t.id), ['B', 'A', 'C']);
+      expect(
+        tasks.state[1].detailLocation,
+        '/profile/my/secondary-market/sales/1',
+      );
+      expect(
+        tasks.state.first.detailLocation,
+        '/profile/my/secondary-market/purchases/buy%207',
+      );
       expect(tasks.state[1].name, 'Fund');
       expect(tasks.state[1].sale, isTrue);
       expect(tasks.state.first.sale, isFalse);
@@ -108,6 +133,88 @@ void main() {
       repo.unavailable = false;
       await tasks.refresh();
       expect(tasks.state, isEmpty);
+    },
+  );
+
+  test(
+    'all deposits open purchase details by process ID, even on the same fund',
+    () async {
+      const pending = MyPageApplyRecord(
+        projectName: 'Fund',
+        projectId: 'project 1',
+        processId: 'A',
+        status: 2,
+        paymentDeadlineDate: '2026-12-18',
+      );
+      final repo = _History()
+        ..funds = [
+          pending,
+          pending,
+          const MyPageApplyRecord(
+            projectName: 'Fund',
+            projectId: 'project 1',
+            processId: 'other',
+            status: 2,
+            paymentDeadlineDate: '2026-12-15',
+          ),
+          const MyPageApplyRecord(
+            projectName: 'Paid',
+            projectId: 'paid',
+            status: 3,
+          ),
+          const MyPageApplyRecord(
+            projectName: 'Other',
+            projectId: 'secondary',
+            secondaryMarketSellId: 'sale',
+            status: 2,
+          ),
+          const MyPageApplyRecord(
+            projectName: 'Missing ID',
+            projectId: 'project 1',
+            fromProcessId: 'origin',
+            status: 2,
+          ),
+        ]
+        ..purchases = [
+          _record('buy', status: 2, ec: 2, todo: false),
+          _record('first-sign', status: 2),
+          _record('review', status: 2, ec: 1, todo: false),
+          _record('declined', status: 2, ec: 3, todo: false),
+          _record('paid', status: 3, ec: 2, todo: false),
+        ];
+      final tasks = HomeContractTasks(repo, 42);
+      addTearDown(tasks.dispose);
+      await tasks.refresh();
+      expect(repo.fundStatuses, [2]);
+      expect(tasks.state.first.deadline, '2026/12/15');
+      final deposits = tasks.state.where((t) => t.deposit).toList();
+      expect(deposits.map((t) => t.id), ['other', 'A', 'buy']);
+      expect(
+        deposits.first.detailLocation,
+        '/profile/my/secondary-market/purchases/other',
+      );
+      expect(
+        deposits[1].detailLocation,
+        '/profile/my/secondary-market/purchases/A',
+      );
+      expect(
+        deposits.last.detailLocation,
+        '/profile/my/secondary-market/purchases/buy',
+      );
+      expect(
+        tasks.state.singleWhere((t) => t.id == 'first-sign').deposit,
+        isFalse,
+      );
+      tasks.signed('A');
+      expect(tasks.state.singleWhere((t) => t.id == 'A').deposit, isTrue);
+      repo.fundUnavailable = true;
+      repo.purchases = [];
+      await tasks.refresh();
+      expect(tasks.state.where((t) => t.deposit).length, 2);
+      repo.fundUnavailable = false;
+      repo.funds = [];
+      await tasks.refresh();
+      expect(tasks.state.where((t) => t.deposit), isEmpty);
     },
   );
 }

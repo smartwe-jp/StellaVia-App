@@ -2,6 +2,8 @@
 
 ## Scope and reference
 
+- Home keeps its header and the signed-in bottom tab bar visible during scrolling. Guest home keeps the fixed header and existing registration controls. Pull-to-refresh and tab reselection still work.
+
 - Member: [首页 · 会员首屏](https://www.figma.com/design/I9xMTxYMyek9AvMWtDvkFi?node-id=8093-578).
 - Guest: [12 見つける（ゲストホーム）](https://www.figma.com/design/I9xMTxYMyek9AvMWtDvkFi?node-id=8190-1917).
 - Keep the existing root tabs, latest-fund carousel and featured-hotel carousel, their live data and navigation. These explicitly retained lists take precedence over the sample fund layout and absence of hotels in Figma.
@@ -162,7 +164,7 @@ Hotel links in the banner H5 pages navigate directly to native host-mile booking
 
 The home card follows verification status. Registration and corrections use step 2, pending review uses step 3, and corporate mail actions retain their specific instructions. The personal review offer appears only for an enabled campaign with localized copy. Existing verification navigation still refreshes status on tap.
 
-Personal status 4 or corporate CONFIRMED replaces the reminder and inline badge with the summary. Home and the asset summary share the operating balance (investTotal, falling back to the sum of investMoneyValid) and available miles (user-account-summary.availablePoints). Pull-to-refresh updates both resources. The tier response supplies currentTier and pointRate × 100. Missing values display a dash. The signed-in overview skips featured hotel display and refresh. Signed-in banners and the four quick actions are temporarily hidden via _showMemberBanners and _showMemberQuickActions. Their implementations remain available. The member name and My Page link are also hidden via _showMemberIdentity. The signed-in calculator shortcut is hidden via _showMemberSimulation, preserving the simulation page and routes. Any email or phone reminders appear above the card, so the fund list follows it directly. Guest home is unchanged.
+Personal status 4 or corporate CONFIRMED replaces the reminder and inline badge with the summary. Home and the asset rank card share the operating balance (user-tier-info.currentAum via myPageTierProvider, with no chart fallback) and available miles (user-account-summary.availablePoints). Pull-to-refresh updates both resources. The tier response supplies currentTier and pointRate × 100. Missing values display a dash. The signed-in overview skips featured hotel display and refresh. Signed-in banners and the four quick actions are temporarily hidden via _showMemberBanners and _showMemberQuickActions. Their implementations remain available. The member name and My Page link are also hidden via _showMemberIdentity. The signed-in calculator shortcut is hidden via _showMemberSimulation, preserving the simulation page and routes. Any email or phone reminders appear above the card, so the fund list follows it directly. Guest home is unchanged.
 
 The signed-in 10-01 fund carousel uses cards up to 300 logical pixels wide with a single cover, status, title, subscription progress, estimated annual yield and operating period. It shows up to four funds, open (1) first and upcoming (0) second, preserving API order within each group. With no matching funds the carousel is hidden. The detail and full-list routes are unchanged. Guest fund and hotel cards retain their original layout.
 

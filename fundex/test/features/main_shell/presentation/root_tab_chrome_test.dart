@@ -34,7 +34,7 @@ void main() {
     ('home', const HomeOverviewTabPage(), 52),
     ('hotel', const HotelBookingTabPage(), 57),
   ]) {
-    testWidgets('${entry.$1} observes shell reveal without shrinking navigation', (
+    testWidgets('${entry.$1} respects its navigation visibility policy', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(390, 600);
@@ -126,12 +126,16 @@ void main() {
         container.read(mainShellChromeRevealProvider.notifier).state = value;
         await tester.pump();
         final widget = tester.widget<AppScrollNavigationBar>(bar);
-        expect(widget.reveal, value);
+        final expected = entry.$1 == 'home' ? 1.0 : value;
+        expect(widget.reveal, expected);
         expect(
           tester.getSize(find.byWidget(widget.navigationBar)).height,
           entry.$3,
         );
-        expect(tester.getSize(bar).height, closeTo(47 + entry.$3 * value, .01));
+        expect(
+          tester.getSize(bar).height,
+          closeTo(47 + entry.$3 * expected, .01),
+        );
         expect(tester.takeException(), isNull);
       }
       if (entry.$1 == 'hotel') {
@@ -176,7 +180,7 @@ void main() {
         expect(scroll.offset, greaterThan(0));
         expect(
           container.read(mainShellChromeRevealProvider),
-          lessThan(1),
+          1.0,
           reason: events.join("\n"),
         );
         await tester.drag(

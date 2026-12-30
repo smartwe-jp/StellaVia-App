@@ -10,10 +10,8 @@ class HomeRankSummary extends StatelessWidget {
   const HomeRankSummary({
     super.key,
     required this.tier,
-    required this.operatingBalance,
     required this.availableMiles,
   });
-  final num? operatingBalance;
   final int? availableMiles;
   final HostMilesTier? tier;
 
@@ -24,8 +22,8 @@ class HomeRankSummary extends StatelessWidget {
     final text = context.appTextTheme;
     final rank = MyPageRankDisplay.name(tier);
     final theme = HostMilesRankTheme.of(rank);
-    const white = AppColorTokens.brandWhite;
-    final caption = text.caption.copyWith(color: white, fontSize: 12);
+    final ink = theme.headerInk;
+    final caption = text.caption.copyWith(color: ink, fontSize: 12);
     Widget metric(
       String title,
       String value,
@@ -44,7 +42,7 @@ class HomeRankSummary extends StatelessWidget {
               TextSpan(
                 text: value,
                 style: text.numericTitle.copyWith(
-                  color: white,
+                  color: ink,
                   fontSize: main ? 26 : 20,
                   height: 1.2,
                 ),
@@ -59,7 +57,9 @@ class HomeRankSummary extends StatelessWidget {
       if (main) return content;
       return Container(
         decoration: BoxDecoration(
-          color: white.withValues(alpha: .12),
+          color: theme == HostMilesRankTheme.regular
+              ? theme.surface
+              : ink.withValues(alpha: .12),
           borderRadius: BorderRadius.circular(12),
         ),
         padding: const EdgeInsets.all(12),
@@ -69,7 +69,7 @@ class HomeRankSummary extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColorTokens.brandPurple,
+        color: theme.header,
         borderRadius: BorderRadius.circular(16),
       ),
       padding: const EdgeInsets.all(18),
@@ -84,7 +84,7 @@ class HomeRankSummary extends StatelessWidget {
                   l.homeSummaryLabel,
                   style: text.chip.copyWith(
                     fontSize: 11,
-                    color: white,
+                    color: ink,
                     letterSpacing: 1.2,
                   ),
                 ),
@@ -97,7 +97,7 @@ class HomeRankSummary extends StatelessWidget {
                       horizontal: 12,
                     ),
                     decoration: ShapeDecoration(
-                      color: theme.header,
+                      color: theme.surface,
                       shape: const StadiumBorder(),
                     ),
                     child: Text(
@@ -106,7 +106,7 @@ class HomeRankSummary extends StatelessWidget {
                           : theme.name.toUpperCase(),
                       overflow: TextOverflow.ellipsis,
                       style: text.chip.copyWith(
-                        color: theme.headerInk,
+                        color: HostMilesRankTheme.ink,
                         letterSpacing: .7,
                       ),
                     ),
@@ -117,7 +117,7 @@ class HomeRankSummary extends StatelessWidget {
           const SizedBox(height: 12),
           metric(
             l.homeRankInvestmentLabel,
-            MyPageRankDisplay.number(operatingBalance, locale),
+            MyPageRankDisplay.number(tier?.currentAum, locale),
             l.myPageChartYenUnit,
             main: true,
           ),

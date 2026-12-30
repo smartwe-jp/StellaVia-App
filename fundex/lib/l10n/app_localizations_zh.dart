@@ -1096,6 +1096,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get homeTasksDepositPending => '待入金';
+
+  @override
+  String get homeTasksDepositConfirming => '到账待确认';
+
+  @override
   String get homeTasksSignature => '签署电子合同';
 
   @override
@@ -2989,6 +2995,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get menuItemEditProfile => '会员资料';
+
+  @override
+  String get memberProfileBankAccounts => '银行账户';
 
   @override
   String get memberProfileOverviewTitle => '会员基本情报';
@@ -10329,6 +10338,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get homeTasksDepositPending => '待入金';
+
+  @override
+  String get homeTasksDepositConfirming => '到帳待確認';
+
+  @override
   String get homeTasksSignature => '簽署電子合約';
 
   @override
@@ -12222,6 +12237,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get menuItemEditProfile => '會員資訊';
+
+  @override
+  String get memberProfileBankAccounts => '銀行帳戶';
 
   @override
   String get memberProfileOverviewTitle => '會員基本情報';

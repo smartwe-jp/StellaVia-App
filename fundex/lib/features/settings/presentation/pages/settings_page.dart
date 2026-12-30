@@ -286,13 +286,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   iconForegroundColor: colors.primary,
                   onTap: () => context.push('/profile/wallet/bank-settings'),
                 ),
-                AppMenuItem(
-                  icon: Icons.group_add_rounded,
-                  label: l10n.inviteFriendsTitle,
-                  iconBackgroundColor: colors.primarySubtle,
-                  iconForegroundColor: colors.primary,
-                  onTap: () => context.push('/profile/settings/invite'),
-                ),
               ],
             ),
             AppMenuSection(

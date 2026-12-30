@@ -43,6 +43,9 @@ class _ContractState extends ConsumerState<SecondaryContractPage> {
     );
     if (!mounted) return;
     if (signed == true) {
+      if (ref.read(myPageMembershipIdentityProvider) == owner) {
+        ref.read(lastSignedContractProvider.notifier).state = widget.id;
+      }
       Navigator.of(context).pop(true);
     } else {
       ref.invalidate(secondaryContractDetailProvider(widget.id));

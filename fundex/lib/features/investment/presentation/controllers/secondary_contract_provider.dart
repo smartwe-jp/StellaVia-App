@@ -5,6 +5,12 @@ import '../../../../app/network/app_network_providers.dart';
 
 import '../../../member_profile/presentation/providers/mypage_membership_providers.dart';
 
+// Let active task lists remove the signed contract before history catches up.
+final lastSignedContractProvider = StateProvider.autoDispose<String?>((ref) {
+  ref.watch(myPageMembershipIdentityProvider);
+  return null;
+});
+
 final secondaryContractDetailProvider = FutureProvider.autoDispose
     .family<ElectronicContractDetail, String>((ref, id) {
       if (ref.watch(myPageMembershipIdentityProvider) == null) {

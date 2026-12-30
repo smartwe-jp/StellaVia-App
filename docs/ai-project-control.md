@@ -43,6 +43,8 @@ Login, registration and account recovery display nonempty backend error messages
 
 Successful registration exchanges the one-time UUID immediately for an OAuth session using the same Basic client authorization as code login, with the UUID in both multipart username and password fields. The registration completion page offers actions to start verification or browse funds. If the exchange fails after account creation, manual login is available without registering again.
 
+The personal profile overview previews the first two withdrawal accounts in management order below identity documents. Show bank name, branch with its code when available, full account number and account holder. Preserve leading zeros and account number formatting. More opens `/profile/wallet/bank-settings` even when the list is empty. Both pages use walletBankAccountListProvider.
+
 Personal verification collects nationality and country of tax residence separately. After document upload, the member fills or skips the bank account before consent. Skipping the bank omits it from the submission. Document examples are bundled with the app.
 
 Nationality and tax residence use the same ordered country list and preserve legacy text values. Personal suitability requires occupation and an industry from the nine supported codes. Employer is optional, and clearing it submits an empty string. Read the industry from `suitabilityInfo.industry` and submit it in `suitabilityRequest.industry`. Read and submit the employer in `baseInfo.employer`.
@@ -369,7 +371,7 @@ My Page 上下滚动时底部 TabBar 保持可见。
 
 My Page 主 Tab 的标题、通知角标和设置按钮固定在白色导航栏中，只有下方的会员姓名、认证状态和列表内容参与滚动及下拉刷新。My Page 按 Figma 03-1、03-2 展示页头、会员姓名与本人确认状态。需要办理认证时显示本人确认入口。等级卡按 03-1、03-2 展示等级、月间里程获得率和升级差额／进度。下方卡片显示里程余额、履历入口及已预约室数／上限；即将失效的里程大于零时才显示提醒，可点击查看明细。资产与投资管理组提供摘要、基金管理、交易、书类及原有的宿主里程管理入口。会员信息与支持组提供会员资料、设置和 FAQ。「口座・カード・セキュリティ設定」普通 push 到现有的 /profile/settings，FAQ 打开 /profile/settings/faq。
 
-资产总览的宿主等级卡在里程获得率上方展示 user-tier-info 的 currentAum（運用残高），注明不含 2026 年 11 月及以前的出资。缺失时显示破折号，不用资产统计总额替代。
+首页和资产总览的宿主等级卡共用 myPageTierProvider 的 user-tier-info.currentAum（運用残高）。资产总览注明不含 2026 年 11 月及以前的出资。缺失时显示破折号，不用资产统计总额替代。
 
 首页进入和刷新只读取会员身份与认证、等级、里程账户及导航栏通知所需数据。申请、持仓、基金列表、钱包流水和图表由对应子页面按需读取。
 

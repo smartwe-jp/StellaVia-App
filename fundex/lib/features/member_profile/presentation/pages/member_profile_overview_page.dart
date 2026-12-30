@@ -9,7 +9,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../../wallet/presentation/providers/wallet_providers.dart';
 import '../../domain/entities/member_profile_details.dart';
+import '../widgets/member_bank_account_preview.dart';
 import '../providers/member_profile_providers.dart';
 import '../support/member_profile_edit_step.dart';
 import '../support/member_profile_edit_step_presenter.dart';
@@ -42,6 +44,9 @@ class _MemberProfileOverviewPageState
       _isSyncingRemote = true;
     });
     try {
+      if (!silent && ref.exists(walletBankAccountListProvider)) {
+        ref.invalidate(walletBankAccountListProvider);
+      }
       await ref.read(syncMemberProfileFromRemoteUseCaseProvider).call();
       ref.invalidate(currentAuthUserProvider);
       ref.invalidate(memberProfileDetailsProvider);
@@ -160,7 +165,7 @@ class _MemberProfileOverviewPageState
                                 MemberProfileEditStep.basicInfo,
                                 plain: true,
                               ),
-                              onEdit: canEditSections
+                              onAction: canEditSections
                                   ? () => _openSection(
                                       MemberProfileEditStep.basicInfo,
                                     )
@@ -258,7 +263,7 @@ class _MemberProfileOverviewPageState
                                 MemberProfileEditStep.addressInfo,
                                 plain: true,
                               ),
-                              onEdit: canEditSections
+                              onAction: canEditSections
                                   ? () => _openSection(
                                       MemberProfileEditStep.addressInfo,
                                     )
@@ -301,7 +306,7 @@ class _MemberProfileOverviewPageState
                                 MemberProfileEditStep.suitability,
                                 plain: true,
                               ),
-                              onEdit: canEditSections
+                              onAction: canEditSections
                                   ? () => _openSection(
                                       MemberProfileEditStep.suitability,
                                     )
@@ -397,7 +402,7 @@ class _MemberProfileOverviewPageState
                                 MemberProfileEditStep.ekyc,
                                 plain: true,
                               ),
-                              onEdit: canEditSections
+                              onAction: canEditSections
                                   ? () =>
                                         _openSection(MemberProfileEditStep.ekyc)
                                   : null,
@@ -448,6 +453,14 @@ class _MemberProfileOverviewPageState
                                 ),
                               ],
                             ),
+                            _MemberProfileOverviewSection(
+                              icon: Icons.account_balance_outlined,
+                              title: l10n.memberProfileBankAccounts,
+                              actionLabel: l10n.homeShowMoreAction,
+                              onAction: () =>
+                                  context.push('/profile/wallet/bank-settings'),
+                              children: const [MemberBankAccountPreview()],
+                            ),
                           ],
                         ],
                       ),
@@ -477,12 +490,14 @@ class _MemberProfileOverviewSection extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.children,
-    this.onEdit,
+    this.onAction,
+    this.actionLabel,
   });
 
   final IconData icon;
   final String title;
-  final VoidCallback? onEdit;
+  final VoidCallback? onAction;
+  final String? actionLabel;
   final List<Widget> children;
 
   @override
@@ -517,7 +532,7 @@ class _MemberProfileOverviewSection extends StatelessWidget {
                   ),
                 ),
               ),
-              if (onEdit != null)
+              if (onAction != null)
                 TextButton(
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.zero,
@@ -525,8 +540,8 @@ class _MemberProfileOverviewSection extends StatelessWidget {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     foregroundColor: colors.primary,
                   ),
-                  onPressed: onEdit,
-                  child: Text(context.l10n.commonEditText),
+                  onPressed: onAction,
+                  child: Text(actionLabel ?? context.l10n.commonEditText),
                 ),
             ],
           ),

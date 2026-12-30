@@ -1182,6 +1182,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeTasksDepositPending => 'Payment due';
+
+  @override
+  String get homeTasksDepositConfirming => 'Confirming';
+
+  @override
   String get homeTasksSignature => 'Sign the electronic contract';
 
   @override
@@ -3183,6 +3189,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuItemEditProfile => 'Member profile';
+
+  @override
+  String get memberProfileBankAccounts => 'Bank accounts';
 
   @override
   String get memberProfileOverviewTitle => 'Member Profile';

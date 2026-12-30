@@ -157,6 +157,7 @@ final depositBankAccountProvider =
 
 final walletBankAccountListProvider =
     FutureProvider.autoDispose<List<WalletBankAccountInfo>>((ref) {
+      ref.watch(authSessionProvider);
       return ref.watch(fetchWalletBankAccountListUseCaseProvider).call();
     });
 

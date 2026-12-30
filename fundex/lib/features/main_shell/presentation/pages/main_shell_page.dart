@@ -63,9 +63,11 @@ class _MainShellPageState extends ConsumerState<MainShellPage>
     final colors = theme.appColors;
     final sendQueueState = ref.watch(discussionSendQueueProvider);
     final currentTabIndex = ref.watch(mainShellCurrentTabIndexProvider);
-    final isMyPage =
-        widget.navigationShell.currentIndex == MainShellTab.profile.index;
-    final chromeReveal = isMyPage
+    final activeIndex = widget.navigationShell.currentIndex;
+    final fixedNavigation =
+        activeIndex == MainShellTab.home.index ||
+        activeIndex == MainShellTab.profile.index;
+    final chromeReveal = fixedNavigation
         ? 1.0
         : ref.watch(mainShellChromeRevealProvider).clamp(0, 1).toDouble();
     final primaryScrollController = ref
@@ -88,7 +90,9 @@ class _MainShellPageState extends ConsumerState<MainShellPage>
     return PrimaryScrollController(
       controller: primaryScrollController,
       child: NotificationListener<ScrollNotification>(
-        onNotification: isMyPage ? null : _chrome.handleScrollNotification,
+        onNotification: fixedNavigation
+            ? null
+            : _chrome.handleScrollNotification,
         child: Scaffold(
           key: const Key('home_page'),
           body: SafeArea(

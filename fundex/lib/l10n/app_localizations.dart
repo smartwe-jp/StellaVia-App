@@ -2213,6 +2213,18 @@ abstract class AppLocalizations {
   /// **'{count}'**
   String homeTasksCount(int count);
 
+  /// No description provided for @homeTasksDepositPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due'**
+  String get homeTasksDepositPending;
+
+  /// No description provided for @homeTasksDepositConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming'**
+  String get homeTasksDepositConfirming;
+
   /// No description provided for @homeTasksSignature.
   ///
   /// In en, this message translates to:
@@ -5720,6 +5732,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member profile'**
   String get menuItemEditProfile;
+
+  /// No description provided for @memberProfileBankAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank accounts'**
+  String get memberProfileBankAccounts;
 
   /// No description provided for @memberProfileOverviewTitle.
   ///
