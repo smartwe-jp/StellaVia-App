@@ -2,7 +2,6 @@ import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
-import '../../../../app/widgets/app_settings_icon.dart';
 
 class MyPageShortcuts extends StatelessWidget {
   const MyPageShortcuts({
@@ -10,21 +9,23 @@ class MyPageShortcuts extends StatelessWidget {
     required this.onSummary,
     required this.onFunds,
     required this.onTrades,
+    required this.onBankSettings,
     required this.onMember,
     required this.onDocuments,
     required this.onMiles,
     required this.onBookings,
-    required this.onSettings,
+    required this.onTwoFactor,
     required this.onFaq,
   });
   final VoidCallback onSummary,
       onFunds,
       onTrades,
+      onBankSettings,
       onMember,
       onDocuments,
       onMiles,
       onBookings,
-      onSettings,
+      onTwoFactor,
       onFaq;
 
   @override
@@ -42,11 +43,12 @@ class MyPageShortcuts extends StatelessWidget {
             ('trades', l.secondaryMarketManage, onTrades),
             ('documents', l.myPageShortcutDocuments, onDocuments),
             ('miles', l.myPageShortcutMiles, onMiles),
+            ('bank', l.menuItemBankSettings, onBankSettings),
           ]),
           _Group(l.mainTabHotel, [('bookings', l.mainTabBookings, onBookings)]),
           _Group(l.myPageSupportMenu, [
             ('member', l.menuItemEditProfile, onMember),
-            ('security', l.myPageAccountSettings, onSettings),
+            ('security', l.menuItemTwoFactor, onTwoFactor),
             ('faq', l.myPageFaqContact, onFaq),
           ]),
         ],
@@ -106,23 +108,21 @@ class _Group extends StatelessWidget {
                           SizedBox.square(
                             dimension: 22,
                             child: Center(
-                              child: row.$1 == 'security'
-                                  ? const AppSettingsIcon()
-                                  : SvgPicture.asset(
-                                      switch (row.$1) {
-                                        'miles' =>
-                                          'assets/images/mypage-shortcut-miles.svg',
-                                        'bookings' =>
-                                          'assets/images/tab-bookings.svg',
-                                        _ =>
-                                          'assets/images/mypage-menu-${row.$1}.svg',
-                                      },
-                                      width: 22,
-                                      colorFilter: ColorFilter.mode(
-                                        colors.textPrimary,
-                                        BlendMode.srcIn,
-                                      ),
-                                    ),
+                              child: SvgPicture.asset(
+                                switch (row.$1) {
+                                  'miles' =>
+                                    'assets/images/mypage-shortcut-miles.svg',
+                                  'bookings' =>
+                                    'assets/images/tab-bookings.svg',
+                                  _ =>
+                                    'assets/images/mypage-menu-${row.$1}.svg',
+                                },
+                                width: 22,
+                                colorFilter: ColorFilter.mode(
+                                  colors.textPrimary,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
                             ),
                           ),
                           Expanded(

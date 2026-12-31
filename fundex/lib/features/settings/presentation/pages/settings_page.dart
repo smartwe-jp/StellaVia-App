@@ -13,7 +13,6 @@ import '../../../../app/observability/app_observability_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../auth/presentation/support/logout_flow.dart';
 import '../providers/settings_content_providers.dart';
-import '../../../member_profile/presentation/support/member_profile_entry_navigation.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -23,18 +22,6 @@ class SettingsPage extends ConsumerStatefulWidget {
 }
 
 class _SettingsPageState extends ConsumerState<SettingsPage> {
-  bool _isOpeningMemberProfile = false;
-
-  Future<void> _openMemberProfile() async {
-    if (_isOpeningMemberProfile) return;
-    _isOpeningMemberProfile = true;
-    try {
-      await openMemberProfileEntry(context, ref);
-    } finally {
-      _isOpeningMemberProfile = false;
-    }
-  }
-
   bool _showLanguageOptions = false;
   bool _showTextScaleOptions = false;
   bool _isLoggingOut = false;
@@ -267,63 +254,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         key: const Key('settings_tab_content'),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
         children: <Widget>[
-          if (isAuthenticated) ...<Widget>[
-            AppMenuSection(
-              grouped: true,
-              title: l10n.menuSectionAccount,
-              children: <Widget>[
-                AppMenuItem(
-                  icon: Icons.person_rounded,
-                  label: l10n.menuItemEditProfile,
-                  iconBackgroundColor: colors.primarySubtle,
-                  iconForegroundColor: colors.primary,
-                  onTap: _openMemberProfile,
-                ),
-                AppMenuItem(
-                  icon: Icons.account_balance_wallet_rounded,
-                  label: l10n.menuItemBankSettings,
-                  iconBackgroundColor: colors.primarySubtle,
-                  iconForegroundColor: colors.primary,
-                  onTap: () => context.push('/profile/wallet/bank-settings'),
-                ),
-              ],
-            ),
-            AppMenuSection(
-              grouped: true,
-              title: l10n.menuSectionSecurity,
-              children: <Widget>[
-                AppMenuItem(
-                  icon: Icons.verified_user_rounded,
-                  label: l10n.menuItemTwoFactor,
-                  iconBackgroundColor: colors.communitySecondary.withValues(
-                    alpha: 0.16,
-                  ),
-                  iconForegroundColor: colors.communitySecondary,
-                  onTap: () => context.push('/profile/settings/two-factor'),
-                ),
-              ],
-            ),
-            AppMenuSection(
-              grouped: true,
-              title: l10n.menuSectionDocsTax,
-              children: <Widget>[
-                // AppMenuItem(
-                //   icon: Icons.description_rounded,
-                //   label: l10n.menuItemAnnualReport,
-                //   iconBackgroundColor: colors.dangerSubtle,
-                //   iconForegroundColor: colors.danger,
-                //   onTap: () => _showComingSoon(l10n.menuItemAnnualReport),
-                // ),
-                AppMenuItem(
-                  icon: Icons.article_rounded,
-                  label: l10n.menuItemContractList,
-                  iconBackgroundColor: colors.surfaceAlt,
-                  iconForegroundColor: colors.textSecondary,
-                  onTap: () => context.push('/profile/settings/contracts'),
-                ),
-              ],
-            ),
-          ],
           AppMenuSection(
             grouped: true,
             title: l10n.menuSectionPreferences,

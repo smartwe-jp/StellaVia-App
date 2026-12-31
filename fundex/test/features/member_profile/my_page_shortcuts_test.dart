@@ -52,12 +52,13 @@ void main() {
                     onSummary: () => taps.add(0),
                     onFunds: () => taps.add(1),
                     onTrades: () => taps.add(2),
-                    onMiles: () => taps.add(4),
-                    onBookings: () => taps.add(5),
-                    onSettings: () => taps.add(7),
-                    onFaq: () => taps.add(8),
-                    onMember: () => taps.add(6),
                     onDocuments: () => taps.add(3),
+                    onMiles: () => taps.add(4),
+                    onBankSettings: () => taps.add(5),
+                    onBookings: () => taps.add(6),
+                    onTwoFactor: () => taps.add(8),
+                    onFaq: () => taps.add(9),
+                    onMember: () => taps.add(7),
                   ),
                 ),
               ),
@@ -70,8 +71,24 @@ void main() {
         of: find.byType(MyPageShortcuts),
         matching: find.byType(InkWell),
       );
-      expect(buttons, findsNWidgets(9));
-      for (var i = 0; i < 9; i++) {
+      expect(buttons, findsNWidgets(10));
+      final l = AppLocalizations.of(key.currentContext!);
+      expect(
+        find.descendant(
+          of: buttons.at(7),
+          matching: find.text(l.menuItemEditProfile),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: buttons.at(8),
+          matching: find.text(l.menuItemTwoFactor),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text(l.myPageAccountSettings), findsNothing);
+      for (var i = 0; i < 10; i++) {
         if (i > 0) {
           expect(
             tester.getTopLeft(buttons.at(i)).dy,
@@ -80,7 +97,7 @@ void main() {
         }
         await tester.tap(buttons.at(i));
       }
-      expect(taps, List.generate(9, (i) => i));
+      expect(taps, List.generate(10, (i) => i));
       expect(tester.takeException(), isNull);
       taps.clear();
       final preview = Platform.environment['MYPAGE_SHORTCUT_PREVIEW'];
