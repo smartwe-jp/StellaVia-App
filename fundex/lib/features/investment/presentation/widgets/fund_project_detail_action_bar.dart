@@ -19,37 +19,36 @@ class FundProjectDetailActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showActions = isFundDetailActionEnabled(project);
     return SafeArea(
       top: false,
       minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
       child: Row(
         children: [
-          Expanded(
-            child: AppButton(
-              label: resolveFundDetailActionLabel(context, project),
-              onPressed: switch (project.projectStatus) {
-                0 => () => AppDialogs.showAdaptiveAlert<void>(
-                  context: context,
-                  title: context.l10n.fundListStatusUpcoming,
-                  message: fundDetailWaitNotice(context, project),
-                  actions: [AppDialogAction(label: context.l10n.commonClose)],
-                ),
-                1 => onApply,
-                _ => null,
-              },
-            ),
-          ),
-          if (showActions) ...[
-            const SizedBox(width: 12),
+          if (isFundDetailActionEnabled(project)) ...[
             Expanded(
               child: AppButton(
-                variant: AppButtonVariant.secondary,
-                label: context.l10n.fundDetailDemoAction,
-                onPressed: onSimulate,
+                label: resolveFundDetailActionLabel(context, project),
+                onPressed: switch (project.projectStatus) {
+                  0 => () => AppDialogs.showAdaptiveAlert<void>(
+                    context: context,
+                    title: context.l10n.fundListStatusUpcoming,
+                    message: fundDetailWaitNotice(context, project),
+                    actions: [AppDialogAction(label: context.l10n.commonClose)],
+                  ),
+                  1 => onApply,
+                  _ => null,
+                },
               ),
             ),
+            const SizedBox(width: 12),
           ],
+          Expanded(
+            child: AppButton(
+              variant: AppButtonVariant.secondary,
+              label: context.l10n.fundDetailDemoAction,
+              onPressed: onSimulate,
+            ),
+          ),
         ],
       ),
     );

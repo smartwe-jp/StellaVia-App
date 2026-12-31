@@ -150,6 +150,6 @@ My Page 的 /profile/miles 按[测试站里程管理页](https://testoa.gutingju
 
 Dev and staging fund detail screens embed the configured OA web origin at /app/fund/{projectId}. The fixed application button uses the native project status, login and verification flow. Production embeds https://stellavia.co.jp/app/fund/{projectId} regardless of the configured OA API host and shares the public https://stellavia.co.jp/fund/{projectId} URL.
 
-The embedded fund detail extends behind a transparent native navigation bar and status bar so the web hero begins at the top screen edge. The bottom native application action remains in the scaffold bottom bar.
+The embedded fund detail extends behind a transparent native navigation bar and status bar so the web hero begins at the top screen edge. The native bottom bar shows application and simulation actions only for upcoming and open funds (statuses 0 and 1). Operating funds (status 4) and all other non-applicable states show only a full-width simulation button. Loading and retry remain available while fetching project data.
 
 The web fund header has no title. Back, favorite and share use pale circular surfaces. Scrolling down hides the native header, scrolling up or returning to the top reveals it with a short slide/fade animation.
