@@ -15609,6 +15609,12 @@ abstract class AppLocalizations {
   /// **'My listings'**
   String get secondaryMarketSales;
 
+  /// No description provided for @secondaryMarketSaleApplicationDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale application details'**
+  String get secondaryMarketSaleApplicationDetail;
+
   /// No description provided for @secondaryMarketApplicationDetail.
   ///
   /// In en, this message translates to:

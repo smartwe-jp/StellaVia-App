@@ -8704,6 +8704,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secondaryMarketSales => 'My listings';
 
   @override
+  String get secondaryMarketSaleApplicationDetail => 'Sale application details';
+
+  @override
   String get secondaryMarketApplicationDetail => 'Purchase application';
 
   @override

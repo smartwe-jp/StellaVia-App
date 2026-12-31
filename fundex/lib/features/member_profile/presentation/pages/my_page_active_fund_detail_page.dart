@@ -58,28 +58,23 @@ class _MyPageActiveFundDetailState
         .watch(myPageInvestmentListProvider)
         .asData
         ?.value;
-    final records = _matchingInvestmentRecords(
+    final projectRecords = _matchingInvestmentRecords(
       projectId,
       fallbackRecords ?? const <MyPageInvestmentRecord>[],
     );
+    final processId = initialSeed?.processId;
+    final records = processId == null || processId.isEmpty
+        ? projectRecords
+        : projectRecords.where((r) => r.processId == processId).toList();
     final summary = _ActiveFundSummary.fromData(
       records,
       initialSeed: initialSeed,
     );
     final latestRecord = _latestInvestmentRecord(records);
     final seed = initialSeed?.projectId == projectId ? initialSeed : null;
-    final selectedRecord = seed?.processId == null
-        ? latestRecord
-        : records
-              .where((record) => record.processId == seed!.processId)
-              .firstOrNull;
     final dates = resolveMyPageOperationDates(
-      beginDate:
-          selectedRecord?.beginDate ??
-          seed?.beginDate ??
-          latestRecord?.beginDate,
-      endDate:
-          selectedRecord?.endDate ?? seed?.endDate ?? latestRecord?.endDate,
+      beginDate: latestRecord?.beginDate ?? seed?.beginDate,
+      endDate: latestRecord?.endDate ?? seed?.endDate,
       project: project,
     );
     final operationPeriod = formatMyPageActiveFundPeriod(context, dates);
@@ -96,10 +91,6 @@ class _MyPageActiveFundDetailState
           .toList(growable: false),
       operationStart: dates.start,
     );
-    final sellingUnits = _subtractCounts(
-      summary.investNum,
-      summary.investNumRemaining,
-    );
     final benefitData = benefitAsync.asData?.value;
     final projectName = benefitData?.projectName?.trim().isNotEmpty == true
         ? benefitData!.projectName!.trim()
@@ -115,10 +106,14 @@ class _MyPageActiveFundDetailState
 
     return Scaffold(
       appBar: AppNavigationBar(
+        backgroundColor: colors.surface,
+        foregroundColor: colors.textPrimary,
         title: l10n.myPageActiveFundDetailTitle,
         leading: AppNavigationIconButton(
           icon: Icons.arrow_back_rounded,
           onTap: () => context.pop(),
+          backgroundColor: colors.surface.withValues(alpha: 0),
+          foregroundColor: colors.textPrimary,
         ),
       ),
 
@@ -162,10 +157,6 @@ class _MyPageActiveFundDetailState
                   label: l10n.myPageActiveFundInvestUnitsLabel,
                   value: _formatCount(summary.investNum),
                 ),
-                // ActiveFundOverviewMetricData(
-                //   label: l10n.myPageActiveFundSellingUnitsLabel,
-                //   value: _formatCount(sellingUnits),
-                // ),
                 ActiveFundOverviewMetricData(
                   label: l10n.myPageActiveFundRemainingUnitsLabel,
                   value: _formatCount(summary.investNumValid),
@@ -524,14 +515,6 @@ String _formatCount(num? value) {
     return '--';
   }
   return NumberFormat.decimalPattern().format(value);
-}
-
-num? _subtractCounts(num? total, num? remaining) {
-  if (total == null || remaining == null) {
-    return null;
-  }
-  final value = total - remaining;
-  return value < 0 ? 0 : value;
 }
 
 num? _resolveNetBenefit(MyPageBenefitDetail detail) {

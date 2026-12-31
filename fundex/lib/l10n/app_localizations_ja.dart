@@ -1228,7 +1228,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeFreeMarketTitle => 'フリーマーケット';
 
   @override
-  String get homeFreeMarketStatusListed => '出品中';
+  String get homeFreeMarketStatusListed => '売却中';
 
   @override
   String get homeFreeMarketSoldUnitsLabel => '約定口数';
@@ -8252,6 +8252,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get secondaryMarketSales => '出品一覧';
 
   @override
+  String get secondaryMarketSaleApplicationDetail => '売却申込詳細';
+
+  @override
   String get secondaryMarketApplicationDetail => '購入申込詳細';
 
   @override
@@ -8285,7 +8288,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get secondaryMarketStateUnknown => '状態確認中';
 
   @override
-  String get secondaryMarketListingValid => '出品中';
+  String get secondaryMarketListingValid => '売却中';
 
   @override
   String get secondaryMarketListingInvalid => '出品終了';

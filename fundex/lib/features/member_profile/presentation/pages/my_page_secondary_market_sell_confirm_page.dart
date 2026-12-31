@@ -1,3 +1,4 @@
+import '../../../investment/presentation/support/investment_error_dialog.dart';
 import '../../../investment/presentation/controllers/secondary_market_controller.dart';
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,6 @@ class _MyPageSecondaryMarketSellConfirmPageState
           AppDialogAction<bool>(
             label: l10n.myPageResaleSubmitButton,
             value: true,
-            isDestructive: true,
           ),
         ],
       );
@@ -84,8 +84,9 @@ class _MyPageSecondaryMarketSellConfirmPageState
       if (!mounted) {
         return;
       }
-      AppNotice.show(
+      await showInvestmentErrorDialog(
         context,
+        title: l10n.myPageResaleOrderTitle,
         message: resolveAppRequestErrorMessage(
           error,
           l10n.myPageResaleSubmitFailure,

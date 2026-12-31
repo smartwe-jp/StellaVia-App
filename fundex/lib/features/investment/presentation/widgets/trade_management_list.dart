@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../../member_profile/domain/entities/mypage_models.dart';
 import '../../../member_profile/presentation/support/mypage_secondary_market_models.dart';
+import '../../../member_profile/presentation/providers/mypage_providers.dart';
+import '../../../member_profile/presentation/support/mypage_section_support.dart';
 import '../controllers/trade_management_provider.dart';
 import 'secondary_market_activity_cards.dart';
 import 'secondary_market_marketplace_card.dart';
@@ -77,9 +79,16 @@ class TradeManagementList extends ConsumerWidget {
                     record: order,
                     onTap: order.id == null
                         ? null
-                        : () => context.push(
-                            '/profile/my/secondary-market/sales/${Uri.encodeComponent(order.id!)}',
-                          ),
+                        : () async {
+                            await context.push(
+                              '/profile/my/secondary-market/sales/${Uri.encodeComponent(order.id!)}',
+                            );
+                            if (context.mounted) {
+                              ref.invalidate(
+                                tradePageProvider((list: list, page: page)),
+                              );
+                            }
+                          },
                   ),
           ),
         for (final record in data.applications) ...[
@@ -119,16 +128,60 @@ class TradeManagementList extends ConsumerWidget {
   }
 }
 
-class _SellableHoldingCard extends StatelessWidget {
-  const _SellableHoldingCard({required this.holding});
+class _SellableHoldingCard extends ConsumerStatefulWidget {
+  _SellableHoldingCard({required this.holding}) : super(key: ValueKey(holding));
   final SecondaryMarketHolding holding;
+
+  @override
+  ConsumerState<_SellableHoldingCard> createState() =>
+      _SellableHoldingCardState();
+}
+
+class _SellableHoldingCardState extends ConsumerState<_SellableHoldingCard> {
+  bool _loading = false;
+
+  Future<void> _openDetail() async {
+    if (_loading) return;
+    setState(() => _loading = true);
+    try {
+      final record = await ref
+          .read(fetchMyPageInvestmentListUseCaseProvider)
+          .findOperatingHolding(widget.holding);
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      if (record == null) {
+        AppNotice.show(context, message: context.l10n.myPageSectionLoadError);
+        ref.invalidate(secondaryMarketHoldingsProvider);
+        return;
+      }
+      context.push(
+        '/profile/my/active-funds/${Uri.encodeComponent(record.projectId)}',
+        extra: MyPageActiveFundDetailSeed.fromRecord(record),
+      );
+    } catch (_) {
+      if (mounted) {
+        AppNotice.show(context, message: context.l10n.myPageSectionLoadError);
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final h = holding, l = context.l10n;
+    final h = widget.holding, l = context.l10n;
     final price = h.investmentUnit;
     final amount = h.investedAmount;
     return FundMyPageProjectCard(
       title: h.projectName,
+      trailing: _loading
+          ? const SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator.adaptive(),
+            )
+          : null,
+      onTap: h.projectId.trim().isEmpty || h.processId.trim().isEmpty
+          ? null
+          : _openDetail,
       accentColor: context.appColors.primaryAlt,
       rows: [
         if (h.investorCode?.isNotEmpty == true)

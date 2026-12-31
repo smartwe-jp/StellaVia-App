@@ -1,3 +1,4 @@
+import '../support/investment_error_dialog.dart';
 import '../widgets/secondary_market_buy_documents.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../support/secondary_market_trade_support.dart';
@@ -59,7 +60,6 @@ class _SecondaryMarketBuyConfirmPageState
           AppDialogAction<bool>(
             label: l10n.secondaryMarketBuySubmitButton,
             value: true,
-            isDestructive: true,
           ),
         ],
       );
@@ -106,8 +106,9 @@ class _SecondaryMarketBuyConfirmPageState
       if (!mounted) {
         return;
       }
-      AppNotice.show(
+      await showInvestmentErrorDialog(
         context,
+        title: l10n.secondaryMarketBuyOrderTitle,
         message: resolveAppRequestErrorMessage(
           error,
           l10n.secondaryMarketBuySubmitFailure,

@@ -8170,6 +8170,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get secondaryMarketSales => '我的出售';
 
   @override
+  String get secondaryMarketSaleApplicationDetail => '卖出申请详情';
+
+  @override
   String get secondaryMarketApplicationDetail => '购买申请详情';
 
   @override
@@ -17413,6 +17416,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get secondaryMarketSales => '我的出售';
+
+  @override
+  String get secondaryMarketSaleApplicationDetail => '賣出申請詳情';
 
   @override
   String get secondaryMarketApplicationDetail => '購買申請詳情';

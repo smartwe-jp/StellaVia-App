@@ -4,6 +4,10 @@ All notable changes to `core_ui_kit` are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- AppMemoryPdfView displays signature annotations from PDF bytes on iOS and Android. On iOS it checks for a visible page if PDFKit finishes before the render callback is attached.
+
 ### Added
 
 - iOS-oriented light/dark `AppThemeFactory` with shared typography and color tokens.

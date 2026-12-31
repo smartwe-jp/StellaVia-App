@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_pdfview/flutter_pdfview.dart' as native;
 import 'package:pdfx/pdfx.dart';
 
@@ -25,6 +28,7 @@ class _PdfState extends State<AppMemoryPdfView> {
   Uint8List? nativeData;
   bool failed = false;
   bool ready = false;
+  Timer? _pageCheck;
 
   // PDFKit and Android PDFium can draw signature widget appearances.
   // The page-only renderer used on desktop omits these on mobile.
@@ -62,6 +66,7 @@ class _PdfState extends State<AppMemoryPdfView> {
 
   void nativeError(Uint8List source) {
     if (!mounted || nativeData != source) return;
+    _pageCheck?.cancel();
     setState(() {
       nativeData = null;
       failed = true;
@@ -69,8 +74,38 @@ class _PdfState extends State<AppMemoryPdfView> {
     });
   }
 
+  void nativeReady(Uint8List source) {
+    if (!mounted || nativeData != source || ready) return;
+    _pageCheck?.cancel();
+    setState(() => ready = true);
+    widget.onLoaded?.call();
+  }
+
+  // PDFKit may finish before Flutter attaches its onRender handler. Require a
+  // visible page, not just a created platform view, before enabling actions.
+  void checkIosPage(Uint8List source, native.PDFViewController view) {
+    if (!mounted || nativeData != source || ready) return;
+    _pageCheck?.cancel();
+    _pageCheck = Timer.periodic(const Duration(milliseconds: 250), (
+      timer,
+    ) async {
+      if (!mounted || nativeData != source || ready) return;
+      try {
+        final index = await view.getCurrentPage();
+        if (index != null && index >= 0) {
+          nativeReady(source);
+          return;
+        }
+      } on PlatformException {
+        // The platform view can still be laying out its first page.
+      }
+      if (timer.tick >= 32 && !ready) nativeError(source);
+    });
+  }
+
   @override
   void dispose() {
+    _pageCheck?.cancel();
     controller?.dispose();
     document?.close();
     super.dispose();
@@ -99,13 +134,15 @@ class _PdfState extends State<AppMemoryPdfView> {
             pageFling: false,
             pageSnap: false,
             preventLinkNavigation: true,
+            onViewCreated: defaultTargetPlatform == TargetPlatform.iOS
+                ? (view) => checkIosPage(data, view)
+                : null,
             onError: (_) => nativeError(data),
             onPageError: (_, __) => nativeError(data),
             onRender: (pages) {
               if (!mounted || nativeData != data || ready) return;
               if (pages == null || pages < 1) return nativeError(data);
-              setState(() => ready = true);
-              widget.onLoaded?.call();
+              nativeReady(data);
             },
           ),
           if (!ready) const Center(child: CircularProgressIndicator()),

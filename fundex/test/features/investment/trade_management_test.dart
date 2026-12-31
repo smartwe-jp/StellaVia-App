@@ -15,6 +15,7 @@ import 'package:fundex/features/member_profile/presentation/providers/mypage_mem
 import 'package:fundex/features/member_profile/presentation/support/mypage_secondary_market_models.dart';
 import 'package:fundex/features/member_profile/presentation/widgets/my_page_shortcuts.dart';
 import 'package:fundex/l10n/app_localizations.dart';
+import 'package:fundex/features/member_profile/presentation/support/mypage_section_support.dart';
 
 class _OfferingRepository implements FundProjectRepository {
   @override
@@ -36,6 +37,36 @@ class _OfferingRepository implements FundProjectRepository {
 }
 
 class _Trades implements MyPageRepository {
+  final investments = <(int?, int)>[];
+  @override
+  Future<List<MyPageInvestmentRecord>> fetchInvestmentList({
+    int? projectStatus,
+    int startPage = 1,
+    int limit = 20,
+  }) async {
+    investments.add((projectStatus, startPage));
+    return [
+      if (startPage == 1)
+        for (var i = 0; i < limit; i++)
+          MyPageInvestmentRecord(
+            projectId: 'p',
+            projectName: 'Other',
+            processId: 'other$i',
+          )
+      else
+        const MyPageInvestmentRecord(
+          projectId: 'p',
+          projectName: 'Fund 11',
+          processId: 'order11',
+          projectStatus: 4,
+          investNum: 50,
+          investNumValid: 50,
+          investNumRemaining: 46,
+          earnings: 10849,
+        ),
+    ];
+  }
+
   final calls = <(int, int?, String?)>[];
   final applications = <int>[];
   @override
@@ -116,6 +147,20 @@ void main() {
             builder: (_, __) => const SecondaryMarketActivityPage(),
           ),
           GoRoute(
+            path: '/profile/my/active-funds/:projectId',
+            builder: (_, state) {
+              final holding = state.extra as MyPageActiveFundDetailSeed;
+              expect(holding.investNumValid, 50);
+              expect(holding.investNumRemaining, 46);
+              expect(holding.earnings, 10849);
+              return Scaffold(
+                body: Text(
+                  'detail/${state.pathParameters['projectId']}/${holding.processId}',
+                ),
+              );
+            },
+          ),
+          GoRoute(
             path: '/my/secondary-market/sell',
             builder: (_, state) {
               final seed = state.extra as MyPageSecondaryMarketSellSeed;
@@ -189,6 +234,11 @@ void main() {
       expect(find.text('Fund 0'), findsNothing);
       await tap('次へ');
       expect(find.text('Fund 11'), findsOneWidget);
+      await tap('Fund 11');
+      expect(repo.investments, [(4, 1), (4, 2)]);
+      expect(find.text('detail/p/order11'), findsOneWidget);
+      router.pop();
+      await tester.pumpAndSettle();
       await tap('売却申込');
       expect(find.text('order11/11'), findsOneWidget);
       router.pop();

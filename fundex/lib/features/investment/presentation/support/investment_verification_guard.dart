@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
+import 'investment_error_dialog.dart';
 import '../../../member_profile/domain/repositories/verification_entry_repository.dart';
 import '../../../member_profile/presentation/providers/verification_entry_provider.dart';
 
@@ -33,7 +34,14 @@ Future<VerificationEntry?> checkInvestmentAccess(
     entry = await ref.read(verificationEntryRepositoryProvider).load();
   } catch (_) {
     if (context.mounted && ModalRoute.of(context)?.isCurrent == true) {
-      AppNotice.show(context, message: context.l10n.uiErrorRequestFailed);
+      final l = context.l10n;
+      await showInvestmentErrorDialog(
+        context,
+        title: action == InvestmentAction.secondaryPurchase
+            ? l.secondaryMarketBuyOrderTitle
+            : l.fundApplyTitle,
+        message: l.uiErrorRequestFailed,
+      );
     }
     return null;
   }

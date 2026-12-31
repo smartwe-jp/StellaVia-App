@@ -317,6 +317,77 @@ void main() {
     const Locale('en'),
     const Locale('zh', 'Hant'),
   ]) {
+    testWidgets('sale footer only reminds the current signer: $locale', (
+      tester,
+    ) async {
+      final l = await AppLocalizations.delegate.load(locale);
+      var taps = 0;
+      Future<void> show({required bool pending, bool detail = false}) async {
+        final sale = MyPageOrderInquiryRecord(
+          id: '123',
+          projectName: 'Fund',
+          status: 'VALID',
+          applyList: [
+            const MyPageApplyRecord(
+              projectName: 'Fund',
+              contractId: 'a',
+              ecStatus: 0,
+              ecUserTodo: false,
+            ),
+            const MyPageApplyRecord(
+              projectName: 'Fund',
+              contractId: 'b',
+              ecStatus: 0,
+              ecUserTodo: true,
+              status: 5,
+            ),
+            MyPageApplyRecord(
+              projectName: 'Fund',
+              contractId: 'c',
+              ecStatus: pending ? 1 : 2,
+              ecUserTodo: true,
+            ),
+          ],
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            theme: AppThemeFactory.light(locale: locale),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Scaffold(
+              body: SizedBox(
+                width: 320,
+                child: SecondaryMarketListingCard(
+                  record: sale,
+                  onTap: detail ? null : () => taps++,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+
+      await show(pending: true);
+      final arrow = find.byIcon(Icons.chevron_right_rounded);
+      final label = find.text(l.secondaryMarketSaleApplicationDetail);
+      expect(find.text(l.secondaryMarketContractTodo), findsOneWidget);
+      expect(arrow, findsOneWidget);
+      expect(
+        tester.getCenter(arrow).dy,
+        closeTo(tester.getCenter(label).dy, 1),
+      );
+      await tester.tap(label);
+      expect(taps, 1);
+      await show(pending: false);
+      expect(find.text(l.secondaryMarketContractTodo), findsNothing);
+      expect(label, findsOneWidget);
+      await show(pending: true, detail: true);
+      expect(label, findsNothing);
+      expect(arrow, findsNothing);
+    });
     testWidgets(
       'separate application and contract status, no deferred actions: $locale',
       (tester) async {

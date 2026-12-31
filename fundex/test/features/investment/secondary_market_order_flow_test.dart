@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:fundex/features/investment/presentation/controllers/secondary_market_controller.dart';
 import 'package:fundex/features/investment/presentation/pages/secondary_market_buy_order_page.dart';
 import 'package:fundex/features/investment/presentation/pages/secondary_market_buy_confirm_page.dart';
 import 'package:fundex/features/investment/presentation/support/secondary_market_trade_models.dart';
@@ -193,6 +194,9 @@ void main() {
                   ],
                 ),
               ),
+              secondaryMarketOrderProvider(
+                'order',
+              ).overrideWith((_) async => throw StateError('注文の受付を終了しました。')),
               submitMyPageSecondaryMarketCreateUseCaseProvider
                   .overrideWithValue(saleSubmission),
             ],
@@ -312,6 +316,33 @@ void main() {
             '/profile/my/secondary-market?tab=sales',
           );
           await tester.pump(const Duration(seconds: 2));
+        } else {
+          final l = AppLocalizations.of(
+            tester.element(find.byType(SecondaryMarketBuyConfirmPage)),
+          );
+          await tester.tap(find.byType(AppButton));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          await tester.tap(find.text(l.secondaryMarketBuySubmitButton).last);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          expect(find.text('注文の受付を終了しました。'), findsOneWidget);
+          expect(
+            tester.widget<AlertDialog>(find.byType(AlertDialog)).actions,
+            hasLength(1),
+          );
+          await tester.tapAt(const Offset(5, 5));
+          await tester.pump(const Duration(seconds: 3));
+          expect(find.text('注文の受付を終了しました。'), findsOneWidget);
+          await tester.tap(
+            find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.text(l.commonConfirm),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(find.byType(AlertDialog), findsNothing);
+          expect(find.byType(SecondaryMarketBuyConfirmPage), findsOneWidget);
         }
       },
     );

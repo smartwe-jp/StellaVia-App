@@ -26,6 +26,68 @@ class _Download implements DownloadMyPageBenefitReportUseCase {
 }
 
 void main() {
+  testWidgets('sellable holding opens only the selected purchase', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          myPageProjectBenefitProvider(
+            'p',
+          ).overrideWith((_) async => const MyPageProjectBenefit(details: [])),
+          myPageInvestmentListProvider.overrideWith(
+            (_) async => const [
+              MyPageInvestmentRecord(
+                projectId: 'p',
+                projectName: 'Other purchase',
+                processId: 'other',
+                projectStatus: 4,
+                investNumRemaining: 9,
+              ),
+            ],
+          ),
+          fundProjectListProvider.overrideWith((_) async => []),
+        ],
+        child: MaterialApp(
+          theme: AppThemeFactory.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MyPageActiveFundDetailPage(
+            projectId: 'p',
+            initialSeed: MyPageActiveFundDetailSeed.fromRecord(
+              const MyPageInvestmentRecord(
+                projectId: 'p',
+                projectName: 'Selected purchase',
+                processId: 'chosen',
+                projectStatus: 4,
+                investNum: 50,
+                investNumValid: 50,
+                investNumRemaining: 46,
+                earnings: 10849,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final entry = find.byType(SecondaryMarketSellEntry);
+    await tester.scrollUntilVisible(entry, 200);
+    final record = tester.widget<SecondaryMarketSellEntry>(entry).record!;
+    expect(record.processId, 'chosen');
+    expect(record.investNumRemaining, 46);
+    expect(record.earnings, 10849);
+    expect(
+      tester
+          .widget<AppButton>(
+            find.descendant(of: entry, matching: find.byType(AppButton)),
+          )
+          .onPressed,
+      isNotNull,
+    );
+    expect(record.projectName, 'Selected purchase');
+  });
+
   testWidgets(
     'sell entry scrolls with the holding details and opens the sell form',
     (tester) async {

@@ -37,6 +37,10 @@ class SecondaryMarketApplicationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n, t = context.appTextTheme;
+    final hasContract = hasSecondaryContract(record);
+    final status = hasContract
+        ? secondaryContractStatusLabel(l, record.ecStatus)
+        : null;
     final reviewing = isSecondaryContractUnderReview(record);
     final number = '${l.secondaryMarketProcessId}  ${record.processId ?? '—'}';
     final project = record.projectName.trim();
@@ -80,30 +84,15 @@ class SecondaryMarketApplicationCard extends StatelessWidget {
             if (showApplicationTime)
               if (formatDateTimeOrNull(record.applyTime) case final time?)
                 _Timestamp(label: l.myPageApplySubmittedAtLabel, time: time),
-            if (onTap != null) ...[
-              const Divider(),
-              Row(
-                children: [
-                  if (hasSecondaryContract(record))
-                    if (secondaryContractStatusLabel(l, record.ecStatus)
-                        case final status?)
-                      Expanded(
-                        child: Text(
-                          '${l.secondaryMarketContract} · $status',
-                          style: t.meta.copyWith(color: t.link.color),
-                        ),
-                      ),
-                  const Spacer(),
-                  Text(
-                    hasSecondaryContract(record)
-                        ? l.secondaryContractProcedure
-                        : l.secondaryMarketApplicationDetail,
-                    style: t.link,
-                  ),
-                  Icon(Icons.chevron_right_rounded, color: t.link.color),
-                ],
+            if (onTap != null)
+              _TradeDetailFooter(
+                reminder: status == null
+                    ? null
+                    : '${l.secondaryMarketContract} · $status',
+                label: hasContract
+                    ? l.secondaryContractProcedure
+                    : l.secondaryMarketApplicationDetail,
               ),
-            ],
             if (onContract != null)
               SecondaryMarketContractActions(
                 record: record,
@@ -143,6 +132,40 @@ class SecondaryMarketApplicationCard extends StatelessWidget {
   }
 }
 
+class _TradeDetailFooter extends StatelessWidget {
+  const _TradeDetailFooter({required this.reminder, required this.label});
+
+  final String? reminder;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.appTextTheme;
+    return Column(
+      children: [
+        const Divider(),
+        Row(
+          children: [
+            if (reminder case final message?) ...[
+              Expanded(
+                child: Text(
+                  message,
+                  style: t.meta.copyWith(color: t.link.color),
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+            Expanded(
+              child: Text(label, textAlign: TextAlign.end, style: t.link),
+            ),
+            Icon(Icons.chevron_right_rounded, color: t.link.color),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 class SecondaryMarketListingCard extends StatelessWidget {
   const SecondaryMarketListingCard({
     super.key,
@@ -178,24 +201,19 @@ class SecondaryMarketListingCard extends StatelessWidget {
           ),
           _ExpectedYield(record.investorType?.earningsRadio),
           const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${l.secondaryListingNumber}  ${record.id ?? '—'}',
-                  style: context.appTextTheme.meta,
-                ),
-              ),
-              if (onTap != null)
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                  color: context.appColors.textSecondary,
-                ),
-            ],
+          Text(
+            '${l.secondaryListingNumber}  ${record.id ?? '—'}',
+            style: context.appTextTheme.meta,
           ),
           if (formatDateTimeOrNull(record.createTime) case final time?)
             _Timestamp(label: l.secondaryListedAt, time: time),
+          if (onTap != null)
+            _TradeDetailFooter(
+              reminder: record.applyList.any(canSignSecondaryContract)
+                  ? l.secondaryMarketContractTodo
+                  : null,
+              label: l.secondaryMarketSaleApplicationDetail,
+            ),
           if (onCancel != null) ...[
             const Divider(),
             Align(
