@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,7 +32,7 @@ class HomeVerificationReminder extends ConsumerStatefulWidget {
 
 class _HomeVerificationReminderState
     extends ConsumerState<HomeVerificationReminder> {
-  bool opening = false;
+  bool _opening = false;
   Future<VerificationEntry?> refreshEntry() async {
     try {
       return await ref.refresh(homeVerificationReminderProvider.future);
@@ -44,15 +46,18 @@ class _HomeVerificationReminderState
     }
   }
 
-  Future<void> open({bool review = false}) async {
-    if (opening) return;
-    opening = true;
+  Future<void> _refreshOnReturn(Future<void> route) async {
+    await route;
+    if (mounted) ref.invalidate(homeVerificationReminderProvider);
+  }
+
+  Future<void> _openReview() =>
+      _refreshOnReturn(openPersonalReviewStatus(context, ref));
+
+  Future<void> open() async {
+    if (_opening) return;
+    _opening = true;
     try {
-      if (review) {
-        await openPersonalReviewStatus(context, ref);
-        if (mounted) ref.invalidate(homeVerificationReminderProvider);
-        return;
-      }
       var entry = await refreshEntry();
       if (!mounted || entry == null) return;
       InvestorIntent? selectedType;
@@ -68,22 +73,26 @@ class _HomeVerificationReminderState
         entry = latest;
         selectedType = choice;
       }
+      final Future<void> route;
       if (entry.kind == VerificationEntryKind.corporate ||
           personalReviewStatus(entry) != null) {
         ref.invalidate(verificationEntryProvider);
-        await context.push(
+        route = context.push<void>(
           '/member-profile/edit',
           extra: shouldPresentMemberProfileEntry(entry),
         );
       } else if (entry.kind == VerificationEntryKind.choice &&
           selectedType == InvestorIntent.corporate) {
-        await openCorporateVerification(context, entry);
+        route = openCorporateVerification(context, entry);
       } else {
-        await context.push('/member-profile/onboarding?start=first');
+        route = context.push<void>('/member-profile/onboarding?start=first');
       }
-      if (mounted) ref.invalidate(homeVerificationReminderProvider);
+      unawaited(_refreshOnReturn(route));
     } finally {
-      opening = false;
+      // go('/home') can remove a pushed page without completing its Future.
+      // Guard only the entry checks and the first navigation frame.
+      await WidgetsBinding.instance.endOfFrame;
+      _opening = false;
     }
   }
 
@@ -99,9 +108,9 @@ class _HomeVerificationReminderState
       return HomeRegistrationCard(
         entry: entry,
         reviewing: card == HomeMemberCard.review,
-        onTap: () => open(
-          review: personalReviewStatus(entry) == PersonalReviewStatus.pending,
-        ),
+        onTap: personalReviewStatus(entry) == PersonalReviewStatus.pending
+            ? _openReview
+            : open,
       );
     }
     if (!shouldShowHomeMemberProfileReminder(entry)) {
