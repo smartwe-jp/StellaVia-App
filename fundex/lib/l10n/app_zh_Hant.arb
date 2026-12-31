@@ -547,6 +547,7 @@
   "hotelQuickActionContact": "聯絡我們",
   "hotelTodayCheckInTitle": "入住",
   "hotelTodayCheckInEmpty": "沒有可辦理入住的訂單。",
+  "hotelReservationDetails": "預約詳情",
   "hotelTodayCheckInAction": "辦理入住",
   "hotelTodayCheckOutAction": "Check out",
   "hotelTodayCheckInDialogTitle": "辦理入住",
@@ -570,8 +571,6 @@
   "hotelTodayCheckInStatusLabel": "入住狀態：",
   "hotelTodayCheckInRoomPasswordLabel": "房間密碼：",
   "hotelTodayCheckInNoData": "無資料",
-  "hotelTodayCheckInWifiLabel": "Wi-Fi：",
-  "hotelTodayCheckInWifiValue": "ID: Tanimachikun\nPW: 12345678",
   "hotelTodayCheckInWifiPassword": "密碼：{password}",
   "@hotelTodayCheckInWifiPassword": {
     "placeholders": {
@@ -1031,6 +1030,7 @@
   "hotelBookingLastName": "姓氏",
   "hotelBookingFirstName": "名字",
   "hotelBookingCountryRegion": "國家/地區",
+  "hotelBookingEmailNotice": "入住指南等通知將寄到此電子郵件地址。如有需要，您可以修改地址。",
   "hotelBookingEmail": "電子郵件",
   "hotelBookingPhoneNumber": "手機號碼",
   "hotelBookingAdults": "成人數量",

@@ -547,6 +547,7 @@
   "hotelQuickActionContact": "联系我们",
   "hotelTodayCheckInTitle": "入住",
   "hotelTodayCheckInEmpty": "没有可办理入住的订单。",
+  "hotelReservationDetails": "预约详情",
   "hotelTodayCheckInAction": "办理入住",
   "hotelTodayCheckOutAction": "Check out",
   "hotelTodayCheckInDialogTitle": "办理入住",
@@ -570,8 +571,6 @@
   "hotelTodayCheckInStatusLabel": "入住状态：",
   "hotelTodayCheckInRoomPasswordLabel": "房间密码：",
   "hotelTodayCheckInNoData": "无数据",
-  "hotelTodayCheckInWifiLabel": "Wi-Fi：",
-  "hotelTodayCheckInWifiValue": "ID: Tanimachikun\nPW: 12345678",
   "hotelTodayCheckInWifiPassword": "密码：{password}",
   "@hotelTodayCheckInWifiPassword": {
     "placeholders": {
@@ -1031,6 +1030,7 @@
   "hotelBookingLastName": "姓氏",
   "hotelBookingFirstName": "名字",
   "hotelBookingCountryRegion": "国家/地区",
+  "hotelBookingEmailNotice": "入住指南等通知将发送到此邮箱。如有需要，您可以修改邮箱地址。",
   "hotelBookingEmail": "电子邮件",
   "hotelBookingPhoneNumber": "手机号码",
   "hotelBookingAdults": "成人数量",

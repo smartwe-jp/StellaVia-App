@@ -594,6 +594,7 @@
   "hotelQuickActionContact": "Contact us",
   "hotelTodayCheckInTitle": "Check-in",
   "hotelTodayCheckInEmpty": "There are no bookings available for check-in.",
+  "hotelReservationDetails": "Booking details",
   "hotelTodayCheckInAction": "Check in",
   "hotelTodayCheckOutAction": "Check out",
   "hotelTodayCheckInDialogTitle": "Check-in",
@@ -617,8 +618,6 @@
   "hotelTodayCheckInStatusLabel": "Check-in status:",
   "hotelTodayCheckInRoomPasswordLabel": "Room password:",
   "hotelTodayCheckInNoData": "No data",
-  "hotelTodayCheckInWifiLabel": "Wi-Fi:",
-  "hotelTodayCheckInWifiValue": "ID: Tanimachikun\nPW: 12345678",
   "hotelTodayCheckInWifiPassword": "PW: {password}",
   "@hotelTodayCheckInWifiPassword": {
     "placeholders": {
@@ -1078,6 +1077,7 @@
   "hotelBookingLastName": "Last name",
   "hotelBookingFirstName": "First name",
   "hotelBookingCountryRegion": "Country/region",
+  "hotelBookingEmailNotice": "We’ll send check-in instructions and other updates to this email address. You can change it if needed.",
   "hotelBookingEmail": "Email",
   "hotelBookingPhoneNumber": "Phone number",
   "hotelBookingAdults": "Adults",

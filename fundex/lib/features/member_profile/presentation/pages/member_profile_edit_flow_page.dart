@@ -85,7 +85,15 @@ class _MemberProfileEditFlowPageState
   late final TextEditingController _branchNameController;
   late final TextEditingController _branchNumberController;
   late final TextEditingController _accountNumberController;
-  late final TextEditingController _accountHolderController;
+  final _domesticHolder = TextEditingController();
+  final _overseasHolder = TextEditingController();
+  String? _prefilledHolder;
+
+  TextEditingController get _accountHolderController =>
+      _bankRegionType == _bankRegionOverseas
+      ? _overseasHolder
+      : _domesticHolder;
+
   late final TextEditingController _accountHolderAddressController;
   late final TextEditingController _accountHolderNationalityController;
   late final TextEditingController _swiftCodeController;
@@ -155,7 +163,6 @@ class _MemberProfileEditFlowPageState
     _branchNameController = TextEditingController();
     _branchNumberController = TextEditingController();
     _accountNumberController = TextEditingController();
-    _accountHolderController = TextEditingController();
     _accountHolderAddressController = TextEditingController();
     _accountHolderNationalityController = TextEditingController();
     _swiftCodeController = TextEditingController();
@@ -187,7 +194,8 @@ class _MemberProfileEditFlowPageState
     _branchNameController.dispose();
     _branchNumberController.dispose();
     _accountNumberController.dispose();
-    _accountHolderController.dispose();
+    _domesticHolder.dispose();
+    _overseasHolder.dispose();
     _accountHolderAddressController.dispose();
     _accountHolderNationalityController.dispose();
     _swiftCodeController.dispose();
@@ -228,7 +236,8 @@ class _MemberProfileEditFlowPageState
         _branchNameController,
         _branchNumberController,
         _accountNumberController,
-        _accountHolderController,
+        _domesticHolder,
+        _overseasHolder,
         _accountHolderAddressController,
         _accountHolderNationalityController,
         _swiftCodeController,
@@ -512,6 +521,7 @@ class _MemberProfileEditFlowPageState
             !_isBankAccountStepReady) {
           _currentStep = MemberProfileEditStep.bankAccount;
         }
+        _prefillBankHolder();
         _showGuide =
             widget.showIntro &&
             !_isSingleSectionMode &&
@@ -911,7 +921,7 @@ class _MemberProfileEditFlowPageState
       return;
     }
     setState(() {
-      _currentStep = previous;
+      _enterStep(previous);
     });
     await _persistOnboardingDraft();
   }
@@ -1066,6 +1076,30 @@ class _MemberProfileEditFlowPageState
     }
   }
 
+  void _enterStep(MemberProfileEditStep step) {
+    _currentStep = step;
+    _prefillBankHolder();
+  }
+
+  void _prefillBankHolder() {
+    if (_currentStep != MemberProfileEditStep.bankAccount ||
+        _bankRegionType != _bankRegionDomestic) {
+      return;
+    }
+    final holder = _domesticHolder.text;
+    if (holder.trim().isNotEmpty && holder != _prefilledHolder) {
+      return;
+    }
+    final kana = _joinNonEmpty([
+      _familyNameKanaController.text,
+      _givenNameKanaController.text,
+    ]);
+    if (holder != kana) {
+      _domesticHolder.text = kana;
+      _prefilledHolder = kana;
+    }
+  }
+
   bool _validateBankAccountOwnerNameIfNeeded() {
     if (_currentStep != MemberProfileEditStep.bankAccount) {
       return true;
@@ -1148,7 +1182,7 @@ class _MemberProfileEditFlowPageState
         return;
       }
       setState(() {
-        _currentStep = next;
+        _enterStep(next);
       });
       await _persistOnboardingDraft();
     } catch (error) {
@@ -1940,7 +1974,7 @@ class _MemberProfileEditFlowPageState
                   onEdit: _isSubmitting
                       ? null
                       : (step) {
-                          setState(() => _currentStep = step);
+                          setState(() => _enterStep(step));
                           _persistOnboardingDraft();
                         },
                 ),
@@ -2034,6 +2068,7 @@ class _MemberProfileEditFlowPageState
               _bankRegionType = region;
               if (_bankRegionType != _bankRegionOverseas) {
                 _bankCountryController.text = '日本';
+                _prefillBankHolder();
               }
             });
           },

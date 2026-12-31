@@ -1603,6 +1603,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'There are no bookings available for check-in.';
 
   @override
+  String get hotelReservationDetails => 'Booking details';
+
+  @override
   String get hotelTodayCheckInAction => 'Check in';
 
   @override
@@ -1671,12 +1674,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hotelTodayCheckInNoData => 'No data';
-
-  @override
-  String get hotelTodayCheckInWifiLabel => 'Wi-Fi:';
-
-  @override
-  String get hotelTodayCheckInWifiValue => 'ID: Tanimachikun\nPW: 12345678';
 
   @override
   String hotelTodayCheckInWifiPassword(Object password) {
@@ -2358,6 +2355,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hotelBookingCountryRegion => 'Country/region';
+
+  @override
+  String get hotelBookingEmailNotice =>
+      'We’ll send check-in instructions and other updates to this email address. You can change it if needed.';
 
   @override
   String get hotelBookingEmail => 'Email';

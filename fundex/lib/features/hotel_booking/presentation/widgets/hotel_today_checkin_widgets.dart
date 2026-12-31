@@ -1,27 +1,23 @@
 import 'package:core_ui_kit/core_ui_kit.dart';
 import 'package:flutter/material.dart';
-
 import 'package:intl/intl.dart';
-
-import '../support/hotel_order_text_styles.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../../domain/entities/hotel_models.dart';
-import '../support/hotel_booking_presenter.dart';
-import '../support/hotel_order_amount_display.dart';
+import '../support/hotel_order_text_styles.dart';
 import 'hotel_detail_image_placeholder.dart';
 
 class HotelTodayCheckInCard extends StatelessWidget {
   const HotelTodayCheckInCard({
     super.key,
     required this.item,
-    required this.presenter,
+    this.onDetails,
     this.onTap,
     this.onCheckIn,
   });
 
   final HotelTodayCheckIn item;
-  final HotelBookingPresenter presenter;
+  final VoidCallback? onDetails;
   final VoidCallback? onTap;
   final VoidCallback? onCheckIn;
 
@@ -36,13 +32,6 @@ class HotelTodayCheckInCard extends StatelessWidget {
         : item.buildingName;
     final checkIn = _dateTimeParts(item.checkIn);
     final checkOut = _dateTimeParts(item.checkOut);
-    final amount = hotelOrderAmountDisplay(
-      context,
-      presenter,
-      mile: item.mile,
-      totalAmount: item.totalAmount,
-      priceLabel: context.l10n.hotelOrdersAmountLabel,
-    );
     final canCheckIn = !item.checkedIn;
     final statusBadge = _statusBadge(context, colors);
 
@@ -138,49 +127,42 @@ class HotelTodayCheckInCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            amount.label,
-                            style: HotelOrderTextStyles.label(
-                              context,
-                            ).copyWith(color: colors.textSecondary),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            amount.value.isEmpty ? '--' : amount.value,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: HotelOrderTextStyles.amount(
-                              context,
-                            ).copyWith(color: colors.textPrimary),
-                          ),
-                        ],
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      TextButton.icon(
+                        onPressed: onDetails,
+                        icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                        label: Text(context.l10n.hotelReservationDetails),
+                        style: TextButton.styleFrom(
+                          foregroundColor: colors.brandPrimaryDark,
+                          textStyle: HotelOrderTextStyles.action(context),
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    _CheckInActionButton(
-                      label: canCheckIn
-                          ? context.l10n.hotelTodayCheckInAction
-                          : context.l10n.hotelTodayCheckInCompleted,
-                      foregroundColor: canCheckIn
-                          ? colors.onDark
-                          : colors.textTertiary,
-                      backgroundColor: canCheckIn
-                          ? colors.brandPrimary
-                          : colors.surfaceAlt,
-                      borderColor: canCheckIn
-                          ? colors.brandPrimary
-                          : colors.borderSoft,
-                      onTap: canCheckIn ? onCheckIn : null,
-                    ),
-                  ],
+                      _CheckInActionButton(
+                        label: canCheckIn
+                            ? context.l10n.hotelTodayCheckInAction
+                            : context.l10n.hotelTodayCheckInCompleted,
+                        foregroundColor: canCheckIn
+                            ? colors.onDark
+                            : colors.textTertiary,
+                        backgroundColor: canCheckIn
+                            ? colors.brandPrimary
+                            : colors.surfaceAlt,
+                        borderColor: canCheckIn
+                            ? colors.brandPrimary
+                            : colors.borderSoft,
+                        onTap: canCheckIn ? onCheckIn : null,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

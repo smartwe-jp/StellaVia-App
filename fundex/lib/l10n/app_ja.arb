@@ -547,6 +547,7 @@
   "hotelQuickActionContact": "お問い合わせ",
   "hotelTodayCheckInTitle": "チェックイン",
   "hotelTodayCheckInEmpty": "チェックインできる予約はありません。",
+  "hotelReservationDetails": "予約詳細",
   "hotelTodayCheckInAction": "チェックインする",
   "hotelTodayCheckOutAction": "チェックアウト",
   "hotelTodayCheckInDialogTitle": "チェックイン",
@@ -570,8 +571,6 @@
   "hotelTodayCheckInStatusLabel": "チェックイン状況：",
   "hotelTodayCheckInRoomPasswordLabel": "部屋のパスワード：",
   "hotelTodayCheckInNoData": "データなし",
-  "hotelTodayCheckInWifiLabel": "Wi-Fi：",
-  "hotelTodayCheckInWifiValue": "ID: Tanimachikun\nPW: 12345678",
   "hotelTodayCheckInWifiPassword": "PW: {password}",
   "@hotelTodayCheckInWifiPassword": {
     "placeholders": {
@@ -1031,6 +1030,7 @@
   "hotelBookingLastName": "姓",
   "hotelBookingFirstName": "名",
   "hotelBookingCountryRegion": "国/地域",
+  "hotelBookingEmailNotice": "チェックイン案内などのお知らせメールは、こちらのメールアドレスにお送りします。必要に応じて変更できます。",
   "hotelBookingEmail": "メールアドレス",
   "hotelBookingPhoneNumber": "携帯電話番号",
   "hotelBookingAdults": "大人人数",

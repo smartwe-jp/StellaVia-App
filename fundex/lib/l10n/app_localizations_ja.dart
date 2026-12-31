@@ -1518,6 +1518,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hotelTodayCheckInEmpty => 'チェックインできる予約はありません。';
 
   @override
+  String get hotelReservationDetails => '予約詳細';
+
+  @override
   String get hotelTodayCheckInAction => 'チェックインする';
 
   @override
@@ -1585,12 +1588,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hotelTodayCheckInNoData => 'データなし';
-
-  @override
-  String get hotelTodayCheckInWifiLabel => 'Wi-Fi：';
-
-  @override
-  String get hotelTodayCheckInWifiValue => 'ID: Tanimachikun\nPW: 12345678';
 
   @override
   String hotelTodayCheckInWifiPassword(Object password) {
@@ -2224,6 +2221,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hotelBookingCountryRegion => '国/地域';
+
+  @override
+  String get hotelBookingEmailNotice =>
+      'チェックイン案内などのお知らせメールは、こちらのメールアドレスにお送りします。必要に応じて変更できます。';
 
   @override
   String get hotelBookingEmail => 'メールアドレス';

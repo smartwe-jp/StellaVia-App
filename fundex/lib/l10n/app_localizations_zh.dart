@@ -1502,6 +1502,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hotelTodayCheckInEmpty => '没有可办理入住的订单。';
 
   @override
+  String get hotelReservationDetails => '预约详情';
+
+  @override
   String get hotelTodayCheckInAction => '办理入住';
 
   @override
@@ -1569,12 +1572,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hotelTodayCheckInNoData => '无数据';
-
-  @override
-  String get hotelTodayCheckInWifiLabel => 'Wi-Fi：';
-
-  @override
-  String get hotelTodayCheckInWifiValue => 'ID: Tanimachikun\nPW: 12345678';
 
   @override
   String hotelTodayCheckInWifiPassword(Object password) {
@@ -2205,6 +2202,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hotelBookingCountryRegion => '国家/地区';
+
+  @override
+  String get hotelBookingEmailNotice => '入住指南等通知将发送到此邮箱。如有需要，您可以修改邮箱地址。';
 
   @override
   String get hotelBookingEmail => '电子邮件';
@@ -10747,6 +10747,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hotelTodayCheckInEmpty => '沒有可辦理入住的訂單。';
 
   @override
+  String get hotelReservationDetails => '預約詳情';
+
+  @override
   String get hotelTodayCheckInAction => '辦理入住';
 
   @override
@@ -10814,12 +10817,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hotelTodayCheckInNoData => '無資料';
-
-  @override
-  String get hotelTodayCheckInWifiLabel => 'Wi-Fi：';
-
-  @override
-  String get hotelTodayCheckInWifiValue => 'ID: Tanimachikun\nPW: 12345678';
 
   @override
   String hotelTodayCheckInWifiPassword(Object password) {
@@ -11450,6 +11447,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hotelBookingCountryRegion => '國家/地區';
+
+  @override
+  String get hotelBookingEmailNotice => '入住指南等通知將寄到此電子郵件地址。如有需要，您可以修改地址。';
 
   @override
   String get hotelBookingEmail => '電子郵件';

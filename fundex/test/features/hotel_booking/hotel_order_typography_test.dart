@@ -150,11 +150,7 @@ void main() {
               HotelOrderSummaryCard(order: summary, presenter: presenter),
             ],
           ),
-          ListView(
-            children: [
-              HotelTodayCheckInCard(item: checkIn, presenter: presenter),
-            ],
-          ),
+          ListView(children: const [HotelTodayCheckInCard(item: checkIn)]),
           HotelOrderDetailContent(
             detail: detail,
             presenter: presenter,

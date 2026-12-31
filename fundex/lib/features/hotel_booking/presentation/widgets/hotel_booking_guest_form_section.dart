@@ -21,6 +21,7 @@ class HotelBookingGuestFormSection extends StatelessWidget {
     required this.onCountryChanged,
     required this.selectedIntlCode,
     required this.onIntlCodeChanged,
+    this.emailHelperText,
     this.isRequired = false,
     this.roomName,
     this.adults,
@@ -42,6 +43,7 @@ class HotelBookingGuestFormSection extends StatelessWidget {
   final TextEditingController firstNameController;
   final TextEditingController lastNameController;
   final TextEditingController emailController;
+  final String? emailHelperText;
   final TextEditingController phoneController;
   final String? selectedCountryCode;
   final ValueChanged<String?> onCountryChanged;
@@ -117,6 +119,15 @@ class HotelBookingGuestFormSection extends StatelessWidget {
           keyboardType: TextInputType.emailAddress,
           enabled: enabled,
         ),
+        if (emailHelperText case final notice?) ...[
+          const SizedBox(height: 6),
+          Text(
+            notice,
+            style: HotelBookingTextStyles.label(
+              context,
+            ).copyWith(color: colors.textSecondary),
+          ),
+        ],
         if (showPhoneFields) ...<Widget>[
           const SizedBox(height: 14),
           _PhoneFields(

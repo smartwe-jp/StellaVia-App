@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations_ext.dart';
 import '../providers/hotel_booking_providers.dart';
-import '../support/hotel_booking_presenter.dart';
 import '../widgets/hotel_state_views.dart';
 import '../widgets/hotel_today_checkin_widgets.dart';
 
@@ -17,9 +16,6 @@ class HotelTodayCheckInPage extends ConsumerWidget {
     final colors = Theme.of(context).appColors;
     final state = ref.watch(hotelTodayCheckInControllerProvider);
     final controller = ref.read(hotelTodayCheckInControllerProvider.notifier);
-    final presenter = HotelBookingPresenter(
-      Localizations.localeOf(context).toLanguageTag(),
-    );
 
     return Scaffold(
       appBar: AppNavigationBar(
@@ -81,7 +77,11 @@ class HotelTodayCheckInPage extends ConsumerWidget {
                     final item = state.items[index];
                     return HotelTodayCheckInCard(
                       item: item,
-                      presenter: presenter,
+                      onDetails: item.id.isEmpty
+                          ? null
+                          : () => context.push(
+                              '/hotel-booking/orders/${Uri.encodeComponent(item.id)}',
+                            ),
                       onTap: item.id.isEmpty
                           ? null
                           : () => context.push(

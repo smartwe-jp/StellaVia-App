@@ -238,7 +238,6 @@ class _CheckInRoomDetailCard extends StatelessWidget {
                     : password,
                 emphasize: true,
               ),
-            const _WifiInfoRow(),
             if (showAction) ...<Widget>[
               const SizedBox(height: 18),
               _CheckInSubmitButton(
@@ -446,43 +445,6 @@ class _InfoRow extends StatelessWidget {
               style: HotelOrderTextStyles.value(context).copyWith(
                 color: emphasize ? colors.infoForeground : colors.textSecondary,
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WifiInfoRow extends StatelessWidget {
-  const _WifiInfoRow();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).appColors;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Expanded(
-            flex: 4,
-            child: Text(
-              context.l10n.hotelTodayCheckInWifiLabel,
-              style: HotelOrderTextStyles.label(
-                context,
-              ).copyWith(color: colors.textPrimary),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            flex: 5,
-            child: Text(
-              context.l10n.hotelTodayCheckInWifiValue,
-              textAlign: TextAlign.end,
-              style: HotelOrderTextStyles.value(
-                context,
-              ).copyWith(color: colors.textSecondary),
             ),
           ),
         ],

@@ -245,7 +245,7 @@ class _StatusBadge extends StatelessWidget {
       _StatusBadgeTone.danger => (
         colors.infoSoft.withValues(alpha: 0.10),
         colors.infoBorder,
-        colors.textSecondary,
+        colors.brandWhite,
       ),
       _StatusBadgeTone.warning => (
         colors.warningSubtle,

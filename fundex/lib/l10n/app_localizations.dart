@@ -2973,6 +2973,12 @@ abstract class AppLocalizations {
   /// **'There are no bookings available for check-in.'**
   String get hotelTodayCheckInEmpty;
 
+  /// No description provided for @hotelReservationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking details'**
+  String get hotelReservationDetails;
+
   /// No description provided for @hotelTodayCheckInAction.
   ///
   /// In en, this message translates to:
@@ -3110,18 +3116,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data'**
   String get hotelTodayCheckInNoData;
-
-  /// No description provided for @hotelTodayCheckInWifiLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi:'**
-  String get hotelTodayCheckInWifiLabel;
-
-  /// No description provided for @hotelTodayCheckInWifiValue.
-  ///
-  /// In en, this message translates to:
-  /// **'ID: Tanimachikun\nPW: 12345678'**
-  String get hotelTodayCheckInWifiValue;
 
   /// No description provided for @hotelTodayCheckInWifiPassword.
   ///
@@ -4226,6 +4220,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Country/region'**
   String get hotelBookingCountryRegion;
+
+  /// No description provided for @hotelBookingEmailNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll send check-in instructions and other updates to this email address. You can change it if needed.'**
+  String get hotelBookingEmailNotice;
 
   /// No description provided for @hotelBookingEmail.
   ///

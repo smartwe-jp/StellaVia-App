@@ -302,6 +302,7 @@ class _HotelBookingConfirmPageState
                       firstNameController: _bookerFirstNameController,
                       lastNameController: _bookerLastNameController,
                       emailController: _bookerEmailController,
+                      emailHelperText: context.l10n.hotelBookingEmailNotice,
                       phoneController: _bookerPhoneController,
                       selectedCountryCode: _bookerCountryCode,
                       onCountryChanged: _setBookerCountryCode,

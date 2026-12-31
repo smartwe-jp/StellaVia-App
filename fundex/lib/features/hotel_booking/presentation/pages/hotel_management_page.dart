@@ -72,6 +72,9 @@ class _HotelManagementPageState extends ConsumerState<HotelManagementPage> {
                 HotelManagementCheckIns(
                   state: checkIns,
                   onRetry: _refresh,
+                  onDetails: (id) => context.push(
+                    '/hotel-booking/orders/${Uri.encodeComponent(id)}',
+                  ),
                   onCheckIn: (id) => context.push(
                     '/hotel-booking/check-in/${Uri.encodeComponent(id)}',
                   ),

@@ -47,7 +47,7 @@ My Page shares the Home verification card rules. Show the compact registration o
 
 The personal profile overview previews the first two withdrawal accounts in management order below identity documents. Show bank name, branch with its code when available, full account number and account holder. Preserve leading zeros and account number formatting. More opens `/profile/wallet/bank-settings` even when the list is empty. Both pages use walletBankAccountListProvider.
 
-Personal verification collects nationality and country of tax residence separately. After document upload, the member fills or skips the bank account before consent. Skipping the bank omits it from the submission. Document examples are bundled with the app.
+Personal verification collects nationality and country of tax residence separately. After document upload, the member fills or skips the bank account before consent. For Japanese accounts, prefill the holder from the personal katakana family and given names separated by a space. Preserve existing holder names and keep overseas names separate when switching regions. Skipping the bank omits it from the submission. Document examples are bundled with the app.
 
 Nationality and tax residence use the same ordered country list and preserve legacy text values. Personal suitability requires occupation and an industry from the nine supported codes. Employer is optional, and clearing it submits an empty string. Read the industry from `suitabilityInfo.industry` and submit it in `suitabilityRequest.industry`. Read and submit the employer in `baseInfo.employer`.
 
